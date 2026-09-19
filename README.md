@@ -1,4 +1,4 @@
-## O'Malley: Lost Route
+# O'Malley: Lost Route
 
 Videojuego 2D de aventura y plataformas desarrollado en Unity y C#.
 
@@ -12,31 +12,25 @@ El jugador controla al Capitán Thomas "El Rojo" O'Malley, quien deberá recorre
 
 ---
 
-## 📖 Historia
-
-El Capitán Thomas "El Rojo" O'Malley navegaba por el océano junto con su mascota Azrael cuando una fuerte tormenta provocó que su barco chocara y quedara destruido, después del accidente, O'Malley llega a una isla desconocida y encuentra un fragmento de un antiguo mapa, el mapa está dividido en diferentes partes, por lo que deberá recorrer cuatro islas y conseguir los fragmentos necesarios para encontrar el camino de regreso a casa.
-
----
-
 ## Mecánicas principales
 
 El capitán correrá automáticamente durante los recorridos.
 
 El jugador será responsable de controlar las acciones necesarias para superar los obstáculos.
 
-## Movimiento
+### Movimiento
 
 - Carrera automática
 - Saltar
 - Agacharse / deslizarse
 - Utilizar el gancho
 
-## Coleccionables
+### Coleccionables
 
 - Monedas
 - Fragmentos de mapa
 
-## Power-ups
+### Power-ups
 
 - Escudo Pirata
 - Bolsa de Oro
@@ -75,22 +69,147 @@ Para trabajar en el proyecto necesitarás:
 - Git
 - GitHub
 - Unity Hub
-- La versión de Unity utilizada por el proyecto
+- Unity 6.6 (6000.6.2f1)
 - Visual Studio o un editor compatible con C#
-
-> La versión exacta de Unity se indicará aquí cuando el proyecto sea creado.
 
 ---
 
-# Instalación del proyecto
+# 📥 Instalación del proyecto
 
 ## 1. Instalar Git
 
-Descarga e instala Git desde:
+Si todavía no tienes Git instalado, descárgalo desde:
 
 https://git-scm.com/downloads
 
-Comprueba la instalación ejecutando:
+Instálalo con las opciones predeterminadas.
 
-```bash
-git --version
+---
+
+## 2. Ir al Escritorio
+
+Ve al **Escritorio de Windows**.
+
+Haz **clic derecho** en un espacio vacío y selecciona:
+
+**Abrir en Terminal**
+
+Se abrirá una ventana de PowerShell.
+
+---
+
+## 3. Clonar el repositorio
+
+En la terminal, ejecuta:
+
+**powershell**
+git clone git@github.com:yuyujp999/omalley-lost-route.git
+
+Presiona Enter y espera a que termine la descarga.
+
+Esto creará una carpeta llamada:
+omalley-lost-route
+en el Escritorio.
+
+---
+
+## 4. Entrar al repositorio
+
+Ejecuta:
+cd omalley-lost-route
+Puedes comprobar que estás dentro del repositorio con:
+dir
+
+Deberás encontrar una estructura similar a:
+
+omalley-lost-route
+├── .git
+├── OmalleyLostRoute
+├── .gitignore
+└── README.md
+
+## 5. Abrir el proyecto en Unity
+
+Abre Unity Hub.
+
+Selecciona:
+
+Projects → Add → Add project from disk
+
+Busca la carpeta:
+
+omalley-lost-route\OmalleyLostRoute
+
+Selecciona OmalleyLostRoute y ábrela.
+
+Importante: Debes seleccionar la carpeta OmalleyLostRoute, no la carpeta omalley-lost-route.
+
+La carpeta correcta contiene:
+
+OmalleyLostRoute
+├── Assets
+├── Packages
+└── ProjectSettings
+
+## 6. Esperar a que Unity prepare el proyecto
+
+La primera vez que abras el proyecto, Unity puede tardar unos minutos preparando los archivos.
+
+Unity generará automáticamente la carpeta:
+
+Library
+
+No es necesario descargarla ni subirla a GitHub.
+
+Cada integrante del equipo tendrá su propia carpeta Library.
+
+Trabajo en equipo con Git
+Antes de empezar a trabajar
+
+Antes de comenzar a modificar el proyecto, actualiza tu copia:
+
+git pull
+
+Esto descargará los últimos cambios realizados por los demás integrantes.
+
+Después de realizar cambios
+
+Cuando termines tu trabajo, abre PowerShell en:
+
+omalley-lost-route
+
+y ejecuta:
+
+1. Revisar los cambios
+git status
+2. Agregar los cambios
+git add .
+3. Crear un commit
+git commit -m "Descripción del cambio"
+
+Ejemplo:
+
+git commit -m "Agrega movimiento del jugador"
+
+4. Subir los cambios
+git push origin main
+Importante
+No subir la carpeta Library
+
+La carpeta:
+
+OmalleyLostRoute/Library
+
+no debe subirse a GitHub.
+
+Está incluida en .gitignore y Unity la genera automáticamente.
+
+Antes de trabajar:
+git pull
+Después de trabajar:
+git add .
+git commit -m "Descripción del cambio"
+git push origin main
+
+
+
