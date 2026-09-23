@@ -1,0 +1,22 @@
+name: Obtener licencia de Unity
+
+on:
+  workflow_dispatch:
+
+jobs:
+  activation:
+    name: Generar archivo de activación
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Generar archivo de activación
+        id: getManualLicenseFile
+        uses: webbertakken/unity-request-manual-activation-file@v1.2
+        with:
+          unityVersion: 6000.6.2f1
+
+      - name: Guardar archivo de activación
+        uses: actions/upload-artifact@v4
+        with:
+          name: Unity-Activation-File
+          path: ${{ steps.getManualLicenseFile.outputs.filePath }}
