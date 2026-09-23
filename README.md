@@ -273,7 +273,7 @@ git pull
 git status
 git add .
 git commit -m "Descripción del cambio"
-git push origin main
+git push origin develop
 ```
 
 **Recuerda:** antes de comenzar a trabajar siempre ejecuta `git pull` para tener la versión más reciente del proyecto.
