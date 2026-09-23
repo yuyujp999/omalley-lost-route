@@ -14,13 +14,25 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # 1. Descargar el repositorio
+      # 1. Liberar espacio en GitHub
+      - name: Liberar espacio en disco
+        uses: jlumbroso/free-disk-space@v2
+        with:
+          tool-cache: true
+          android: false
+          dotnet: true
+          haskell: true
+          large-packages: true
+          docker-images: true
+          swap-storage: true
+
+      # 2. Descargar el repositorio
       - name: Descargar repositorio
         uses: actions/checkout@v4
         with:
           lfs: true
 
-      # 2. Construir el juego en Unity
+      # 3. Construir el juego en Unity
       - name: Construir juego
         uses: game-ci/unity-builder@v4
         env:
@@ -33,7 +45,7 @@ jobs:
           targetPlatform: StandaloneWindows64
           versioning: None
 
-      # 3. Guardar el ejecutable como Artifact
+      # 4. Guardar el ejecutable como Artifact
       - name: Guardar ejecutable
         uses: actions/upload-artifact@v4
         with:
