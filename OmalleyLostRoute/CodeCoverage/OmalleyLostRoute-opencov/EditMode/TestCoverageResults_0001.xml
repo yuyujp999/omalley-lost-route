@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CoverageSession xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Version="0.0.0.0">
+  <Summary numSequencePoints="76" visitedSequencePoints="76" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="100.0" branchCoverage="0.0" maxCyclomaticComplexity="0" minCyclomaticComplexity="0" maxCrapScore="0" minCrapScore="0" visitedClasses="3" numClasses="3" visitedMethods="11" numMethods="11" />
+  <Modules>
+    <Module>
+      <Summary numSequencePoints="11" visitedSequencePoints="11" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="100.0" branchCoverage="0.0" maxCyclomaticComplexity="0" minCyclomaticComplexity="0" maxCrapScore="0" minCrapScore="0" visitedClasses="1" numClasses="1" visitedMethods="3" numMethods="3" />
+      <ModuleTime>0001-01-01T00:00:00</ModuleTime>
+      <ModuleName>GameScripts</ModuleName>
+      <Files>
+        <File uid="3" fullPath="C:/Users/yulei/Desktop/omalley-lost-route/OmalleyLostRoute/Assets/Scripts/Managers/GameManager.cs" />
+        <File uid="4" fullPath="C:/Users/yulei/Desktop/omalley-lost-route/OmalleyLostRoute/Assets/Scripts/Managers/MainMenuManager.cs" />
+      </Files>
+      <Classes>
+        <Class>
+          <Summary numSequencePoints="11" visitedSequencePoints="11" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="100.0" branchCoverage="0.0" maxCyclomaticComplexity="0" minCyclomaticComplexity="0" maxCrapScore="0" minCrapScore="0" visitedClasses="1" numClasses="1" visitedMethods="3" numMethods="3" />
+          <FullName>MainMenuManager</FullName>
+          <Methods>
+            <Method visited="true" cyclomaticComplexity="0" nPathComplexity="0" sequenceCoverage="100.0" branchCoverage="0" crapScore="0" isConstructor="false" isStatic="false" isGetter="false" isSetter="false">
+              <Summary numSequencePoints="3" visitedSequencePoints="3" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="100.0" branchCoverage="0" maxCyclomaticComplexity="0" minCyclomaticComplexity="0" maxCrapScore="0" minCrapScore="0" visitedClasses="0" numClasses="0" visitedMethods="1" numMethods="1" />
+              <MetadataToken>100663313</MetadataToken>
+              <Name>System.Void MainMenuManager::AbrirTienda()</Name>
+              <FileRef uid="4" />
+              <SequencePoints>
+                <SequencePoint vc="102" uspid="1454" ordinal="0" offset="0" sl="31" sc="5" el="31" ec="5" bec="0" bev="0" fileid="4" />
+                <SequencePoint vc="102" uspid="1455" ordinal="0" offset="1" sl="32" sc="9" el="32" ec="9" bec="0" bev="0" fileid="4" />
+                <SequencePoint vc="102" uspid="1456" ordinal="0" offset="15" sl="33" sc="5" el="33" ec="5" bec="0" bev="0" fileid="4" />
+              </SequencePoints>
+              <BranchPoints />
+            </Method>
+            <Method visited="true" cyclomaticComplexity="0" nPathComplexity="0" sequenceCoverage="100.0" branchCoverage="0" crapScore="0" isConstructor="false" isStatic="false" isGetter="false" isSetter="false">
+              <Summary numSequencePoints="6" visitedSequencePoints="6" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="100.0" branchCoverage="0" maxCyclomaticComplexity="0" minCyclomaticComplexity="0" maxCrapScore="0" minCrapScore="0" visitedClasses="0" numClasses="0" visitedMethods="1" numMethods="1" />
+              <MetadataToken>100663318</MetadataToken>
+              <Name>System.Void MainMenuManager::TogglePanel(UnityEngine.GameObject, System.Boolean)</Name>
+              <FileRef uid="4" />
+              <SequencePoints>
+                <SequencePoint vc="102" uspid="1473" ordinal="0" offset="0" sl="77" sc="5" el="77" ec="5" bec="0" bev="0" fileid="4" />
+                <SequencePoint vc="102" uspid="1474" ordinal="0" offset="1" sl="78" sc="9" el="78" ec="9" bec="0" bev="0" fileid="4" />
+                <SequencePoint vc="102" uspid="1475" ordinal="0" offset="12" sl="79" sc="9" el="79" ec="9" bec="0" bev="0" fileid="4" />
+                <SequencePoint vc="102" uspid="1476" ordinal="0" offset="13" sl="80" sc="13" el="80" ec="13" bec="0" bev="0" fileid="4" />
+                <SequencePoint vc="102" uspid="1477" ordinal="0" offset="21" sl="81" sc="9" el="81" ec="9" bec="0" bev="0" fileid="4" />
+                <SequencePoint vc="102" uspid="1478" ordinal="0" offset="22" sl="82" sc="5" el="82" ec="5" bec="0" bev="0" fileid="4" />
+              </SequencePoints>
+              <BranchPoints />
+            </Method>
+            <Method visited="true" cyclomaticComplexity="0" nPathComplexity="0" sequenceCoverage="100.0" branchCoverage="0" crapScore="0" isConstructor="true" isStatic="false" isGetter="false" isSetter="false">
+              <Summary numSequencePoints="2" visitedSequencePoints="2" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="100.0" branchCoverage="0" maxCyclomaticComplexity="0" minCyclomaticComplexity="0" maxCrapScore="0" minCrapScore="0" visitedClasses="0" numClasses="0" visitedMethods="1" numMethods="1" />
+              <MetadataToken>100663319</MetadataToken>
+              <Name>MainMenuManager::MainMenuManager()</Name>
+              <FileRef uid="4" />
+              <SequencePoints>
+                <SequencePoint vc="21" uspid="1479" ordinal="0" offset="0" sl="10" sc="5" el="10" ec="5" bec="0" bev="0" fileid="4" />
+                <SequencePoint vc="21" uspid="1480" ordinal="0" offset="11" sl="11" sc="5" el="11" ec="5" bec="0" bev="0" fileid="4" />
+              </SequencePoints>
+              <BranchPoints />
+            </Method>
+          </Methods>
+        </Class>
+      </Classes>
+    </Module>
+    <Module>
+      <Summary numSequencePoints="65" visitedSequencePoints="65" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="100.0" branchCoverage="0.0" maxCyclomaticComplexity="0" minCyclomaticComplexity="0" maxCrapScore="0" minCrapScore="0" visitedClasses="2" numClasses="2" visitedMethods="8" numMethods="8" />
+      <ModuleTime>0001-01-01T00:00:00</ModuleTime>
+      <ModuleName>Tests</ModuleName>
+      <Files>
+        <File uid="5" fullPath="C:/Users/yulei/Desktop/omalley-lost-route/OmalleyLostRoute/Assets/Scripts/Editor/Tests/MainMenuManagerTests.cs" />
+      </Files>
+      <Classes>
+        <Class>
+          <Summary numSequencePoints="60" visitedSequencePoints="60" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="100.0" branchCoverage="0.0" maxCyclomaticComplexity="0" minCyclomaticComplexity="0" maxCrapScore="0" minCrapScore="0" visitedClasses="1" numClasses="1" visitedMethods="7" numMethods="7" />
+          <FullName>MainMenuManagerTests</FullName>
+          <Methods>
+            <Method visited="true" cyclomaticComplexity="0" nPathComplexity="0" sequenceCoverage="100.0" branchCoverage="0" crapScore="0" isConstructor="false" isStatic="false" isGetter="false" isSetter="false">
+              <Summary numSequencePoints="6" visitedSequencePoints="6" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="100.0" branchCoverage="0" maxCyclomaticComplexity="0" minCyclomaticComplexity="0" maxCrapScore="0" minCrapScore="0" visitedClasses="0" numClasses="0" visitedMethods="1" numMethods="1" />
+              <MetadataToken>100663297</MetadataToken>
+              <Name>System.Void MainMenuManagerTests::MainMenuManager_SeCreaCorrectamente()</Name>
+              <FileRef uid="5" />
+              <SequencePoints>
+                <SequencePoint vc="1" uspid="1481" ordinal="0" offset="0" sl="12" sc="5" el="12" ec="5" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="1" uspid="1482" ordinal="0" offset="1" sl="13" sc="9" el="13" ec="9" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="1" uspid="1483" ordinal="0" offset="12" sl="14" sc="9" el="14" ec="9" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="1" uspid="1484" ordinal="0" offset="19" sl="16" sc="9" el="16" ec="9" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="1" uspid="1485" ordinal="0" offset="26" sl="18" sc="9" el="18" ec="9" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="1" uspid="1486" ordinal="0" offset="33" sl="19" sc="5" el="19" ec="5" bec="0" bev="0" fileid="5" />
+              </SequencePoints>
+              <BranchPoints />
+            </Method>
+            <Method visited="true" cyclomaticComplexity="0" nPathComplexity="0" sequenceCoverage="100.0" branchCoverage="0" crapScore="0" isConstructor="false" isStatic="false" isGetter="false" isSetter="false">
+              <Summary numSequencePoints="6" visitedSequencePoints="6" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="100.0" branchCoverage="0" maxCyclomaticComplexity="0" minCyclomaticComplexity="0" maxCrapScore="0" minCrapScore="0" visitedClasses="0" numClasses="0" visitedMethods="1" numMethods="1" />
+              <MetadataToken>100663298</MetadataToken>
+              <Name>System.Void MainMenuManagerTests::MainMenuManager_GameSceneName_NoEstaVacio()</Name>
+              <FileRef uid="5" />
+              <SequencePoints>
+                <SequencePoint vc="1" uspid="1487" ordinal="0" offset="0" sl="23" sc="5" el="23" ec="5" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="1" uspid="1488" ordinal="0" offset="1" sl="24" sc="9" el="24" ec="9" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="1" uspid="1489" ordinal="0" offset="12" sl="25" sc="9" el="25" ec="9" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="1" uspid="1490" ordinal="0" offset="19" sl="27" sc="9" el="27" ec="9" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="1" uspid="1491" ordinal="0" offset="36" sl="29" sc="9" el="29" ec="9" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="1" uspid="1492" ordinal="0" offset="43" sl="30" sc="5" el="30" ec="5" bec="0" bev="0" fileid="5" />
+              </SequencePoints>
+              <BranchPoints />
+            </Method>
+            <Method visited="true" cyclomaticComplexity="0" nPathComplexity="0" sequenceCoverage="100.0" branchCoverage="0" crapScore="0" isConstructor="false" isStatic="false" isGetter="false" isSetter="false">
+              <Summary numSequencePoints="6" visitedSequencePoints="6" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="100.0" branchCoverage="0" maxCyclomaticComplexity="0" minCyclomaticComplexity="0" maxCrapScore="0" minCrapScore="0" visitedClasses="0" numClasses="0" visitedMethods="1" numMethods="1" />
+              <MetadataToken>100663299</MetadataToken>
+              <Name>System.Void MainMenuManagerTests::MainMenuManager_Paneles_PuedenSerNulos()</Name>
+              <FileRef uid="5" />
+              <SequencePoints>
+                <SequencePoint vc="1" uspid="1493" ordinal="0" offset="0" sl="34" sc="5" el="34" ec="5" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="1" uspid="1494" ordinal="0" offset="1" sl="35" sc="9" el="35" ec="9" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="1" uspid="1495" ordinal="0" offset="12" sl="36" sc="9" el="36" ec="9" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="1" uspid="1496" ordinal="0" offset="19" sl="38" sc="9" el="38" ec="9" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="1" uspid="1497" ordinal="0" offset="26" sl="40" sc="9" el="40" ec="9" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="1" uspid="1498" ordinal="0" offset="33" sl="41" sc="5" el="41" ec="5" bec="0" bev="0" fileid="5" />
+              </SequencePoints>
+              <BranchPoints />
+            </Method>
+            <Method visited="true" cyclomaticComplexity="0" nPathComplexity="0" sequenceCoverage="100.0" branchCoverage="0" crapScore="0" isConstructor="false" isStatic="false" isGetter="false" isSetter="false">
+              <Summary numSequencePoints="11" visitedSequencePoints="11" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="100.0" branchCoverage="0" maxCyclomaticComplexity="0" minCyclomaticComplexity="0" maxCrapScore="0" minCrapScore="0" visitedClasses="0" numClasses="0" visitedMethods="1" numMethods="1" />
+              <MetadataToken>100663300</MetadataToken>
+              <Name>System.Void MainMenuManagerTests::AbrirTienda_ActivaPanel()</Name>
+              <FileRef uid="5" />
+              <SequencePoints>
+                <SequencePoint vc="1" uspid="1499" ordinal="0" offset="0" sl="45" sc="5" el="45" ec="5" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="1" uspid="1500" ordinal="0" offset="1" sl="46" sc="9" el="46" ec="9" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="1" uspid="1501" ordinal="0" offset="12" sl="47" sc="9" el="47" ec="9" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="1" uspid="1502" ordinal="0" offset="19" sl="49" sc="9" el="49" ec="9" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="1" uspid="1503" ordinal="0" offset="30" sl="50" sc="9" el="50" ec="9" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="1" uspid="1504" ordinal="0" offset="38" sl="52" sc="9" el="52" ec="9" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="1" uspid="1505" ordinal="0" offset="45" sl="54" sc="9" el="54" ec="9" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="1" uspid="1506" ordinal="0" offset="52" sl="56" sc="9" el="56" ec="9" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="1" uspid="1507" ordinal="0" offset="64" sl="58" sc="9" el="58" ec="9" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="1" uspid="1508" ordinal="0" offset="71" sl="59" sc="9" el="59" ec="9" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="1" uspid="1509" ordinal="0" offset="78" sl="60" sc="5" el="60" ec="5" bec="0" bev="0" fileid="5" />
+              </SequencePoints>
+              <BranchPoints />
+            </Method>
+            <Method visited="true" cyclomaticComplexity="0" nPathComplexity="0" sequenceCoverage="100.0" branchCoverage="0" crapScore="0" isConstructor="false" isStatic="false" isGetter="false" isSetter="false">
+              <Summary numSequencePoints="3" visitedSequencePoints="3" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="100.0" branchCoverage="0" maxCyclomaticComplexity="0" minCyclomaticComplexity="0" maxCrapScore="0" minCrapScore="0" visitedClasses="0" numClasses="0" visitedMethods="1" numMethods="1" />
+              <MetadataToken>100663301</MetadataToken>
+              <Name>System.Void MainMenuManagerTests::MainMenuManager_Rendimiento_CreacionObjeto()</Name>
+              <FileRef uid="5" />
+              <SequencePoints>
+                <SequencePoint vc="1" uspid="1510" ordinal="0" offset="0" sl="64" sc="5" el="64" ec="5" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="1" uspid="1511" ordinal="0" offset="1" sl="65" sc="9" el="65" ec="9" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="1" uspid="1512" ordinal="0" offset="56" sl="75" sc="5" el="75" ec="5" bec="0" bev="0" fileid="5" />
+              </SequencePoints>
+              <BranchPoints />
+            </Method>
+            <Method visited="true" cyclomaticComplexity="0" nPathComplexity="0" sequenceCoverage="100.0" branchCoverage="0" crapScore="0" isConstructor="false" isStatic="false" isGetter="false" isSetter="false">
+              <Summary numSequencePoints="11" visitedSequencePoints="11" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="100.0" branchCoverage="0" maxCyclomaticComplexity="0" minCyclomaticComplexity="0" maxCrapScore="0" minCrapScore="0" visitedClasses="0" numClasses="0" visitedMethods="1" numMethods="1" />
+              <MetadataToken>100663302</MetadataToken>
+              <Name>System.Void MainMenuManagerTests::Integracion_MenuManager_TiendaFuncionaConPanel()</Name>
+              <FileRef uid="5" />
+              <SequencePoints>
+                <SequencePoint vc="1" uspid="1513" ordinal="0" offset="0" sl="78" sc="1" el="78" ec="1" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="1" uspid="1514" ordinal="0" offset="1" sl="80" sc="5" el="80" ec="5" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="1" uspid="1515" ordinal="0" offset="12" sl="81" sc="5" el="81" ec="5" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="1" uspid="1516" ordinal="0" offset="19" sl="84" sc="5" el="84" ec="5" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="1" uspid="1517" ordinal="0" offset="30" sl="85" sc="5" el="85" ec="5" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="1" uspid="1518" ordinal="0" offset="38" sl="88" sc="5" el="88" ec="5" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="1" uspid="1519" ordinal="0" offset="45" sl="91" sc="5" el="91" ec="5" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="1" uspid="1520" ordinal="0" offset="52" sl="94" sc="5" el="94" ec="5" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="1" uspid="1521" ordinal="0" offset="64" sl="97" sc="5" el="97" ec="5" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="1" uspid="1522" ordinal="0" offset="71" sl="98" sc="5" el="98" ec="5" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="1" uspid="1523" ordinal="0" offset="78" sl="99" sc="1" el="99" ec="1" bec="0" bev="0" fileid="5" />
+              </SequencePoints>
+              <BranchPoints />
+            </Method>
+            <Method visited="true" cyclomaticComplexity="0" nPathComplexity="0" sequenceCoverage="100.0" branchCoverage="0" crapScore="0" isConstructor="false" isStatic="false" isGetter="false" isSetter="false">
+              <Summary numSequencePoints="17" visitedSequencePoints="17" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="100.0" branchCoverage="0" maxCyclomaticComplexity="0" minCyclomaticComplexity="0" maxCrapScore="0" minCrapScore="0" visitedClasses="0" numClasses="0" visitedMethods="1" numMethods="1" />
+              <MetadataToken>100663303</MetadataToken>
+              <Name>System.Void MainMenuManagerTests::Esfuerzo_AbrirTienda_Repetidamente()</Name>
+              <FileRef uid="5" />
+              <SequencePoints>
+                <SequencePoint vc="1" uspid="1524" ordinal="0" offset="0" sl="102" sc="1" el="102" ec="1" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="1" uspid="1525" ordinal="0" offset="1" sl="103" sc="5" el="103" ec="5" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="1" uspid="1526" ordinal="0" offset="12" sl="104" sc="5" el="104" ec="5" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="1" uspid="1527" ordinal="0" offset="19" sl="106" sc="5" el="106" ec="5" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="1" uspid="1528" ordinal="0" offset="30" sl="107" sc="5" el="107" ec="5" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="1" uspid="1529" ordinal="0" offset="38" sl="109" sc="5" el="109" ec="5" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="1" uspid="1530" ordinal="0" offset="45" sl="112" sc="10" el="112" ec="10" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="100" uspid="1531" ordinal="0" offset="49" sl="113" sc="5" el="113" ec="5" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="100" uspid="1532" ordinal="0" offset="50" sl="114" sc="9" el="114" ec="9" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="100" uspid="1533" ordinal="0" offset="58" sl="115" sc="9" el="115" ec="9" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="100" uspid="1534" ordinal="0" offset="65" sl="117" sc="9" el="117" ec="9" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="100" uspid="1535" ordinal="0" offset="77" sl="118" sc="5" el="118" ec="5" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="100" uspid="1536" ordinal="0" offset="78" sl="112" sc="30" el="112" ec="30" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="101" uspid="1537" ordinal="0" offset="82" sl="112" sc="21" el="112" ec="21" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="1" uspid="1538" ordinal="0" offset="93" sl="120" sc="5" el="120" ec="5" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="1" uspid="1539" ordinal="0" offset="100" sl="121" sc="5" el="121" ec="5" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="1" uspid="1540" ordinal="0" offset="107" sl="122" sc="1" el="122" ec="1" bec="0" bev="0" fileid="5" />
+              </SequencePoints>
+              <BranchPoints />
+            </Method>
+          </Methods>
+        </Class>
+        <Class>
+          <Summary numSequencePoints="5" visitedSequencePoints="5" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="100.0" branchCoverage="0.0" maxCyclomaticComplexity="0" minCyclomaticComplexity="0" maxCrapScore="0" minCrapScore="0" visitedClasses="1" numClasses="1" visitedMethods="1" numMethods="1" />
+          <FullName>MainMenuManagerTests/&lt;&gt;c</FullName>
+          <Methods>
+            <Method visited="true" cyclomaticComplexity="0" nPathComplexity="0" sequenceCoverage="100.0" branchCoverage="0" crapScore="0" isConstructor="false" isStatic="false" isGetter="false" isSetter="false">
+              <Summary numSequencePoints="5" visitedSequencePoints="5" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="100.0" branchCoverage="0" maxCyclomaticComplexity="0" minCyclomaticComplexity="0" maxCrapScore="0" minCrapScore="0" visitedClasses="0" numClasses="0" visitedMethods="1" numMethods="1" />
+              <MetadataToken>100663309</MetadataToken>
+              <Name>System.Void MainMenuManagerTests/&lt;&gt;c::&lt;MainMenuManager_Rendimiento_CreacionObjeto&gt;b__4_0()</Name>
+              <FileRef uid="5" />
+              <SequencePoints>
+                <SequencePoint vc="15" uspid="1541" ordinal="0" offset="0" sl="66" sc="9" el="66" ec="9" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="15" uspid="1542" ordinal="0" offset="1" sl="67" sc="13" el="67" ec="13" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="15" uspid="1543" ordinal="0" offset="12" sl="68" sc="13" el="68" ec="13" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="15" uspid="1544" ordinal="0" offset="19" sl="70" sc="13" el="70" ec="13" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="15" uspid="1545" ordinal="0" offset="26" sl="71" sc="9" el="71" ec="9" bec="0" bev="0" fileid="5" />
+              </SequencePoints>
+              <BranchPoints />
+            </Method>
+          </Methods>
+        </Class>
+      </Classes>
+    </Module>
+  </Modules>
+</CoverageSession>

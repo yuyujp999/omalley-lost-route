@@ -1126,6 +1126,10 @@ public class PlayerController : MonoBehaviour
                 continue;
             }
 
+            // =================================================
+            // CANGREJO
+            // =================================================
+
             Cangrejo cangrejo =
                 hit.GetComponentInParent<Cangrejo>();
 
@@ -1135,6 +1139,24 @@ public class PlayerController : MonoBehaviour
 
                 return;
             }
+
+            // =================================================
+            // SERPIENTE
+            // =================================================
+
+            Serpiente serpiente =
+                hit.GetComponentInParent<Serpiente>();
+
+            if (serpiente != null)
+            {
+                serpiente.RecibirGolpe();
+
+                return;
+            }
+
+            // =================================================
+            // ENEMIGO BASE
+            // =================================================
 
             EnemyBase enemy =
                 hit.GetComponentInParent<EnemyBase>();
