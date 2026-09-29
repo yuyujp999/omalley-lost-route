@@ -1,0 +1,886 @@
+fileFormatVersion: 2
+guid: f211661815322c84b93eb8f78aebdf45
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6672182917887303812
+    second: PezSalto_0
+  - first:
+      213: -6183361583096541450
+    second: PezSalto_1
+  - first:
+      213: -8488531028708427860
+    second: PezSalto_2
+  - first:
+      213: -8368032562755246152
+    second: PezSalto_3
+  - first:
+      213: -5141618601233422466
+    second: PezSalto_4
+  - first:
+      213: -7383815048494414134
+    second: PezSalto_5
+  - first:
+      213: -7131832944450345812
+    second: PezSalto_6
+  - first:
+      213: 1378315772881817759
+    second: PezSalto_7
+  - first:
+      213: 7199891018063227825
+    second: PezSalto_8
+  - first:
+      213: 4608133849039497884
+    second: PezSalto_9
+  - first:
+      213: 4960184877038451044
+    second: PezSalto_10
+  - first:
+      213: -4253048385304090918
+    second: PezSalto_11
+  - first:
+      213: -3203721070279121681
+    second: PezSalto_12
+  - first:
+      213: 4026901201181048207
+    second: PezSalto_13
+  - first:
+      213: 858709539698217332
+    second: PezSalto_14
+  - first:
+      213: 6640005598139028715
+    second: PezSalto_15
+  - first:
+      213: 9357880434921905
+    second: PezSalto_16
+  - first:
+      213: 2467718072013555535
+    second: PezSalto_17
+  - first:
+      213: -4910825108140369473
+    second: PezSalto_18
+  - first:
+      213: 788318959990655693
+    second: PezSalto_19
+  - first:
+      213: -3969393940365554694
+    second: PezSalto_20
+  - first:
+      213: 2509729217955910239
+    second: PezSalto_21
+  - first:
+      213: -7252889828494583730
+    second: PezSalto_22
+  - first:
+      213: -5540179617275300392
+    second: PezSalto_23
+  - first:
+      213: -2458805269891262068
+    second: PezSalto_24
+  - first:
+      213: 3213673420049818800
+    second: PezSalto_25
+  - first:
+      213: -973859097277046137
+    second: PezSalto_26
+  - first:
+      213: 286220876083893249
+    second: PezSalto_27
+  - first:
+      213: -3176194159348536650
+    second: PezSalto_28
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 190
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PezSalto_0
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 333
+        width: 172
+        height: 91
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 91}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4802a19530b589c50800000000000000
+      internalID: 6672182917887303812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PezSalto_1
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 331
+        width: 175
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fecbb9a669403aa0800000000000000
+      internalID: -6183361583096541450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PezSalto_2
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 351
+        width: 159
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca7f3f8e00ea23a80800000000000000
+      internalID: -8488531028708427860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PezSalto_3
+      rect:
+        serializedVersion: 2
+        x: 556
+        y: 347
+        width: 169
+        height: 166
+      alignment: 9
+      pivot: {x: 0.50948983, y: 0.531702}
+      border: {x: 4, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b7621c48b6cedb80800000000000000
+      internalID: -8368032562755246152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PezSalto_4
+      rect:
+        serializedVersion: 2
+        x: 742
+        y: 382
+        width: 170
+        height: 178
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e77e0f6af1d45a8b0800000000000000
+      internalID: -5141618601233422466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PezSalto_5
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 416
+        width: 175
+        height: 195
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac68e43a55b678990800000000000000
+      internalID: -7383815048494414134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PezSalto_6
+      rect:
+        serializedVersion: 2
+        x: 1115
+        y: 494
+        width: 181
+        height: 183
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca4eb9c19b3a60d90800000000000000
+      internalID: -7131832944450345812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PezSalto_7
+      rect:
+        serializedVersion: 2
+        x: 1310
+        y: 476
+        width: 192
+        height: 149
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9050fe84e2c02310800000000000000
+      internalID: 1378315772881817759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PezSalto_8
+      rect:
+        serializedVersion: 2
+        x: 1519
+        y: 416
+        width: 190
+        height: 145
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bb2f29fbb62be360800000000000000
+      internalID: 7199891018063227825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PezSalto_9
+      rect:
+        serializedVersion: 2
+        x: 1740
+        y: 344
+        width: 180
+        height: 173
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9ae37d125163ff30800000000000000
+      internalID: 4608133849039497884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PezSalto_10
+      rect:
+        serializedVersion: 2
+        x: 1946
+        y: 311
+        width: 186
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46934209ddd16d440800000000000000
+      internalID: 4960184877038451044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PezSalto_11
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 73
+        width: 232
+        height: 199
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad6a665f6032af4c0800000000000000
+      internalID: -4253048385304090918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PezSalto_12
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 72
+        width: 236
+        height: 199
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe4249e19a81a83d0800000000000000
+      internalID: -3203721070279121681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PezSalto_13
+      rect:
+        serializedVersion: 2
+        x: 638
+        y: 70
+        width: 252
+        height: 199
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8d7df99e4d62e730800000000000000
+      internalID: 4026901201181048207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PezSalto_14
+      rect:
+        serializedVersion: 2
+        x: 914
+        y: 70
+        width: 237
+        height: 195
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47193f6d6cfbaeb00800000000000000
+      internalID: 858709539698217332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PezSalto_15
+      rect:
+        serializedVersion: 2
+        x: 1176
+        y: 71
+        width: 243
+        height: 194
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be49ea749e9062c50800000000000000
+      internalID: 6640005598139028715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PezSalto_16
+      rect:
+        serializedVersion: 2
+        x: 1431
+        y: 74
+        width: 254
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 1, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b19c2351fe312000800000000000000
+      internalID: 9357880434921905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PezSalto_17
+      rect:
+        serializedVersion: 2
+        x: 1734
+        y: 74
+        width: 290
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f470e2013881f3220800000000000000
+      internalID: 2467718072013555535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PezSalto_18
+      rect:
+        serializedVersion: 2
+        x: 1218
+        y: 376
+        width: 1
+        height: 1
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb95933359e39dbb0800000000000000
+      internalID: -4910825108140369473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PezSalto_19
+      rect:
+        serializedVersion: 2
+        x: 2155
+        y: 723
+        width: 1
+        height: 1
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcac2fbdaeba0fa00800000000000000
+      internalID: 788318959990655693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PezSalto_20
+      rect:
+        serializedVersion: 2
+        x: 1374
+        y: 328
+        width: 1
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afb4ce2fd31e9e8c0800000000000000
+      internalID: -3969393940365554694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PezSalto_21
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 723
+        width: 1
+        height: 1
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f525ea63d6954d220800000000000000
+      internalID: 2509729217955910239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PezSalto_22
+      rect:
+        serializedVersion: 2
+        x: 2171
+        y: 723
+        width: 1
+        height: 1
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e485981e02f885b90800000000000000
+      internalID: -7252889828494583730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PezSalto_23
+      rect:
+        serializedVersion: 2
+        x: 2171
+        y: 723
+        width: 1
+        height: 1
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d53270cdf35d13b0800000000000000
+      internalID: -5540179617275300392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PezSalto_24
+      rect:
+        serializedVersion: 2
+        x: 2171
+        y: 723
+        width: 1
+        height: 1
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c89d54462a190edd0800000000000000
+      internalID: -2458805269891262068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PezSalto_25
+      rect:
+        serializedVersion: 2
+        x: 2171
+        y: 723
+        width: 1
+        height: 1
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b42f22e2f2499c20800000000000000
+      internalID: 3213673420049818800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PezSalto_26
+      rect:
+        serializedVersion: 2
+        x: 2171
+        y: 723
+        width: 1
+        height: 1
+      alignment: 9
+      pivot: {x: 1.7781632, y: 4.316655}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 782e48d8f482c72f0800000000000000
+      internalID: -973859097277046137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PezSalto_27
+      rect:
+        serializedVersion: 2
+        x: 2171
+        y: 723
+        width: 1
+        height: 1
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 104184ece5cd8f300800000000000000
+      internalID: 286220876083893249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PezSalto_28
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 723
+        width: 1
+        height: 1
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ba2c528d34ebe3d0800000000000000
+      internalID: -3176194159348536650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 28cf0ee1b5685ca46aed0e8589a1891a
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      PezSalto_0: 6672182917887303812
+      PezSalto_1: -6183361583096541450
+      PezSalto_10: 4960184877038451044
+      PezSalto_11: -4253048385304090918
+      PezSalto_12: -3203721070279121681
+      PezSalto_13: 4026901201181048207
+      PezSalto_14: 858709539698217332
+      PezSalto_15: 6640005598139028715
+      PezSalto_16: 9357880434921905
+      PezSalto_17: 2467718072013555535
+      PezSalto_18: -4910825108140369473
+      PezSalto_19: 788318959990655693
+      PezSalto_2: -8488531028708427860
+      PezSalto_20: -3969393940365554694
+      PezSalto_21: 2509729217955910239
+      PezSalto_22: -7252889828494583730
+      PezSalto_23: -5540179617275300392
+      PezSalto_24: -2458805269891262068
+      PezSalto_25: 3213673420049818800
+      PezSalto_26: -973859097277046137
+      PezSalto_27: 286220876083893249
+      PezSalto_28: -3176194159348536650
+      PezSalto_3: -8368032562755246152
+      PezSalto_4: -5141618601233422466
+      PezSalto_5: -7383815048494414134
+      PezSalto_6: -7131832944450345812
+      PezSalto_7: 1378315772881817759
+      PezSalto_8: 7199891018063227825
+      PezSalto_9: 4608133849039497884
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
