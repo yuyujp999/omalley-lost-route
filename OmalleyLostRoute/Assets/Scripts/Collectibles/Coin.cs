@@ -1,28 +1,19 @@
 using UnityEngine;
 
-[RequireComponent(typeof(Collider2D))]
 public class Coin : MonoBehaviour
 {
     public int value = 1;
 
-    void Reset()
+    private void OnTriggerEnter2D(Collider2D other)
     {
-        GetComponent<Collider2D>().isTrigger = true;
-    }
+        if (other.CompareTag("Player"))
+        {
+            if (ContadorMonedas.instancia != null)
+            {
+                ContadorMonedas.instancia.AgregarMoneda();
+            }
 
-    void OnTriggerEnter2D(Collider2D other)
-    {
-        if (!other.CompareTag("Player")) return;
-
-        int amount = value;
-
-        // Si la Bolsa de Oro está activa, se duplica el valor
-        if (LevelManager.Instance != null && LevelManager.Instance.IsGoldRushActive)
-            amount *= 2;
-
-        if (LevelManager.Instance != null)
-            LevelManager.Instance.AddCoins(amount);
-
-        Destroy(gameObject);
+            Destroy(gameObject);
+        }
     }
 }

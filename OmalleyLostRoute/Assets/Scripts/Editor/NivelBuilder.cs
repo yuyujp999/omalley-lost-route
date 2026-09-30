@@ -190,7 +190,7 @@ public static class NivelBuilder
         GameObject go = CrearRectangulo(nombre, padre, new Color(0.9f, 0.8f, 0.6f), posicion, new Vector2(0.6f, 0.6f));
         BoxCollider2D col = go.AddComponent<BoxCollider2D>();
         col.isTrigger = true;
-        go.AddComponent<MapFragment>();
+        go.AddComponent<FragmentoMapa>();
     }
 
     private static void CrearPowerUp<T>(string nombre, Transform padre, Vector3 posicion, Color color) where T : PowerUpBase
