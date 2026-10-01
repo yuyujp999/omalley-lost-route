@@ -1,4 +1,5 @@
 using UnityEngine;
+using TMPro;
 
 public class SistemaVidas : MonoBehaviour
 {
@@ -11,6 +12,15 @@ public class SistemaVidas : MonoBehaviour
 
     private int vidasActuales;
 
+
+    // =========================================================
+    // CONTADOR DE VIDAS
+    // =========================================================
+
+    [Header("CONTADOR DE VIDAS")]
+    public TMP_Text textoContadorVidas;
+
+
     // =========================================================
     // CORAZONES LLENOS
     // =========================================================
@@ -19,6 +29,7 @@ public class SistemaVidas : MonoBehaviour
     public GameObject corazon1Completo;
     public GameObject corazon2Completo;
     public GameObject corazon3Completo;
+
 
     // =========================================================
     // CORAZONES VACÍOS
@@ -29,6 +40,7 @@ public class SistemaVidas : MonoBehaviour
     public GameObject corazon2Vacio;
     public GameObject corazon3Vacio;
 
+
     // =========================================================
     // JUGADOR
     // =========================================================
@@ -37,11 +49,13 @@ public class SistemaVidas : MonoBehaviour
     public Animator animatorJugador;
     public PlayerController playerController;
 
+
     // =========================================================
     // ESTADO
     // =========================================================
 
     private bool estaMuerto = false;
+
 
     // =========================================================
     // START
@@ -53,8 +67,8 @@ public class SistemaVidas : MonoBehaviour
         // INICIALIZAR VIDAS
         // =====================================================
 
-        vidasActuales =
-            vidasMaximas;
+        vidasActuales = vidasMaximas;
+
 
         // =====================================================
         // BUSCAR PLAYER CONTROLLER
@@ -62,15 +76,16 @@ public class SistemaVidas : MonoBehaviour
 
         if (playerController == null)
         {
-            playerController =
-                FindFirstObjectByType<PlayerController>();
+            playerController = FindFirstObjectByType<PlayerController>();
         }
+
 
         // =====================================================
         // BUSCAR ANIMATOR
         // =====================================================
 
         BuscarAnimatorJugador();
+
 
         // =====================================================
         // COMPROBACIONES
@@ -89,6 +104,7 @@ public class SistemaVidas : MonoBehaviour
             );
         }
 
+
         if (animatorJugador == null)
         {
             Debug.LogWarning(
@@ -104,11 +120,13 @@ public class SistemaVidas : MonoBehaviour
             );
         }
 
+
         // =====================================================
         // ACTUALIZAR HUD
         // =====================================================
 
         ActualizarVidas();
+
 
         // =====================================================
         // ACTUALIZAR LEVEL MANAGER
@@ -116,6 +134,7 @@ public class SistemaVidas : MonoBehaviour
 
         ActualizarLevelManager();
     }
+
 
     // =========================================================
     // BUSCAR ANIMATOR
@@ -128,24 +147,31 @@ public class SistemaVidas : MonoBehaviour
             return;
         }
 
+
         // Animator en el mismo PlayerController
+
         animatorJugador =
             playerController.GetComponent<Animator>();
 
+
         // Animator en hijos
+
         if (animatorJugador == null)
         {
             animatorJugador =
                 playerController.GetComponentInChildren<Animator>();
         }
 
+
         // Animator en padres
+
         if (animatorJugador == null)
         {
             animatorJugador =
                 playerController.GetComponentInParent<Animator>();
         }
     }
+
 
     // =========================================================
     // RECIBIR DAÑO
@@ -162,6 +188,7 @@ public class SistemaVidas : MonoBehaviour
             return;
         }
 
+
         // =====================================================
         // SEGURIDAD
         // =====================================================
@@ -171,11 +198,13 @@ public class SistemaVidas : MonoBehaviour
             return;
         }
 
+
         // =====================================================
         // RESTAR VIDAS
         // =====================================================
 
         vidasActuales -= dano;
+
 
         // =====================================================
         // EVITAR NEGATIVOS
@@ -186,22 +215,26 @@ public class SistemaVidas : MonoBehaviour
             vidasActuales = 0;
         }
 
+
         Debug.Log(
             "❤️ VIDAS ACTUALES: " +
             vidasActuales
         );
 
+
         // =====================================================
-        // ACTUALIZAR CORAZONES
+        // ACTUALIZAR CORAZONES Y CONTADOR
         // =====================================================
 
         ActualizarVidas();
+
 
         // =====================================================
         // ACTUALIZAR LEVEL MANAGER
         // =====================================================
 
         ActualizarLevelManager();
+
 
         // =====================================================
         // SI LLEGA A 0
@@ -212,6 +245,7 @@ public class SistemaVidas : MonoBehaviour
             Morir();
         }
     }
+
 
     // =========================================================
     // MUERTE
@@ -224,11 +258,14 @@ public class SistemaVidas : MonoBehaviour
             return;
         }
 
+
         estaMuerto = true;
+
 
         Debug.Log(
             "💀💀💀 SISTEMA DE VIDAS: OMALLEY MURIÓ 💀💀💀"
         );
+
 
         // =====================================================
         // AVISAR AL PLAYER CONTROLLER
@@ -245,7 +282,9 @@ public class SistemaVidas : MonoBehaviour
                 "PlayerController no encontrado."
             );
 
+
             // Respaldo
+
             if (animatorJugador != null)
             {
                 if (
@@ -261,14 +300,17 @@ public class SistemaVidas : MonoBehaviour
                 }
             }
 
+
             // Si no hay PlayerController,
             // mostrar Game Over directamente.
+
             if (LevelManager.Instance != null)
             {
                 LevelManager.Instance.PlayerDied();
             }
         }
     }
+
 
     // =========================================================
     // COMPROBAR TRIGGER
@@ -283,6 +325,7 @@ public class SistemaVidas : MonoBehaviour
         {
             return false;
         }
+
 
         foreach (
             AnimatorControllerParameter parametro
@@ -299,15 +342,27 @@ public class SistemaVidas : MonoBehaviour
             }
         }
 
+
         return false;
     }
 
+
     // =========================================================
-    // ACTUALIZAR CORAZONES
+    // ACTUALIZAR VIDAS
     // =========================================================
 
     void ActualizarVidas()
     {
+        // =====================================================
+        // ACTUALIZAR CONTADOR DE TEXTO
+        // =====================================================
+
+        if (textoContadorVidas != null)
+        {
+            textoContadorVidas.text = " " + vidasActuales;
+        }
+
+
         // =====================================================
         // CORAZÓN 1
         // =====================================================
@@ -319,12 +374,14 @@ public class SistemaVidas : MonoBehaviour
             );
         }
 
+
         if (corazon1Vacio != null)
         {
             corazon1Vacio.SetActive(
                 vidasActuales < 1
             );
         }
+
 
         // =====================================================
         // CORAZÓN 2
@@ -337,12 +394,14 @@ public class SistemaVidas : MonoBehaviour
             );
         }
 
+
         if (corazon2Vacio != null)
         {
             corazon2Vacio.SetActive(
                 vidasActuales < 2
             );
         }
+
 
         // =====================================================
         // CORAZÓN 3
@@ -355,6 +414,7 @@ public class SistemaVidas : MonoBehaviour
             );
         }
 
+
         if (corazon3Vacio != null)
         {
             corazon3Vacio.SetActive(
@@ -362,6 +422,7 @@ public class SistemaVidas : MonoBehaviour
             );
         }
     }
+
 
     // =========================================================
     // ACTUALIZAR LEVEL MANAGER
@@ -377,6 +438,7 @@ public class SistemaVidas : MonoBehaviour
         }
     }
 
+
     // =========================================================
     // CONSULTAR SI ESTÁ MUERTO
     // =========================================================
@@ -385,6 +447,7 @@ public class SistemaVidas : MonoBehaviour
     {
         return estaMuerto;
     }
+
 
     // =========================================================
     // CONSULTAR VIDAS ACTUALES
