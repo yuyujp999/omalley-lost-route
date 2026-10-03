@@ -2,11 +2,15 @@ using UnityEngine;
 
 public class BolsaDeOro : PowerUpBase
 {
-    public float duration = 8f;
+    [Header("MONEDAS")]
+    public int monedasQueDa = 50;
 
     protected override void Apply(PlayerController player)
     {
-        if (LevelManager.Instance != null)
-            LevelManager.Instance.ActivateGoldRush(duration);
+        // Agregar las monedas al contador
+        if (ContadorMonedas.instancia != null)
+        {
+            ContadorMonedas.instancia.AgregarMonedas(monedasQueDa);
+        }
     }
 }

@@ -19,14 +19,25 @@ public class ContadorMonedas : MonoBehaviour
         ActualizarTexto();
     }
 
+    // Para recoger una moneda normal
     public void AgregarMoneda()
     {
         monedas++;
         ActualizarTexto();
     }
 
+    // Para recoger la bolsa de oro
+    public void AgregarMonedas(int cantidad)
+    {
+        monedas += cantidad;
+        ActualizarTexto();
+    }
+
     private void ActualizarTexto()
     {
-        textoMonedas.text = monedas.ToString("D3");
+        if (textoMonedas != null)
+        {
+            textoMonedas.text = monedas.ToString("D3");
+        }
     }
 }

@@ -5,11 +5,20 @@ using UnityEngine.Tilemaps;
 
 public class PlataformaTilemapCae : MonoBehaviour
 {
-    [Header("Configuración de caída")]
-    [SerializeField] private float tiempoEntreTiles = 0.20f;
-    [SerializeField] private float retrasoAntesDeCaer = 0.05f;
+    [Header("Caída al pisar")]
+    [Tooltip("Segundos que tarda en caer cada pieza DESPUÉS de que el jugador la pisa. " +
+             "Se corrige solo para no ser menor de lo que el jugador necesita para " +
+             "cruzar (1.5 tiles / Run Speed), así siempre se puede pasar corriendo.")]
+    [SerializeField] private float retrasoAlPisar = 0.35f;
+
+    [Header("Piezas que caen")]
     [SerializeField] private float gravedad = 3f;
     [SerializeField] private float tiempoDestruccion = 3f;
+
+    [Header("Salto")]
+    [Tooltip("Si está activo, la plataforma pasa sola a la capa de suelo del jugador " +
+             "(Ground Layer de PlayerController) para que pueda SALTAR encima de ella.")]
+    [SerializeField] private bool permitirSaltar = true;
 
     [Header("Seguridad física")]
     [SerializeField] private bool ignorarJugador = true;
@@ -17,15 +26,23 @@ public class PlataformaTilemapCae : MonoBehaviour
     [SerializeField] private bool bloquearMovimientoHorizontal = true;
 
     [Header("Debug")]
-    [SerializeField] private bool mostrarDebug = true;
+    [SerializeField] private bool mostrarDebug = false;
 
     private Tilemap tilemap;
     private TilemapCollider2D tilemapCollider;
+    private TilemapRenderer tilemapRenderer;
 
-    private bool activado = false;
+    // Se guardan la primera vez que el jugador toca la plataforma.
+    private Collider2D[] collidersJugador;
+    private PlayerController jugadorController;
 
-    private readonly List<GameObject> piezasCayendo =
-        new List<GameObject>();
+    // Celdas que ya tienen programada su caída.
+    private readonly HashSet<Vector3Int> programadas =
+        new HashSet<Vector3Int>();
+
+    // Colliders de las piezas que ya están cayendo.
+    private readonly List<Collider2D> piezasCayendo =
+        new List<Collider2D>();
 
 
     // =========================================================
@@ -34,24 +51,9 @@ public class PlataformaTilemapCae : MonoBehaviour
 
     private void Awake()
     {
-        // =====================================================
-        // LIMPIAR CONSOLA AL INICIAR EL JUEGO
-        // =====================================================
-
-        Debug.ClearDeveloperConsole();
-
-
-        // =====================================================
-        // OBTENER COMPONENTES
-        // =====================================================
-
         tilemap = GetComponent<Tilemap>();
         tilemapCollider = GetComponent<TilemapCollider2D>();
-
-
-        // =====================================================
-        // COMPROBAR TILEMAP
-        // =====================================================
+        tilemapRenderer = GetComponent<TilemapRenderer>();
 
         if (tilemap == null)
         {
@@ -59,497 +61,272 @@ public class PlataformaTilemapCae : MonoBehaviour
                 "[PLATAFORMAS] ERROR: No se encontró Tilemap en " +
                 gameObject.name
             );
-
-            return;
         }
 
-
-        // =====================================================
-        // DEBUG INICIAL
-        // =====================================================
-
-        if (mostrarDebug)
+        if (permitirSaltar)
         {
-            Debug.Log(
-                "[PLATAFORMAS] Sistema iniciado en: " +
-                gameObject.name
-            );
+            AsignarCapaDeSuelo();
         }
     }
 
 
     // =========================================================
-    // DETECTAR AL PLAYER
+    // CAPA DE SUELO (para poder saltar sobre la plataforma)
+    // El PlayerController solo detecta como suelo los objetos de
+    // su 'Ground Layer'. Si el tilemap está en otra capa
+    // (por ejemplo Default), isGrounded nunca es verdadero y el
+    // jugador no puede saltar encima.
+    // =========================================================
+
+    private void AsignarCapaDeSuelo()
+    {
+        PlayerController jugador =
+            FindFirstObjectByType<PlayerController>();
+
+        if (jugador == null)
+            return;
+
+        int mascara = jugador.groundLayer.value;
+
+        if (mascara == 0)
+            return;
+
+        // Si ya está en una capa de suelo, no hay nada que hacer
+        if ((mascara & (1 << gameObject.layer)) != 0)
+            return;
+
+        for (int i = 0; i < 32; i++)
+        {
+            if ((mascara & (1 << i)) != 0)
+            {
+                gameObject.layer = i;
+
+                if (mostrarDebug)
+                {
+                    Debug.Log(
+                        "[PLATAFORMAS] '" + gameObject.name +
+                        "' pasó a la capa '" +
+                        LayerMask.LayerToName(i) +
+                        "' para poder saltar sobre ella."
+                    );
+                }
+
+                return;
+            }
+        }
+    }
+
+
+    // =========================================================
+    // DETECTAR AL PLAYER PISANDO
     // =========================================================
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (activado)
-            return;
+        ProcesarContacto(collision);
+    }
 
+    private void OnCollisionStay2D(Collision2D collision)
+    {
+        ProcesarContacto(collision);
+    }
+
+    private void ProcesarContacto(Collision2D collision)
+    {
+        if (tilemap == null)
+            return;
 
         if (!collision.gameObject.CompareTag("Player"))
             return;
 
+        // Guardar datos del jugador la primera vez
+        if (collidersJugador == null)
+        {
+            collidersJugador =
+                collision.gameObject.GetComponentsInChildren<Collider2D>();
 
-        activado = true;
+            jugadorController =
+                collision.gameObject.GetComponent<PlayerController>();
+        }
 
+        // -----------------------------------------------------
+        // TILES QUE TIENE BAJO LOS PIES
+        // Se recorre el ancho del jugador justo debajo de sus pies
+        // y cada tile que haya ahí empieza a caer.
+        // -----------------------------------------------------
+
+        Bounds caja = collision.collider.bounds;
+
+        float anchoTile = ObtenerAnchoTile();
+        float yPies = caja.min.y - 0.05f;
+        float paso = Mathf.Max(anchoTile * 0.5f, 0.1f);
+
+        for (float x = caja.min.x; x < caja.max.x; x += paso)
+        {
+            ProgramarCaida(
+                tilemap.WorldToCell(new Vector3(x, yPies, 0f))
+            );
+        }
+
+        // Borde derecho
+        ProgramarCaida(
+            tilemap.WorldToCell(new Vector3(caja.max.x, yPies, 0f))
+        );
+    }
+
+    private void ProgramarCaida(Vector3Int celda)
+    {
+        if (!tilemap.HasTile(celda))
+            return;
+
+        // Si ya estaba programada, no hacer nada
+        if (!programadas.Add(celda))
+            return;
 
         if (mostrarDebug)
         {
             Debug.Log(
-                "[PLATAFORMAS] PLAYER TOCÓ EL TILEMAP. " +
-                "Iniciando caída de piezas."
+                "[PLATAFORMAS] Pisada la celda " + celda +
+                ". Caerá en " + RetrasoEfectivo().ToString("F2") + " s."
             );
         }
 
-
-        StartCoroutine(HacerCaerPlataformas());
+        StartCoroutine(CaerTrasRetraso(celda));
     }
 
 
     // =========================================================
-    // HACER CAER LAS PIEZAS UNA POR UNA
+    // ESPERAR Y HACER CAER UNA PIEZA
     // =========================================================
 
-    private IEnumerator HacerCaerPlataformas()
+    private IEnumerator CaerTrasRetraso(Vector3Int celda)
     {
-        yield return new WaitForSeconds(retrasoAntesDeCaer);
+        // Momento exacto medido con Time.time: los FPS no cambian el ritmo
+        float momento = Time.time + RetrasoEfectivo();
 
+        while (Time.time < momento)
+            yield return null;
 
-        if (tilemap == null)
+        if (tilemap != null && tilemap.HasTile(celda))
+            CrearTileQueCae(celda);
+    }
+
+    private float RetrasoEfectivo()
+    {
+        float retraso = retrasoAlPisar;
+
+        // Nunca menos de lo que el jugador necesita para que, cuando
+        // caiga la pieza que pisó, ya esté sobre la siguiente.
+        if (jugadorController != null && jugadorController.runSpeed > 0.1f)
         {
-            Debug.LogError(
-                "[PLATAFORMAS] No hay Tilemap. " +
-                "No se puede iniciar la caída."
-            );
+            float minimo =
+                (ObtenerAnchoTile() * 1.5f) / jugadorController.runSpeed;
 
-            yield break;
+            retraso = Mathf.Max(retraso, minimo);
         }
 
+        return retraso;
+    }
 
-        // =====================================================
-        // OBTENER TODAS LAS CELDAS
-        // =====================================================
+    private float ObtenerAnchoTile()
+    {
+        if (tilemap != null && tilemap.layoutGrid != null)
+            return tilemap.layoutGrid.cellSize.x;
 
-        BoundsInt bounds = tilemap.cellBounds;
-
-        List<Vector3Int> posiciones =
-            new List<Vector3Int>();
-
-
-        foreach (Vector3Int posicion in bounds.allPositionsWithin)
-        {
-            if (tilemap.HasTile(posicion))
-            {
-                posiciones.Add(posicion);
-            }
-        }
-
-
-        if (posiciones.Count == 0)
-        {
-            Debug.LogWarning(
-                "[PLATAFORMAS] No se encontraron tiles " +
-                "para hacer caer."
-            );
-
-            yield break;
-        }
-
-
-        // =====================================================
-        // ORDENAR DE IZQUIERDA A DERECHA
-        // =====================================================
-
-        posiciones.Sort((a, b) =>
-        {
-            if (a.x != b.x)
-                return a.x.CompareTo(b.x);
-
-            return a.y.CompareTo(b.y);
-        });
-
-
-        if (mostrarDebug)
-        {
-            Debug.Log(
-                "[PLATAFORMAS] Tiles encontrados: " +
-                posiciones.Count
-            );
-        }
-
-
-        // =====================================================
-        // HACER CAER UNO POR UNO
-        // =====================================================
-
-        foreach (Vector3Int posicion in posiciones)
-        {
-            if (!tilemap.HasTile(posicion))
-                continue;
-
-
-            CrearTileQueCae(posicion);
-
-
-            yield return new WaitForSeconds(
-                tiempoEntreTiles
-            );
-        }
-
-
-        if (mostrarDebug)
-        {
-            Debug.Log(
-                "[PLATAFORMAS] Terminó la secuencia de caída."
-            );
-        }
+        return 1f;
     }
 
 
     // =========================================================
     // CREAR PIEZA QUE CAE
+    // (las piezas quedan en la capa Default a propósito: así no
+    // cuentan como suelo mientras caen y no permiten saltar en el aire)
     // =========================================================
 
     private void CrearTileQueCae(Vector3Int posicion)
     {
         Sprite sprite = tilemap.GetSprite(posicion);
 
-
         if (sprite == null)
         {
-            Debug.LogWarning(
-                "[PLATAFORMAS] No se encontró Sprite en: " +
-                posicion
-            );
-
             tilemap.SetTile(posicion, null);
-
             return;
         }
 
-
-        // =====================================================
-        // POSICIÓN
-        // =====================================================
-
-        Vector3 posicionMundo =
-            tilemap.GetCellCenterWorld(posicion);
-
-
-        // =====================================================
-        // CREAR GAMEOBJECT
-        // =====================================================
-
+        // GameObject
         GameObject pieza = new GameObject(
-            "TileCayendo_" +
-            posicion.x +
-            "_" +
-            posicion.y
+            "TileCayendo_" + posicion.x + "_" + posicion.y
         );
 
+        pieza.transform.position =
+            tilemap.GetCellCenterWorld(posicion);
 
-        pieza.transform.position = posicionMundo;
-
-
-        // =====================================================
-        // SPRITE
-        // =====================================================
-
-        SpriteRenderer renderer =
-            pieza.AddComponent<SpriteRenderer>();
-
-
-        renderer.sprite = sprite;
-
-
-        TilemapRenderer tilemapRenderer =
-            GetComponent<TilemapRenderer>();
-
+        // Sprite
+        SpriteRenderer sr = pieza.AddComponent<SpriteRenderer>();
+        sr.sprite = sprite;
 
         if (tilemapRenderer != null)
         {
-            renderer.sortingLayerID =
-                tilemapRenderer.sortingLayerID;
-
-            renderer.sortingOrder =
-                tilemapRenderer.sortingOrder;
+            sr.sortingLayerID = tilemapRenderer.sortingLayerID;
+            sr.sortingOrder = tilemapRenderer.sortingOrder;
         }
 
+        // Collider
+        BoxCollider2D box = pieza.AddComponent<BoxCollider2D>();
+        box.isTrigger = false;
 
-        // =====================================================
-        // COLLIDER
-        // =====================================================
+        // Rigidbody
+        Rigidbody2D rb = pieza.AddComponent<Rigidbody2D>();
+        rb.bodyType = RigidbodyType2D.Dynamic;
+        rb.gravityScale = gravedad;
+        rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
 
-        BoxCollider2D collider =
-            pieza.AddComponent<BoxCollider2D>();
+        // Sin giro y (opcional) sin movimiento horizontal.
+        rb.constraints = bloquearMovimientoHorizontal
+            ? RigidbodyConstraints2D.FreezePositionX |
+              RigidbodyConstraints2D.FreezeRotation
+            : RigidbodyConstraints2D.FreezeRotation;
 
-
-        collider.isTrigger = false;
-
-
-        // =====================================================
-        // RIGIDBODY
-        // =====================================================
-
-        Rigidbody2D rb =
-            pieza.AddComponent<Rigidbody2D>();
-
-
-        rb.bodyType =
-            RigidbodyType2D.Dynamic;
-
-
-        rb.gravityScale =
-            gravedad;
-
-
-        rb.collisionDetectionMode =
-            CollisionDetectionMode2D.Continuous;
-
-
-        // =====================================================
-        // EVITAR QUE GIRE
-        // =====================================================
-
-        rb.freezeRotation = true;
-
-
-        // =====================================================
-        // COMENZAR SIN MOVIMIENTO HORIZONTAL
-        // =====================================================
-
-        rb.linearVelocity =
-            new Vector2(0f, 0f);
-
-
-        // =====================================================
-        // IGNORAR PLAYER
-        // =====================================================
-
-        GameObject jugador =
-            GameObject.FindGameObjectWithTag("Player");
-
-
-        if (jugador != null)
+        // La pieza nace encima del tile original, que sigue existiendo
+        // unos instantes: se ignora el collider del propio Tilemap.
+        if (tilemapCollider != null)
         {
-            Collider2D[] collidersJugador =
-                jugador.GetComponentsInChildren<Collider2D>();
+            Physics2D.IgnoreCollision(box, tilemapCollider, true);
+        }
 
-
-            foreach (Collider2D colliderJugador
-                     in collidersJugador)
+        // Ignorar al jugador
+        if (collidersJugador != null)
+        {
+            foreach (Collider2D colliderJugador in collidersJugador)
             {
+                if (colliderJugador == null)
+                    continue;
+
                 Physics2D.IgnoreCollision(
-                    collider,
+                    box,
                     colliderJugador,
                     ignorarJugador
                 );
             }
-
-
-            if (mostrarDebug)
-            {
-                Debug.Log(
-                    "[PLATAFORMAS] Colisión ignorada entre " +
-                    pieza.name +
-                    " y Player."
-                );
-            }
-        }
-        else
-        {
-            Debug.LogWarning(
-                "[PLATAFORMAS] NO se encontró un objeto " +
-                "con Tag Player."
-            );
         }
 
-
-        // =====================================================
-        // IGNORAR OTRAS PIEZAS
-        // =====================================================
+        // Ignorar otras piezas
+        piezasCayendo.RemoveAll(c => c == null);
 
         if (ignorarOtrasPiezas)
         {
-            foreach (GameObject otraPieza
-                     in piezasCayendo)
+            foreach (Collider2D otro in piezasCayendo)
             {
-                if (otraPieza == null)
-                    continue;
-
-
-                Collider2D otroCollider =
-                    otraPieza.GetComponent<Collider2D>();
-
-
-                if (otroCollider != null)
-                {
-                    Physics2D.IgnoreCollision(
-                        collider,
-                        otroCollider,
-                        true
-                    );
-
-
-                    if (mostrarDebug)
-                    {
-                        Debug.Log(
-                            "[PLATAFORMAS] " +
-                            pieza.name +
-                            " NO chocará con " +
-                            otraPieza.name
-                        );
-                    }
-                }
+                Physics2D.IgnoreCollision(box, otro, true);
             }
         }
 
+        piezasCayendo.Add(box);
 
-        // =====================================================
-        // GUARDAR PIEZA
-        // =====================================================
-
-        piezasCayendo.Add(pieza);
-
-
-        // =====================================================
-        // QUITAR TILE ORIGINAL
-        // =====================================================
-
+        // Quitar el tile original
         tilemap.SetTile(posicion, null);
 
-
-        // =====================================================
-        // DEBUG
-        // =====================================================
-
-        if (mostrarDebug)
-        {
-            Debug.Log(
-                "[PLATAFORMAS] Tile creado para caer: " +
-                pieza.name +
-                " | Posición: " +
-                posicionMundo +
-                " | Gravedad: " +
-                gravedad
-            );
-        }
-
-
-        // =====================================================
-        // CONTROLAR CAÍDA
-        // =====================================================
-
-        StartCoroutine(
-            ControlarCaida(
-                pieza,
-                rb
-            )
-        );
-
-
-        // =====================================================
-        // DESTRUIR DESPUÉS DE X SEGUNDOS
-        // =====================================================
-
-        Destroy(
-            pieza,
-            tiempoDestruccion
-        );
-    }
-
-
-    // =========================================================
-    // CONTROLAR CAÍDA
-    // =========================================================
-
-    private IEnumerator ControlarCaida(
-        GameObject pieza,
-        Rigidbody2D rb
-    )
-    {
-        if (mostrarDebug)
-        {
-            Debug.Log(
-                "[TILE DEBUG] " +
-                pieza.name +
-                " comenzó a caer."
-            );
-        }
-
-
-        float tiempo = 0f;
-
-
-        while (
-            pieza != null &&
-            rb != null &&
-            tiempo < tiempoDestruccion
-        )
-        {
-            // =================================================
-            // BLOQUEAR MOVIMIENTO HORIZONTAL
-            // =================================================
-
-            if (bloquearMovimientoHorizontal)
-            {
-                Vector2 velocidad =
-                    rb.linearVelocity;
-
-
-                if (Mathf.Abs(velocidad.x) > 0.01f)
-                {
-                    if (mostrarDebug)
-                    {
-                        Debug.LogWarning(
-                            "[TILE DEBUG] " +
-                            pieza.name +
-                            " recibió VELOCIDAD HORIZONTAL: " +
-                            "X=" +
-                            velocidad.x +
-                            " | Y=" +
-                            velocidad.y
-                        );
-                    }
-                }
-
-
-                rb.linearVelocity =
-                    new Vector2(
-                        0f,
-                        velocidad.y
-                    );
-            }
-
-
-            tiempo +=
-                Time.fixedDeltaTime;
-
-
-            yield return new WaitForFixedUpdate();
-        }
-    }
-
-
-    // =========================================================
-    // DEBUG DE COLISIONES
-    // =========================================================
-
-    private void OnCollisionEnter2D_Debug(
-        Collision2D collision
-    )
-    {
-        if (!mostrarDebug)
-            return;
-
-
-        Debug.Log(
-            "[PLATAFORMAS] " +
-            gameObject.name +
-            " colisionó con: " +
-            collision.gameObject.name
-        );
+        // Destruir después de X segundos
+        Destroy(pieza, tiempoDestruccion);
     }
 }

@@ -5,9 +5,12 @@ public class CangrejoMovimiento : MonoBehaviour
     [Header("MOVIMIENTO")]
     public float velocidad = 1.5f;
 
-    [Header("LÍMITES")]
-    public float limiteIzquierdo = -2f;
-    public float limiteDerecho = 1f;
+    [Header("LÍMITES RELATIVOS")]
+    [Tooltip("Distancia que puede caminar hacia la izquierda desde su posición inicial.")]
+    public float limiteIzquierdo = -1f;
+
+    [Tooltip("Distancia que puede caminar hacia la derecha desde su posición inicial.")]
+    public float limiteDerecho = 2f;
 
     [Header("ATAQUE")]
     public float distanciaAtaque = 1.5f;
@@ -21,12 +24,35 @@ public class CangrejoMovimiento : MonoBehaviour
     private Animator animator;
     private Transform visual;
 
-    // SISTEMA DE VIDAS
+    // Sistema de vidas
     private SistemaVidas sistemaVidas;
+
+    // Posición inicial del cangrejo
+    private float posicionInicialX;
+
+    // Límites calculados automáticamente
+    private float limiteXIzquierdo;
+    private float limiteXDerecho;
 
     void Start()
     {
+        // =====================================================
+        // GUARDAR POSICIÓN INICIAL
+        // =====================================================
+
+        posicionInicialX = transform.position.x;
+
+        // Crear límites relativos a la posición donde colocaste
+        // el cangrejo en la escena.
+
+        limiteXIzquierdo = posicionInicialX + limiteIzquierdo;
+        limiteXDerecho = posicionInicialX + limiteDerecho;
+
+
+        // =====================================================
         // BUSCAR PLAYER
+        // =====================================================
+
         GameObject playerObj = GameObject.Find("Player");
 
         if (playerObj != null)
@@ -38,7 +64,11 @@ public class CangrejoMovimiento : MonoBehaviour
             Debug.LogError("NO SE ENCONTRÓ EL PLAYER");
         }
 
+
+        // =====================================================
         // BUSCAR ANIMATOR DEL CANGREJO
+        // =====================================================
+
         animator = GetComponentInChildren<Animator>();
 
         if (animator != null)
@@ -50,7 +80,11 @@ public class CangrejoMovimiento : MonoBehaviour
             Debug.LogError("NO SE ENCONTRÓ EL ANIMATOR DEL CANGREJO");
         }
 
+
+        // =====================================================
         // BUSCAR SISTEMA DE VIDAS
+        // =====================================================
+
         sistemaVidas = FindFirstObjectByType<SistemaVidas>();
 
         if (sistemaVidas == null)
@@ -58,23 +92,32 @@ public class CangrejoMovimiento : MonoBehaviour
             Debug.LogError("NO SE ENCONTRÓ EL SISTEMA DE VIDAS");
         }
 
-        // EMPIEZA YENDO HACIA LA IZQUIERDA
+
+        // =====================================================
+        // EMPEZAR HACIA LA IZQUIERDA
+        // =====================================================
+
         direccion = -1;
 
-        // EL SPRITE ORIGINAL MIRA HACIA LA IZQUIERDA
         VoltearVisual();
     }
+
 
     void Update()
     {
         if (jugador == null || animator == null)
             return;
 
-        // DISTANCIA DESDE DONDE REALMENTE SE VE EL CANGREJO
+
+        // =====================================================
+        // DISTANCIA ENTRE CANGREJO Y PLAYER
+        // =====================================================
+
         float distancia = Vector2.Distance(
             visual.position,
             jugador.position
         );
+
 
         // =====================================================
         // ATAQUE
@@ -88,7 +131,7 @@ public class CangrejoMovimiento : MonoBehaviour
             {
                 proximoAtaque = Time.time + cooldownAtaque;
 
-                // QUITAR VIDA AL JUGADOR
+                // Quitar vida al jugador
                 if (sistemaVidas != null)
                 {
                     sistemaVidas.RecibirDano(dano);
@@ -100,8 +143,13 @@ public class CangrejoMovimiento : MonoBehaviour
             return;
         }
 
+
+        // =====================================================
         // DEJAR DE ATACAR
+        // =====================================================
+
         animator.SetBool("Atacar", false);
+
 
         // =====================================================
         // MOVIMIENTO
@@ -111,44 +159,43 @@ public class CangrejoMovimiento : MonoBehaviour
             Vector2.right * direccion * velocidad * Time.deltaTime
         );
 
+
         // =====================================================
-        // LLEGÓ A LA IZQUIERDA
+        // LLEGÓ AL LÍMITE IZQUIERDO
         // =====================================================
 
-        if (transform.position.x <= limiteIzquierdo)
+        if (transform.position.x <= limiteXIzquierdo)
         {
             transform.position = new Vector3(
-                limiteIzquierdo,
+                limiteXIzquierdo,
                 transform.position.y,
                 transform.position.z
             );
 
-            // AHORA VA HACIA LA DERECHA
             direccion = 1;
 
-            // MIRAR HACIA LA DERECHA
             VoltearVisual();
         }
 
+
         // =====================================================
-        // LLEGÓ A LA DERECHA
+        // LLEGÓ AL LÍMITE DERECHO
         // =====================================================
 
-        else if (transform.position.x >= limiteDerecho)
+        else if (transform.position.x >= limiteXDerecho)
         {
             transform.position = new Vector3(
-                limiteDerecho,
+                limiteXDerecho,
                 transform.position.y,
                 transform.position.z
             );
 
-            // AHORA VA HACIA LA IZQUIERDA
             direccion = -1;
 
-            // MIRAR HACIA LA IZQUIERDA
             VoltearVisual();
         }
     }
+
 
     // =========================================================
     // GIRAR EL CANGREJO
@@ -163,14 +210,12 @@ public class CangrejoMovimiento : MonoBehaviour
 
         if (direccion == -1)
         {
-            // VA HACIA LA IZQUIERDA
-            // EL SPRITE ORIGINAL YA MIRA A LA IZQUIERDA
+            // Mira hacia la izquierda
             escala.x = Mathf.Abs(escala.x);
         }
         else
         {
-            // VA HACIA LA DERECHA
-            // VOLTEAMOS EL SPRITE
+            // Mira hacia la derecha
             escala.x = -Mathf.Abs(escala.x);
         }
 

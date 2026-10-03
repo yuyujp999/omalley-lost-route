@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class PlataformaMovil : MonoBehaviour
@@ -29,19 +30,29 @@ public class PlataformaMovil : MonoBehaviour
     [Header("Espera en los extremos")]
     public float tiempoEspera = 1.5f;
 
+    [Header("Pasajeros")]
+    [Tooltip("Si está activo, el jugador que está parado encima viaja con la plataforma.")]
+    public bool llevarJugador = true;
+
     // =========================================================
     // VARIABLES
     // =========================================================
+
+    private Rigidbody2D rb;
 
     private Vector3 posicionInicial;
 
     private float tiempoMovimiento;
 
+    // Pasajeros detectados en el último paso de física
+    private readonly List<Rigidbody2D> pasajeros =
+        new List<Rigidbody2D>();
+
     // =========================================================
     // INICIO
     // =========================================================
 
-    void Start()
+    void Awake()
     {
         posicionInicial = transform.position;
 
@@ -51,14 +62,99 @@ public class PlataformaMovil : MonoBehaviour
             velocidad = 1f;
         }
 
-        tiempoMovimiento = distancia / velocidad;
+        tiempoMovimiento = Mathf.Abs(distancia) / velocidad;
+
+        // -----------------------------------------------------
+        // RIGIDBODY KINEMATIC
+        // Un collider que se mueve con transform.position y sin
+        // Rigidbody2D es "estático" para Unity: se teletransporta
+        // cada frame y empuja al jugador de golpe. Con un
+        // Rigidbody2D Kinematic la física conoce su velocidad.
+        // -----------------------------------------------------
+
+        rb = GetComponent<Rigidbody2D>();
+
+        if (rb == null)
+        {
+            rb = gameObject.AddComponent<Rigidbody2D>();
+        }
+
+        rb.bodyType = RigidbodyType2D.Kinematic;
+        rb.interpolation = RigidbodyInterpolation2D.Interpolate;
+        rb.constraints = RigidbodyConstraints2D.FreezeRotation;
     }
 
     // =========================================================
-    // UPDATE
+    // FIXED UPDATE (el movimiento va en el ritmo de la física)
     // =========================================================
 
-    void Update()
+    void FixedUpdate()
+    {
+        Vector2 anterior = rb.position;
+
+        Vector3 objetivo = CalcularPosicion(Time.time);
+
+        rb.MovePosition(objetivo);
+
+        // -----------------------------------------------------
+        // LLEVAR A LOS PASAJEROS (solo en horizontal; en vertical
+        // la propia física ya sube o baja al jugador)
+        // -----------------------------------------------------
+
+        if (llevarJugador && pasajeros.Count > 0)
+        {
+            float movimientoX = objetivo.x - anterior.x;
+
+            for (int i = 0; i < pasajeros.Count; i++)
+            {
+                Rigidbody2D pasajero = pasajeros[i];
+
+                if (pasajero == null)
+                    continue;
+
+                pasajero.position +=
+                    new Vector2(movimientoX, 0f);
+            }
+        }
+
+        pasajeros.Clear();
+    }
+
+    // =========================================================
+    // DETECTAR QUIÉN ESTÁ ENCIMA
+    // =========================================================
+
+    void OnCollisionStay2D(Collision2D collision)
+    {
+        if (!llevarJugador)
+            return;
+
+        Rigidbody2D otro = collision.rigidbody;
+
+        if (otro == null || otro.bodyType != RigidbodyType2D.Dynamic)
+            return;
+
+        if (!collision.gameObject.CompareTag("Player"))
+            return;
+
+        // Solo cuenta si sus pies están sobre la parte de arriba
+        float toperPlataforma = collision.otherCollider.bounds.max.y;
+        float piesPasajero = collision.collider.bounds.min.y;
+
+        if (piesPasajero < toperPlataforma - 0.25f)
+            return;
+
+        if (!pasajeros.Contains(otro))
+        {
+            pasajeros.Add(otro);
+        }
+    }
+
+    // =========================================================
+    // POSICIÓN SEGÚN EL TIEMPO
+    // =========================================================
+
+    Vector3 CalcularPosicion(float t)
     {
         // -----------------------------------------------------
         // PLATAFORMA 1: HORIZONTAL
@@ -67,37 +163,28 @@ public class PlataformaMovil : MonoBehaviour
         if (tipoMovimiento == TipoMovimiento.Horizontal)
         {
             float movimiento =
-                Mathf.PingPong(Time.time * velocidad, distancia);
+                Mathf.PingPong(t * velocidad, distancia);
 
-            transform.position =
-                posicionInicial +
-                Vector3.right * movimiento;
+            return posicionInicial +
+                   Vector3.right * movimiento;
         }
 
         // -----------------------------------------------------
-        // PLATAFORMA 2: SUBE
+        // PLATAFORMA 2: SUBE  /  PLATAFORMA 3: BAJA
         // -----------------------------------------------------
 
-        else if (tipoMovimiento == TipoMovimiento.VerticalArriba)
-        {
-            MoverVertical(true);
-        }
+        bool subir =
+            tipoMovimiento == TipoMovimiento.VerticalArriba;
 
-        // -----------------------------------------------------
-        // PLATAFORMA 3: BAJA
-        // -----------------------------------------------------
-
-        else if (tipoMovimiento == TipoMovimiento.VerticalAbajo)
-        {
-            MoverVertical(false);
-        }
+        return posicionInicial +
+               Vector3.up * DesplazamientoVertical(subir, t);
     }
 
     // =========================================================
     // MOVIMIENTO VERTICAL
     // =========================================================
 
-    void MoverVertical(bool subir)
+    float DesplazamientoVertical(bool subir, float t)
     {
         // Duración completa:
         // subir/bajar + esperar + regresar + esperar
@@ -106,87 +193,79 @@ public class PlataformaMovil : MonoBehaviour
             (tiempoMovimiento * 2f) +
             (tiempoEspera * 2f);
 
-        float tiempo =
-            Mathf.Repeat(Time.time, ciclo);
+        if (ciclo <= 0.0001f || tiempoMovimiento <= 0.0001f)
+        {
+            return 0f;
+        }
 
-        float posicion;
+        float tiempo = Mathf.Repeat(t, ciclo);
 
-        // =====================================================
+        float destino = subir ? distancia : -distancia;
+
         // SUBIR / BAJAR
-        // =====================================================
-
         if (tiempo < tiempoMovimiento)
         {
-            float porcentaje =
-                tiempo / tiempoMovimiento;
-
-            if (subir)
-            {
-                posicion =
-                    Mathf.Lerp(0f, distancia, porcentaje);
-            }
-            else
-            {
-                posicion =
-                    Mathf.Lerp(0f, -distancia, porcentaje);
-            }
+            return Mathf.Lerp(
+                0f,
+                destino,
+                tiempo / tiempoMovimiento
+            );
         }
 
-        // =====================================================
         // ESPERA EN EL EXTREMO
-        // =====================================================
-
-        else if (tiempo < tiempoMovimiento + tiempoEspera)
+        if (tiempo < tiempoMovimiento + tiempoEspera)
         {
-            if (subir)
-            {
-                posicion = distancia;
-            }
-            else
-            {
-                posicion = -distancia;
-            }
+            return destino;
         }
 
-        // =====================================================
         // REGRESAR
-        // =====================================================
-
-        else if (tiempo <
-                 (tiempoMovimiento * 2f) +
-                 tiempoEspera)
+        if (tiempo < (tiempoMovimiento * 2f) + tiempoEspera)
         {
             float tiempoRegreso =
-                tiempo -
-                tiempoMovimiento -
-                tiempoEspera;
+                tiempo - tiempoMovimiento - tiempoEspera;
 
-            float porcentaje =
-                tiempoRegreso / tiempoMovimiento;
-
-            if (subir)
-            {
-                posicion =
-                    Mathf.Lerp(distancia, 0f, porcentaje);
-            }
-            else
-            {
-                posicion =
-                    Mathf.Lerp(-distancia, 0f, porcentaje);
-            }
+            return Mathf.Lerp(
+                destino,
+                0f,
+                tiempoRegreso / tiempoMovimiento
+            );
         }
 
-        // =====================================================
         // ESPERA EN POSICIÓN INICIAL
-        // =====================================================
+        return 0f;
+    }
 
+    // =========================================================
+    // GIZMOS: dibuja el recorrido al seleccionar la plataforma
+    // =========================================================
+
+    void OnDrawGizmosSelected()
+    {
+        Vector3 inicio =
+            Application.isPlaying
+                ? posicionInicial
+                : transform.position;
+
+        Vector3 direccion;
+
+        if (tipoMovimiento == TipoMovimiento.Horizontal)
+        {
+            direccion = Vector3.right;
+        }
+        else if (tipoMovimiento == TipoMovimiento.VerticalArriba)
+        {
+            direccion = Vector3.up;
+        }
         else
         {
-            posicion = 0f;
+            direccion = Vector3.down;
         }
 
-        transform.position =
-            posicionInicial +
-            Vector3.up * posicion;
+        Vector3 fin = inicio + direccion * distancia;
+
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawLine(inicio, fin);
+        Gizmos.DrawWireSphere(inicio, 0.2f);
+        Gizmos.DrawWireSphere(fin, 0.2f);
     }
 }
