@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: e16eee08926b50140bff3c33efa5c676
+guid: 49a2a26b8c58267448fc664ca83fccbb
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 2135655919553724676
-    second: pieza_encontrada_cuatro_0
+      213: -5523133203197742346
+    second: madera_2_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: pieza_encontrada_cuatro_0
+      name: madera_2_0
       rect:
         serializedVersion: 2
-        x: 30
-        y: 153
-        width: 2102
-        height: 453
+        x: 0
+        y: 463
+        width: 229
+        height: 232
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,30 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 401c57f5ebf53ad10800000000000000
-      internalID: 2135655919553724676
+      spriteID: 6f2bb305d93e953b0800000000000000
+      internalID: -5523133203197742346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: madera_2_1
+      rect:
+        serializedVersion: 2
+        x: 1253
+        y: 696
+        width: 278
+        height: 228
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 099842f577c2e894b815a093ccc2a148
+      internalID: 866523644
       vertices: []
       indices: 
       edges: []
@@ -140,7 +162,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: e8e04d2f0417ebe4a83827bd1876911e
+    spriteID: af76faded2eb5134e98750f58c01fe19
     internalID: 0
     vertices: []
     indices: 
@@ -150,7 +172,8 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      pieza_encontrada_cuatro_0: 2135655919553724676
+      madera_2_0: -5523133203197742346
+      madera_2_1: 866523644
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

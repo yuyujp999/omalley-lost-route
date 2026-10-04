@@ -1,10 +1,19 @@
 fileFormatVersion: 2
-guid: e7070e074fa37f44bb6aa65b4828d5de
+guid: 3b7c89660a16c8a43840a6f9826e5551
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 3344249126122465676
-    second: piezas_mapas_encontrados_0
+      213: 7792311745347036116
+    second: HUD_fragmentos_0
+  - first:
+      213: 8449988699723586140
+    second: HUD_fragmentos_1
+  - first:
+      213: -4693615825754791459
+    second: HUD_fragmentos_2
+  - first:
+      213: 740606699792819601
+    second: HUD_fragmentos_3
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,23 +124,89 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: piezas_mapas_encontrados_0
+      name: HUD_fragmentos_0
       rect:
         serializedVersion: 2
         x: 32
-        y: 155
-        width: 2107
-        height: 448
+        y: 0
+        width: 2077
+        height: 716
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c89a0f29cd8296e20800000000000000
-      internalID: 3344249126122465676
+      spriteID: 4d3a3883f3ad32c60800000000000000
+      internalID: 7792311745347036116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HUD_fragmentos_1
+      rect:
+        serializedVersion: 2
+        x: 1454
+        y: 659
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5ad613d3f3644570800000000000000
+      internalID: 8449988699723586140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HUD_fragmentos_2
+      rect:
+        serializedVersion: 2
+        x: 1343
+        y: 87
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd1ebb9364decdeb0800000000000000
+      internalID: -4693615825754791459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HUD_fragmentos_3
+      rect:
+        serializedVersion: 2
+        x: 1343
+        y: 79
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 195ec6b9ed9274a00800000000000000
+      internalID: 740606699792819601
       vertices: []
       indices: 
       edges: []
@@ -140,7 +215,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 69f5911305937ec4e841e58d7b17bfa3
+    spriteID: 
     internalID: 0
     vertices: []
     indices: 
@@ -150,7 +225,10 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      piezas_mapas_encontrados_0: 3344249126122465676
+      HUD_fragmentos_0: 7792311745347036116
+      HUD_fragmentos_1: 8449988699723586140
+      HUD_fragmentos_2: -4693615825754791459
+      HUD_fragmentos_3: 740606699792819601
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

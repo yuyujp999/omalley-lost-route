@@ -1,10 +1,22 @@
 fileFormatVersion: 2
-guid: 45635745cad6a174a8b5c66a95ac0b62
+guid: 6ce7854ea83211b4ca85f80b5730bcf2
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -6127034351477952005
-    second: pieza_encontrada_dos_0
+      213: -8952331655844930883
+    second: numeros_fragmentos_0
+  - first:
+      213: -9166262762998940766
+    second: numeros_fragmentos_1
+  - first:
+      213: -6590812000036579597
+    second: numeros_fragmentos_2
+  - first:
+      213: 408703221754502520
+    second: numeros_fragmentos_3
+  - first:
+      213: -8121049009132776583
+    second: numeros_fragmentos_4
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -37,7 +49,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -48,7 +60,7 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 2
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
@@ -115,13 +127,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: pieza_encontrada_dos_0
+      name: numeros_fragmentos_0
       rect:
         serializedVersion: 2
-        x: 32
-        y: 138
-        width: 2109
-        height: 471
+        x: 72
+        y: 420
+        width: 589
+        height: 282
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +142,96 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: bf17a8148b668faa0800000000000000
-      internalID: -6127034351477952005
+      spriteID: dbad0ed5acde2c380800000000000000
+      internalID: -8952331655844930883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: numeros_fragmentos_1
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 415
+        width: 567
+        height: 286
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2abbe8df494eac080800000000000000
+      internalID: -9166262762998940766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: numeros_fragmentos_2
+      rect:
+        serializedVersion: 2
+        x: 1508
+        y: 414
+        width: 592
+        height: 290
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f61074d76bb884a0800000000000000
+      internalID: -6590812000036579597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: numeros_fragmentos_3
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 55
+        width: 588
+        height: 292
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87d1c3f2a610ca500800000000000000
+      internalID: 408703221754502520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: numeros_fragmentos_4
+      rect:
+        serializedVersion: 2
+        x: 1112
+        y: 52
+        width: 616
+        height: 281
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9735a1f04fc3c4f80800000000000000
+      internalID: -8121049009132776583
       vertices: []
       indices: 
       edges: []
@@ -140,7 +240,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: a5b10082e1241fb408498d836fb9dfe6
+    spriteID: 5cf1215c0e424db4b8e974d3f458140c
     internalID: 0
     vertices: []
     indices: 
@@ -150,7 +250,11 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      pieza_encontrada_dos_0: -6127034351477952005
+      numeros_fragmentos_0: -8952331655844930883
+      numeros_fragmentos_1: -9166262762998940766
+      numeros_fragmentos_2: -6590812000036579597
+      numeros_fragmentos_3: 408703221754502520
+      numeros_fragmentos_4: -8121049009132776583
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

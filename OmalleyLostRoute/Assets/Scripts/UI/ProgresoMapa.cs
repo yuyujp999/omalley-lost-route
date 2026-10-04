@@ -4,54 +4,50 @@ using UnityEngine.UI;
 public class ProgresoMapa : MonoBehaviour
 {
     [Header("Imagen del progreso")]
-    public Image imagenMapa;
+    public Image imagenProgreso;
 
-    [Header("Estados del mapa")]
-    public Sprite mapa0;
-    public Sprite mapa1;
-    public Sprite mapa2;
-    public Sprite mapa3;
-    public Sprite mapa4;
+    [Header("Sprites del progreso")]
+    public Sprite[] spritesProgreso;
+
+    [Header("Cantidad de fragmentos")]
+    public int totalFragmentos = 4;
 
     private int fragmentos = 0;
 
     private void Start()
     {
-        ActualizarMapa();
+        ActualizarProgreso();
     }
 
     public void AgregarFragmento()
     {
-        if (fragmentos < 4)
+        if (fragmentos < totalFragmentos)
         {
             fragmentos++;
-            ActualizarMapa();
+
+            ActualizarProgreso();
+
+            Debug.Log("Fragmento recogido. Progreso: " +
+                      fragmentos + "/" + totalFragmentos);
         }
     }
 
-    private void ActualizarMapa()
+    private void ActualizarProgreso()
     {
-        switch (fragmentos)
+        if (imagenProgreso == null)
+            return;
+
+        if (spritesProgreso == null || spritesProgreso.Length == 0)
+            return;
+
+        if (fragmentos >= 0 && fragmentos < spritesProgreso.Length)
         {
-            case 0:
-                imagenMapa.sprite = mapa0;
-                break;
-
-            case 1:
-                imagenMapa.sprite = mapa1;
-                break;
-
-            case 2:
-                imagenMapa.sprite = mapa2;
-                break;
-
-            case 3:
-                imagenMapa.sprite = mapa3;
-                break;
-
-            case 4:
-                imagenMapa.sprite = mapa4;
-                break;
+            imagenProgreso.sprite = spritesProgreso[fragmentos];
         }
+    }
+
+    public int ObtenerFragmentos()
+    {
+        return fragmentos;
     }
 }

@@ -200,6 +200,23 @@ public class SistemaVidas : MonoBehaviour
 
 
         // =====================================================
+        // ESCUDO PIRATA: BLOQUEA EL DAÑO DE TODOS LOS ENEMIGOS
+        // =====================================================
+
+        if (
+            playerController != null &&
+            playerController.TieneEscudo()
+        )
+        {
+            Debug.Log(
+                "🛡️ SistemaVidas: daño bloqueado por el escudo."
+            );
+
+            return;
+        }
+
+
+        // =====================================================
         // RESTAR VIDAS
         // =====================================================
 

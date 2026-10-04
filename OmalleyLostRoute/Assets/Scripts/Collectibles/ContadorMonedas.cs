@@ -1,13 +1,31 @@
 using UnityEngine;
 using TMPro;
+using System.Collections;
 
 public class ContadorMonedas : MonoBehaviour
 {
     public static ContadorMonedas instancia;
 
+    [Header("HUD")]
     public TMP_Text textoMonedas;
 
+    [Header("MONEDAS DOBLES")]
+    [Tooltip("Duración de la Bolsa de Oro.")]
+    public float duracionMonedasDobles = 8f;
+
     private int monedas = 0;
+
+    private bool monedasDoblesActivas = false;
+
+    private Coroutine rutinaMonedasDobles;
+
+    public bool MonedasDoblesActivas
+    {
+        get
+        {
+            return monedasDoblesActivas;
+        }
+    }
 
     private void Awake()
     {
@@ -19,25 +37,95 @@ public class ContadorMonedas : MonoBehaviour
         ActualizarTexto();
     }
 
-    // Para recoger una moneda normal
+    // =========================================================
+    // AGREGAR UNA MONEDA
+    // =========================================================
+
     public void AgregarMoneda()
     {
-        monedas++;
-        ActualizarTexto();
+        AgregarMoneda(1);
     }
 
-    // Para recoger la bolsa de oro
+    public void AgregarMoneda(int cantidad)
+    {
+        int cantidadFinal = cantidad;
+
+        // =====================================================
+        // SI LA BOLSA DE ORO ESTÁ ACTIVA
+        // LAS MONEDAS VALEN X2
+        // =====================================================
+
+        if (monedasDoblesActivas)
+        {
+            cantidadFinal *= 2;
+        }
+
+        monedas += cantidadFinal;
+
+        ActualizarTexto();
+
+        Debug.Log(
+            "Moneda recogida: +" +
+            cantidadFinal +
+            " | Total: " +
+            monedas
+        );
+    }
+
+    // =========================================================
+    // AGREGAR VARIAS MONEDAS DIRECTAMENTE
+    // =========================================================
+
     public void AgregarMonedas(int cantidad)
     {
         monedas += cantidad;
+
         ActualizarTexto();
     }
+
+    // =========================================================
+    // ACTIVAR BOLSA DE ORO
+    // =========================================================
+
+    public void ActivarMonedasDobles(float duracion)
+    {
+        // Si ya estaba activa, reiniciamos el tiempo
+        if (rutinaMonedasDobles != null)
+        {
+            StopCoroutine(rutinaMonedasDobles);
+        }
+
+        monedasDoblesActivas = true;
+
+        rutinaMonedasDobles =
+            StartCoroutine(
+                RutinaMonedasDobles(duracion)
+            );
+    }
+
+    // =========================================================
+    // DURACIÓN DE LA BOLSA
+    // =========================================================
+
+    private IEnumerator RutinaMonedasDobles(float duracion)
+    {
+        yield return new WaitForSeconds(duracion);
+
+        monedasDoblesActivas = false;
+
+        rutinaMonedasDobles = null;
+    }
+
+    // =========================================================
+    // ACTUALIZAR HUD
+    // =========================================================
 
     private void ActualizarTexto()
     {
         if (textoMonedas != null)
         {
-            textoMonedas.text = monedas.ToString("D3");
+            textoMonedas.text =
+                monedas.ToString("D3");
         }
     }
 }

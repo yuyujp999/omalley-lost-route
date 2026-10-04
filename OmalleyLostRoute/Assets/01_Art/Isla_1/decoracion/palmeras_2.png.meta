@@ -1,10 +1,19 @@
 fileFormatVersion: 2
-guid: 068e06dc21c4bb748bc3dae8d5cf5c60
+guid: 977ba43d647decf4d8c53cb135423180
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -3337195226877772216
-    second: pieza_encontrada_uno_0
+      213: 4796279245200326558
+    second: palmeras_2_0
+  - first:
+      213: 9026129459246820320
+    second: palmeras_2_1
+  - first:
+      213: 1877142203993717826
+    second: palmeras_2_2
+  - first:
+      213: -8636373212148187286
+    second: palmeras_2_3
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -51,7 +60,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 150
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -115,13 +124,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: pieza_encontrada_uno_0
+      name: palmeras_2_0
       rect:
         serializedVersion: 2
-        x: 34
-        y: 148
-        width: 2104
-        height: 453
+        x: 122
+        y: 1225
+        width: 499
+        height: 456
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +139,74 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 84e32d35f96efa1d0800000000000000
-      internalID: -3337195226877772216
+      spriteID: e9f7ebdcf8ecf8240800000000000000
+      internalID: 4796279245200326558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: palmeras_2_1
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 1683
+        width: 488
+        height: 489
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0eb6813bbe0434d70800000000000000
+      internalID: 9026129459246820320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: palmeras_2_2
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 712
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24c70f593e2fc0a10800000000000000
+      internalID: 1877142203993717826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: palmeras_2_3
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 248
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6f353e2250752880800000000000000
+      internalID: -8636373212148187286
       vertices: []
       indices: 
       edges: []
@@ -140,7 +215,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: e8500625089e2524cb57b997be7e68e6
+    spriteID: da56d442ae4d747448454bdd06e1a1a9
     internalID: 0
     vertices: []
     indices: 
@@ -150,7 +225,10 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      pieza_encontrada_uno_0: -3337195226877772216
+      palmeras_2_0: 4796279245200326558
+      palmeras_2_1: 9026129459246820320
+      palmeras_2_2: 1877142203993717826
+      palmeras_2_3: -8636373212148187286
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

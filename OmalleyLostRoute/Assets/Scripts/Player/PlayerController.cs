@@ -23,7 +23,7 @@ public class PlayerController : MonoBehaviour
     public float groundCheckRadius = 0.2f;
 
     // =========================================================
-    // LÍMITE DEL ESCENARIO
+    // LÍMITE
     // =========================================================
 
     [Header("Límite del escenario")]
@@ -62,7 +62,7 @@ public class PlayerController : MonoBehaviour
     private bool isInvulnerable = false;
 
     // =========================================================
-    // SISTEMA DE VIDAS
+    // VIDAS
     // =========================================================
 
     [Header("Sistema de vidas")]
@@ -75,7 +75,6 @@ public class PlayerController : MonoBehaviour
     [Header("Animación de muerte")]
     public string nombreAnimacionMuerte = "Muerte";
 
-    [Tooltip("Tiempo que se espera antes de mostrar el panel de Game Over.")]
     public float tiempoMuerteAntesDeGameOver = 1.2f;
 
     // =========================================================
@@ -91,8 +90,58 @@ public class PlayerController : MonoBehaviour
     // =========================================================
 
     private bool isGrounded = false;
-
     private bool isDead = false;
+
+    // =========================================================
+    // ESCUDO
+    // =========================================================
+
+    [Header("Escudo")]
+    public float shieldDuration = 8f;
+
+    private bool shieldActive = false;
+    private bool shieldAttacking = false;
+
+    private Coroutine shieldCoroutine = null;
+
+    // Estados EXACTOS del Animator
+    private const string ESCUDO_ESPERA =
+        "Base Layer.Omalley_EsperaEscudo";
+
+    private const string ESCUDO_CORRER =
+        "Base Layer.Omalley_CorrerEscudo";
+
+    private const string ESCUDO_SALTAR =
+        "Base Layer.Omalley_SaltarEscudo";
+
+    private const string ESCUDO_ATAQUE =
+        "Base Layer.Omalley_AtaqueEscudo";
+
+    // Estados NORMALES
+    private const string NORMAL_ESPERA =
+        "Base Layer.Omalley_Espera";
+
+    private const string NORMAL_CORRER =
+        "Base Layer.Omalley_Correr";
+
+    private const string NORMAL_SALTAR =
+        "Base Layer.Omalley_Saltar";
+
+    private int ultimoEstadoEscudo = -1;
+
+    // Tiempo máximo de seguridad para el ataque con escudo
+    private const float TIEMPO_MAXIMO_ATAQUE_ESCUDO = 1.5f;
+
+    private float shieldAttackStartTime = 0f;
+
+    // Familias de estados del Animator (se llenan en Awake).
+    // Normales de locomoción: Espera, Correr, Saltar, Atacar.
+    // Escudo: EsperaEscudo, CorrerEscudo, SaltarEscudo, AtaqueEscudo.
+    // Abajo, Subiendo y Muerte no tienen versión con escudo,
+    // por eso no se tocan.
+    private int[] hashesNormalesLocomocion;
+
+    private int[] hashesEscudo;
 
     // =========================================================
     // ESCALERA
@@ -114,21 +163,9 @@ public class PlayerController : MonoBehaviour
 
     private DetectorEscalera detectorActual;
 
-    // =========================================================
-    // PARTE SUPERIOR
-    // =========================================================
-
     private bool enParteSuperiorEscalera = false;
 
-    // =========================================================
-    // ANIMACIÓN ESCALERA
-    // =========================================================
-
     private int indiceParametroSubiendo = -1;
-
-    // =========================================================
-    // RIGIDBODY ORIGINAL
-    // =========================================================
 
     private RigidbodyConstraints2D restriccionesOriginales;
 
@@ -142,10 +179,8 @@ public class PlayerController : MonoBehaviour
 
         col = GetComponent<BoxCollider2D>();
 
-        // Primero intenta encontrar Animator en el mismo objeto.
         anim = GetComponent<Animator>();
 
-        // Si no está aquí, busca en hijos.
         if (anim == null)
         {
             anim = GetComponentInChildren<Animator>();
@@ -161,30 +196,40 @@ public class PlayerController : MonoBehaviour
 
         restriccionesOriginales = rb.constraints;
 
-        // Buscar automáticamente SistemaVidas
+        hashesNormalesLocomocion = new int[]
+        {
+            Animator.StringToHash("Omalley_Espera"),
+            Animator.StringToHash("Omalley_Correr"),
+            Animator.StringToHash("Omalley_Saltar"),
+            Animator.StringToHash("Omalley_Atacar")
+        };
+
+        hashesEscudo = new int[]
+        {
+            Animator.StringToHash("Omalley_EsperaEscudo"),
+            Animator.StringToHash("Omalley_CorrerEscudo"),
+            Animator.StringToHash("Omalley_SaltarEscudo"),
+            Animator.StringToHash("Omalley_AtaqueEscudo")
+        };
+
         if (sistemaVidas == null)
         {
-            sistemaVidas = FindFirstObjectByType<SistemaVidas>();
+            sistemaVidas =
+                FindFirstObjectByType<SistemaVidas>();
         }
 
         BuscarParametroEscalera();
 
-        Debug.Log(
-            "🟢 PLAYER CONTROLLER INICIADO: " +
-            gameObject.name
-        );
-
         if (anim == null)
         {
             Debug.LogError(
-                "❌ PlayerController NO encontró Animator. " +
-                "Pon el Animator en el Player o en un hijo."
+                "❌ PlayerController NO encontró Animator."
             );
         }
         else
         {
             Debug.Log(
-                "🟢 Animator encontrado correctamente: " +
+                "🟢 Animator encontrado: " +
                 anim.gameObject.name
             );
         }
@@ -201,17 +246,10 @@ public class PlayerController : MonoBehaviour
             sistemaVidas =
                 FindFirstObjectByType<SistemaVidas>();
         }
-
-        if (sistemaVidas == null)
-        {
-            Debug.LogError(
-                "❌ NO SE ENCONTRÓ SistemaVidas EN LA ESCENA."
-            );
-        }
     }
 
     // =========================================================
-    // ALTURA DE SALIDA
+    // ALTURA ESCALERA
     // =========================================================
 
     public float ObtenerAlturaSalidaEscalera()
@@ -250,7 +288,7 @@ public class PlayerController : MonoBehaviour
     }
 
     // =========================================================
-    // BUSCAR PARÁMETRO ESCALERA
+    // PARÁMETRO ESCALERA
     // =========================================================
 
     void BuscarParametroEscalera()
@@ -262,55 +300,31 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
-        AnimatorControllerParameter[] parametros =
-            anim.parameters;
-
-        // Buscar SubiendoEscalera
-        for (int i = 0; i < parametros.Length; i++)
+        foreach (
+            AnimatorControllerParameter parametro
+            in anim.parameters
+        )
         {
             if (
-                parametros[i].name == "SubiendoEscalera" &&
-                parametros[i].type ==
+                parametro.name == "SubiendoEscalera" &&
+                parametro.type ==
                 AnimatorControllerParameterType.Bool
             )
             {
-                indiceParametroSubiendo = i;
-
-                Debug.Log(
-                    "🟢 Parámetro encontrado: SubiendoEscalera"
-                );
-
+                indiceParametroSubiendo = 0;
                 return;
             }
-        }
 
-        // Buscar Subiendo
-        for (int i = 0; i < parametros.Length; i++)
-        {
             if (
-                parametros[i].name == "Subiendo" &&
-                parametros[i].type ==
+                parametro.name == "Subiendo" &&
+                parametro.type ==
                 AnimatorControllerParameterType.Bool
             )
             {
-                indiceParametroSubiendo = i;
-
-                Debug.Log(
-                    "🟢 Parámetro encontrado: Subiendo"
-                );
-
-                return;
+                indiceParametroSubiendo = 1;
             }
         }
-
-        Debug.LogWarning(
-            "⚠️ No existe el parámetro SubiendoEscalera ni Subiendo."
-        );
     }
-
-    // =========================================================
-    // CAMBIAR ESTADO ESCALERA
-    // =========================================================
 
     void SetSubiendo(bool valor)
     {
@@ -319,15 +333,30 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
-        if (indiceParametroSubiendo < 0)
+        if (
+            TieneParametro(
+                "SubiendoEscalera",
+                AnimatorControllerParameterType.Bool
+            )
+        )
         {
-            return;
+            anim.SetBool(
+                "SubiendoEscalera",
+                valor
+            );
         }
-
-        string nombre =
-            anim.parameters[indiceParametroSubiendo].name;
-
-        anim.SetBool(nombre, valor);
+        else if (
+            TieneParametro(
+                "Subiendo",
+                AnimatorControllerParameterType.Bool
+            )
+        )
+        {
+            anim.SetBool(
+                "Subiendo",
+                valor
+            );
+        }
     }
 
     // =========================================================
@@ -336,10 +365,6 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        // =====================================================
-        // MUERTO
-        // =====================================================
-
         if (isDead)
         {
             return;
@@ -352,7 +377,6 @@ public class PlayerController : MonoBehaviour
         if (subiendoEscalera)
         {
             ActualizarSubidaEscalera();
-
             return;
         }
 
@@ -361,6 +385,17 @@ public class PlayerController : MonoBehaviour
         // =====================================================
 
         isGrounded = DetectGround();
+
+        // =====================================================
+        // ATAQUE ESCUDO
+        // =====================================================
+
+        if (shieldActive && shieldAttacking)
+        {
+            ActualizarAtaqueEscudo();
+
+            return;
+        }
 
         // =====================================================
         // MOVIMIENTO
@@ -392,7 +427,7 @@ public class PlayerController : MonoBehaviour
             );
 
         // =====================================================
-        // LÍMITE IZQUIERDO
+        // LÍMITE
         // =====================================================
 
         Vector3 posicion =
@@ -402,8 +437,7 @@ public class PlayerController : MonoBehaviour
         {
             posicion.x = minX;
 
-            transform.position =
-                posicion;
+            transform.position = posicion;
 
             if (rb.linearVelocity.x < 0f)
             {
@@ -521,10 +555,6 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
-        Debug.Log(
-            "🟢 SALTO: Intentando saltar."
-        );
-
         enParteSuperiorEscalera = false;
 
         terminandoEscalera = false;
@@ -543,14 +573,37 @@ public class PlayerController : MonoBehaviour
 
         if (anim != null)
         {
-            anim.SetTrigger("Jump");
+            if (shieldActive)
+            {
+                shieldAttacking = false;
 
-            anim.SetBool(
+                ultimoEstadoEscudo = -1;
+
+                ReproducirEstadoEscudo(
+                    ESCUDO_SALTAR,
+                    2,
+                    true
+                );
+            }
+            else
+            {
+                if (
+                    TieneParametro(
+                        "Jump",
+                        AnimatorControllerParameterType.Trigger
+                    )
+                )
+                {
+                    anim.SetTrigger("Jump");
+                }
+            }
+
+            SetBoolSiExiste(
                 "Grounded",
                 false
             );
 
-            anim.SetFloat(
+            SetFloatSiExiste(
                 "VerticalSpeed",
                 jumpForce
             );
@@ -558,17 +611,12 @@ public class PlayerController : MonoBehaviour
     }
 
     // =========================================================
-    // ANIMACIONES
+    // ANIMACIONES PRINCIPALES
     // =========================================================
 
     void ActualizarAnimaciones(float movimiento)
     {
-        if (anim == null)
-        {
-            return;
-        }
-
-        if (isDead)
+        if (anim == null || isDead)
         {
             return;
         }
@@ -577,17 +625,17 @@ public class PlayerController : MonoBehaviour
         {
             SetSubiendo(true);
 
-            anim.SetBool(
+            SetBoolSiExiste(
                 "Grounded",
                 false
             );
 
-            anim.SetFloat(
+            SetFloatSiExiste(
                 "Speed",
                 0f
             );
 
-            anim.SetFloat(
+            SetFloatSiExiste(
                 "VerticalSpeed",
                 0f
             );
@@ -597,32 +645,410 @@ public class PlayerController : MonoBehaviour
 
         SetSubiendo(false);
 
-        anim.SetBool(
+        SetBoolSiExiste(
             "Grounded",
             isGrounded
         );
 
-        anim.SetFloat(
+        SetFloatSiExiste(
             "VerticalSpeed",
             rb.linearVelocity.y
         );
 
-        float velocidadAnimacion =
+        float velocidad =
             Mathf.Abs(rb.linearVelocity.x);
 
         if (Mathf.Abs(movimiento) < 0.01f)
         {
-            velocidadAnimacion = 0f;
+            velocidad = 0f;
         }
 
-        anim.SetFloat(
+        SetFloatSiExiste(
             "Speed",
-            velocidadAnimacion
+            velocidad
+        );
+
+        // =====================================================
+        // ESCUDO
+        // =====================================================
+
+        if (shieldActive)
+        {
+            ActualizarAnimacionesEscudo(
+                velocidad
+            );
+
+            return;
+        }
+
+        // =====================================================
+        // NORMAL
+        // =====================================================
+
+        ActualizarAnimacionesNormales(
+            velocidad
         );
     }
 
     // =========================================================
-    // COMENZAR ESCALERA
+    // ANIMACIONES NORMALES
+    // =========================================================
+
+    void ActualizarAnimacionesNormales(
+        float velocidad
+    )
+    {
+        if (anim == null)
+        {
+            return;
+        }
+
+        // Sin escudo: si el Animator quedó en una animación
+        // de escudo, se saca inmediatamente.
+        ForzarAnimacionNormalSiHaceFalta();
+    }
+
+    // =========================================================
+    // GUARDIA DE FAMILIAS (SOLO ESCUDO / SOLO NORMAL)
+    // =========================================================
+    // El Animator evalúa sus transiciones después de Update y
+    // antes de LateUpdate. Aquí revisamos el resultado: si hay
+    // escudo, solo pueden verse las animaciones del escudo; si
+    // no hay escudo, solo las normales.
+
+    void LateUpdate()
+    {
+        if (
+            anim == null ||
+            isDead ||
+            subiendoEscalera
+        )
+        {
+            return;
+        }
+
+        if (shieldActive)
+        {
+            ForzarAnimacionEscudoSiHaceFalta();
+        }
+        else
+        {
+            ForzarAnimacionNormalSiHaceFalta();
+        }
+    }
+
+    bool EstaEnLista(
+        int hash,
+        int[] lista
+    )
+    {
+        if (lista == null)
+        {
+            return false;
+        }
+
+        for (int i = 0; i < lista.Length; i++)
+        {
+            if (lista[i] == hash)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    // Devuelve true si el estado actual, o el estado al que
+    // se está yendo el Animator, pertenece a la lista.
+    bool AnimatorEnFamilia(
+        int[] lista
+    )
+    {
+        if (anim == null)
+        {
+            return false;
+        }
+
+        int hashActual =
+            anim.GetCurrentAnimatorStateInfo(0)
+                .shortNameHash;
+
+        if (EstaEnLista(hashActual, lista))
+        {
+            return true;
+        }
+
+        if (anim.IsInTransition(0))
+        {
+            int hashSiguiente =
+                anim.GetNextAnimatorStateInfo(0)
+                    .shortNameHash;
+
+            if (EstaEnLista(hashSiguiente, lista))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    // CON escudo: si aparece una animación normal, se corrige.
+    void ForzarAnimacionEscudoSiHaceFalta()
+    {
+        if (!AnimatorEnFamilia(hashesNormalesLocomocion))
+        {
+            return;
+        }
+
+        // Si venía un ataque con escudo y el Animator salió hacia
+        // una animación normal, el ataque ya terminó.
+        shieldAttacking = false;
+
+        ultimoEstadoEscudo = -1;
+
+        ActualizarAnimacionesEscudo(
+            Mathf.Abs(rb.linearVelocity.x)
+        );
+    }
+
+    // SIN escudo: si aparece una animación de escudo, se corrige.
+    void ForzarAnimacionNormalSiHaceFalta()
+    {
+        if (!AnimatorEnFamilia(hashesEscudo))
+        {
+            return;
+        }
+
+        ultimoEstadoEscudo = -1;
+
+        ResetearParametroSiExiste("ShieldAttack");
+
+        float velocidad =
+            Mathf.Abs(rb.linearVelocity.x);
+
+        string estadoDestino;
+
+        if (!isGrounded)
+        {
+            estadoDestino = NORMAL_SALTAR;
+        }
+        else if (velocidad > 0.1f)
+        {
+            estadoDestino = NORMAL_CORRER;
+        }
+        else
+        {
+            estadoDestino = NORMAL_ESPERA;
+        }
+
+        if (TieneEstadoAnimator(estadoDestino))
+        {
+            anim.Play(
+                estadoDestino,
+                0,
+                0f
+            );
+
+            anim.Update(0f);
+        }
+    }
+
+    // =========================================================
+    // ANIMACIONES ESCUDO
+    // =========================================================
+
+    void ActualizarAnimacionesEscudo(
+        float velocidad
+    )
+    {
+        if (
+            anim == null ||
+            !shieldActive ||
+            shieldAttacking
+        )
+        {
+            return;
+        }
+
+        // =====================================================
+        // EN EL AIRE
+        // =====================================================
+
+        if (!isGrounded)
+        {
+            ReproducirEstadoEscudo(
+                ESCUDO_SALTAR,
+                2,
+                false
+            );
+
+            return;
+        }
+
+        // =====================================================
+        // CORRIENDO
+        // =====================================================
+
+        if (velocidad > 0.1f)
+        {
+            ReproducirEstadoEscudo(
+                ESCUDO_CORRER,
+                0,
+                false
+            );
+
+            return;
+        }
+
+        // =====================================================
+        // QUIETO
+        // =====================================================
+
+        ReproducirEstadoEscudo(
+            ESCUDO_ESPERA,
+            1,
+            false
+        );
+    }
+
+    // =========================================================
+    // FORZAR ANIMACIÓN DE ESCUDO
+    // =========================================================
+
+    void ReproducirEstadoEscudo(
+        string nombreEstado,
+        int identificador,
+        bool reiniciar
+    )
+    {
+        if (anim == null || !shieldActive)
+        {
+            return;
+        }
+
+        if (!TieneEstadoAnimator(nombreEstado))
+        {
+            Debug.LogWarning(
+                "⚠️ No existe el estado: " +
+                nombreEstado
+            );
+
+            return;
+        }
+
+        AnimatorStateInfo estado =
+            anim.GetCurrentAnimatorStateInfo(0);
+
+        string nombreCorto =
+            nombreEstado.Replace(
+                "Base Layer.",
+                ""
+            );
+
+        bool estaEnEstado =
+            estado.IsName(nombreCorto);
+
+        // Si ya estamos en la animación correcta,
+        // NO la reiniciamos.
+        if (
+            estaEnEstado &&
+            ultimoEstadoEscudo == identificador &&
+            !reiniciar
+        )
+        {
+            return;
+        }
+
+        ultimoEstadoEscudo =
+            identificador;
+
+        anim.Play(
+            nombreEstado,
+            0,
+            0f
+        );
+
+        anim.Update(0f);
+    }
+
+    // =========================================================
+    // ATAQUE ESCUDO
+    // =========================================================
+
+    void ActualizarAtaqueEscudo()
+    {
+        if (
+            anim == null ||
+            !shieldActive
+        )
+        {
+            shieldAttacking = false;
+            return;
+        }
+
+        AnimatorStateInfo estado =
+            anim.GetCurrentAnimatorStateInfo(0);
+
+        bool enAtaque =
+            estado.IsName("Omalley_AtaqueEscudo");
+
+        bool terminoPorAnimacion =
+            enAtaque &&
+            estado.normalizedTime >= 0.98f;
+
+        // Salió del ataque por otra transición del Animator
+        bool salioDelAtaque = !enAtaque;
+
+        // Seguro por si algo se atora
+        bool terminoPorTiempo =
+            Time.time - shieldAttackStartTime >
+            TIEMPO_MAXIMO_ATAQUE_ESCUDO;
+
+        if (
+            terminoPorAnimacion ||
+            salioDelAtaque ||
+            terminoPorTiempo
+        )
+        {
+            shieldAttacking = false;
+
+            ultimoEstadoEscudo = -1;
+
+            ActualizarAnimacionesEscudo(
+                Mathf.Abs(
+                    rb.linearVelocity.x
+                )
+            );
+        }
+    }
+
+    // =========================================================
+    // COMPROBAR ESTADO
+    // =========================================================
+
+    bool TieneEstadoAnimator(
+        string nombreCompleto
+    )
+    {
+        if (anim == null)
+        {
+            return false;
+        }
+
+        int hash =
+            Animator.StringToHash(
+                nombreCompleto
+            );
+
+        return anim.HasState(
+            0,
+            hash
+        );
+    }
+
+    // =========================================================
+    // ESCALERA
     // =========================================================
 
     public void ComenzarSubirEscalera(
@@ -631,22 +1057,12 @@ public class PlayerController : MonoBehaviour
         DetectorEscalera detector
     )
     {
-        if (isDead)
+        if (
+            isDead ||
+            subiendoEscalera ||
+            destino == null
+        )
         {
-            return;
-        }
-
-        if (subiendoEscalera)
-        {
-            return;
-        }
-
-        if (destino == null)
-        {
-            Debug.LogError(
-                "❌ FinEscalera es NULL."
-            );
-
             return;
         }
 
@@ -694,24 +1110,24 @@ public class PlayerController : MonoBehaviour
 
         if (anim != null)
         {
-            anim.SetBool(
+            SetBoolSiExiste(
                 "Grounded",
                 false
             );
 
-            anim.SetBool(
-                "Crouch",
-                false
-            );
-
-            anim.SetFloat(
+            SetFloatSiExiste(
                 "Speed",
                 0f
             );
 
-            anim.SetFloat(
+            SetFloatSiExiste(
                 "VerticalSpeed",
                 0f
+            );
+
+            SetBoolSiExiste(
+                "Crouch",
+                false
             );
 
             SetSubiendo(true);
@@ -719,10 +1135,6 @@ public class PlayerController : MonoBehaviour
             anim.Update(0f);
         }
     }
-
-    // =========================================================
-    // COMPATIBILIDAD ESCALERA
-    // =========================================================
 
     public void ComenzarSubirEscalera(
         Transform destino,
@@ -736,18 +1148,12 @@ public class PlayerController : MonoBehaviour
         );
     }
 
-    // =========================================================
-    // ACTUALIZAR ESCALERA
-    // =========================================================
-
     void ActualizarSubidaEscalera()
     {
-        if (isDead)
-        {
-            return;
-        }
-
-        if (!subiendoEscalera)
+        if (
+            isDead ||
+            !subiendoEscalera
+        )
         {
             return;
         }
@@ -756,17 +1162,17 @@ public class PlayerController : MonoBehaviour
 
         if (anim != null)
         {
-            anim.SetBool(
+            SetBoolSiExiste(
                 "Grounded",
                 false
             );
 
-            anim.SetFloat(
+            SetFloatSiExiste(
                 "Speed",
                 0f
             );
 
-            anim.SetFloat(
+            SetFloatSiExiste(
                 "VerticalSpeed",
                 0f
             );
@@ -822,10 +1228,6 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    // =========================================================
-    // TERMINAR ESCALERA
-    // =========================================================
-
     void TerminarSubidaEscalera()
     {
         if (terminandoEscalera)
@@ -871,17 +1273,17 @@ public class PlayerController : MonoBehaviour
         {
             SetSubiendo(false);
 
-            anim.SetBool(
+            SetBoolSiExiste(
                 "Grounded",
                 true
             );
 
-            anim.SetFloat(
+            SetFloatSiExiste(
                 "Speed",
                 0f
             );
 
-            anim.SetFloat(
+            SetFloatSiExiste(
                 "VerticalSpeed",
                 0f
             );
@@ -893,10 +1295,6 @@ public class PlayerController : MonoBehaviour
             FinalizarEstadoEscalera()
         );
     }
-
-    // =========================================================
-    // FINALIZAR ESCALERA
-    // =========================================================
 
     IEnumerator FinalizarEstadoEscalera()
     {
@@ -930,17 +1328,17 @@ public class PlayerController : MonoBehaviour
         {
             SetSubiendo(false);
 
-            anim.SetBool(
+            SetBoolSiExiste(
                 "Grounded",
                 true
             );
 
-            anim.SetFloat(
+            SetFloatSiExiste(
                 "Speed",
                 0f
             );
 
-            anim.SetFloat(
+            SetFloatSiExiste(
                 "VerticalSpeed",
                 0f
             );
@@ -948,10 +1346,6 @@ public class PlayerController : MonoBehaviour
 
         terminandoEscalera = false;
     }
-
-    // =========================================================
-    // ESTÁ SUBIENDO
-    // =========================================================
 
     public bool EstaSubiendoEscalera()
     {
@@ -987,18 +1381,11 @@ public class PlayerController : MonoBehaviour
                 ) / 2f
             );
 
-        if (anim != null)
-        {
-            anim.SetBool(
-                "Crouch",
-                true
-            );
-        }
+        SetBoolSiExiste(
+            "Crouch",
+            true
+        );
     }
-
-    // =========================================================
-    // LEVANTARSE
-    // =========================================================
 
     void Levantarse()
     {
@@ -1018,17 +1405,14 @@ public class PlayerController : MonoBehaviour
         col.offset =
             normalColliderOffset;
 
-        if (anim != null)
-        {
-            anim.SetBool(
-                "Crouch",
-                false
-            );
-        }
+        SetBoolSiExiste(
+            "Crouch",
+            false
+        );
     }
 
     // =========================================================
-    // DETECTAR SUELO
+    // SUELO
     // =========================================================
 
     bool DetectGround()
@@ -1045,7 +1429,10 @@ public class PlayerController : MonoBehaviour
                 groundLayer
             );
 
-        foreach (Collider2D objeto in objetos)
+        foreach (
+            Collider2D objeto
+            in objetos
+        )
         {
             if (objeto == null)
             {
@@ -1090,21 +1477,89 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
-        Debug.Log(
-            "⚔️ ATAQUE DEL MACHETE"
-        );
-
         if (anim != null)
         {
-            anim.SetTrigger("Attack");
+            // =================================================
+            // ESCUDO
+            // =================================================
+
+            if (shieldActive)
+            {
+                shieldAttacking = true;
+
+                shieldAttackStartTime = Time.time;
+
+                ultimoEstadoEscudo = -1;
+
+                // Se reproduce directo (sin triggers) para que NUNCA
+                // se mezcle con una animación normal.
+                ResetearParametroSiExiste(
+                    "ShieldAttack"
+                );
+
+                ResetearParametroSiExiste(
+                    "Attack"
+                );
+
+                if (
+                    TieneEstadoAnimator(
+                        ESCUDO_ATAQUE
+                    )
+                )
+                {
+                    anim.Play(
+                        ESCUDO_ATAQUE,
+                        0,
+                        0f
+                    );
+
+                    anim.Update(0f);
+                }
+                else
+                {
+                    shieldAttacking = false;
+
+                    Debug.LogWarning(
+                        "⚠️ No existe el estado: " +
+                        ESCUDO_ATAQUE
+                    );
+                }
+
+                Debug.Log(
+                    "🛡️⚔️ ATAQUE CON ESCUDO"
+                );
+            }
+
+            // =================================================
+            // NORMAL
+            // =================================================
+
+            else
+            {
+                if (
+                    TieneParametro(
+                        "Attack",
+                        AnimatorControllerParameterType.Trigger
+                    )
+                )
+                {
+                    anim.SetTrigger(
+                        "Attack"
+                    );
+                }
+
+                Debug.Log(
+                    "⚔️ ATAQUE NORMAL"
+                );
+            }
         }
+
+        // =====================================================
+        // DAÑO
+        // =====================================================
 
         if (attackPoint == null)
         {
-            Debug.LogError(
-                "❌ ATTACK POINT NO ESTÁ ASIGNADO."
-            );
-
             return;
         }
 
@@ -1114,21 +1569,23 @@ public class PlayerController : MonoBehaviour
                 attackRange
             );
 
-        foreach (Collider2D hit in hits)
+        foreach (
+            Collider2D hit
+            in hits
+        )
         {
             if (hit == null)
             {
                 continue;
             }
 
-            if (hit.transform.root == transform.root)
+            if (
+                hit.transform.root ==
+                transform.root
+            )
             {
                 continue;
             }
-
-            // =================================================
-            // CANGREJO
-            // =================================================
 
             Cangrejo cangrejo =
                 hit.GetComponentInParent<Cangrejo>();
@@ -1136,13 +1593,8 @@ public class PlayerController : MonoBehaviour
             if (cangrejo != null)
             {
                 cangrejo.RecibirGolpe();
-
                 return;
             }
-
-            // =================================================
-            // SERPIENTE
-            // =================================================
 
             Serpiente serpiente =
                 hit.GetComponentInParent<Serpiente>();
@@ -1150,13 +1602,8 @@ public class PlayerController : MonoBehaviour
             if (serpiente != null)
             {
                 serpiente.RecibirGolpe();
-
                 return;
             }
-
-            // =================================================
-            // ENEMIGO BASE
-            // =================================================
 
             EnemyBase enemy =
                 hit.GetComponentInParent<EnemyBase>();
@@ -1164,7 +1611,6 @@ public class PlayerController : MonoBehaviour
             if (enemy != null)
             {
                 enemy.Die();
-
                 return;
             }
         }
@@ -1176,13 +1622,21 @@ public class PlayerController : MonoBehaviour
 
     public void TakeDamage()
     {
-        if (isDead)
+        if (
+            isDead ||
+            isInvulnerable
+        )
         {
             return;
         }
 
-        if (isInvulnerable)
+        // ESCUDO BLOQUEA TODO
+        if (shieldActive)
         {
+            Debug.Log(
+                "🛡️ ATAQUE BLOQUEADO POR EL ESCUDO"
+            );
+
             return;
         }
 
@@ -1199,10 +1653,6 @@ public class PlayerController : MonoBehaviour
 
         if (sistemaVidas == null)
         {
-            Debug.LogError(
-                "❌ PlayerController no encontró SistemaVidas."
-            );
-
             return;
         }
 
@@ -1215,10 +1665,6 @@ public class PlayerController : MonoBehaviour
             );
         }
     }
-
-    // =========================================================
-    // INVULNERABILIDAD
-    // =========================================================
 
     IEnumerator InvulnerabilityFrames()
     {
@@ -1246,14 +1692,133 @@ public class PlayerController : MonoBehaviour
             "🛡️ ESCUDO ACTIVADO"
         );
 
+        shieldActive = true;
+
+        shieldAttacking = false;
+
+        ultimoEstadoEscudo = -1;
+
+        // Evita que un trigger normal pendiente dispare
+        // una animación sin escudo.
+        ResetearParametroSiExiste("Jump");
+
+        ResetearParametroSiExiste("Attack");
+
         if (LevelManager.Instance != null)
         {
-            LevelManager.Instance.UpdateShield(true);
+            LevelManager.Instance.UpdateShield(
+                true
+            );
+        }
+
+        if (shieldCoroutine != null)
+        {
+            StopCoroutine(
+                shieldCoroutine
+            );
+        }
+
+        shieldCoroutine =
+            StartCoroutine(
+                DuracionEscudo()
+            );
+
+        // =====================================================
+        // FORZAR INMEDIATAMENTE ANIMACIÓN DE ESCUDO
+        // =====================================================
+
+        if (anim != null)
+        {
+            float velocidad =
+                Mathf.Abs(
+                    rb.linearVelocity.x
+                );
+
+            ActualizarAnimacionesEscudo(
+                velocidad
+            );
+
+            anim.Update(0f);
         }
     }
 
     // =========================================================
-    // MORIR JUGADOR
+    // DURACIÓN ESCUDO
+    // =========================================================
+
+    IEnumerator DuracionEscudo()
+    {
+        yield return new WaitForSeconds(
+            shieldDuration
+        );
+
+        DesactivarEscudo();
+    }
+
+    // =========================================================
+    // DESACTIVAR ESCUDO
+    // =========================================================
+
+    void DesactivarEscudo()
+    {
+        shieldActive = false;
+
+        shieldAttacking = false;
+
+        shieldCoroutine = null;
+
+        ultimoEstadoEscudo = -1;
+
+        if (LevelManager.Instance != null)
+        {
+            LevelManager.Instance.UpdateShield(
+                false
+            );
+        }
+
+        Debug.Log(
+            "🛡️ ESCUDO TERMINÓ"
+        );
+
+        // =====================================================
+        // MUY IMPORTANTE:
+        // SACAR AL PLAYER DE CUALQUIER ANIMACIÓN DE ESCUDO
+        // =====================================================
+
+        if (anim != null)
+        {
+            SetBoolSiExiste(
+                "Grounded",
+                isGrounded
+            );
+
+            SetFloatSiExiste(
+                "Speed",
+                Mathf.Abs(
+                    rb.linearVelocity.x
+                )
+            );
+
+            SetFloatSiExiste(
+                "VerticalSpeed",
+                rb.linearVelocity.y
+            );
+
+            ForzarAnimacionNormalSiHaceFalta();
+        }
+    }
+
+    // =========================================================
+    // TIENE ESCUDO
+    // =========================================================
+
+    public bool TieneEscudo()
+    {
+        return shieldActive;
+    }
+
+    // =========================================================
+    // MORIR
     // =========================================================
 
     public void MorirJugador()
@@ -1263,19 +1828,27 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
-        // =====================================================
-        // BLOQUEAR JUGADOR
-        // =====================================================
-
         isDead = true;
 
-        Debug.Log(
-            "💀💀💀 PLAYER CONTROLLER: JUGADOR MUERTO 💀💀💀"
-        );
+        shieldActive = false;
 
-        // =====================================================
-        // DETENER ESCALERA
-        // =====================================================
+        shieldAttacking = false;
+
+        if (shieldCoroutine != null)
+        {
+            StopCoroutine(
+                shieldCoroutine
+            );
+
+            shieldCoroutine = null;
+        }
+
+        if (LevelManager.Instance != null)
+        {
+            LevelManager.Instance.UpdateShield(
+                false
+            );
+        }
 
         subiendoEscalera = false;
 
@@ -1287,25 +1860,13 @@ public class PlayerController : MonoBehaviour
 
         detectorActual = null;
 
-        // =====================================================
-        // DETENER CORRUTINAS ANTERIORES
-        // =====================================================
-
         StopAllCoroutines();
-
-        // =====================================================
-        // DETENER MOVIMIENTO
-        // =====================================================
 
         rb.linearVelocity =
             Vector2.zero;
 
         rb.angularVelocity =
             0f;
-
-        // =====================================================
-        // BLOQUEAR FÍSICA
-        // =====================================================
 
         rb.bodyType =
             RigidbodyType2D.Kinematic;
@@ -1316,10 +1877,6 @@ public class PlayerController : MonoBehaviour
         rb.constraints =
             RigidbodyConstraints2D.FreezeAll;
 
-        // =====================================================
-        // RESTAURAR COLLIDER
-        // =====================================================
-
         if (colliderDesactivadoEscalera)
         {
             col.enabled = true;
@@ -1327,10 +1884,6 @@ public class PlayerController : MonoBehaviour
             colliderDesactivadoEscalera =
                 false;
         }
-
-        // =====================================================
-        // CANCELAR AGACHADO
-        // =====================================================
 
         isCrouching = false;
 
@@ -1343,15 +1896,7 @@ public class PlayerController : MonoBehaviour
         col.offset =
             normalColliderOffset;
 
-        // =====================================================
-        // ANIMACIÓN DE MUERTE
-        // =====================================================
-
         ReproducirAnimacionMuerte();
-
-        // =====================================================
-        // ESPERAR ANTES DEL GAME OVER
-        // =====================================================
 
         StartCoroutine(
             MostrarGameOverDespuesDeMuerte()
@@ -1359,40 +1904,27 @@ public class PlayerController : MonoBehaviour
     }
 
     // =========================================================
-    // REPRODUCIR ANIMACIÓN DE MUERTE
+    // MUERTE ANIMATOR
     // =========================================================
 
     void ReproducirAnimacionMuerte()
     {
         if (anim == null)
         {
-            Debug.LogError(
-                "❌ NO SE ENCONTRÓ EL ANIMATOR DEL PLAYER."
-            );
-
             return;
         }
-
-        Debug.Log(
-            "💀 Intentando reproducir animación: " +
-            nombreAnimacionMuerte
-        );
-
-        // =====================================================
-        // CANCELAR PARÁMETROS ANTERIORES
-        // =====================================================
 
         ResetearParametroSiExiste(
             "Attack"
         );
 
         ResetearParametroSiExiste(
-            "Jump"
+            "ShieldAttack"
         );
 
-        // =====================================================
-        // ESTADOS NEUTROS
-        // =====================================================
+        ResetearParametroSiExiste(
+            "Jump"
+        );
 
         SetBoolSiExiste(
             "Crouch",
@@ -1416,14 +1948,12 @@ public class PlayerController : MonoBehaviour
 
         SetSubiendo(false);
 
-        // =====================================================
-        // TRIGGER MUERTE
-        // =====================================================
-
-        if (TieneParametro(
-            nombreAnimacionMuerte,
-            AnimatorControllerParameterType.Trigger
-        ))
+        if (
+            TieneParametro(
+                nombreAnimacionMuerte,
+                AnimatorControllerParameterType.Trigger
+            )
+        )
         {
             anim.ResetTrigger(
                 nombreAnimacionMuerte
@@ -1432,23 +1962,7 @@ public class PlayerController : MonoBehaviour
             anim.SetTrigger(
                 nombreAnimacionMuerte
             );
-
-            Debug.Log(
-                "💀 Trigger Muerte activado."
-            );
         }
-        else
-        {
-            Debug.LogWarning(
-                "⚠️ No existe un Trigger llamado '" +
-                nombreAnimacionMuerte +
-                "' en el Animator."
-            );
-        }
-
-        // =====================================================
-        // FORZAR ESTADO SI EXISTE
-        // =====================================================
 
         int hashMuerte =
             Animator.StringToHash(
@@ -1456,7 +1970,12 @@ public class PlayerController : MonoBehaviour
                 nombreAnimacionMuerte
             );
 
-        if (anim.HasState(0, hashMuerte))
+        if (
+            anim.HasState(
+                0,
+                hashMuerte
+            )
+        )
         {
             anim.Play(
                 hashMuerte,
@@ -1465,31 +1984,15 @@ public class PlayerController : MonoBehaviour
             );
 
             anim.Update(0f);
-
-            Debug.Log(
-                "💀 Estado de muerte encontrado y reproducido directamente."
-            );
-        }
-        else
-        {
-            Debug.LogWarning(
-                "⚠️ No se encontró el estado '" +
-                nombreAnimacionMuerte +
-                "' en Base Layer."
-            );
         }
     }
 
     // =========================================================
-    // MOSTRAR GAME OVER
+    // GAME OVER
     // =========================================================
 
     IEnumerator MostrarGameOverDespuesDeMuerte()
     {
-        // IMPORTANTE:
-        // usamos tiempo real para que funcione aunque
-        // posteriormente LevelManager cambie Time.timeScale.
-
         yield return new WaitForSecondsRealtime(
             tiempoMuerteAntesDeGameOver
         );
@@ -1498,16 +2001,10 @@ public class PlayerController : MonoBehaviour
         {
             LevelManager.Instance.PlayerDied();
         }
-        else
-        {
-            Debug.LogError(
-                "❌ LevelManager.Instance es NULL."
-            );
-        }
     }
 
     // =========================================================
-    // FUNCIONES AUXILIARES ANIMATOR
+    // AUXILIARES
     // =========================================================
 
     bool TieneParametro(
@@ -1586,12 +2083,14 @@ public class PlayerController : MonoBehaviour
             )
         )
         {
-            anim.ResetTrigger(nombre);
+            anim.ResetTrigger(
+                nombre
+            );
         }
     }
 
     // =========================================================
-    // COMPROBAR SI ESTÁ MUERTO
+    // ESTADOS
     // =========================================================
 
     public bool EstaMuerto()
@@ -1603,9 +2102,15 @@ public class PlayerController : MonoBehaviour
     // TRIGGER ESCALERA
     // =========================================================
 
-    void OnTriggerExit2D(Collider2D other)
+    void OnTriggerExit2D(
+        Collider2D other
+    )
     {
-        if (other.CompareTag("Escalera"))
+        if (
+            other.CompareTag(
+                "Escalera"
+            )
+        )
         {
             Debug.Log(
                 "🟢 PLAYER SALIÓ DEL TRIGGER DE ESCALERA."
@@ -1617,21 +2122,25 @@ public class PlayerController : MonoBehaviour
     // COLISIONES
     // =========================================================
 
-    void OnCollisionEnter2D(Collision2D collision)
+    void OnCollisionEnter2D(
+        Collision2D collision
+    )
     {
-        if (isDead)
-        {
-            return;
-        }
-
-        if (subiendoEscalera)
+        if (
+            isDead ||
+            subiendoEscalera
+        )
         {
             return;
         }
 
         if (
-            collision.gameObject.CompareTag("Enemy") ||
-            collision.gameObject.CompareTag("Hazard")
+            collision.gameObject.CompareTag(
+                "Enemy"
+            ) ||
+            collision.gameObject.CompareTag(
+                "Hazard"
+            )
         )
         {
             TakeDamage();
