@@ -13,43 +13,127 @@ public class CameraFollow : MonoBehaviour
     public bool lockY = true;
     public float fixedY = 1f;
 
-    [Header("Límite izquierdo")]
+    [Header("Límites de cámara")]
     public Transform leftLimit;
+    public Transform rightLimit;
 
-    void LateUpdate()
+    [Header("Evitar movimiento accidental")]
+    public bool usarLimites = true;
+
+    private Camera cam;
+
+    private void Awake()
+    {
+        cam = GetComponent<Camera>();
+    }
+
+    private void LateUpdate()
     {
         if (target == null)
             return;
 
+        if (cam == null)
+            cam = GetComponent<Camera>();
+
+        // ==========================================
+        // POSICIÓN DESEADA
+        // ==========================================
+
         Vector3 desiredPosition = target.position + offset;
 
-        // Mantener la cámara a una altura fija
+        // ==========================================
+        // BLOQUEAR ALTURA
+        // ==========================================
+
         if (lockY)
         {
             desiredPosition.y = fixedY;
         }
 
-        // Calcular el ancho que ve la cámara
-        Camera cam = GetComponent<Camera>();
+        // ==========================================
+        // CALCULAR MITAD DEL ANCHO DE LA CÁMARA
+        // ==========================================
 
-        float cameraHalfWidth =
-            cam.orthographicSize * cam.aspect;
+        float cameraHalfWidth = cam.orthographicSize * cam.aspect;
 
-        // Límite izquierdo de la cámara
-        float minCameraX =
-            leftLimit.position.x + cameraHalfWidth;
+        // ==========================================
+        // APLICAR LÍMITE IZQUIERDO
+        // ==========================================
 
-        // Impedir que la cámara salga por la izquierda
-        desiredPosition.x = Mathf.Max(
-            desiredPosition.x,
-            minCameraX
-        );
+        if (usarLimites && leftLimit != null)
+        {
+            float minCameraX =
+                leftLimit.position.x + cameraHalfWidth;
 
-        // Movimiento suave
-        transform.position = Vector3.Lerp(
+            desiredPosition.x = Mathf.Max(
+                desiredPosition.x,
+                minCameraX
+            );
+        }
+
+        // ==========================================
+        // APLICAR LÍMITE DERECHO
+        // ==========================================
+
+        if (usarLimites && rightLimit != null)
+        {
+            float maxCameraX =
+                rightLimit.position.x - cameraHalfWidth;
+
+            desiredPosition.x = Mathf.Min(
+                desiredPosition.x,
+                maxCameraX
+            );
+        }
+
+        // ==========================================
+        // MOVIMIENTO SUAVE
+        // ==========================================
+
+        Vector3 nuevaPosicion = Vector3.Lerp(
             transform.position,
             desiredPosition,
             smoothSpeed * Time.deltaTime
         );
+
+        // ==========================================
+        // SEGURIDAD:
+        // VOLVER A CLAMPear DESPUÉS DEL LERP
+        // ==========================================
+
+        if (usarLimites)
+        {
+            float minX = float.MinValue;
+            float maxX = float.MaxValue;
+
+            if (leftLimit != null)
+            {
+                minX =
+                    leftLimit.position.x + cameraHalfWidth;
+            }
+
+            if (rightLimit != null)
+            {
+                maxX =
+                    rightLimit.position.x - cameraHalfWidth;
+            }
+
+            nuevaPosicion.x = Mathf.Clamp(
+                nuevaPosicion.x,
+                minX,
+                maxX
+            );
+        }
+
+        // Mantener Z
+        nuevaPosicion.z = transform.position.z;
+
+        // Mantener Y fija si está activado
+        if (lockY)
+        {
+            nuevaPosicion.y = fixedY;
+        }
+
+        transform.position = nuevaPosicion;
     }
 }

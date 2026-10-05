@@ -77,6 +77,14 @@ public class PlayerController : MonoBehaviour
 
     public float tiempoMuerteAntesDeGameOver = 1.2f;
 
+    [Header("Muerte por agua")]
+    public string nombreEstadoAhogado = "Omalley_Ahogado";
+
+    // Tiempo que se ve la animación de ahogarse antes del Game Over / Reintentar
+    public float tiempoAhogadoAntesDeGameOver = 2f;
+
+    private bool muerteEnAgua = false;
+
     // =========================================================
     // COMPONENTES
     // =========================================================
@@ -1818,6 +1826,24 @@ public class PlayerController : MonoBehaviour
     }
 
     // =========================================================
+    // MORIR EN EL AGUA (animación de ahogarse)
+    // =========================================================
+
+    public void MorirJugadorEnAgua()
+    {
+        if (isDead)
+        {
+            return;
+        }
+
+        muerteEnAgua = true;
+
+        // Muerte normal: detiene movimiento, congela, reproduce
+        // la animación de ahogarse y muestra el Game Over después.
+        MorirJugador();
+    }
+
+    // =========================================================
     // MORIR
     // =========================================================
 
@@ -1948,6 +1974,11 @@ public class PlayerController : MonoBehaviour
 
         SetSubiendo(false);
 
+        if (muerteEnAgua && ReproducirAnimacionAhogado())
+        {
+            return;
+        }
+
         if (
             TieneParametro(
                 nombreAnimacionMuerte,
@@ -1988,13 +2019,62 @@ public class PlayerController : MonoBehaviour
     }
 
     // =========================================================
+    // ANIMACIÓN DE AHOGARSE
+    // =========================================================
+
+    bool ReproducirAnimacionAhogado()
+    {
+        if (anim == null)
+        {
+            return false;
+        }
+
+        int hashAhogado =
+            Animator.StringToHash(
+                "Base Layer." +
+                nombreEstadoAhogado
+            );
+
+        if (!anim.HasState(0, hashAhogado))
+        {
+            Debug.LogWarning(
+                "⚠️ No existe el estado '" +
+                nombreEstadoAhogado +
+                "' en el Animator. Se usa la animación de muerte normal."
+            );
+
+            return false;
+        }
+
+        // Evita que el trigger Muerte active otra animación
+        ResetearParametroSiExiste(
+            nombreAnimacionMuerte
+        );
+
+        anim.Play(
+            hashAhogado,
+            0,
+            0f
+        );
+
+        anim.Update(0f);
+
+        return true;
+    }
+
+    // =========================================================
     // GAME OVER
     // =========================================================
 
     IEnumerator MostrarGameOverDespuesDeMuerte()
     {
+        float espera =
+            muerteEnAgua
+                ? tiempoAhogadoAntesDeGameOver
+                : tiempoMuerteAntesDeGameOver;
+
         yield return new WaitForSecondsRealtime(
-            tiempoMuerteAntesDeGameOver
+            espera
         );
 
         if (LevelManager.Instance != null)
