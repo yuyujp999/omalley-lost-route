@@ -130,10 +130,10 @@ TextureImporter:
       name: has_perdido_0
       rect:
         serializedVersion: 2
-        x: 56
-        y: 1749
-        width: 621
-        height: 408
+        x: 49
+        y: 1644
+        width: 585
+        height: 402
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -152,10 +152,10 @@ TextureImporter:
       name: has_perdido_1
       rect:
         serializedVersion: 2
-        x: 56
-        y: 1318
-        width: 621
-        height: 430
+        x: 49
+        y: 1224
+        width: 587
+        height: 413
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -174,10 +174,10 @@ TextureImporter:
       name: has_perdido_2
       rect:
         serializedVersion: 2
-        x: 55
-        y: 882
-        width: 622
-        height: 436
+        x: 53
+        y: 811
+        width: 581
+        height: 415
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -196,10 +196,10 @@ TextureImporter:
       name: has_perdido_3
       rect:
         serializedVersion: 2
-        x: 55
-        y: 483
-        width: 622
-        height: 410
+        x: 51
+        y: 397
+        width: 583
+        height: 420
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -218,10 +218,10 @@ TextureImporter:
       name: has_perdido_4
       rect:
         serializedVersion: 2
-        x: 58
-        y: 35
-        width: 621
-        height: 424
+        x: 49
+        y: 0
+        width: 587
+        height: 405
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -240,7 +240,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 999c3718e5006ae42992a4631012c63e
+    spriteID: f40356cb6da45d746a5538451a3229fd
     internalID: 0
     vertices: []
     indices: 
@@ -248,7 +248,9 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":682.0,"y":410.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       has_perdido_0: 1892442803421456159
       has_perdido_1: -3335393557871123073

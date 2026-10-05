@@ -257,12 +257,17 @@ public class BanderaFinal : MonoBehaviour
         Debug.Log("👻 O'Malley desapareció dentro de la cueva.");
 
         // ==========================================
-        // NIVEL COMPLETADO
+        // NIVEL COMPLETADO -> MOSTRAR PANEL
         // ==========================================
 
-        Debug.Log("🏆 ¡NIVEL COMPLETADO!");
-
-        // Aquí posteriormente podemos activar
-        // tu PanelNivelCompletado.
+        if (LevelManager.Instance != null)
+        {
+            // Activa PanelCompletado, lo pone al frente y pausa el juego
+            LevelManager.Instance.CompletarNivelPorCueva();
+        }
+        else
+        {
+            Debug.LogError("❌ BanderaFinal: NO EXISTE LevelManager.Instance.");
+        }
     }
 }
