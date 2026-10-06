@@ -9,7 +9,7 @@ public class PausaUI : MonoBehaviour
     [Header("Panel de pausa")]
     public RectTransform panelPausa;
 
-    [Header("Botones (opcional: se conectan solos)")]
+    [Header("Botones")]
     public Button botonPausa;
     public Button botonContinuar;
     public Button botonMenu;
@@ -18,18 +18,29 @@ public class PausaUI : MonoBehaviour
     [Header("Configuración")]
     public float duracionEntrada = 0.6f;
     public float duracionSalida = 0.35f;
-    public string nombreEscenaMenu = "MenuPrincipal";
+
+    // IMPORTANTE:
+    // Tu escena en Build Profiles se llama MainMenu
+    public string nombreEscenaMenu = "MainMenu";
+
     public bool permitirTeclaEscape = true;
     public bool mostrarDiagnostico = true;
 
     private Vector2 posicionFinal;
     private Vector2 posicionAbajo;
+
     private CanvasGroup grupo;
     private Canvas canvas;
 
     private bool inicializado = false;
     private bool estaPausado = false;
+
     private Coroutine animacionActual;
+
+
+    // =========================================================
+    // UNITY
+    // =========================================================
 
     private void Awake()
     {
@@ -37,14 +48,22 @@ public class PausaUI : MonoBehaviour
         ConectarBotones();
     }
 
+
     private void Update()
     {
         if (permitirTeclaEscape && Input.GetKeyDown(KeyCode.Escape))
         {
-            if (estaPausado) CerrarPausa();
-            else AbrirPausa();
+            if (estaPausado)
+                CerrarPausa();
+            else
+                AbrirPausa();
         }
     }
+
+
+    // =========================================================
+    // INICIALIZACIÓN
+    // =========================================================
 
     private void Inicializar()
     {
@@ -53,24 +72,36 @@ public class PausaUI : MonoBehaviour
 
         if (panelPausa == null)
         {
-            Debug.LogError("PausaUI: falta asignar 'Panel Pausa' en el Inspector.");
+            Debug.LogError(
+                "PausaUI: falta asignar 'Panel Pausa' en el Inspector."
+            );
+
             return;
         }
 
         canvas = panelPausa.GetComponentInParent<Canvas>();
 
-        // Posición normal del panel (la del editor)
+        // Guardamos la posición normal del panel
         posicionFinal = panelPausa.anchoredPosition;
 
-        // CanvasGroup para ocultar SIN desactivar el objeto
+        // CanvasGroup para ocultar el panel
+        // sin desactivar el GameObject
         grupo = panelPausa.GetComponent<CanvasGroup>();
+
         if (grupo == null)
+        {
             grupo = panelPausa.gameObject.AddComponent<CanvasGroup>();
+        }
 
         Ocultar();
 
         inicializado = true;
     }
+
+
+    // =========================================================
+    // POSICIÓN DEL PANEL
+    // =========================================================
 
     private void CalcularPosicionAbajo()
     {
@@ -80,37 +111,85 @@ public class PausaUI : MonoBehaviour
             ? canvas.GetComponent<RectTransform>().rect.height
             : Screen.height;
 
-        // Muy por debajo de la pantalla
+        // Colocamos el panel completamente
+        // por debajo de la pantalla
         posicionAbajo = new Vector2(
             posicionFinal.x,
-            posicionFinal.y - alturaCanvas - panelPausa.rect.height - 200f
+            posicionFinal.y
+                - alturaCanvas
+                - panelPausa.rect.height
+                - 200f
         );
     }
 
+
+    // =========================================================
+    // OCULTAR / MOSTRAR
+    // =========================================================
+
     private void Ocultar()
     {
+        if (panelPausa == null || grupo == null)
+            return;
+
         CalcularPosicionAbajo();
+
         panelPausa.anchoredPosition = posicionAbajo;
+
         grupo.alpha = 0f;
         grupo.interactable = false;
         grupo.blocksRaycasts = false;
     }
 
+
     private void Mostrar()
     {
+        if (grupo == null)
+            return;
+
         grupo.alpha = 1f;
         grupo.interactable = true;
         grupo.blocksRaycasts = true;
+
         panelPausa.localScale = Vector3.one;
     }
 
+
+    // =========================================================
+    // CONECTAR BOTONES
+    // =========================================================
+
     private void ConectarBotones()
     {
-        if (botonPausa != null) botonPausa.onClick.AddListener(AbrirPausa);
-        if (botonContinuar != null) botonContinuar.onClick.AddListener(CerrarPausa);
-        if (botonReiniciar != null) botonReiniciar.onClick.AddListener(Reiniciar);
-        if (botonMenu != null) botonMenu.onClick.AddListener(IrAlMenu);
+        if (botonPausa != null)
+        {
+            botonPausa.onClick.RemoveListener(AbrirPausa);
+            botonPausa.onClick.AddListener(AbrirPausa);
+        }
+
+        if (botonContinuar != null)
+        {
+            botonContinuar.onClick.RemoveListener(CerrarPausa);
+            botonContinuar.onClick.AddListener(CerrarPausa);
+        }
+
+        if (botonReiniciar != null)
+        {
+            botonReiniciar.onClick.RemoveListener(Reiniciar);
+            botonReiniciar.onClick.AddListener(Reiniciar);
+        }
+
+        if (botonMenu != null)
+        {
+            botonMenu.onClick.RemoveListener(IrAlMenu);
+            botonMenu.onClick.AddListener(IrAlMenu);
+        }
     }
+
+
+    // =========================================================
+    // ABRIR PAUSA
+    // =========================================================
 
     public void AbrirPausa()
     {
@@ -122,21 +201,35 @@ public class PausaUI : MonoBehaviour
         estaPausado = true;
 
         CalcularPosicionAbajo();
+
         panelPausa.gameObject.SetActive(true);
+
+        // Lo ponemos encima de los demás elementos
         panelPausa.SetAsLastSibling();
+
+        // Comienza desde abajo
         panelPausa.anchoredPosition = posicionAbajo;
+
         Mostrar();
 
         if (mostrarDiagnostico)
             Diagnostico();
 
+        // Pausar el juego
         Time.timeScale = 0f;
 
         if (animacionActual != null)
             StopCoroutine(animacionActual);
 
-        animacionActual = StartCoroutine(AnimarEntrada());
+        animacionActual = StartCoroutine(
+            AnimarEntrada()
+        );
     }
+
+
+    // =========================================================
+    // CERRAR PAUSA
+    // =========================================================
 
     public void CerrarPausa()
     {
@@ -146,65 +239,143 @@ public class PausaUI : MonoBehaviour
         if (animacionActual != null)
             StopCoroutine(animacionActual);
 
-        animacionActual = StartCoroutine(AnimarSalida());
+        animacionActual = StartCoroutine(
+            AnimarSalida()
+        );
     }
+
+
+    // =========================================================
+    // REINICIAR NIVEL
+    // =========================================================
 
     public void Reiniciar()
     {
+        Debug.Log(
+            "PausaUI: Reiniciando escena..."
+        );
+
+        // Restauramos el tiempo antes de cambiar
+        // de escena
         Time.timeScale = 1f;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+
+        Scene escenaActual =
+            SceneManager.GetActiveScene();
+
+        SceneManager.LoadScene(
+            escenaActual.buildIndex
+        );
     }
+
+
+    // =========================================================
+    // IR AL MENÚ PRINCIPAL
+    // =========================================================
 
     public void IrAlMenu()
     {
+        Debug.Log(
+            "PausaUI: intentando cargar MainMenu..."
+        );
+
+        // Restauramos el tiempo
         Time.timeScale = 1f;
-        SceneManager.LoadScene(nombreEscenaMenu);
+
+        // Nombre REAL de tu escena:
+        // 00_Scenes/MainMenu
+        SceneManager.LoadScene(
+            "MainMenu"
+        );
     }
+
+
+    // =========================================================
+    // ANIMACIÓN DE ENTRADA
+    // =========================================================
 
     private IEnumerator AnimarEntrada()
     {
-        Debug.Log("PausaUI: entrada INICIA");
+        Debug.Log(
+            "PausaUI: entrada INICIA"
+        );
+
         float tiempo = 0f;
 
         while (tiempo < duracionEntrada)
         {
             tiempo += Time.unscaledDeltaTime;
-            float t = Mathf.Clamp01(tiempo / duracionEntrada);
 
-            // Si otro script/animator lo tocó, lo volvemos a dejar visible
+            float t = Mathf.Clamp01(
+                tiempo / duracionEntrada
+            );
+
+            // Aseguramos que permanezca visible
             grupo.alpha = 1f;
 
             panelPausa.anchoredPosition =
-                Vector2.LerpUnclamped(posicionAbajo, posicionFinal, EaseOutBack(t));
+                Vector2.LerpUnclamped(
+                    posicionAbajo,
+                    posicionFinal,
+                    EaseOutBack(t)
+                );
 
             yield return null;
         }
 
-        panelPausa.anchoredPosition = posicionFinal;
+        panelPausa.anchoredPosition =
+            posicionFinal;
+
         grupo.alpha = 1f;
 
         Vector3[] esquinas = new Vector3[4];
-        panelPausa.GetWorldCorners(esquinas);
-        Debug.Log("PausaUI: entrada TERMINÓ. Pos=" + panelPausa.anchoredPosition
-            + " | Esquina inferior-izq=" + esquinas[0] + " superior-der=" + esquinas[2]
-            + " | Pantalla=" + Screen.width + "x" + Screen.height
-            + " | Hijos=" + panelPausa.childCount);
+
+        panelPausa.GetWorldCorners(
+            esquinas
+        );
+
+        Debug.Log(
+            "PausaUI: entrada TERMINÓ. " +
+            "Pos=" + panelPausa.anchoredPosition +
+            " | Esquina inferior-izq=" + esquinas[0] +
+            " | superior-der=" + esquinas[2] +
+            " | Pantalla=" +
+            Screen.width +
+            "x" +
+            Screen.height +
+            " | Hijos=" +
+            panelPausa.childCount
+        );
     }
+
+
+    // =========================================================
+    // ANIMACIÓN DE SALIDA
+    // =========================================================
 
     private IEnumerator AnimarSalida()
     {
-        Vector2 posicionInicial = panelPausa.anchoredPosition;
+        Vector2 posicionInicial =
+            panelPausa.anchoredPosition;
+
         grupo.interactable = false;
+        grupo.blocksRaycasts = false;
 
         float tiempo = 0f;
 
         while (tiempo < duracionSalida)
         {
             tiempo += Time.unscaledDeltaTime;
-            float t = Mathf.Clamp01(tiempo / duracionSalida);
+
+            float t = Mathf.Clamp01(
+                tiempo / duracionSalida
+            );
 
             panelPausa.anchoredPosition =
-                Vector2.LerpUnclamped(posicionInicial, posicionAbajo, EaseInBack(t));
+                Vector2.LerpUnclamped(
+                    posicionInicial,
+                    posicionAbajo,
+                    EaseInBack(t)
+                );
 
             yield return null;
         }
@@ -212,39 +383,110 @@ public class PausaUI : MonoBehaviour
         Ocultar();
 
         Time.timeScale = 1f;
+
         estaPausado = false;
     }
 
+
+    // =========================================================
+    // DIAGNÓSTICO
+    // =========================================================
+
     private void Diagnostico()
     {
-        StringBuilder sb = new StringBuilder();
-        sb.AppendLine("PausaUI DIAGNÓSTICO");
-        sb.AppendLine("Canvas: " + (canvas != null ? canvas.name + " / " + canvas.renderMode : "NINGUNO"));
-        sb.AppendLine("Posición final: " + posicionFinal + "  Posición abajo: " + posicionAbajo);
-        sb.AppendLine("Escala: " + panelPausa.localScale + "  Alpha: " + grupo.alpha);
-        sb.AppendLine("Activo en jerarquía: " + panelPausa.gameObject.activeInHierarchy);
-        sb.Append("Componentes en el panel: ");
-        foreach (Component c in panelPausa.GetComponents<Component>())
-            sb.Append(c.GetType().Name + ", ");
-        Debug.Log(sb.ToString());
+        StringBuilder sb =
+            new StringBuilder();
+
+        sb.AppendLine(
+            "PausaUI DIAGNÓSTICO"
+        );
+
+        sb.AppendLine(
+            "Canvas: " +
+            (
+                canvas != null
+                    ? canvas.name +
+                      " / " +
+                      canvas.renderMode
+                    : "NINGUNO"
+            )
+        );
+
+        sb.AppendLine(
+            "Posición final: " +
+            posicionFinal +
+            " | Posición abajo: " +
+            posicionAbajo
+        );
+
+        sb.AppendLine(
+            "Escala: " +
+            panelPausa.localScale +
+            " | Alpha: " +
+            grupo.alpha
+        );
+
+        sb.AppendLine(
+            "Activo en jerarquía: " +
+            panelPausa.gameObject.activeInHierarchy
+        );
+
+        sb.Append(
+            "Componentes en el panel: "
+        );
+
+        foreach (
+            Component c
+            in panelPausa.GetComponents<Component>()
+        )
+        {
+            sb.Append(
+                c.GetType().Name +
+                ", "
+            );
+        }
+
+        Debug.Log(
+            sb.ToString()
+        );
     }
+
+
+    // =========================================================
+    // EASING
+    // =========================================================
 
     private float EaseOutBack(float t)
     {
         const float c1 = 1.70158f;
         const float c3 = c1 + 1f;
-        return 1f + c3 * Mathf.Pow(t - 1f, 3f) + c1 * Mathf.Pow(t - 1f, 2f);
+
+        return
+            1f +
+            c3 * Mathf.Pow(t - 1f, 3f) +
+            c1 * Mathf.Pow(t - 1f, 2f);
     }
+
 
     private float EaseInBack(float t)
     {
         const float c1 = 1.70158f;
         const float c3 = c1 + 1f;
-        return c3 * t * t * t - c1 * t * t;
+
+        return
+            c3 * t * t * t -
+            c1 * t * t;
     }
+
+
+    // =========================================================
+    // SEGURIDAD
+    // =========================================================
 
     private void OnDestroy()
     {
+        // Por seguridad, nunca dejamos
+        // el juego pausado al destruir este objeto
         Time.timeScale = 1f;
     }
 }
