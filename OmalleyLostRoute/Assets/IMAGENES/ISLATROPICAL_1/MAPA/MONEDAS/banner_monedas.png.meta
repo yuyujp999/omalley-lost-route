@@ -1,0 +1,1159 @@
+fileFormatVersion: 2
+guid: 7dd3ee50b4ae37c419fe25943ab0f9e3
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6847509940249035251
+    second: banner_monedas_0
+  - first:
+      213: -3572873249533138243
+    second: banner_monedas_1
+  - first:
+      213: -3385242189615040273
+    second: banner_monedas_2
+  - first:
+      213: 472075646323757376
+    second: banner_monedas_3
+  - first:
+      213: 309326083526874840
+    second: banner_monedas_4
+  - first:
+      213: -2349011939769983938
+    second: banner_monedas_5
+  - first:
+      213: -388672254259909680
+    second: banner_monedas_6
+  - first:
+      213: -2702054762740079640
+    second: banner_monedas_7
+  - first:
+      213: -8108207481009280446
+    second: banner_monedas_8
+  - first:
+      213: 3555986039224485645
+    second: banner_monedas_9
+  - first:
+      213: 63727895858342305
+    second: banner_monedas_10
+  - first:
+      213: 7303756536498119827
+    second: banner_monedas_11
+  - first:
+      213: 1516016775183924998
+    second: banner_monedas_12
+  - first:
+      213: 6848035991709632761
+    second: banner_monedas_13
+  - first:
+      213: 7165359551880138078
+    second: banner_monedas_14
+  - first:
+      213: -3194735581676722020
+    second: banner_monedas_15
+  - first:
+      213: 3504533598425528605
+    second: banner_monedas_16
+  - first:
+      213: 6964559550555636945
+    second: banner_monedas_17
+  - first:
+      213: 1961339939029037368
+    second: banner_monedas_18
+  - first:
+      213: 4402095195492215887
+    second: banner_monedas_19
+  - first:
+      213: 5471989389671201443
+    second: banner_monedas_20
+  - first:
+      213: 9171820294166338759
+    second: banner_monedas_21
+  - first:
+      213: 2763908709012177649
+    second: banner_monedas_22
+  - first:
+      213: -8774995004379308745
+    second: banner_monedas_23
+  - first:
+      213: -2280363960019771105
+    second: banner_monedas_24
+  - first:
+      213: -5676336188684729081
+    second: banner_monedas_25
+  - first:
+      213: -8190042077180221166
+    second: banner_monedas_26
+  - first:
+      213: -234019554704669541
+    second: banner_monedas_27
+  - first:
+      213: -4724396691370784348
+    second: banner_monedas_28
+  - first:
+      213: -6559144148743861752
+    second: banner_monedas_29
+  - first:
+      213: 3386766573229642938
+    second: banner_monedas_30
+  - first:
+      213: -6725839047296269520
+    second: banner_monedas_31
+  - first:
+      213: -7658057730237191667
+    second: banner_monedas_32
+  - first:
+      213: 4705791057483339001
+    second: banner_monedas_33
+  - first:
+      213: -2350805793998024949
+    second: banner_monedas_34
+  - first:
+      213: 7876580377411748425
+    second: banner_monedas_35
+  - first:
+      213: 7688404520686723490
+    second: banner_monedas_36
+  - first:
+      213: -708171732629901714
+    second: banner_monedas_37
+  - first:
+      213: 8983019471918523377
+    second: banner_monedas_38
+  - first:
+      213: -7594597930231652750
+    second: banner_monedas_39
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: banner_monedas_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1780
+        width: 180
+        height: 258
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0eff7f2df1c8f0a0800000000000000
+      internalID: -6847509940249035251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_monedas_1
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 1692
+        width: 300
+        height: 343
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbae41e95ba9a6ec0800000000000000
+      internalID: -3572873249533138243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_monedas_2
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 2026
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe874511a243501d0800000000000000
+      internalID: -3385242189615040273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_monedas_3
+      rect:
+        serializedVersion: 2
+        x: 382
+        y: 2025
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0419d369c462d8600800000000000000
+      internalID: 472075646323757376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_monedas_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 19
+        width: 765
+        height: 1670
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d6d1602f62fa4400800000000000000
+      internalID: 309326083526874840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_monedas_5
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 1794
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3cdbdc1612a66fd0800000000000000
+      internalID: -2349011939769983938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_monedas_6
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 1834
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dba9ced4a82b9af0800000000000000
+      internalID: -388672254259909680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_monedas_7
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 1835
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e3a937628f508ad0800000000000000
+      internalID: -2702054762740079640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_monedas_8
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 1766
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24ae641514cd97f80800000000000000
+      internalID: -8108207481009280446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_monedas_9
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 1838
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0749365676695130800000000000000
+      internalID: 3555986039224485645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_monedas_10
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 1726
+        width: 56
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a96be20f2862e000800000000000000
+      internalID: 63727895858342305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_monedas_11
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 1722
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39468eb7fd72c5560800000000000000
+      internalID: 7303756536498119827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_monedas_12
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 1722
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60ffe5e8939f90510800000000000000
+      internalID: 1516016775183924998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_monedas_13
+      rect:
+        serializedVersion: 2
+        x: 494
+        y: 1720
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f841f6b37c190f50800000000000000
+      internalID: 6848035991709632761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_monedas_14
+      rect:
+        serializedVersion: 2
+        x: 502
+        y: 1934
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5d84c97c88707360800000000000000
+      internalID: 7165359551880138078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_monedas_15
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 1957
+        width: 22
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c98abd63ae40aa3d0800000000000000
+      internalID: -3194735581676722020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_monedas_16
+      rect:
+        serializedVersion: 2
+        x: 513
+        y: 1999
+        width: 38
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d19339d6dba92a030800000000000000
+      internalID: 3504533598425528605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_monedas_17
+      rect:
+        serializedVersion: 2
+        x: 513
+        y: 1905
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d44cebe20617a060800000000000000
+      internalID: 6964559550555636945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_monedas_18
+      rect:
+        serializedVersion: 2
+        x: 517
+        y: 1870
+        width: 46
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 831bc9d6844183b10800000000000000
+      internalID: 1961339939029037368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_monedas_19
+      rect:
+        serializedVersion: 2
+        x: 519
+        y: 1926
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4c64cac142671d30800000000000000
+      internalID: 4402095195492215887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_monedas_20
+      rect:
+        serializedVersion: 2
+        x: 543
+        y: 1687
+        width: 205
+        height: 329
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3aafe0aab5960fb40800000000000000
+      internalID: 5471989389671201443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_monedas_21
+      rect:
+        serializedVersion: 2
+        x: 551
+        y: 1718
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ccd08196f9d84f70800000000000000
+      internalID: 9171820294166338759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_monedas_22
+      rect:
+        serializedVersion: 2
+        x: 557
+        y: 1770
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f28748b3506b5620800000000000000
+      internalID: 2763908709012177649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_monedas_23
+      rect:
+        serializedVersion: 2
+        x: 566
+        y: 1772
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73dd4221984f83680800000000000000
+      internalID: -8774995004379308745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_monedas_24
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 1711
+        width: 19
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f112b6c6f058a50e0800000000000000
+      internalID: -2280363960019771105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_monedas_25
+      rect:
+        serializedVersion: 2
+        x: 572
+        y: 1824
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70580c79f4a9931b0800000000000000
+      internalID: -5676336188684729081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_monedas_26
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 1942
+        width: 21
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 219ab2e9f10275e80800000000000000
+      internalID: -8190042077180221166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_monedas_27
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 1854
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b944553747890ccf0800000000000000
+      internalID: -234019554704669541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_monedas_28
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 1838
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a940d87d329f6eb0800000000000000
+      internalID: -4724396691370784348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_monedas_29
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 1838
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80a4a87062d39f4a0800000000000000
+      internalID: -6559144148743861752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_monedas_30
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 1918
+        width: 12
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab415862146300f20800000000000000
+      internalID: 3386766573229642938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_monedas_31
+      rect:
+        serializedVersion: 2
+        x: 663
+        y: 1782
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0334471850509a2a0800000000000000
+      internalID: -6725839047296269520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_monedas_32
+      rect:
+        serializedVersion: 2
+        x: 669
+        y: 1828
+        width: 18
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0a27c7811d19b590800000000000000
+      internalID: -7658057730237191667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_monedas_33
+      rect:
+        serializedVersion: 2
+        x: 673
+        y: 1819
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f41180d8045e4140800000000000000
+      internalID: 4705791057483339001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_monedas_34
+      rect:
+        serializedVersion: 2
+        x: 675
+        y: 1818
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0f41d0e592406fd0800000000000000
+      internalID: -2350805793998024949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_monedas_35
+      rect:
+        serializedVersion: 2
+        x: 698
+        y: 1751
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94280701f1c3f4d60800000000000000
+      internalID: 7876580377411748425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_monedas_36
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 1782
+        width: 16
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a12a093d23b2ba60800000000000000
+      internalID: 7688404520686723490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_monedas_37
+      rect:
+        serializedVersion: 2
+        x: 730
+        y: 1753
+        width: 35
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6e2f9caf811c26f0800000000000000
+      internalID: -708171732629901714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_monedas_38
+      rect:
+        serializedVersion: 2
+        x: 757
+        y: 1766
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f3ee1a9d981aac70800000000000000
+      internalID: 8983019471918523377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_monedas_39
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 35
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27e10ac9b619a9690800000000000000
+      internalID: -7594597930231652750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      banner_monedas_0: -6847509940249035251
+      banner_monedas_1: -3572873249533138243
+      banner_monedas_10: 63727895858342305
+      banner_monedas_11: 7303756536498119827
+      banner_monedas_12: 1516016775183924998
+      banner_monedas_13: 6848035991709632761
+      banner_monedas_14: 7165359551880138078
+      banner_monedas_15: -3194735581676722020
+      banner_monedas_16: 3504533598425528605
+      banner_monedas_17: 6964559550555636945
+      banner_monedas_18: 1961339939029037368
+      banner_monedas_19: 4402095195492215887
+      banner_monedas_2: -3385242189615040273
+      banner_monedas_20: 5471989389671201443
+      banner_monedas_21: 9171820294166338759
+      banner_monedas_22: 2763908709012177649
+      banner_monedas_23: -8774995004379308745
+      banner_monedas_24: -2280363960019771105
+      banner_monedas_25: -5676336188684729081
+      banner_monedas_26: -8190042077180221166
+      banner_monedas_27: -234019554704669541
+      banner_monedas_28: -4724396691370784348
+      banner_monedas_29: -6559144148743861752
+      banner_monedas_3: 472075646323757376
+      banner_monedas_30: 3386766573229642938
+      banner_monedas_31: -6725839047296269520
+      banner_monedas_32: -7658057730237191667
+      banner_monedas_33: 4705791057483339001
+      banner_monedas_34: -2350805793998024949
+      banner_monedas_35: 7876580377411748425
+      banner_monedas_36: 7688404520686723490
+      banner_monedas_37: -708171732629901714
+      banner_monedas_38: 8983019471918523377
+      banner_monedas_39: -7594597930231652750
+      banner_monedas_4: 309326083526874840
+      banner_monedas_5: -2349011939769983938
+      banner_monedas_6: -388672254259909680
+      banner_monedas_7: -2702054762740079640
+      banner_monedas_8: -8108207481009280446
+      banner_monedas_9: 3555986039224485645
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
