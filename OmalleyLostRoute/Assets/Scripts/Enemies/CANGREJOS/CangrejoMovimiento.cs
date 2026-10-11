@@ -1,23 +1,57 @@
 using UnityEngine;
+using System.Collections;
 
 public class CangrejoMovimiento : MonoBehaviour
 {
+    // =========================================================
+    // MOVIMIENTO
+    // =========================================================
+
     [Header("MOVIMIENTO")]
     public float velocidad = 1.5f;
 
     [Header("LÍMITES RELATIVOS")]
-    [Tooltip("Distancia que puede caminar hacia la izquierda desde su posición inicial.")]
     public float limiteIzquierdo = -1f;
-
-    [Tooltip("Distancia que puede caminar hacia la derecha desde su posición inicial.")]
     public float limiteDerecho = 2f;
+
+    // =========================================================
+    // ATAQUE
+    // =========================================================
 
     [Header("ATAQUE")]
     public float distanciaAtaque = 1.5f;
     public int dano = 1;
     public float cooldownAtaque = 2f;
 
-    // Dirección de movimiento:
+    // =========================================================
+    // REACCIÓN AL SALTO
+    // =========================================================
+
+    [Header("REACCIÓN AL SALTO")]
+    [Tooltip("Tiempo que permanece volteado antes del temblor.")]
+    public float tiempoVolteado = 2f;
+
+    [Tooltip("Duración del temblor antes de levantarse.")]
+    public float duracionTemblor = 0.5f;
+
+    [Tooltip("Intensidad del temblor.")]
+    public float fuerzaTemblor = 0.08f;
+
+    private bool estaVolteado = false;
+
+    private Coroutine rutinaVolteado;
+
+    private Vector3 posicionVisualOriginal;
+    private Quaternion rotacionVisualOriginal;
+
+    // Colliders para impedir que el jugador camine encima.
+    private Collider2D[] colliders;
+    private bool[] collidersActivosOriginalmente;
+
+    // =========================================================
+    // VARIABLES INTERNAS
+    // =========================================================
+
     // -1 = izquierda
     //  1 = derecha
     private int direccion = -1;
@@ -25,24 +59,16 @@ public class CangrejoMovimiento : MonoBehaviour
     private float proximoAtaque = 0f;
 
     private Transform jugador;
-
-    // Objeto visual que tiene el Animator
     private Transform visual;
 
     private Animator animator;
-
-    // SpriteRenderer del cangrejo
     private SpriteRenderer spriteRenderer;
 
     private SistemaVidas sistemaVidas;
 
-    // Posición inicial del cangrejo
     private float posicionInicialX;
-
-    // Límites calculados automáticamente
     private float limiteXIzquierdo;
     private float limiteXDerecho;
-
 
     // =========================================================
     // START
@@ -50,10 +76,7 @@ public class CangrejoMovimiento : MonoBehaviour
 
     void Start()
     {
-        // -----------------------------------------------------
-        // GUARDAR POSICIÓN INICIAL
-        // -----------------------------------------------------
-
+        // Guardar posición inicial y límites.
         posicionInicialX = transform.position.x;
 
         limiteXIzquierdo =
@@ -62,13 +85,8 @@ public class CangrejoMovimiento : MonoBehaviour
         limiteXDerecho =
             posicionInicialX + limiteDerecho;
 
-
-        // -----------------------------------------------------
-        // BUSCAR PLAYER
-        // -----------------------------------------------------
-
-        GameObject playerObj =
-            GameObject.Find("Player");
+        // Buscar jugador.
+        GameObject playerObj = GameObject.Find("Player");
 
         if (playerObj != null)
         {
@@ -77,38 +95,28 @@ public class CangrejoMovimiento : MonoBehaviour
         else
         {
             Debug.LogError(
-                "❌ " + gameObject.name +
-                " no encontró al Player."
+                gameObject.name + " no encontró al Player."
             );
         }
 
-
-        // -----------------------------------------------------
-        // BUSCAR ANIMATOR
-        // -----------------------------------------------------
-
-        animator =
-            GetComponentInChildren<Animator>();
+        // Buscar Animator.
+        animator = GetComponentInChildren<Animator>();
 
         if (animator != null)
         {
-            // El visual es el objeto que contiene
-            // el Animator del cangrejo.
             visual = animator.transform;
+
+            posicionVisualOriginal = visual.localPosition;
+            rotacionVisualOriginal = visual.localRotation;
         }
         else
         {
             Debug.LogError(
-                "❌ " + gameObject.name +
-                " no encontró un Animator."
+                gameObject.name + " no encontró un Animator."
             );
         }
 
-
-        // -----------------------------------------------------
-        // BUSCAR SPRITE RENDERER
-        // -----------------------------------------------------
-
+        // Buscar SpriteRenderer.
         if (visual != null)
         {
             spriteRenderer =
@@ -121,24 +129,27 @@ public class CangrejoMovimiento : MonoBehaviour
             }
         }
 
+        // Buscar colliders del cangrejo y guardar su estado.
+        colliders = GetComponentsInChildren<Collider2D>();
 
-        // -----------------------------------------------------
-        // BUSCAR SISTEMA DE VIDAS
-        // -----------------------------------------------------
+        collidersActivosOriginalmente =
+            new bool[colliders.Length];
 
+        for (int i = 0; i < colliders.Length; i++)
+        {
+            collidersActivosOriginalmente[i] =
+                colliders[i] != null && colliders[i].enabled;
+        }
+
+        // Buscar sistema de vidas.
         sistemaVidas =
             FindFirstObjectByType<SistemaVidas>();
 
-
-        // -----------------------------------------------------
-        // DIRECCIÓN INICIAL
-        // -----------------------------------------------------
-
+        // Dirección inicial.
         direccion = -1;
 
         VoltearVisual();
     }
-
 
     // =========================================================
     // UPDATE
@@ -146,34 +157,22 @@ public class CangrejoMovimiento : MonoBehaviour
 
     void Update()
     {
-        // -----------------------------------------------------
-        // COMPROBAR QUE TENEMOS LO NECESARIO
-        // -----------------------------------------------------
+        if (jugador == null ||
+            animator == null ||
+            visual == null)
+        {
+            return;
+        }
 
-        if (jugador == null)
+        // Mientras está volteado, no caminar ni atacar.
+        if (estaVolteado)
             return;
 
-        if (animator == null)
-            return;
-
-        if (visual == null)
-            return;
-
-
-        // -----------------------------------------------------
-        // DISTANCIA AL PLAYER
-        // -----------------------------------------------------
-
-        // IMPORTANTE:
-        // Usamos visual.position porque tu estructura
-        // del cangrejo tiene el visual como hijo.
-
-        float distancia =
-            Vector2.Distance(
-                visual.position,
-                jugador.position
-            );
-
+        // Distancia al jugador.
+        float distancia = Vector2.Distance(
+            visual.position,
+            jugador.position
+        );
 
         // =====================================================
         // ATAQUE
@@ -181,16 +180,9 @@ public class CangrejoMovimiento : MonoBehaviour
 
         if (distancia <= distanciaAtaque)
         {
-            // Primero mirar hacia el Player.
             GirarHaciaJugador();
 
-            // Activar animación de ataque.
             animator.SetBool("Atacar", true);
-
-
-            // -------------------------------------------------
-            // HACER DAÑO
-            // -------------------------------------------------
 
             if (Time.time >= proximoAtaque)
             {
@@ -203,24 +195,19 @@ public class CangrejoMovimiento : MonoBehaviour
                 }
 
                 Debug.Log(
-                    "🦀 " +
                     gameObject.name +
-                    " atacó al Player. Daño: " +
-                    dano
+                    " atacó al Player. Daño: " + dano
                 );
             }
 
-            // Mientras ataca NO caminar.
             return;
         }
-
 
         // =====================================================
         // NO ESTÁ ATACANDO
         // =====================================================
 
         animator.SetBool("Atacar", false);
-
 
         // =====================================================
         // MOVIMIENTO
@@ -233,45 +220,149 @@ public class CangrejoMovimiento : MonoBehaviour
             Time.deltaTime
         );
 
-
-        // =====================================================
-        // LÍMITE IZQUIERDO
-        // =====================================================
-
+        // Límite izquierdo.
         if (transform.position.x <= limiteXIzquierdo)
         {
-            transform.position =
-                new Vector3(
-                    limiteXIzquierdo,
-                    transform.position.y,
-                    transform.position.z
-                );
+            transform.position = new Vector3(
+                limiteXIzquierdo,
+                transform.position.y,
+                transform.position.z
+            );
 
             direccion = 1;
-
             VoltearVisual();
         }
-
-
-        // =====================================================
-        // LÍMITE DERECHO
-        // =====================================================
-
+        // Límite derecho.
         else if (transform.position.x >= limiteXDerecho)
         {
-            transform.position =
-                new Vector3(
-                    limiteXDerecho,
-                    transform.position.y,
-                    transform.position.z
-                );
+            transform.position = new Vector3(
+                limiteXDerecho,
+                transform.position.y,
+                transform.position.z
+            );
 
             direccion = -1;
-
             VoltearVisual();
         }
     }
 
+    // =========================================================
+    // RECIBIR SALTO ENCIMA
+    // =========================================================
+
+    public void RecibirSaltoEncima()
+    {
+        if (estaVolteado ||
+            animator == null ||
+            visual == null)
+        {
+            return;
+        }
+
+        rutinaVolteado =
+            StartCoroutine(ReaccionVolteado());
+    }
+
+    // =========================================================
+    // DESACTIVAR COLLIDERS TEMPORALMENTE
+    // =========================================================
+
+    private void DesactivarColliders()
+    {
+        for (int i = 0; i < colliders.Length; i++)
+        {
+            if (colliders[i] != null)
+            {
+                collidersActivosOriginalmente[i] =
+                    colliders[i].enabled;
+
+                colliders[i].enabled = false;
+            }
+        }
+    }
+
+    // =========================================================
+    // RESTAURAR COLLIDERS
+    // =========================================================
+
+    private void RestaurarColliders()
+    {
+        for (int i = 0; i < colliders.Length; i++)
+        {
+            if (colliders[i] != null)
+            {
+                colliders[i].enabled =
+                    collidersActivosOriginalmente[i];
+            }
+        }
+    }
+
+    // =========================================================
+    // VOLTEARSE, TEMBLAR Y LEVANTARSE
+    // =========================================================
+
+    private IEnumerator ReaccionVolteado()
+    {
+        estaVolteado = true;
+
+        // Impedir que el jugador camine encima.
+        DesactivarColliders();
+
+        // Detener ataque.
+        animator.SetBool("Atacar", false);
+
+        // Activar animación de voltearse.
+        animator.ResetTrigger("Voltear");
+        animator.SetTrigger("Voltear");
+
+        // Esperar dos segundos.
+        yield return new WaitForSeconds(tiempoVolteado);
+
+        // =====================================================
+        // TEMBLOR
+        // =====================================================
+
+        float tiempo = 0f;
+
+        while (tiempo < duracionTemblor)
+        {
+            Vector2 temblor =
+                Random.insideUnitCircle * fuerzaTemblor;
+
+            visual.localPosition =
+                posicionVisualOriginal +
+                new Vector3(temblor.x, temblor.y, 0f);
+
+            tiempo += Time.deltaTime;
+
+            yield return null;
+        }
+
+        // Restaurar posición y rotación del visual.
+        visual.localPosition = posicionVisualOriginal;
+        visual.localRotation = rotacionVisualOriginal;
+
+        // =====================================================
+        // LEVANTARSE
+        // =====================================================
+
+        animator.ResetTrigger("Voltear");
+        animator.SetBool("Atacar", false);
+
+        // Volver al estado de caminar.
+        animator.Play("Cangrejo_Caminar", 0, 0f);
+
+        // Recuperar colliders.
+        RestaurarColliders();
+
+        estaVolteado = false;
+        rutinaVolteado = null;
+
+        Debug.Log(
+            gameObject.name +
+            " se levantó y volvió a caminar."
+        );
+    }
 
     // =========================================================
     // GIRAR HACIA EL PLAYER
@@ -279,49 +370,26 @@ public class CangrejoMovimiento : MonoBehaviour
 
     void GirarHaciaJugador()
     {
-        if (jugador == null)
+        if (jugador == null || visual == null)
             return;
-
-        if (visual == null)
-            return;
-
-
-        // -----------------------------------------------------
-        // CALCULAR EN QUÉ LADO ESTÁ EL PLAYER
-        // -----------------------------------------------------
 
         float diferenciaX =
-            jugador.position.x -
-            visual.position.x;
-
-
-        // =====================================================
-        // PLAYER ESTÁ A LA DERECHA
-        // =====================================================
+            jugador.position.x - visual.position.x;
 
         if (diferenciaX > 0.05f)
         {
             direccion = 1;
-
             VoltearVisual();
         }
-
-
-        // =====================================================
-        // PLAYER ESTÁ A LA IZQUIERDA
-        // =====================================================
-
         else if (diferenciaX < -0.05f)
         {
             direccion = -1;
-
             VoltearVisual();
         }
     }
 
-
     // =========================================================
-    // VOLTEAR SPRITE
+    // VOLTEAR SPRITE SEGÚN DIRECCIÓN
     // =========================================================
 
     void VoltearVisual()
@@ -329,21 +397,10 @@ public class CangrejoMovimiento : MonoBehaviour
         if (spriteRenderer == null)
             return;
 
-
-        // -----------------------------------------------------
-        // DIRECCIÓN = DERECHA
-        // -----------------------------------------------------
-
         if (direccion == 1)
         {
             spriteRenderer.flipX = true;
         }
-
-
-        // -----------------------------------------------------
-        // DIRECCIÓN = IZQUIERDA
-        // -----------------------------------------------------
-
         else if (direccion == -1)
         {
             spriteRenderer.flipX = false;

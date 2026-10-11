@@ -2,18 +2,30 @@ using UnityEngine;
 
 public class FragmentoMapa : MonoBehaviour
 {
-    [Header("Progreso del mapa")]
+    [Header("PROGRESO DEL MAPA")]
     public ProgresoMapa progresoMapa;
+
+    [Header("BANNER DE MISIÓN COMPLETADA")]
+    [SerializeField]
+    private BannerFragmentosCompletados bannerCompletado;
 
     private bool recogido = false;
 
     private void Start()
     {
-        // Si no lo asignaste manualmente en el Inspector,
-        // intenta encontrarlo automáticamente.
+        // Buscar el progreso del mapa automáticamente.
         if (progresoMapa == null)
         {
-            progresoMapa = FindFirstObjectByType<ProgresoMapa>();
+            progresoMapa =
+                FindFirstObjectByType<ProgresoMapa>();
+        }
+
+        // Buscar el banner automáticamente.
+        if (bannerCompletado == null)
+        {
+            bannerCompletado =
+                FindFirstObjectByType
+                <BannerFragmentosCompletados>(FindObjectsInactive.Include);
         }
     }
 
@@ -32,23 +44,15 @@ public class FragmentoMapa : MonoBehaviour
         if (recogido)
             return;
 
-        bool esJugador = false;
+        // Comprobar que el objeto sea el jugador.
+        bool esJugador = objeto.CompareTag("Player");
 
-        // Primera opción: Tag Player
-        if (objeto.CompareTag("Player"))
-        {
-            esJugador = true;
-        }
-
-        // Segunda opción: buscar PlayerController
         if (!esJugador)
         {
-            PlayerController player = objeto.GetComponentInParent<PlayerController>();
+            PlayerController player =
+                objeto.GetComponentInParent<PlayerController>();
 
-            if (player != null)
-            {
-                esJugador = true;
-            }
+            esJugador = player != null;
         }
 
         if (!esJugador)
@@ -56,24 +60,58 @@ public class FragmentoMapa : MonoBehaviour
 
         recogido = true;
 
+        // Buscar el progreso si aún no está asignado.
         if (progresoMapa == null)
         {
-            progresoMapa = FindFirstObjectByType<ProgresoMapa>();
+            progresoMapa =
+                FindFirstObjectByType<ProgresoMapa>();
         }
 
-        if (progresoMapa != null)
-        {
-            progresoMapa.AgregarFragmento();
-        }
-        else
+        if (progresoMapa == null)
         {
             Debug.LogError(
-                "No se encontró ningún ProgresoMapa en la escena."
+                "No se encontró ningún ProgresoMapa."
             );
+
+            recogido = false;
+            return;
         }
+
+        // Registrar el fragmento recogido.
+        progresoMapa.AgregarFragmento();
 
         Debug.Log("¡FRAGMENTO RECOGIDO!");
 
+        // Comprobar si ya se reunieron los cuatro fragmentos.
+        if (progresoMapa.ObtenerFragmentos() >= 4)
+        {
+            if (bannerCompletado == null)
+            {
+                bannerCompletado =
+                    FindFirstObjectByType
+                    <BannerFragmentosCompletados>(
+                        FindObjectsInactive.Include
+                    );
+            }
+
+            if (bannerCompletado != null)
+            {
+                bannerCompletado.MostrarBanner();
+
+                Debug.Log(
+                    "¡MAPA COMPLETO! Mostrando banner."
+                );
+            }
+            else
+            {
+                Debug.LogError(
+                    "No se encontró BannerFragmentosCompletados. " +
+                    "Revisa que el banner tenga el script asignado."
+                );
+            }
+        }
+
+        // Eliminar únicamente el fragmento recogido.
         Destroy(gameObject);
     }
 }
