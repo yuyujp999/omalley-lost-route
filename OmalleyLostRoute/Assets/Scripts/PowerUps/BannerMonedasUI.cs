@@ -1,28 +1,65 @@
+
 using System.Collections;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class BannerMonedasUI : MonoBehaviour
 {
-    [Header("Animación")]
-    public float duracionApertura = 0.5f;
-    public float tiempoVisible = 1.5f;
-    public float duracionSalida = 0.35f;
+    [Header("Pergamino abierto")]
+    public Sprite spriteAbierto;
+
+    [Header("Duracion")]
+    public float duracionEntrada = 0.5f;
+    public float tiempoVisible = 2f;
+    public float duracionSalida = 0.45f;
+
+    [Header("Movimiento")]
+    public float distanciaFueraPantalla = 100f;
+
+    [Range(0.7f, 1f)]
+    public float escalaInicial = 0.9f;
 
     private RectTransform rectTransform;
+    private RectTransform contenedor;
     private CanvasGroup canvasGroup;
+    private Image imagen;
+
+    private Vector2 posicionFinal;
     private Vector3 escalaFinal;
     private Coroutine animacion;
 
     private void Awake()
     {
         rectTransform = GetComponent<RectTransform>();
+        contenedor = rectTransform.parent as RectTransform;
+        imagen = GetComponent<Image>();
 
         canvasGroup = GetComponent<CanvasGroup>();
+
         if (canvasGroup == null)
             canvasGroup = gameObject.AddComponent<CanvasGroup>();
 
+        posicionFinal = rectTransform.anchoredPosition;
         escalaFinal = rectTransform.localScale;
+
+        if (imagen != null && spriteAbierto != null)
+            imagen.sprite = spriteAbierto;
+
         Ocultar();
+    }
+
+    private Vector2 PosicionDerecha()
+    {
+        float anchoContenedor = contenedor != null
+            ? contenedor.rect.width
+            : Screen.width;
+
+        float anchoBanner = rectTransform.rect.width
+            * Mathf.Abs(escalaFinal.x);
+
+        return posicionFinal + Vector2.right *
+            (anchoContenedor + anchoBanner
+            + distanciaFueraPantalla);
     }
 
     private void Ocultar()
@@ -31,93 +68,96 @@ public class BannerMonedasUI : MonoBehaviour
         canvasGroup.interactable = false;
         canvasGroup.blocksRaycasts = false;
 
-        rectTransform.localScale = new Vector3(
-            0.01f,
-            escalaFinal.y,
-            escalaFinal.z
-        );
+        rectTransform.anchoredPosition = PosicionDerecha();
+        rectTransform.localScale = escalaFinal * escalaInicial;
     }
 
     public void MostrarBanner()
     {
+        if (imagen == null || spriteAbierto == null)
+        {
+            Debug.LogError(
+                "BannerMonedasUI: asigna el sprite abierto."
+            );
+            return;
+        }
+
         if (animacion != null)
             StopCoroutine(animacion);
 
-        gameObject.SetActive(true);
+        imagen.sprite = spriteAbierto;
+        rectTransform.anchoredPosition = PosicionDerecha();
+        rectTransform.localScale = escalaFinal * escalaInicial;
+        canvasGroup.alpha = 0f;
 
         animacion = StartCoroutine(AnimarBanner());
     }
 
     private IEnumerator AnimarBanner()
     {
-        canvasGroup.alpha = 1f;
-
+        Vector2 posicionInicial = PosicionDerecha();
+        Vector3 escalaPequena = escalaFinal * escalaInicial;
         float tiempo = 0f;
 
-        // Abrir el pergamino horizontalmente.
-        while (tiempo < duracionApertura)
+        // ENTRADA
+        while (tiempo < duracionEntrada)
         {
             tiempo += Time.unscaledDeltaTime;
 
-            float t = Mathf.Clamp01(
-                tiempo / duracionApertura
+            float t = duracionEntrada > 0f
+                ? Mathf.Clamp01(tiempo / duracionEntrada)
+                : 1f;
+
+            float suave = 1f - Mathf.Pow(1f - t, 3f);
+
+            rectTransform.anchoredPosition = Vector2.Lerp(
+                posicionInicial, posicionFinal, suave
             );
 
-            // Apertura con un pequeño rebote.
-            float apertura = 1f - Mathf.Pow(1f - t, 3f);
-
-            rectTransform.localScale = new Vector3(
-                Mathf.Lerp(0.01f, escalaFinal.x, apertura),
-                escalaFinal.y,
-                escalaFinal.z
+            rectTransform.localScale = Vector3.Lerp(
+                escalaPequena, escalaFinal, suave
             );
+
+            canvasGroup.alpha = suave;
 
             yield return null;
         }
 
+        rectTransform.anchoredPosition = posicionFinal;
         rectTransform.localScale = escalaFinal;
+        canvasGroup.alpha = 1f;
 
-        // Mantenerlo visible.
+        // PERMANECER VISIBLE
+        yield return new WaitForSecondsRealtime(tiempoVisible);
+
+        // SALIDA
         tiempo = 0f;
-
-        while (tiempo < tiempoVisible)
-        {
-            tiempo += Time.unscaledDeltaTime;
-            yield return null;
-        }
-
-        // Cerrar y desvanecer.
-        tiempo = 0f;
+        Vector2 posicionSalida = PosicionDerecha();
 
         while (tiempo < duracionSalida)
         {
             tiempo += Time.unscaledDeltaTime;
 
-            float t = Mathf.Clamp01(
-                tiempo / duracionSalida
+            float t = duracionSalida > 0f
+                ? Mathf.Clamp01(tiempo / duracionSalida)
+                : 1f;
+
+            float suave = t * t * (3f - 2f * t);
+
+            rectTransform.anchoredPosition = Vector2.Lerp(
+                posicionFinal, posicionSalida, suave
             );
 
-            canvasGroup.alpha = 1f - t;
-
-            rectTransform.localScale = new Vector3(
-                Mathf.Lerp(escalaFinal.x, 0.01f, t),
-                escalaFinal.y,
-                escalaFinal.z
+            rectTransform.localScale = Vector3.Lerp(
+                escalaFinal, escalaPequena, suave
             );
+
+            canvasGroup.alpha = 1f - suave;
 
             yield return null;
         }
 
         Ocultar();
-        gameObject.SetActive(false);
         animacion = null;
     }
-    private void Update()
-{
-    if (Input.GetKeyDown(KeyCode.B))
-    {
-        Debug.Log("PRUEBA: se presionó B");
-        MostrarBanner();
-    }
-}
 }

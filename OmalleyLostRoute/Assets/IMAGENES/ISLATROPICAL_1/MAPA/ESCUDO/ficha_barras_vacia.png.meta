@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 1638ebcda56b3594b90cd112559ef9b3
+guid: 942f031e35b74f64ea43b7de2783b601
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 894530252633488069
-    second: Banner_bolsa_de_monedas_0
+      213: 2735562133209958746
+    second: ficha_barras_vacia_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -102,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Banner_bolsa_de_monedas_0
+      name: ficha_barras_vacia_0
       rect:
         serializedVersion: 2
-        x: 0
+        x: 5
         y: 0
-        width: 724
-        height: 2172
+        width: 240
+        height: 243
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5ca3f0d76820a6c00800000000000000
-      internalID: 894530252633488069
+      spriteID: a594dfa344ba6f520800000000000000
+      internalID: 2735562133209958746
       vertices: []
       indices: 
       edges: []
@@ -137,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Banner_bolsa_de_monedas_0: 894530252633488069
+      ficha_barras_vacia_0: 2735562133209958746
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
