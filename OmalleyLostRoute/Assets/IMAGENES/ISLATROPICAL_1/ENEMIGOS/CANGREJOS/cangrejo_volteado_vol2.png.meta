@@ -1,0 +1,1159 @@
+fileFormatVersion: 2
+guid: 799426eab5817a446a3a2ed9c7045e52
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8017337355417714201
+    second: cangrejo_volteado_vol2_0
+  - first:
+      213: 1964796939899169977
+    second: cangrejo_volteado_vol2_1
+  - first:
+      213: -8511103726964861285
+    second: cangrejo_volteado_vol2_2
+  - first:
+      213: 2795947410209043
+    second: cangrejo_volteado_vol2_3
+  - first:
+      213: -7767654572395456912
+    second: cangrejo_volteado_vol2_4
+  - first:
+      213: 8567300717586881820
+    second: cangrejo_volteado_vol2_5
+  - first:
+      213: 98464953579560218
+    second: cangrejo_volteado_vol2_6
+  - first:
+      213: -404307933957972559
+    second: cangrejo_volteado_vol2_7
+  - first:
+      213: -5304989612699804576
+    second: cangrejo_volteado_vol2_8
+  - first:
+      213: 9084888213834800374
+    second: cangrejo_volteado_vol2_9
+  - first:
+      213: -1979057233652730565
+    second: cangrejo_volteado_vol2_10
+  - first:
+      213: 6727434388506809948
+    second: cangrejo_volteado_vol2_11
+  - first:
+      213: 2304375778398251877
+    second: cangrejo_volteado_vol2_12
+  - first:
+      213: -149937806246067016
+    second: cangrejo_volteado_vol2_13
+  - first:
+      213: 3838257932794965509
+    second: cangrejo_volteado_vol2_14
+  - first:
+      213: 89228055683538303
+    second: cangrejo_volteado_vol2_15
+  - first:
+      213: -7662354307821876045
+    second: cangrejo_volteado_vol2_16
+  - first:
+      213: 6109737611960131106
+    second: cangrejo_volteado_vol2_17
+  - first:
+      213: -6925256419230696600
+    second: cangrejo_volteado_vol2_18
+  - first:
+      213: -7531847449886377389
+    second: cangrejo_volteado_vol2_19
+  - first:
+      213: -5744170810008706069
+    second: cangrejo_volteado_vol2_20
+  - first:
+      213: -7832739215869703928
+    second: cangrejo_volteado_vol2_21
+  - first:
+      213: 5676393962364129169
+    second: cangrejo_volteado_vol2_22
+  - first:
+      213: -8322353171980749532
+    second: cangrejo_volteado_vol2_23
+  - first:
+      213: -3317548577172101827
+    second: cangrejo_volteado_vol2_24
+  - first:
+      213: 5407472228137325562
+    second: cangrejo_volteado_vol2_25
+  - first:
+      213: 2874660537626964062
+    second: cangrejo_volteado_vol2_26
+  - first:
+      213: -2911817573445192197
+    second: cangrejo_volteado_vol2_27
+  - first:
+      213: 5559603340701798650
+    second: cangrejo_volteado_vol2_28
+  - first:
+      213: -8250267823604036645
+    second: cangrejo_volteado_vol2_29
+  - first:
+      213: 1609990869506754747
+    second: cangrejo_volteado_vol2_30
+  - first:
+      213: -5634132142401908531
+    second: cangrejo_volteado_vol2_31
+  - first:
+      213: 4182790032666162854
+    second: cangrejo_volteado_vol2_32
+  - first:
+      213: -7006682689311287775
+    second: cangrejo_volteado_vol2_33
+  - first:
+      213: 4066640081471845202
+    second: cangrejo_volteado_vol2_34
+  - first:
+      213: -789525354745341203
+    second: cangrejo_volteado_vol2_35
+  - first:
+      213: 1759185443469935075
+    second: cangrejo_volteado_vol2_36
+  - first:
+      213: 313797468440591714
+    second: cangrejo_volteado_vol2_37
+  - first:
+      213: 2874821508736140943
+    second: cangrejo_volteado_vol2_38
+  - first:
+      213: -4267060213465629033
+    second: cangrejo_volteado_vol2_39
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: cangrejo_volteado_vol2_0
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 0
+        width: 394
+        height: 676
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e18bd52722bcb090800000000000000
+      internalID: -8017337355417714201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cangrejo_volteado_vol2_1
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 17
+        width: 814
+        height: 691
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bce67a286c544b10800000000000000
+      internalID: 1964796939899169977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cangrejo_volteado_vol2_2
+      rect:
+        serializedVersion: 2
+        x: 1287
+        y: 546
+        width: 255
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9691cb014c72e980800000000000000
+      internalID: -8511103726964861285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cangrejo_volteado_vol2_3
+      rect:
+        serializedVersion: 2
+        x: 1538
+        y: 574
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 319323c36eee90000800000000000000
+      internalID: 2795947410209043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cangrejo_volteado_vol2_4
+      rect:
+        serializedVersion: 2
+        x: 1550
+        y: 563
+        width: 22
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0761e6a325fb33490800000000000000
+      internalID: -7767654572395456912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cangrejo_volteado_vol2_5
+      rect:
+        serializedVersion: 2
+        x: 1550
+        y: 570
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1d17b37c9a25e670800000000000000
+      internalID: 8567300717586881820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cangrejo_volteado_vol2_6
+      rect:
+        serializedVersion: 2
+        x: 1599
+        y: 0
+        width: 556
+        height: 694
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1d5fe48a51dd5100800000000000000
+      internalID: 98464953579560218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cangrejo_volteado_vol2_7
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 400
+        width: 41
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bd1090831c936af0800000000000000
+      internalID: -404307933957972559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cangrejo_volteado_vol2_8
+      rect:
+        serializedVersion: 2
+        x: 887
+        y: 206
+        width: 401
+        height: 245
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06c14e5ed04e066b0800000000000000
+      internalID: -5304989612699804576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cangrejo_volteado_vol2_9
+      rect:
+        serializedVersion: 2
+        x: 1257
+        y: 0
+        width: 465
+        height: 483
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fc91c952b1041e70800000000000000
+      internalID: 9084888213834800374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cangrejo_volteado_vol2_10
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 97
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3536f57ee9f884e0800000000000000
+      internalID: -1979057233652730565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cangrejo_volteado_vol2_11
+      rect:
+        serializedVersion: 2
+        x: 1582
+        y: 98
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5612b0dee5ac5d50800000000000000
+      internalID: 6727434388506809948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cangrejo_volteado_vol2_12
+      rect:
+        serializedVersion: 2
+        x: 1926
+        y: 101
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56b2174bf89caff10800000000000000
+      internalID: 2304375778398251877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cangrejo_volteado_vol2_13
+      rect:
+        serializedVersion: 2
+        x: 1987
+        y: 95
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b44d401c505bedf0800000000000000
+      internalID: -149937806246067016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cangrejo_volteado_vol2_14
+      rect:
+        serializedVersion: 2
+        x: 2057
+        y: 102
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50ea190014b344530800000000000000
+      internalID: 3838257932794965509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cangrejo_volteado_vol2_15
+      rect:
+        serializedVersion: 2
+        x: 2065
+        y: 96
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7d1403a1700d3100800000000000000
+      internalID: 89228055683538303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cangrejo_volteado_vol2_16
+      rect:
+        serializedVersion: 2
+        x: 637
+        y: 83
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bcc71b9a59d9a590800000000000000
+      internalID: -7662354307821876045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cangrejo_volteado_vol2_17
+      rect:
+        serializedVersion: 2
+        x: 1888
+        y: 75
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22e1abfbcf52ac450800000000000000
+      internalID: 6109737611960131106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cangrejo_volteado_vol2_18
+      rect:
+        serializedVersion: 2
+        x: 1896
+        y: 69
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86bb2417afb84ef90800000000000000
+      internalID: -6925256419230696600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cangrejo_volteado_vol2_19
+      rect:
+        serializedVersion: 2
+        x: 1898
+        y: 87
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35a371756a0897790800000000000000
+      internalID: -7531847449886377389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cangrejo_volteado_vol2_20
+      rect:
+        serializedVersion: 2
+        x: 253
+        y: 75
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be3634c051b9840b0800000000000000
+      internalID: -5744170810008706069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cangrejo_volteado_vol2_21
+      rect:
+        serializedVersion: 2
+        x: 1231
+        y: 67
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80980dbce258c4390800000000000000
+      internalID: -7832739215869703928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cangrejo_volteado_vol2_22
+      rect:
+        serializedVersion: 2
+        x: 1237
+        y: 47
+        width: 21
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19fc2e3eb3a96ce40800000000000000
+      internalID: 5676393962364129169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cangrejo_volteado_vol2_23
+      rect:
+        serializedVersion: 2
+        x: 1550
+        y: 63
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 425fdb042ef018c80800000000000000
+      internalID: -8322353171980749532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cangrejo_volteado_vol2_24
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 62
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d35ed8c6523b5f1d0800000000000000
+      internalID: -3317548577172101827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cangrejo_volteado_vol2_25
+      rect:
+        serializedVersion: 2
+        x: 973
+        y: 47
+        width: 10
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af35aea67533b0b40800000000000000
+      internalID: 5407472228137325562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cangrejo_volteado_vol2_26
+      rect:
+        serializedVersion: 2
+        x: 1832
+        y: 58
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e50b6134788d4e720800000000000000
+      internalID: 2874660537626964062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cangrejo_volteado_vol2_27
+      rect:
+        serializedVersion: 2
+        x: 1899
+        y: 65
+        width: 17
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf53f0c28552797d0800000000000000
+      internalID: -2911817573445192197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cangrejo_volteado_vol2_28
+      rect:
+        serializedVersion: 2
+        x: 253
+        y: 33
+        width: 24
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af01b9648cda72d40800000000000000
+      internalID: 5559603340701798650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cangrejo_volteado_vol2_29
+      rect:
+        serializedVersion: 2
+        x: 553
+        y: 38
+        width: 9
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdb0f305029218d80800000000000000
+      internalID: -8250267823604036645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cangrejo_volteado_vol2_30
+      rect:
+        serializedVersion: 2
+        x: 1470
+        y: 47
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb8829c6a26d75610800000000000000
+      internalID: 1609990869506754747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cangrejo_volteado_vol2_31
+      rect:
+        serializedVersion: 2
+        x: 1838
+        y: 43
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc0168adaaa8fc1b0800000000000000
+      internalID: -5634132142401908531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cangrejo_volteado_vol2_32
+      rect:
+        serializedVersion: 2
+        x: 1850
+        y: 49
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a67c139f514c0a30800000000000000
+      internalID: 4182790032666162854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cangrejo_volteado_vol2_33
+      rect:
+        serializedVersion: 2
+        x: 995
+        y: 33
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 126d8b1973343ce90800000000000000
+      internalID: -7006682689311287775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cangrejo_volteado_vol2_34
+      rect:
+        serializedVersion: 2
+        x: 1108
+        y: 23
+        width: 7
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 253be7dab9b9f6830800000000000000
+      internalID: 4066640081471845202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cangrejo_volteado_vol2_35
+      rect:
+        serializedVersion: 2
+        x: 1359
+        y: 31
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dea5d397fda0b05f0800000000000000
+      internalID: -789525354745341203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cangrejo_volteado_vol2_36
+      rect:
+        serializedVersion: 2
+        x: 1363
+        y: 35
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e1401c17d1e96810800000000000000
+      internalID: 1759185443469935075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cangrejo_volteado_vol2_37
+      rect:
+        serializedVersion: 2
+        x: 1518
+        y: 35
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26d71dd8225da5400800000000000000
+      internalID: 313797468440591714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cangrejo_volteado_vol2_38
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 14
+        width: 5
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f86ced44eea65e720800000000000000
+      internalID: 2874821508736140943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cangrejo_volteado_vol2_39
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 15
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79ebd2df75b58c4c0800000000000000
+      internalID: -4267060213465629033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      cangrejo_volteado_vol2_0: -8017337355417714201
+      cangrejo_volteado_vol2_1: 1964796939899169977
+      cangrejo_volteado_vol2_10: -1979057233652730565
+      cangrejo_volteado_vol2_11: 6727434388506809948
+      cangrejo_volteado_vol2_12: 2304375778398251877
+      cangrejo_volteado_vol2_13: -149937806246067016
+      cangrejo_volteado_vol2_14: 3838257932794965509
+      cangrejo_volteado_vol2_15: 89228055683538303
+      cangrejo_volteado_vol2_16: -7662354307821876045
+      cangrejo_volteado_vol2_17: 6109737611960131106
+      cangrejo_volteado_vol2_18: -6925256419230696600
+      cangrejo_volteado_vol2_19: -7531847449886377389
+      cangrejo_volteado_vol2_2: -8511103726964861285
+      cangrejo_volteado_vol2_20: -5744170810008706069
+      cangrejo_volteado_vol2_21: -7832739215869703928
+      cangrejo_volteado_vol2_22: 5676393962364129169
+      cangrejo_volteado_vol2_23: -8322353171980749532
+      cangrejo_volteado_vol2_24: -3317548577172101827
+      cangrejo_volteado_vol2_25: 5407472228137325562
+      cangrejo_volteado_vol2_26: 2874660537626964062
+      cangrejo_volteado_vol2_27: -2911817573445192197
+      cangrejo_volteado_vol2_28: 5559603340701798650
+      cangrejo_volteado_vol2_29: -8250267823604036645
+      cangrejo_volteado_vol2_3: 2795947410209043
+      cangrejo_volteado_vol2_30: 1609990869506754747
+      cangrejo_volteado_vol2_31: -5634132142401908531
+      cangrejo_volteado_vol2_32: 4182790032666162854
+      cangrejo_volteado_vol2_33: -7006682689311287775
+      cangrejo_volteado_vol2_34: 4066640081471845202
+      cangrejo_volteado_vol2_35: -789525354745341203
+      cangrejo_volteado_vol2_36: 1759185443469935075
+      cangrejo_volteado_vol2_37: 313797468440591714
+      cangrejo_volteado_vol2_38: 2874821508736140943
+      cangrejo_volteado_vol2_39: -4267060213465629033
+      cangrejo_volteado_vol2_4: -7767654572395456912
+      cangrejo_volteado_vol2_5: 8567300717586881820
+      cangrejo_volteado_vol2_6: 98464953579560218
+      cangrejo_volteado_vol2_7: -404307933957972559
+      cangrejo_volteado_vol2_8: -5304989612699804576
+      cangrejo_volteado_vol2_9: 9084888213834800374
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
