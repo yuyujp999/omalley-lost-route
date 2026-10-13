@@ -1856,6 +1856,14 @@ public class PlayerController : MonoBehaviour
 
         isDead = true;
 
+            MusicaGameplay musica =
+        FindFirstObjectByType<MusicaGameplay>();
+
+    if (musica != null)
+    {
+        musica.DetenerMusica();
+    }
+
         shieldActive = false;
 
         shieldAttacking = false;

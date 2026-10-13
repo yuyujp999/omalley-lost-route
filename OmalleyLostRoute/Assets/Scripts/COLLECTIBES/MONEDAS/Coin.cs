@@ -1,3 +1,4 @@
+
 using UnityEngine;
 
 public class Coin : MonoBehaviour
@@ -11,10 +12,13 @@ public class Coin : MonoBehaviour
 
     private Animator animator;
 
+    private static SonidoMoneda sonidoMoneda;
+
+    private bool recogida = false;
+
     private void Awake()
     {
         animator = GetComponent<Animator>();
-
         ActualizarAnimacion();
     }
 
@@ -25,6 +29,7 @@ public class Coin : MonoBehaviour
 
     private void OnEnable()
     {
+        recogida = false;
         ActualizarAnimacion();
     }
 
@@ -32,10 +37,6 @@ public class Coin : MonoBehaviour
     {
         if (animator == null)
             animator = GetComponent<Animator>();
-
-        // No activamos x2 aquí.
-        // La animación se controla durante el juego
-        // dependiendo de si la Bolsa de Oro está activa.
     }
 
     private void Update()
@@ -56,9 +57,6 @@ public class Coin : MonoBehaviour
                 ContadorMonedas.instancia.MonedasDoblesActivas;
         }
 
-        // La moneda SOLO muestra x2 si:
-        // 1. Esta moneda está marcada como Moneda Doble
-        // 2. La Bolsa de Oro está activa
         bool mostrarDoble =
             monedaDoble && monedasDoblesActivas;
 
@@ -67,30 +65,40 @@ public class Coin : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (!other.CompareTag("Player"))
+        if (recogida || !other.CompareTag("Player"))
             return;
 
-        // =====================================================
-        // AGREGAR LA MONEDA AL CONTADOR
-        // =====================================================
+        recogida = true;
 
+        // REPRODUCIR SONIDO DE RECOLECCIÓN
+        if (sonidoMoneda == null)
+        {
+            sonidoMoneda =
+                FindFirstObjectByType<SonidoMoneda>();
+        }
+
+        if (sonidoMoneda != null)
+        {
+            sonidoMoneda.ReproducirMoneda();
+        }
+        else
+        {
+            Debug.LogWarning(
+                "No se encontró un objeto con el script SonidoMoneda."
+            );
+        }
+
+        // AGREGAR MONEDA AL CONTADOR
         if (ContadorMonedas.instancia != null)
         {
             ContadorMonedas.instancia.AgregarMoneda(value);
         }
-        else
+        else if (LevelManager.Instance != null)
         {
-            // Respaldo por si el contador no existe.
-            if (LevelManager.Instance != null)
-            {
-                LevelManager.Instance.AddCoins(value);
-            }
+            LevelManager.Instance.AddCoins(value);
         }
 
-        // =====================================================
         // DESTRUIR MONEDA
-        // =====================================================
-
         Destroy(gameObject);
     }
 }
