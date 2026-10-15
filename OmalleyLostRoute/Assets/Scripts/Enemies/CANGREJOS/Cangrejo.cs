@@ -13,6 +13,14 @@ public class Cangrejo : EnemyBase
     private int golpesRecibidos = 0;
 
     // =========================================================
+    // PISOTÓN
+    // =========================================================
+
+    [Header("PISOTÓN")]
+    [Tooltip("Fuerza con la que rebota el jugador al pisar al cangrejo.")]
+    public float fuerzaRebote = 7f;
+
+    // =========================================================
     // MUERTE
     // =========================================================
 
@@ -25,7 +33,7 @@ public class Cangrejo : EnemyBase
     // COMPONENTES
     // =========================================================
 
-    private Animator animator;
+    private Animator animatorCangrejo;
     private CangrejoMovimiento movimiento;
     private Collider2D[] colliders;
 
@@ -35,11 +43,11 @@ public class Cangrejo : EnemyBase
 
     private void Awake()
     {
-        animator = GetComponentInChildren<Animator>();
+        animatorCangrejo = GetComponentInChildren<Animator>();
         movimiento = GetComponent<CangrejoMovimiento>();
         colliders = GetComponentsInChildren<Collider2D>();
 
-        if (animator == null)
+        if (animatorCangrejo == null)
         {
             Debug.LogError(
                 "CANGREJO: No se encontró ningún Animator."
@@ -67,33 +75,32 @@ public class Cangrejo : EnemyBase
     }
 
     // =========================================================
-    // DETECTAR ATERRIZAJE ENCIMA DEL CANGREJO
+    // DETECTAR PISOTÓN (TRIGGER, SIN EMPUJAR AL JUGADOR)
     // =========================================================
 
-    private void OnCollisionEnter2D(Collision2D collision)
+    private void OnTriggerEnter2D(Collider2D other)
     {
         if (estaMuerto || movimiento == null)
             return;
 
-        // Comprobar que el objeto que colisionó sea el jugador.
-        if (!collision.gameObject.CompareTag("Player"))
-            return;
-
-        Rigidbody2D rbJugador = collision.rigidbody;
+        Rigidbody2D rbJugador = other.attachedRigidbody;
 
         if (rbJugador == null)
             return;
 
-        // El jugador debe estar cayendo o aterrizando.
+        if (!rbJugador.CompareTag("Player"))
+            return;
+
+        // El jugador debe ir cayendo (o estar quieto en Y).
         if (rbJugador.linearVelocity.y > 0.1f)
             return;
 
-        // Buscar un collider sólido del cangrejo.
+        // Buscar el collider del cangrejo que recibió el contacto.
         Collider2D colliderCangrejo = null;
 
         foreach (Collider2D c in colliders)
         {
-            if (c != null && c.enabled && !c.isTrigger)
+            if (c != null && c.enabled)
             {
                 colliderCangrejo = c;
                 break;
@@ -103,31 +110,26 @@ public class Cangrejo : EnemyBase
         if (colliderCangrejo == null)
             return;
 
-        // Revisar los puntos reales de contacto.
-        foreach (ContactPoint2D contacto in collision.contacts)
-        {
-            // Una normal negativa en Y indica que el contacto
-            // está en la parte inferior del collider del jugador.
-            bool contactoDesdeArriba =
-                contacto.normal.y < -0.5f;
+        // Los pies del jugador deben estar por encima
+        // del centro del cangrejo.
+        float piesJugador = other.bounds.min.y;
+        float centroCangrejo = colliderCangrejo.bounds.center.y;
 
-            // El punto de contacto debe estar cerca de la
-            // superficie superior del cangrejo.
-            bool contactoEnParteSuperior =
-                contacto.point.y >=
-                colliderCangrejo.bounds.max.y - 0.15f;
+        if (piesJugador < centroCangrejo)
+            return;
 
-            if (contactoDesdeArriba && contactoEnParteSuperior)
-            {
-                movimiento.RecibirSaltoEncima();
+        // Pisotón válido: el cangrejo se voltea.
+        movimiento.RecibirSaltoEncima();
 
-                Debug.Log(
-                    "CANGREJO: ¡El jugador aterrizó encima!"
-                );
+        // Rebote del jugador, como en Mario Bros.
+        rbJugador.linearVelocity = new Vector2(
+            rbJugador.linearVelocity.x,
+            fuerzaRebote
+        );
 
-                return;
-            }
-        }
+        Debug.Log(
+            "CANGREJO: ¡El jugador aterrizó encima!"
+        );
     }
 
     // =========================================================
@@ -185,11 +187,11 @@ public class Cangrejo : EnemyBase
         }
 
         // Reproducir animación de muerte.
-        if (animator != null)
+        if (animatorCangrejo != null)
         {
-            animator.SetBool("Atacar", false);
-            animator.ResetTrigger("Voltear");
-            animator.SetTrigger("Morir");
+            animatorCangrejo.SetBool("Atacar", false);
+            animatorCangrejo.ResetTrigger("Voltear");
+            animatorCangrejo.SetTrigger("Morir");
         }
 
         StartCoroutine(DesaparecerDespuesDeMorir());

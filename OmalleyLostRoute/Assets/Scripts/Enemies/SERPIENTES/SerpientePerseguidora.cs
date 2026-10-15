@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 
 public class SerpientePerseguidora : EnemyBase
 {
@@ -100,6 +101,28 @@ public class SerpientePerseguidora : EnemyBase
 
 
     // =========================================================
+    // REACCIÓN AL SER PISADA
+    // =========================================================
+
+    [Header("REACCIÓN AL SER PISADA")]
+
+    [Tooltip("Nombre EXACTO del estado de reacción en el Animator.")]
+    public string estadoReaccion = "Serpiente_Reaccion";
+
+    [Tooltip("Nombre EXACTO del estado normal al que regresa.")]
+    public string estadoReposo = "Serpiente_Reposo";
+
+    [Tooltip("Nombre del trigger de reacción (respaldo).")]
+    public string parametroReaccion = "Reaccionar";
+
+    [Tooltip("Segundos TOTALES que se queda aturdida y temblando (el cangrejo dura 2.5: 2 volteado + 0.5 temblor).")]
+    public float tiempoReaccion = 2.5f;
+
+    [Tooltip("Qué tan abajo de la cabeza puede estar el pie del jugador y aún contar como pisotón.")]
+    public float toleranciaPisada = 0.3f;
+
+
+    // =========================================================
     // ANIMACIÓN
     // =========================================================
 
@@ -163,6 +186,19 @@ public class SerpientePerseguidora : EnemyBase
 
 
     // =========================================================
+    // ESTADO DE REACCIÓN
+    // =========================================================
+
+    private bool reaccionando = false;
+
+    // Colliders para que el jugador la atraviese mientras está
+    // aturdida (igual que el cangrejo).
+    private Collider2D[] colliders;
+
+    private bool[] collidersActivosOriginalmente;
+
+
+    // =========================================================
     // INICIO
     // =========================================================
 
@@ -195,6 +231,22 @@ public class SerpientePerseguidora : EnemyBase
             Debug.LogError(
                 "❌ SERPIENTE PERSEGUIDORA: No se encontró SpriteRenderer."
             );
+        }
+
+
+        // -----------------------------------------------------
+        // COLLIDERS
+        // -----------------------------------------------------
+
+        colliders = GetComponentsInChildren<Collider2D>();
+
+        collidersActivosOriginalmente =
+            new bool[colliders.Length];
+
+        for (int i = 0; i < colliders.Length; i++)
+        {
+            collidersActivosOriginalmente[i] =
+                colliders[i] != null && colliders[i].enabled;
         }
 
 
@@ -264,6 +316,16 @@ public class SerpientePerseguidora : EnemyBase
     void Update()
     {
         if (EstaMuerto())
+        {
+            return;
+        }
+
+
+        // -----------------------------------------------------
+        // ATURDIDA (PISADA POR EL JUGADOR)
+        // -----------------------------------------------------
+
+        if (reaccionando)
         {
             return;
         }
@@ -397,6 +459,301 @@ public class SerpientePerseguidora : EnemyBase
         persiguiendoJugador = true;
 
         PerseguirJugador();
+    }
+
+
+    // =========================================================
+    // REACCIONAR (ATURDIRSE Y RECUPERARSE)
+    // =========================================================
+
+    public void Reaccionar()
+    {
+        if (EstaMuerto() || reaccionando)
+        {
+            return;
+        }
+
+        StartCoroutine(RutinaReaccion());
+    }
+
+    private IEnumerator RutinaReaccion()
+    {
+        reaccionando = true;
+
+        // Cancelar cualquier cosa que estuviera haciendo
+        preparandoAtaque = false;
+
+        persiguiendoJugador = false;
+
+        velocidadActual = 0f;
+
+        Debug.Log(
+            "🐍💫 ¡SERPIENTE PERSEGUIDORA PISADA! Se queda aturdida."
+        );
+
+        // Impedir que el jugador se quede encima
+        DesactivarColliders();
+
+        // =====================================================
+        // ANIMACIÓN DE REACCIÓN
+        // =====================================================
+
+        if (animatorSerpiente != null)
+        {
+            animatorSerpiente.SetBool(
+                parametroMovimiento,
+                false
+            );
+
+            animatorSerpiente.ResetTrigger(
+                parametroAtaque
+            );
+
+            int hashEstado =
+                Animator.StringToHash(estadoReaccion);
+
+            if (animatorSerpiente.HasState(0, hashEstado))
+            {
+                animatorSerpiente.Play(hashEstado, 0, 0f);
+            }
+            else
+            {
+                // Respaldo: usar el trigger del Animator
+                animatorSerpiente.SetTrigger(
+                    parametroReaccion
+                );
+
+                Debug.LogWarning(
+                    "⚠️ No existe el estado '" +
+                    estadoReaccion +
+                    "' en el Animator de la serpiente. " +
+                    "Se usó el trigger '" +
+                    parametroReaccion + "'."
+                );
+            }
+        }
+
+        // =====================================================
+        // MANTENER LA ANIMACIÓN DE REACCIÓN TODO EL TIEMPO
+        // =====================================================
+
+        float inicio = Time.time;
+
+        while (Time.time - inicio < tiempoReaccion)
+        {
+            if (EstaMuerto())
+            {
+                yield break;
+            }
+
+            // Dejar que arranque la animación antes de revisar
+            if (Time.time - inicio > 0.1f)
+            {
+                MantenerAnimacionReaccion();
+            }
+
+            yield return null;
+        }
+
+        // =====================================================
+        // RECUPERARSE
+        // =====================================================
+
+        if (EstaMuerto())
+        {
+            yield break;
+        }
+
+        if (animatorSerpiente != null)
+        {
+            animatorSerpiente.ResetTrigger(
+                parametroReaccion
+            );
+
+            int hashReposo =
+                Animator.StringToHash(estadoReposo);
+
+            if (animatorSerpiente.HasState(0, hashReposo))
+            {
+                animatorSerpiente.Play(hashReposo, 0, 0f);
+            }
+        }
+
+        RestaurarColliders();
+
+        // Pequeña pausa antes de poder atacar otra vez
+        siguienteAtaque = Time.time + 0.5f;
+
+        // Que no intente perseguir al instante
+        persecucionBloqueada = false;
+
+        IniciarReposo();
+
+        reaccionando = false;
+
+        Debug.Log(
+            "🐍 Serpiente perseguidora se recuperó."
+        );
+    }
+
+
+    // =========================================================
+    // MANTENER ANIMACIÓN DE REACCIÓN
+    // =========================================================
+    // El clip de reacción es corto y el Animator, al terminar,
+    // se va solo a Reposo. Aquí se repite la reacción para que
+    // siga aturdida y temblando hasta que se acabe el tiempo.
+
+    private void MantenerAnimacionReaccion()
+    {
+        if (animatorSerpiente == null)
+        {
+            return;
+        }
+
+        int hashReaccion =
+            Animator.StringToHash(estadoReaccion);
+
+        if (!animatorSerpiente.HasState(0, hashReaccion))
+        {
+            return;
+        }
+
+        // Si el Animator empezó a irse hacia otro estado,
+        // se vuelve a reproducir la reacción.
+        if (animatorSerpiente.IsInTransition(0))
+        {
+            animatorSerpiente.Play(hashReaccion, 0, 0f);
+            return;
+        }
+
+        AnimatorStateInfo estado =
+            animatorSerpiente.GetCurrentAnimatorStateInfo(0);
+
+        if (
+            estado.shortNameHash != hashReaccion ||
+            estado.normalizedTime >= 1f
+        )
+        {
+            animatorSerpiente.Play(hashReaccion, 0, 0f);
+        }
+    }
+
+
+    // =========================================================
+    // COLLIDERS (DESACTIVAR / RESTAURAR)
+    // =========================================================
+
+    private void DesactivarColliders()
+    {
+        if (colliders == null)
+        {
+            return;
+        }
+
+        for (int i = 0; i < colliders.Length; i++)
+        {
+            if (colliders[i] != null)
+            {
+                collidersActivosOriginalmente[i] =
+                    colliders[i].enabled;
+
+                colliders[i].enabled = false;
+            }
+        }
+    }
+
+    private void RestaurarColliders()
+    {
+        if (colliders == null)
+        {
+            return;
+        }
+
+        for (int i = 0; i < colliders.Length; i++)
+        {
+            if (colliders[i] != null)
+            {
+                colliders[i].enabled =
+                    collidersActivosOriginalmente[i];
+            }
+        }
+    }
+
+
+    // =========================================================
+    // DETECTAR PISOTÓN
+    // =========================================================
+
+    void ComprobarPisoton(
+        Collider2D colliderJugador,
+        Collider2D miCollider
+    )
+    {
+        if (EstaMuerto() || reaccionando)
+        {
+            return;
+        }
+
+        if (
+            colliderJugador == null ||
+            miCollider == null
+        )
+        {
+            return;
+        }
+
+        if (!colliderJugador.CompareTag("Player"))
+        {
+            return;
+        }
+
+        // Los pies del jugador deben estar a la altura de la
+        // parte de arriba de la serpiente (o más arriba).
+        float piesJugador =
+            colliderJugador.bounds.min.y;
+
+        float cimaSerpiente =
+            miCollider.bounds.max.y;
+
+        if (piesJugador >= cimaSerpiente - toleranciaPisada)
+        {
+            Reaccionar();
+        }
+    }
+
+    // Si el collider de la serpiente es sólido
+    void OnCollisionEnter2D(Collision2D collision)
+    {
+        ComprobarPisoton(
+            collision.collider,
+            collision.otherCollider
+        );
+    }
+
+    void OnCollisionStay2D(Collision2D collision)
+    {
+        ComprobarPisoton(
+            collision.collider,
+            collision.otherCollider
+        );
+    }
+
+    // Si el collider de la serpiente tiene Is Trigger
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        ComprobarPisoton(
+            other,
+            GetComponentInChildren<Collider2D>()
+        );
+    }
+
+    void OnTriggerStay2D(Collider2D other)
+    {
+        ComprobarPisoton(
+            other,
+            GetComponentInChildren<Collider2D>()
+        );
     }
 
 
@@ -1078,6 +1435,13 @@ public class SerpientePerseguidora : EnemyBase
 
     void EjecutarAtaque()
     {
+        // Si la pisaron justo antes del ataque, se cancela
+        if (reaccionando)
+        {
+            return;
+        }
+
+
         // -----------------------------------------------------
         // ANIMACIÓN
         // -----------------------------------------------------

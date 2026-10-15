@@ -19,8 +19,21 @@ public class PlayerController : MonoBehaviour
 
     [Header("Suelo")]
     public LayerMask groundLayer;
+
+    // Ya no se usa para detectar el suelo (ahora son rayos desde
+    // los pies), pero se conserva para no perder la referencia.
     public Transform groundCheck;
     public float groundCheckRadius = 0.2f;
+
+    [Header("Suelo (esquinas)")]
+    [Tooltip("Distancia bajo los pies en la que se considera suelo.")]
+    public float distanciaSuelo = 0.12f;
+
+    [Tooltip("Si solo la punta de los pies toca una esquina, desliza al jugador hacia afuera.")]
+    public bool deslizarDeEsquinas = true;
+
+    [Tooltip("Velocidad con la que se desliza al salir de una esquina.")]
+    public float velocidadDeslizEsquina = 3f;
 
     // =========================================================
     // LÍMITE
@@ -62,6 +75,25 @@ public class PlayerController : MonoBehaviour
     private bool isInvulnerable = false;
 
     // =========================================================
+    // PISAR ENEMIGOS
+    // =========================================================
+
+    [Header("Pisar enemigos")]
+    [Tooltip("Si el jugador cae encima de un enemigo, rebota UNA vez y lo atraviesa.")]
+    public bool rebotarSobreEnemigos = true;
+
+    [Tooltip("Fuerza del rebote hacia arriba al pisar un enemigo.")]
+    public float fuerzaReboteEnemigo = 3f;
+
+    [Tooltip("Si está activo, caer encima de un enemigo NO quita vida.")]
+    public bool pisarEnemigoNoHaceDano = true;
+
+    [Tooltip("Tiempo mínimo (segundos) que se ignora la colisión con el enemigo pisado. Después se reactiva cuando el jugador ya no esté encima.")]
+    public float tiempoMinimoIgnorarEnemigo = 0.4f;
+
+    private float proximoReboteEnemigo = 0f;
+
+    // =========================================================
     // VIDAS
     // =========================================================
 
@@ -99,6 +131,26 @@ public class PlayerController : MonoBehaviour
 
     private bool isGrounded = false;
     private bool isDead = false;
+
+    // =========================================================
+    // FÍSICA (FRICCIÓN Y ESQUINAS)
+    // =========================================================
+
+    private PhysicsMaterial2D materialOriginal;
+    private PhysicsMaterial2D materialSinFriccion;
+    private bool usandoMaterialSinFriccion = false;
+
+    // 0 = no hay esquina, 1 = deslizar a la derecha,
+    // -1 = deslizar a la izquierda.
+    private int esquinaDireccion = 0;
+
+    private readonly RaycastHit2D[] bufferRayos =
+        new RaycastHit2D[8];
+
+    private static readonly float[] fraccionesRayos =
+        new float[] { -1f, -0.5f, 0f, 0.5f, 1f };
+
+    private readonly bool[] golpeRayos = new bool[5];
 
     // =========================================================
     // ESCUDO
@@ -155,6 +207,10 @@ public class PlayerController : MonoBehaviour
     // ESCALERA
     // =========================================================
 
+    [Header("Escalera")]
+    [Tooltip("Nombre EXACTO del estado de subir escalera en el Animator.")]
+    public string nombreEstadoEscalera = "Omalley_Subiendo";
+
     private bool subiendoEscalera = false;
 
     private Transform destinoEscalera;
@@ -173,9 +229,15 @@ public class PlayerController : MonoBehaviour
 
     private bool enParteSuperiorEscalera = false;
 
-    private int indiceParametroSubiendo = -1;
-
     private RigidbodyConstraints2D restriccionesOriginales;
+
+    private int hashCortoEstadoEscalera;
+    private int hashCompletoEstadoEscalera;
+    private bool avisoEstadoEscaleraMostrado = false;
+
+    // Nombre real del bool de escalera en el Animator
+    // (se detecta automáticamente en Awake).
+    private string nombreParametroSubiendo = null;
 
     // =========================================================
     // AWAKE
@@ -198,6 +260,23 @@ public class PlayerController : MonoBehaviour
 
         normalColliderOffset = col.offset;
 
+        // Evita que el jugador se atore al caer rápido contra
+        // esquinas y que gire sobre ellas.
+        rb.collisionDetectionMode =
+            CollisionDetectionMode2D.Continuous;
+
+        rb.freezeRotation = true;
+
+        // Material sin fricción para usarlo mientras está en el
+        // aire (así no se pega a paredes ni esquinas).
+        materialOriginal = col.sharedMaterial;
+
+        materialSinFriccion =
+            new PhysicsMaterial2D("Player_SinFriccion");
+
+        materialSinFriccion.friction = 0f;
+        materialSinFriccion.bounciness = 0f;
+
         gravedadOriginal = rb.gravityScale;
 
         tipoOriginalRigidbody = rb.bodyType;
@@ -219,6 +298,14 @@ public class PlayerController : MonoBehaviour
             Animator.StringToHash("Omalley_SaltarEscudo"),
             Animator.StringToHash("Omalley_AtaqueEscudo")
         };
+
+        hashCortoEstadoEscalera =
+            Animator.StringToHash(nombreEstadoEscalera);
+
+        hashCompletoEstadoEscalera =
+            Animator.StringToHash(
+                "Base Layer." + nombreEstadoEscalera
+            );
 
         if (sistemaVidas == null)
         {
@@ -298,15 +385,19 @@ public class PlayerController : MonoBehaviour
     // =========================================================
     // PARÁMETRO ESCALERA
     // =========================================================
+    // Busca el bool de escalera: "SubiendoEscalera", "Subiendo"
+    // o cualquier bool que contenga la palabra "subiendo".
 
     void BuscarParametroEscalera()
     {
-        indiceParametroSubiendo = -1;
+        nombreParametroSubiendo = null;
 
         if (anim == null)
         {
             return;
         }
+
+        string coincidenciaParcial = null;
 
         foreach (
             AnimatorControllerParameter parametro
@@ -314,23 +405,57 @@ public class PlayerController : MonoBehaviour
         )
         {
             if (
-                parametro.name == "SubiendoEscalera" &&
-                parametro.type ==
+                parametro.type !=
                 AnimatorControllerParameterType.Bool
             )
             {
-                indiceParametroSubiendo = 0;
-                return;
+                continue;
+            }
+
+            if (parametro.name == "SubiendoEscalera")
+            {
+                nombreParametroSubiendo = parametro.name;
+                break;
+            }
+
+            if (parametro.name == "Subiendo")
+            {
+                nombreParametroSubiendo = parametro.name;
+                continue;
             }
 
             if (
-                parametro.name == "Subiendo" &&
-                parametro.type ==
-                AnimatorControllerParameterType.Bool
+                coincidenciaParcial == null &&
+                parametro.name
+                    .ToLower()
+                    .Contains("subiendo")
             )
             {
-                indiceParametroSubiendo = 1;
+                coincidenciaParcial = parametro.name;
             }
+        }
+
+        if (
+            nombreParametroSubiendo == null &&
+            coincidenciaParcial != null
+        )
+        {
+            nombreParametroSubiendo = coincidenciaParcial;
+        }
+
+        if (nombreParametroSubiendo != null)
+        {
+            Debug.Log(
+                "🟢 Bool de escalera encontrado: " +
+                nombreParametroSubiendo
+            );
+        }
+        else
+        {
+            Debug.LogWarning(
+                "⚠️ No se encontró ningún bool de escalera " +
+                "(que contenga 'Subiendo') en el Animator."
+            );
         }
     }
 
@@ -341,30 +466,68 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
+        if (string.IsNullOrEmpty(nombreParametroSubiendo))
+        {
+            return;
+        }
+
+        anim.SetBool(
+            nombreParametroSubiendo,
+            valor
+        );
+    }
+
+    // =========================================================
+    // FORZAR ANIMACIÓN DE ESCALERA
+    // =========================================================
+    // Cuando el jugador llega corriendo, el Animator está en
+    // Correr, que no tiene transición hacia Subiendo (solo
+    // Espera la tiene). Aquí se fuerza el estado directamente.
+
+    void ForzarAnimacionEscalera()
+    {
+        if (anim == null || isDead)
+        {
+            return;
+        }
+
+        if (!anim.HasState(0, hashCompletoEstadoEscalera))
+        {
+            if (!avisoEstadoEscaleraMostrado)
+            {
+                avisoEstadoEscaleraMostrado = true;
+
+                Debug.LogWarning(
+                    "⚠️ No existe el estado de escalera '" +
+                    nombreEstadoEscalera +
+                    "' en el Animator. Revisa el campo " +
+                    "'Nombre Estado Escalera' del Player."
+                );
+            }
+
+            return;
+        }
+
+        AnimatorStateInfo estado =
+            anim.GetCurrentAnimatorStateInfo(0);
+
+        // Ya está en la animación de escalera y no está
+        // saliendo hacia otra.
         if (
-            TieneParametro(
-                "SubiendoEscalera",
-                AnimatorControllerParameterType.Bool
-            )
+            estado.shortNameHash == hashCortoEstadoEscalera &&
+            !anim.IsInTransition(0)
         )
         {
-            anim.SetBool(
-                "SubiendoEscalera",
-                valor
-            );
+            return;
         }
-        else if (
-            TieneParametro(
-                "Subiendo",
-                AnimatorControllerParameterType.Bool
-            )
-        )
-        {
-            anim.SetBool(
-                "Subiendo",
-                valor
-            );
-        }
+
+        anim.Play(
+            hashCompletoEstadoEscalera,
+            0,
+            0f
+        );
+
+        anim.Update(0f);
     }
 
     // =========================================================
@@ -393,6 +556,8 @@ public class PlayerController : MonoBehaviour
         // =====================================================
 
         isGrounded = DetectGround();
+
+        ActualizarMaterialFisico();
 
         // =====================================================
         // ATAQUE ESCUDO
@@ -428,9 +593,26 @@ public class PlayerController : MonoBehaviour
                 ? movimientoTeclado
                 : movimientoControl;
 
+        float velocidadX =
+            movimiento * runSpeed;
+
+        // Si solo la punta de los pies toca una esquina y el
+        // jugador está quieto, lo deslizamos hacia afuera.
+        if (
+            deslizarDeEsquinas &&
+            isGrounded &&
+            esquinaDireccion != 0 &&
+            Mathf.Abs(movimiento) < 0.01f
+        )
+        {
+            velocidadX =
+                esquinaDireccion *
+                velocidadDeslizEsquina;
+        }
+
         rb.linearVelocity =
             new Vector2(
-                movimiento * runSpeed,
+                velocidadX,
                 rb.linearVelocity.y
             );
 
@@ -543,6 +725,32 @@ public class PlayerController : MonoBehaviour
     }
 
     // =========================================================
+    // MATERIAL FÍSICO (SIN FRICCIÓN EN EL AIRE)
+    // =========================================================
+
+    void ActualizarMaterialFisico()
+    {
+        if (col == null)
+        {
+            return;
+        }
+
+        bool queremosSinFriccion = !isGrounded;
+
+        if (queremosSinFriccion == usandoMaterialSinFriccion)
+        {
+            return;
+        }
+
+        usandoMaterialSinFriccion = queremosSinFriccion;
+
+        col.sharedMaterial =
+            queremosSinFriccion
+                ? materialSinFriccion
+                : materialOriginal;
+    }
+
+    // =========================================================
     // SALTO
     // =========================================================
 
@@ -648,6 +856,8 @@ public class PlayerController : MonoBehaviour
                 0f
             );
 
+            ForzarAnimacionEscalera();
+
             return;
         }
 
@@ -728,10 +938,17 @@ public class PlayerController : MonoBehaviour
     {
         if (
             anim == null ||
-            isDead ||
-            subiendoEscalera
+            isDead
         )
         {
+            return;
+        }
+
+        // Mientras sube la escalera, asegurar que el Animator
+        // siga en la animación de escalera.
+        if (subiendoEscalera)
+        {
+            ForzarAnimacionEscalera();
             return;
         }
 
@@ -1090,6 +1307,17 @@ public class PlayerController : MonoBehaviour
 
         enParteSuperiorEscalera = false;
 
+        // Cancelar cualquier ataque o escudo en curso.
+        shieldAttacking = false;
+
+        ultimoEstadoEscudo = -1;
+
+        // Si estaba agachado, levantarse antes de subir.
+        if (isCrouching)
+        {
+            Levantarse();
+        }
+
         gravedadOriginal =
             rb.gravityScale;
 
@@ -1118,6 +1346,14 @@ public class PlayerController : MonoBehaviour
 
         if (anim != null)
         {
+            // Limpiar triggers pendientes (la tecla W también
+            // dispara el salto) para que no mezclen animaciones.
+            ResetearParametroSiExiste("Jump");
+
+            ResetearParametroSiExiste("Attack");
+
+            ResetearParametroSiExiste("ShieldAttack");
+
             SetBoolSiExiste(
                 "Grounded",
                 false
@@ -1139,6 +1375,10 @@ public class PlayerController : MonoBehaviour
             );
 
             SetSubiendo(true);
+
+            // Forzar la animación de escalera aunque el Animator
+            // estuviera corriendo o en plena transición.
+            ForzarAnimacionEscalera();
 
             anim.Update(0f);
         }
@@ -1184,6 +1424,10 @@ public class PlayerController : MonoBehaviour
                 "VerticalSpeed",
                 0f
             );
+
+            ResetearParametroSiExiste("Jump");
+
+            ForzarAnimacionEscalera();
         }
 
         if (destinoEscalera == null)
@@ -1275,6 +1519,15 @@ public class PlayerController : MonoBehaviour
 
             colliderDesactivadoEscalera =
                 false;
+        }
+
+        // Liberar el detector para que la escalera pueda
+        // volver a usarse.
+        if (detectorActual != null)
+        {
+            detectorActual.LiberarEscalera();
+
+            detectorActual = null;
         }
 
         if (anim != null)
@@ -1420,58 +1673,110 @@ public class PlayerController : MonoBehaviour
     }
 
     // =========================================================
-    // SUELO
+    // SUELO (RAYOS DESDE LOS PIES)
     // =========================================================
+    // Lanza 5 rayos hacia abajo desde los pies. Solo cuenta como
+    // suelo una superficie cuya normal apunta hacia arriba, así
+    // los costados de los bloques y las paredes ya no cuentan.
+    // También detecta si SOLO la punta de los pies toca una
+    // esquina, para poder deslizar al jugador hacia afuera.
 
     bool DetectGround()
     {
-        if (groundCheck == null)
+        esquinaDireccion = 0;
+
+        if (col == null || !col.enabled)
         {
             return false;
         }
 
-        Collider2D[] objetos =
-            Physics2D.OverlapCircleAll(
-                groundCheck.position,
-                groundCheckRadius,
-                groundLayer
-            );
+        Bounds limites = col.bounds;
 
-        foreach (
-            Collider2D objeto
-            in objetos
-        )
+        float mitadAncho =
+            limites.extents.x * 0.9f;
+
+        float origenY =
+            limites.min.y + 0.05f;
+
+        float distanciaRayo =
+            0.05f + distanciaSuelo;
+
+        ContactFilter2D filtro =
+            new ContactFilter2D();
+
+        filtro.SetLayerMask(groundLayer);
+
+        filtro.useTriggers = false;
+
+        int totalGolpes = 0;
+
+        for (int i = 0; i < fraccionesRayos.Length; i++)
         {
-            if (objeto == null)
-            {
-                continue;
-            }
+            golpeRayos[i] = false;
 
-            if (objeto == col)
-            {
-                continue;
-            }
-
-            Vector2 punto =
-                objeto.ClosestPoint(
-                    groundCheck.position
+            Vector2 origen =
+                new Vector2(
+                    limites.center.x +
+                    mitadAncho * fraccionesRayos[i],
+                    origenY
                 );
 
-            float diferenciaVertical =
-                groundCheck.position.y -
-                punto.y;
+            int cantidad =
+                Physics2D.Raycast(
+                    origen,
+                    Vector2.down,
+                    filtro,
+                    bufferRayos,
+                    distanciaRayo
+                );
 
-            if (
-                diferenciaVertical >= -0.1f &&
-                diferenciaVertical <=
-                groundCheckRadius + 0.2f
-            )
+            for (int j = 0; j < cantidad; j++)
             {
-                return true;
+                Collider2D otro =
+                    bufferRayos[j].collider;
+
+                if (otro == null || otro == col)
+                {
+                    continue;
+                }
+
+                // Solo superficies que miran hacia arriba.
+                if (bufferRayos[j].normal.y < 0.5f)
+                {
+                    continue;
+                }
+
+                golpeRayos[i] = true;
+
+                break;
+            }
+
+            if (golpeRayos[i])
+            {
+                totalGolpes++;
             }
         }
 
-        return false;
+        if (totalGolpes == 0)
+        {
+            return false;
+        }
+
+        // Solo toca un extremo (punta de los pies sobre una
+        // esquina): deslizar hacia el lado que NO tiene suelo.
+        if (totalGolpes == 1)
+        {
+            if (golpeRayos[0])
+            {
+                esquinaDireccion = 1;
+            }
+            else if (golpeRayos[4])
+            {
+                esquinaDireccion = -1;
+            }
+        }
+
+        return true;
     }
 
     // =========================================================
@@ -1856,13 +2161,30 @@ public class PlayerController : MonoBehaviour
 
         isDead = true;
 
-            MusicaGameplay musica =
-        FindFirstObjectByType<MusicaGameplay>();
+        // Detener la música normal del gameplay.
+        MusicaGameplay musica =
+            FindFirstObjectByType<MusicaGameplay>();
 
-    if (musica != null)
-    {
-        musica.DetenerMusica();
-    }
+        if (musica != null)
+        {
+            musica.DetenerMusica();
+        }
+
+        // Reproducir la música de muerte.
+        AudioSource musicaMuerte =
+            GameObject.Find("MusicaMuerte")
+                ?.GetComponent<AudioSource>();
+
+        if (musicaMuerte != null)
+        {
+            musicaMuerte.Play();
+        }
+        else
+        {
+            Debug.LogWarning(
+                "No se encontró el AudioSource de MusicaMuerte."
+            );
+        }
 
         shieldActive = false;
 
@@ -2207,6 +2529,147 @@ public class PlayerController : MonoBehaviour
     }
 
     // =========================================================
+    // PISAR ENEMIGOS (AUXILIARES)
+    // =========================================================
+
+    // Devuelve true si el collider con el que chocamos es un
+    // enemigo (serpiente, cangrejo o cualquier EnemyBase).
+    bool EsEnemigo(Collision2D collision)
+    {
+        if (collision == null || collision.collider == null)
+        {
+            return false;
+        }
+
+        if (collision.gameObject.CompareTag("Enemy"))
+        {
+            return true;
+        }
+
+        if (collision.collider.GetComponentInParent<Serpiente>() != null)
+        {
+            return true;
+        }
+
+        if (collision.collider.GetComponentInParent<Cangrejo>() != null)
+        {
+            return true;
+        }
+
+        if (collision.collider.GetComponentInParent<EnemyBase>() != null)
+        {
+            return true;
+        }
+
+        return false;
+    }
+
+    // Devuelve true si el contacto es por ARRIBA del enemigo
+    // (el jugador está parado o cayendo encima).
+    bool ContactoDesdeArriba(Collision2D collision)
+    {
+        for (int i = 0; i < collision.contactCount; i++)
+        {
+            if (collision.GetContact(i).normal.y > 0.5f)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    // Rebota al jugador UNA sola vez hacia arriba (conservando su
+    // velocidad horizontal) y deja de chocar con ese enemigo para
+    // poder atravesarlo, así no rebota como pelota.
+    void RebotarSobreEnemigo(Collision2D collision)
+    {
+        if (Time.time < proximoReboteEnemigo)
+        {
+            return;
+        }
+
+        proximoReboteEnemigo = Time.time + 0.3f;
+
+        rb.linearVelocity =
+            new Vector2(
+                rb.linearVelocity.x,
+                fuerzaReboteEnemigo
+            );
+
+        // Dejar de chocar con este enemigo hasta que el jugador
+        // ya no esté encima de él.
+        if (collision.collider != null)
+        {
+            StartCoroutine(
+                IgnorarEnemigoTemporalmente(
+                    collision.collider
+                )
+            );
+        }
+
+        Debug.Log(
+            "🦘 REBOTE SOBRE ENEMIGO"
+        );
+    }
+
+    // Ignora la colisión con el enemigo pisado. Se reactiva
+    // cuando ya pasó el tiempo mínimo y el jugador ya no está
+    // horizontalmente encima del enemigo (con un tope de 3 s).
+    IEnumerator IgnorarEnemigoTemporalmente(
+        Collider2D enemigoCol
+    )
+    {
+        if (enemigoCol == null || col == null)
+        {
+            yield break;
+        }
+
+        Physics2D.IgnoreCollision(
+            col,
+            enemigoCol,
+            true
+        );
+
+        float inicio = Time.time;
+
+        yield return new WaitForSeconds(
+            tiempoMinimoIgnorarEnemigo
+        );
+
+        while (
+            enemigoCol != null &&
+            col != null &&
+            !isDead &&
+            Time.time - inicio < 3f
+        )
+        {
+            Bounds jugadorBounds = col.bounds;
+            Bounds enemigoBounds = enemigoCol.bounds;
+
+            bool encimaHorizontalmente =
+                jugadorBounds.max.x > enemigoBounds.min.x &&
+                jugadorBounds.min.x < enemigoBounds.max.x;
+
+            if (!encimaHorizontalmente)
+            {
+                break;
+            }
+
+            yield return null;
+        }
+
+        if (enemigoCol != null && col != null)
+        {
+            Physics2D.IgnoreCollision(
+                col,
+                enemigoCol,
+                false
+            );
+        }
+    }
+
+    // =========================================================
     // COLISIONES
     // =========================================================
 
@@ -2222,6 +2685,22 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
+        // Caer encima de un enemigo: rebotar (y opcionalmente
+        // no recibir daño).
+        if (
+            rebotarSobreEnemigos &&
+            EsEnemigo(collision) &&
+            ContactoDesdeArriba(collision)
+        )
+        {
+            RebotarSobreEnemigo(collision);
+
+            if (pisarEnemigoNoHaceDano)
+            {
+                return;
+            }
+        }
+
         if (
             collision.gameObject.CompareTag(
                 "Enemy"
@@ -2232,6 +2711,30 @@ public class PlayerController : MonoBehaviour
         )
         {
             TakeDamage();
+        }
+    }
+
+    // Si el jugador se queda parado encima de un enemigo,
+    // se le saca de ahí.
+    void OnCollisionStay2D(
+        Collision2D collision
+    )
+    {
+        if (
+            isDead ||
+            subiendoEscalera ||
+            !rebotarSobreEnemigos
+        )
+        {
+            return;
+        }
+
+        if (
+            EsEnemigo(collision) &&
+            ContactoDesdeArriba(collision)
+        )
+        {
+            RebotarSobreEnemigo(collision);
         }
     }
 
@@ -2250,6 +2753,41 @@ public class PlayerController : MonoBehaviour
                 groundCheck.position,
                 groundCheckRadius
             );
+        }
+
+        // Rayos de detección de suelo (pies).
+        BoxCollider2D colGizmo =
+            GetComponent<BoxCollider2D>();
+
+        if (colGizmo != null)
+        {
+            Bounds limites = colGizmo.bounds;
+
+            float mitadAncho =
+                limites.extents.x * 0.9f;
+
+            float origenY =
+                limites.min.y + 0.05f;
+
+            Gizmos.color = Color.green;
+
+            for (int i = 0; i < fraccionesRayos.Length; i++)
+            {
+                Vector3 origen =
+                    new Vector3(
+                        limites.center.x +
+                        mitadAncho * fraccionesRayos[i],
+                        origenY,
+                        0f
+                    );
+
+                Gizmos.DrawLine(
+                    origen,
+                    origen +
+                    Vector3.down *
+                    (0.05f + distanciaSuelo)
+                );
+            }
         }
 
         if (attackPoint != null)
