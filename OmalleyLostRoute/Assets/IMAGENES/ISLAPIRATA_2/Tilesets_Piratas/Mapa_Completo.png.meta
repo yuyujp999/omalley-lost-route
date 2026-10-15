@@ -1,0 +1,5735 @@
+fileFormatVersion: 2
+guid: 22522e0e490c10848a023068fab4ed04
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3691384995737142897
+    second: Mapa_Completo_0
+  - first:
+      213: 8708495187902036654
+    second: Mapa_Completo_1
+  - first:
+      213: -7796705084601411400
+    second: Mapa_Completo_2
+  - first:
+      213: -6504679758419988040
+    second: Mapa_Completo_3
+  - first:
+      213: -6605954206457646557
+    second: Mapa_Completo_4
+  - first:
+      213: -6764818298287963813
+    second: Mapa_Completo_5
+  - first:
+      213: -3830593257250950952
+    second: Mapa_Completo_6
+  - first:
+      213: 1033055179812281029
+    second: Mapa_Completo_7
+  - first:
+      213: 7879721722028101061
+    second: Mapa_Completo_8
+  - first:
+      213: -9168539822577304323
+    second: Mapa_Completo_9
+  - first:
+      213: -2961485513635120787
+    second: Mapa_Completo_10
+  - first:
+      213: 8718084629587898203
+    second: Mapa_Completo_11
+  - first:
+      213: -8231334341640828451
+    second: Mapa_Completo_12
+  - first:
+      213: -5013053491522359820
+    second: Mapa_Completo_13
+  - first:
+      213: 537842194774507602
+    second: Mapa_Completo_14
+  - first:
+      213: 3231979461008948786
+    second: Mapa_Completo_15
+  - first:
+      213: 2451394413287637106
+    second: Mapa_Completo_16
+  - first:
+      213: 2448872871973545450
+    second: Mapa_Completo_17
+  - first:
+      213: -4892087712767853195
+    second: Mapa_Completo_18
+  - first:
+      213: 2155218853517318625
+    second: Mapa_Completo_19
+  - first:
+      213: 5015064019155653602
+    second: Mapa_Completo_20
+  - first:
+      213: 726161031198722547
+    second: Mapa_Completo_21
+  - first:
+      213: -5263492554180307919
+    second: Mapa_Completo_22
+  - first:
+      213: -812748070983764120
+    second: Mapa_Completo_23
+  - first:
+      213: -9143623965367711955
+    second: Mapa_Completo_24
+  - first:
+      213: -5180120087846103681
+    second: Mapa_Completo_25
+  - first:
+      213: -6198230457870409971
+    second: Mapa_Completo_26
+  - first:
+      213: -4353575486139271558
+    second: Mapa_Completo_27
+  - first:
+      213: -8198577155718045046
+    second: Mapa_Completo_28
+  - first:
+      213: -6889867892023908836
+    second: Mapa_Completo_29
+  - first:
+      213: 2147907751012342487
+    second: Mapa_Completo_30
+  - first:
+      213: -1054366590743724393
+    second: Mapa_Completo_31
+  - first:
+      213: 2034279796749422722
+    second: Mapa_Completo_32
+  - first:
+      213: -5132365182452295605
+    second: Mapa_Completo_33
+  - first:
+      213: -2721152601503204024
+    second: Mapa_Completo_34
+  - first:
+      213: -7928192045535302881
+    second: Mapa_Completo_35
+  - first:
+      213: -4967571535482003687
+    second: Mapa_Completo_36
+  - first:
+      213: -5682034631462514504
+    second: Mapa_Completo_37
+  - first:
+      213: -6488162831234245118
+    second: Mapa_Completo_38
+  - first:
+      213: -8917114359865155693
+    second: Mapa_Completo_39
+  - first:
+      213: -3207687254231966351
+    second: Mapa_Completo_40
+  - first:
+      213: -8801976924013419103
+    second: Mapa_Completo_41
+  - first:
+      213: 1580069817282477774
+    second: Mapa_Completo_42
+  - first:
+      213: 2854176922449720374
+    second: Mapa_Completo_43
+  - first:
+      213: -5656181654621453382
+    second: Mapa_Completo_44
+  - first:
+      213: 2907932977359843451
+    second: Mapa_Completo_45
+  - first:
+      213: -6524250693699847750
+    second: Mapa_Completo_46
+  - first:
+      213: -8809660264321727946
+    second: Mapa_Completo_47
+  - first:
+      213: -3011716915281522301
+    second: Mapa_Completo_48
+  - first:
+      213: 8130995818273031896
+    second: Mapa_Completo_49
+  - first:
+      213: -8168547905872128321
+    second: Mapa_Completo_50
+  - first:
+      213: 1252473385922711630
+    second: Mapa_Completo_51
+  - first:
+      213: 7156323552662706447
+    second: Mapa_Completo_52
+  - first:
+      213: -6321256162584642876
+    second: Mapa_Completo_53
+  - first:
+      213: 6459787103772777780
+    second: Mapa_Completo_54
+  - first:
+      213: -6721360482005778765
+    second: Mapa_Completo_55
+  - first:
+      213: -7502413560862718544
+    second: Mapa_Completo_56
+  - first:
+      213: 6325676476816191831
+    second: Mapa_Completo_57
+  - first:
+      213: -6215465810095591883
+    second: Mapa_Completo_58
+  - first:
+      213: -8764568163234987493
+    second: Mapa_Completo_59
+  - first:
+      213: 1363791956614969346
+    second: Mapa_Completo_60
+  - first:
+      213: 8417092514251436015
+    second: Mapa_Completo_61
+  - first:
+      213: 8825952692435922474
+    second: Mapa_Completo_62
+  - first:
+      213: -2149736742251794202
+    second: Mapa_Completo_63
+  - first:
+      213: -2013624831968947889
+    second: Mapa_Completo_64
+  - first:
+      213: 9116197178877681952
+    second: Mapa_Completo_65
+  - first:
+      213: 7460427016932564500
+    second: Mapa_Completo_66
+  - first:
+      213: -862342553305076596
+    second: Mapa_Completo_67
+  - first:
+      213: 222978585034994288
+    second: Mapa_Completo_68
+  - first:
+      213: -5348845791932735799
+    second: Mapa_Completo_69
+  - first:
+      213: 7791861389063041019
+    second: Mapa_Completo_70
+  - first:
+      213: -2461058565289206221
+    second: Mapa_Completo_71
+  - first:
+      213: -2442183591650887288
+    second: Mapa_Completo_72
+  - first:
+      213: 6634965363941209962
+    second: Mapa_Completo_73
+  - first:
+      213: -7038049465050398312
+    second: Mapa_Completo_74
+  - first:
+      213: -1696911400826038943
+    second: Mapa_Completo_75
+  - first:
+      213: -566891845666837468
+    second: Mapa_Completo_76
+  - first:
+      213: 8977294296480778156
+    second: Mapa_Completo_77
+  - first:
+      213: 6252959076419845650
+    second: Mapa_Completo_78
+  - first:
+      213: 2799328466068493102
+    second: Mapa_Completo_79
+  - first:
+      213: -403687156094390003
+    second: Mapa_Completo_80
+  - first:
+      213: -5369277835846017388
+    second: Mapa_Completo_81
+  - first:
+      213: 3584939911898855988
+    second: Mapa_Completo_82
+  - first:
+      213: 6744699252939574294
+    second: Mapa_Completo_83
+  - first:
+      213: -4246196287285032743
+    second: Mapa_Completo_84
+  - first:
+      213: 982887226355399704
+    second: Mapa_Completo_85
+  - first:
+      213: -6379377578618211326
+    second: Mapa_Completo_86
+  - first:
+      213: 4459752639807023533
+    second: Mapa_Completo_87
+  - first:
+      213: 3430192978639592684
+    second: Mapa_Completo_88
+  - first:
+      213: 6805132108484421594
+    second: Mapa_Completo_89
+  - first:
+      213: -8469245168588062991
+    second: Mapa_Completo_90
+  - first:
+      213: 1514459016615628375
+    second: Mapa_Completo_91
+  - first:
+      213: 6365883140858309612
+    second: Mapa_Completo_92
+  - first:
+      213: -2092165848515510444
+    second: Mapa_Completo_93
+  - first:
+      213: 8556122495655498611
+    second: Mapa_Completo_94
+  - first:
+      213: -4079383755808358240
+    second: Mapa_Completo_95
+  - first:
+      213: 5915913937549700184
+    second: Mapa_Completo_96
+  - first:
+      213: -6612485630455793649
+    second: Mapa_Completo_97
+  - first:
+      213: 2242821444999516547
+    second: Mapa_Completo_98
+  - first:
+      213: 1789723137095892415
+    second: Mapa_Completo_99
+  - first:
+      213: 8554397469839678909
+    second: Mapa_Completo_100
+  - first:
+      213: -7565704286191032395
+    second: Mapa_Completo_101
+  - first:
+      213: -3493106458362360671
+    second: Mapa_Completo_102
+  - first:
+      213: -6331833591240204089
+    second: Mapa_Completo_103
+  - first:
+      213: 3209349272317029437
+    second: Mapa_Completo_104
+  - first:
+      213: -3940669649928452194
+    second: Mapa_Completo_105
+  - first:
+      213: -9013546931489162633
+    second: Mapa_Completo_106
+  - first:
+      213: -951863046593033964
+    second: Mapa_Completo_107
+  - first:
+      213: 9141388738625029620
+    second: Mapa_Completo_108
+  - first:
+      213: 2853328032073489354
+    second: Mapa_Completo_109
+  - first:
+      213: 1062193312878241227
+    second: Mapa_Completo_110
+  - first:
+      213: 973870928184991062
+    second: Mapa_Completo_111
+  - first:
+      213: -960332604083956313
+    second: Mapa_Completo_112
+  - first:
+      213: -2815536406887114466
+    second: Mapa_Completo_113
+  - first:
+      213: -212774080205222795
+    second: Mapa_Completo_114
+  - first:
+      213: 4281714352808064728
+    second: Mapa_Completo_115
+  - first:
+      213: -8676748768670560453
+    second: Mapa_Completo_116
+  - first:
+      213: 4786818867961486523
+    second: Mapa_Completo_117
+  - first:
+      213: 4951296934175250299
+    second: Mapa_Completo_118
+  - first:
+      213: 6294853472919693512
+    second: Mapa_Completo_119
+  - first:
+      213: 48734154766395404
+    second: Mapa_Completo_120
+  - first:
+      213: -3454055481072771867
+    second: Mapa_Completo_121
+  - first:
+      213: 1758174733041398950
+    second: Mapa_Completo_122
+  - first:
+      213: 1094548617272552841
+    second: Mapa_Completo_123
+  - first:
+      213: 7380482644667149967
+    second: Mapa_Completo_124
+  - first:
+      213: 2292476532941099418
+    second: Mapa_Completo_125
+  - first:
+      213: -8972332365930364819
+    second: Mapa_Completo_126
+  - first:
+      213: -1663096666169203132
+    second: Mapa_Completo_127
+  - first:
+      213: -6538976616724561254
+    second: Mapa_Completo_128
+  - first:
+      213: 5239832911426353334
+    second: Mapa_Completo_129
+  - first:
+      213: -2433310871648900680
+    second: Mapa_Completo_130
+  - first:
+      213: -2025688715987729978
+    second: Mapa_Completo_131
+  - first:
+      213: -7967107764003406183
+    second: Mapa_Completo_132
+  - first:
+      213: 1971875457889175135
+    second: Mapa_Completo_133
+  - first:
+      213: -4733030796365036209
+    second: Mapa_Completo_134
+  - first:
+      213: 5952007906386654983
+    second: Mapa_Completo_135
+  - first:
+      213: 2142599787758680567
+    second: Mapa_Completo_136
+  - first:
+      213: -636290379890273457
+    second: Mapa_Completo_137
+  - first:
+      213: 6286626845565346293
+    second: Mapa_Completo_138
+  - first:
+      213: -3071123554883063141
+    second: Mapa_Completo_139
+  - first:
+      213: -3789373360241189576
+    second: Mapa_Completo_140
+  - first:
+      213: 5692523594154376919
+    second: Mapa_Completo_141
+  - first:
+      213: -8924738317575512175
+    second: Mapa_Completo_142
+  - first:
+      213: -6109534017340991035
+    second: Mapa_Completo_143
+  - first:
+      213: -4654964084217979022
+    second: Mapa_Completo_144
+  - first:
+      213: -5626657348516820361
+    second: Mapa_Completo_145
+  - first:
+      213: -2963092398996133360
+    second: Mapa_Completo_146
+  - first:
+      213: 8900269341240913829
+    second: Mapa_Completo_147
+  - first:
+      213: -618928671546285104
+    second: Mapa_Completo_148
+  - first:
+      213: -8329892951376861688
+    second: Mapa_Completo_149
+  - first:
+      213: 1842614693348717743
+    second: Mapa_Completo_150
+  - first:
+      213: 2515192006863765555
+    second: Mapa_Completo_151
+  - first:
+      213: 3072969009622353125
+    second: Mapa_Completo_152
+  - first:
+      213: -7029612580529992020
+    second: Mapa_Completo_153
+  - first:
+      213: -829546204366577360
+    second: Mapa_Completo_154
+  - first:
+      213: 7348966568487783856
+    second: Mapa_Completo_155
+  - first:
+      213: 7420072277387944005
+    second: Mapa_Completo_156
+  - first:
+      213: -6526899277311135803
+    second: Mapa_Completo_157
+  - first:
+      213: 4880863510354733047
+    second: Mapa_Completo_158
+  - first:
+      213: 5065235195889744921
+    second: Mapa_Completo_159
+  - first:
+      213: 3196317786092870517
+    second: Mapa_Completo_160
+  - first:
+      213: 244254141436974908
+    second: Mapa_Completo_161
+  - first:
+      213: -6089652461272774549
+    second: Mapa_Completo_162
+  - first:
+      213: 1304997449313327603
+    second: Mapa_Completo_163
+  - first:
+      213: -4066140024204786974
+    second: Mapa_Completo_164
+  - first:
+      213: 8285908907154848578
+    second: Mapa_Completo_165
+  - first:
+      213: 3015463883105115119
+    second: Mapa_Completo_166
+  - first:
+      213: -5936295953224583652
+    second: Mapa_Completo_167
+  - first:
+      213: 1406814229892180127
+    second: Mapa_Completo_168
+  - first:
+      213: -6514570305442553323
+    second: Mapa_Completo_169
+  - first:
+      213: -2135595987305930527
+    second: Mapa_Completo_170
+  - first:
+      213: -1516770672192816482
+    second: Mapa_Completo_171
+  - first:
+      213: 3629270044890909900
+    second: Mapa_Completo_172
+  - first:
+      213: 9082413183351981102
+    second: Mapa_Completo_173
+  - first:
+      213: 366467384538904688
+    second: Mapa_Completo_174
+  - first:
+      213: 3660142919802301690
+    second: Mapa_Completo_175
+  - first:
+      213: 8816828313804002712
+    second: Mapa_Completo_176
+  - first:
+      213: 1126990096810208463
+    second: Mapa_Completo_177
+  - first:
+      213: 4626849278243552748
+    second: Mapa_Completo_178
+  - first:
+      213: 8886899702697862739
+    second: Mapa_Completo_179
+  - first:
+      213: -160544348277197739
+    second: Mapa_Completo_180
+  - first:
+      213: -173086514018823048
+    second: Mapa_Completo_181
+  - first:
+      213: 4321885939655438942
+    second: Mapa_Completo_182
+  - first:
+      213: 5517741045661854845
+    second: Mapa_Completo_183
+  - first:
+      213: 7695455123376880880
+    second: Mapa_Completo_184
+  - first:
+      213: 4797782836824035143
+    second: Mapa_Completo_185
+  - first:
+      213: 621636031057203705
+    second: Mapa_Completo_186
+  - first:
+      213: -3749672709410648355
+    second: Mapa_Completo_187
+  - first:
+      213: 7500272840204775543
+    second: Mapa_Completo_188
+  - first:
+      213: 2958938120768071445
+    second: Mapa_Completo_189
+  - first:
+      213: -1777858965877443095
+    second: Mapa_Completo_190
+  - first:
+      213: -4829708389402056243
+    second: Mapa_Completo_191
+  - first:
+      213: -1240150063113709895
+    second: Mapa_Completo_192
+  - first:
+      213: -5488441227660275798
+    second: Mapa_Completo_193
+  - first:
+      213: -33710353659380682
+    second: Mapa_Completo_194
+  - first:
+      213: -2626976445891430322
+    second: Mapa_Completo_195
+  - first:
+      213: -7243591338529020907
+    second: Mapa_Completo_196
+  - first:
+      213: -2347261311130566214
+    second: Mapa_Completo_197
+  - first:
+      213: 1144029793136760297
+    second: Mapa_Completo_198
+  - first:
+      213: 2963568202298872258
+    second: Mapa_Completo_199
+  - first:
+      213: -93772554422136963
+    second: Mapa_Completo_200
+  - first:
+      213: 8946744288865668830
+    second: Mapa_Completo_201
+  - first:
+      213: -5726552585797086040
+    second: Mapa_Completo_202
+  - first:
+      213: 5491053746098784018
+    second: Mapa_Completo_203
+  - first:
+      213: -4359860352434321344
+    second: Mapa_Completo_204
+  - first:
+      213: -7789135450365442388
+    second: Mapa_Completo_205
+  - first:
+      213: -8754798224408117154
+    second: Mapa_Completo_206
+  - first:
+      213: -568945898043415190
+    second: Mapa_Completo_207
+  - first:
+      213: -3067448807146494953
+    second: Mapa_Completo_208
+  - first:
+      213: 4017984160520216643
+    second: Mapa_Completo_209
+  - first:
+      213: -7496526612678018156
+    second: Mapa_Completo_210
+  - first:
+      213: 2538964078105807513
+    second: Mapa_Completo_211
+  - first:
+      213: 7353339661065526318
+    second: Mapa_Completo_212
+  - first:
+      213: 3134797197850236615
+    second: Mapa_Completo_213
+  - first:
+      213: -7988794814642103674
+    second: Mapa_Completo_214
+  - first:
+      213: 7539285565321556264
+    second: Mapa_Completo_215
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Mapa_Completo_0
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 762
+        width: 78
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1768e18881f6a3330800000000000000
+      internalID: 3691384995737142897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_1
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 800
+        width: 83
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eaa791bdb3acad870800000000000000
+      internalID: 8708495187902036654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_2
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 791
+        width: 48
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b8d9d5c80a8cc390800000000000000
+      internalID: -7796705084601411400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_3
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 751
+        width: 48
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b1f3b5193cbab5a0800000000000000
+      internalID: -6504679758419988040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_4
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 759
+        width: 32
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 322389926afe254a0800000000000000
+      internalID: -6605954206457646557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_5
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 760
+        width: 26
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b51cb7869998e12a0800000000000000
+      internalID: -6764818298287963813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_6
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 794
+        width: 6
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d0fc865abff6dac0800000000000000
+      internalID: -3830593257250950952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_7
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 759
+        width: 66
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ca96127636265e00800000000000000
+      internalID: 1033055179812281029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_8
+      rect:
+        serializedVersion: 2
+        x: 469
+        y: 759
+        width: 22
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cd0a6a58256a5d60800000000000000
+      internalID: 7879721722028101061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_9
+      rect:
+        serializedVersion: 2
+        x: 501
+        y: 759
+        width: 22
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfcb14ebb9dc2c080800000000000000
+      internalID: -9168539822577304323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_10
+      rect:
+        serializedVersion: 2
+        x: 527
+        y: 759
+        width: 82
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d693050bd90b6e6d0800000000000000
+      internalID: -2961485513635120787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_11
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 784
+        width: 98
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5f216cb7cbdcf870800000000000000
+      internalID: 8718084629587898203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_12
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 775
+        width: 50
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd9460b170d64cd80800000000000000
+      internalID: -8231334341640828451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_13
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 784
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fd27c5e86e0e6ab0800000000000000
+      internalID: -5013053491522359820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_14
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 711
+        width: 82
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25040c460acc67700800000000000000
+      internalID: 537842194774507602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_15
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 711
+        width: 66
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23efbce223c4adc20800000000000000
+      internalID: 3231979461008948786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_16
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 727
+        width: 44
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27003681b3a150220800000000000000
+      internalID: 2451394413287637106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_17
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 711
+        width: 34
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae5e21207e42cf120800000000000000
+      internalID: 2448872871973545450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_18
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 663
+        width: 106
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57d3b660520db1cb0800000000000000
+      internalID: -4892087712767853195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_19
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 680
+        width: 25
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e9df11e020e8ed10800000000000000
+      internalID: 2155218853517318625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_20
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 690
+        width: 28
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e39d9b8726199540800000000000000
+      internalID: 5015064019155653602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_21
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 695
+        width: 194
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f9c45a4c97d31a00800000000000000
+      internalID: 726161031198722547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_22
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 663
+        width: 26
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1345b2eb86154f6b0800000000000000
+      internalID: -5263492554180307919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_23
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 663
+        width: 26
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 867f0218fe988b4f0800000000000000
+      internalID: -812748070983764120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_24
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 663
+        width: 34
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d274280d2725b1180800000000000000
+      internalID: -9143623965367711955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_25
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 679
+        width: 10
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f75511eb9348c18b0800000000000000
+      internalID: -5180120087846103681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_26
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 663
+        width: 34
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0f90aafc367bf9a0800000000000000
+      internalID: -6198230457870409971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_27
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 679
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a76f1dd592ef493c0800000000000000
+      internalID: -4353575486139271558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_28
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 679
+        width: 9
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a822bc9c38dc83e80800000000000000
+      internalID: -8198577155718045046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_29
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 679
+        width: 21
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c16ab8208a54260a0800000000000000
+      internalID: -6889867892023908836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_30
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 679
+        width: 29
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7da166d28b6eecd10800000000000000
+      internalID: 2147907751012342487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_31
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 663
+        width: 49
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79e3ea70c232e51f0800000000000000
+      internalID: -1054366590743724393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_32
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 631
+        width: 30
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 280d00372b63b3c10800000000000000
+      internalID: 2034279796749422722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_33
+      rect:
+        serializedVersion: 2
+        x: 467
+        y: 631
+        width: 27
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b48195a1f0d26c8b0800000000000000
+      internalID: -5132365182452295605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_34
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 663
+        width: 30
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84d75cf40268c3ad0800000000000000
+      internalID: -2721152601503204024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_35
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 595
+        width: 146
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1b6ac6075769f190800000000000000
+      internalID: -7928192045535302881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_36
+      rect:
+        serializedVersion: 2
+        x: 447
+        y: 668
+        width: 34
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91fd04ff104af0bb0800000000000000
+      internalID: -4967571535482003687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_37
+      rect:
+        serializedVersion: 2
+        x: 471
+        y: 595
+        width: 146
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b0953e7b9b5521b0800000000000000
+      internalID: -5682034631462514504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_38
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 631
+        width: 26
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20ed36fd74a65f5a0800000000000000
+      internalID: -6488162831234245118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_39
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 647
+        width: 26
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39fd3be0cbb004480800000000000000
+      internalID: -8917114359865155693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_40
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 631
+        width: 34
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17d94f4ff610c73d0800000000000000
+      internalID: -3207687254231966351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_41
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 647
+        width: 34
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a5aefa5f9819d580800000000000000
+      internalID: -8801976924013419103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_42
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 631
+        width: 34
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ece307390298de510800000000000000
+      internalID: 1580069817282477774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_43
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 647
+        width: 25
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 634bbb4f9c21c9720800000000000000
+      internalID: 2854176922449720374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_44
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 631
+        width: 25
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab3053bb0c43181b0800000000000000
+      internalID: -5656181654621453382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_45
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 636
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b707d22d2ad0b5820800000000000000
+      internalID: 2907932977359843451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_46
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 636
+        width: 18
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab9bc60af843575a0800000000000000
+      internalID: -6524250693699847750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_47
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 631
+        width: 26
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 632ca394aaccdb580800000000000000
+      internalID: -8809660264321727946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_48
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 535
+        width: 98
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3811c9c1c6b3436d0800000000000000
+      internalID: -3011716915281522301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_49
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 583
+        width: 30
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d6c95aed9917d070800000000000000
+      internalID: 8130995818273031896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_50
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 583
+        width: 30
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb61bbb55fc73ae80800000000000000
+      internalID: -8168547905872128321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_51
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 583
+        width: 35
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e40dd8a98eda16110800000000000000
+      internalID: 1252473385922711630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_52
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 583
+        width: 25
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f09d836fa5e505360800000000000000
+      internalID: 7156323552662706447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_53
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 585
+        width: 23
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cab4e6f2036648a0800000000000000
+      internalID: -6321256162584642876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_54
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 564
+        width: 46
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43d960d3526c5a950800000000000000
+      internalID: 6459787103772777780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_55
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 564
+        width: 46
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3be72beb04ee8b2a0800000000000000
+      internalID: -6721360482005778765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_56
+      rect:
+        serializedVersion: 2
+        x: 483
+        y: 564
+        width: 46
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b544baad9212e790800000000000000
+      internalID: -7502413560862718544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_57
+      rect:
+        serializedVersion: 2
+        x: 559
+        y: 564
+        width: 46
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7517ca4ad3159c750800000000000000
+      internalID: 6325676476816191831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_58
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 529
+        width: 66
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53eaaa3d6ca3eb9a0800000000000000
+      internalID: -6215465810095591883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_59
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 494
+        width: 71
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b124ea431bffd5680800000000000000
+      internalID: -8764568163234987493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_60
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 556
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 208f1911f892de210800000000000000
+      internalID: 1363791956614969346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_61
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 552
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fef6e89cb058fc470800000000000000
+      internalID: 8417092514251436015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_62
+      rect:
+        serializedVersion: 2
+        x: 447
+        y: 567
+        width: 34
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2eab0d36351c7a70800000000000000
+      internalID: 8825952692435922474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_63
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 540
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e0f97d92d99a22e0800000000000000
+      internalID: -2149736742251794202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_64
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 552
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f41d59b42ea2e04e0800000000000000
+      internalID: -2013624831968947889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_65
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 536
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0212c65d80d338e70800000000000000
+      internalID: 9116197178877681952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_66
+      rect:
+        serializedVersion: 2
+        x: 335
+        y: 503
+        width: 98
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41e1ef848d2c88760800000000000000
+      internalID: 7460427016932564500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_67
+      rect:
+        serializedVersion: 2
+        x: 447
+        y: 519
+        width: 34
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8c2c8344085804f0800000000000000
+      internalID: -862342553305076596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_68
+      rect:
+        serializedVersion: 2
+        x: 495
+        y: 503
+        width: 98
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 072b78977dd281300800000000000000
+      internalID: 222978585034994288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_69
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 520
+        width: 29
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ce9185771515c5b0800000000000000
+      internalID: -5348845791932735799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_70
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 536
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bff2f2a76a0422c60800000000000000
+      internalID: 7791861389063041019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_71
+      rect:
+        serializedVersion: 2
+        x: 229
+        y: 526
+        width: 54
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33e118c264098ddd0800000000000000
+      internalID: -2461058565289206221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_72
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 491
+        width: 44
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8897c5f66fe9b1ed0800000000000000
+      internalID: -2442183591650887288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_73
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 504
+        width: 29
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a677cbe48d1241c50800000000000000
+      internalID: 6634965363941209962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_74
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 499
+        width: 98
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8910b0cfc43d35e90800000000000000
+      internalID: -7038049465050398312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_75
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 407
+        width: 290
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1651472521c5378e0800000000000000
+      internalID: -1696911400826038943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_76
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 491
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42c66f0bedef128f0800000000000000
+      internalID: -566891845666837468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_77
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 488
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca780e15991c59c70800000000000000
+      internalID: 8977294296480778156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_78
+      rect:
+        serializedVersion: 2
+        x: 186
+        y: 487
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21e3f018629f6c650800000000000000
+      internalID: 6252959076419845650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_79
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 359
+        width: 130
+        height: 130
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e23d6ad886639d620800000000000000
+      internalID: 2799328466068493102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_80
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 479
+        width: 18
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d013b9c9ba0d56af0800000000000000
+      internalID: -403687156094390003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_81
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 467
+        width: 18
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49e1506814e7c75b0800000000000000
+      internalID: -5369277835846017388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_82
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 479
+        width: 18
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43af9d52bd340c130800000000000000
+      internalID: 3584939911898855988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_83
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 467
+        width: 18
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61c4e405c3cf99d50800000000000000
+      internalID: 6744699252939574294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_84
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 471
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d80bc959fa7215c0800000000000000
+      internalID: -4246196287285032743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_85
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 411
+        width: 42
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81cbe2d89bae3ad00800000000000000
+      internalID: 982887226355399704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_86
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 343
+        width: 162
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 204be5244e5e777a0800000000000000
+      internalID: -6379377578618211326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_87
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 411
+        width: 42
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da9eec9a56934ed30800000000000000
+      internalID: 4459752639807023533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_88
+      rect:
+        serializedVersion: 2
+        x: 335
+        y: 295
+        width: 98
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cec1ad2175e7a9f20800000000000000
+      internalID: 3430192978639592684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_89
+      rect:
+        serializedVersion: 2
+        x: 447
+        y: 382
+        width: 34
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad7a1d7f89fa07e50800000000000000
+      internalID: 6805132108484421594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_90
+      rect:
+        serializedVersion: 2
+        x: 495
+        y: 295
+        width: 98
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fe7d922462377a80800000000000000
+      internalID: -8469245168588062991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_91
+      rect:
+        serializedVersion: 2
+        x: 447
+        y: 350
+        width: 34
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75e0340a370740510800000000000000
+      internalID: 1514459016615628375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_92
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 311
+        width: 50
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cebe18c1df8285850800000000000000
+      internalID: 6365883140858309612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_93
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 311
+        width: 10
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45f770cde3227f2e0800000000000000
+      internalID: -2092165848515510444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_94
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 311
+        width: 12
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3735648d3147db670800000000000000
+      internalID: 8556122495655498611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_95
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 311
+        width: 10
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a04b8c661e1367c0800000000000000
+      internalID: -4079383755808358240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_96
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 311
+        width: 50
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85cae61e16c891250800000000000000
+      internalID: 5915913937549700184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_97
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 311
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f08be428a5bbb34a0800000000000000
+      internalID: -6612485630455793649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_98
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 311
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38113d3a83a102f10800000000000000
+      internalID: 2242821444999516547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_99
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 311
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbdf5e8f5bf56d810800000000000000
+      internalID: 1789723137095892415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_100
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 311
+        width: 47
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbd5b49fc2357b670800000000000000
+      internalID: 8554397469839678909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_101
+      rect:
+        serializedVersion: 2
+        x: 451
+        y: 312
+        width: 26
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b7eee95908310790800000000000000
+      internalID: -7565704286191032395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_102
+      rect:
+        serializedVersion: 2
+        x: 451
+        y: 296
+        width: 26
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ac40b2fe2ef58fc0800000000000000
+      internalID: -3493106458362360671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_103
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 231
+        width: 74
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c0ed3175eec028a0800000000000000
+      internalID: -6331833591240204089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_104
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 231
+        width: 98
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3c6d98c826e98c20800000000000000
+      internalID: 3209349272317029437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_105
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 279
+        width: 66
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e970adaf4ddef49c0800000000000000
+      internalID: -3940669649928452194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_106
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 295
+        width: 16
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77ab64652d279e280800000000000000
+      internalID: -9013546931489162633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_107
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 295
+        width: 27
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41940013a9d4ac2f0800000000000000
+      internalID: -951863046593033964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_108
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 295
+        width: 46
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f54087ef9cbcde70800000000000000
+      internalID: 9141388738625029620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_109
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 279
+        width: 44
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acb97634abe099720800000000000000
+      internalID: 2853328032073489354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_110
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 279
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc527e8b03badbe00800000000000000
+      internalID: 1062193312878241227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_111
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 279
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65ddb8b0372e38d00800000000000000
+      internalID: 973870928184991062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_112
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 279
+        width: 16
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a5995ba5963ca2f0800000000000000
+      internalID: -960332604083956313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_113
+      rect:
+        serializedVersion: 2
+        x: 385
+        y: 247
+        width: 14
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1950572e843de8d0800000000000000
+      internalID: -2815536406887114466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_114
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 247
+        width: 14
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57c05f3f9131c0df0800000000000000
+      internalID: -212774080205222795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_115
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 248
+        width: 50
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d6f0d4b484bb6b30800000000000000
+      internalID: 4281714352808064728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_116
+      rect:
+        serializedVersion: 2
+        x: 495
+        y: 215
+        width: 12
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3f451e57fef59780800000000000000
+      internalID: -8676748768670560453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_117
+      rect:
+        serializedVersion: 2
+        x: 533
+        y: 215
+        width: 12
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbc5bf416623e6240800000000000000
+      internalID: 4786818867961486523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_118
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 215
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b771ffa145a86b440800000000000000
+      internalID: 4951296934175250299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_119
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 231
+        width: 28
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c8238ec1efcb5750800000000000000
+      internalID: 6294853472919693512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_120
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 231
+        width: 30
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c08a74f94732da000800000000000000
+      internalID: 48734154766395404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_121
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 231
+        width: 30
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ec9a2027dab010d0800000000000000
+      internalID: -3454055481072771867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_122
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 244
+        width: 24
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a4ffffba9a466810800000000000000
+      internalID: 1758174733041398950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_123
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 216
+        width: 50
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98dece11b2e903f00800000000000000
+      internalID: 1094548617272552841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_124
+      rect:
+        serializedVersion: 2
+        x: 523
+        y: 231
+        width: 6
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8e2252acddbc6660800000000000000
+      internalID: 7380482644667149967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_125
+      rect:
+        serializedVersion: 2
+        x: 559
+        y: 247
+        width: 50
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a919fd9b24380df10800000000000000
+      internalID: 2292476532941099418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_126
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 200
+        width: 42
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d600bf9204fdb7380800000000000000
+      internalID: -8972332365930364819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_127
+      rect:
+        serializedVersion: 2
+        x: 385
+        y: 231
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44629d1c46e7be8e0800000000000000
+      internalID: -1663096666169203132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_128
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 231
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a920c8d7963e045a0800000000000000
+      internalID: -6538976616724561254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_129
+      rect:
+        serializedVersion: 2
+        x: 511
+        y: 215
+        width: 6
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b8f7f76540a7b840800000000000000
+      internalID: 5239832911426353334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_130
+      rect:
+        serializedVersion: 2
+        x: 559
+        y: 215
+        width: 50
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b9654b87a42b3ed0800000000000000
+      internalID: -2433310871648900680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_131
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 199
+        width: 43
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c1c80a68de43e3e0800000000000000
+      internalID: -2025688715987729978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_132
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 205
+        width: 50
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99ef15f33b52f6190800000000000000
+      internalID: -7967107764003406183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_133
+      rect:
+        serializedVersion: 2
+        x: 385
+        y: 215
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f568bc018428d5b10800000000000000
+      internalID: 1971875457889175135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_134
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 215
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f458daf3195e05eb0800000000000000
+      internalID: -4733030796365036209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_135
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 183
+        width: 75
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7073e70e7a7c99250800000000000000
+      internalID: 5952007906386654983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_136
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 167
+        width: 50
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f9fe2da72b0cbd10800000000000000
+      internalID: 2142599787758680567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_137
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 152
+        width: 50
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4354ac45417b27f0800000000000000
+      internalID: -636290379890273457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_138
+      rect:
+        serializedVersion: 2
+        x: 385
+        y: 199
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f16b5ddec59e3750800000000000000
+      internalID: 6286626845565346293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_139
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 199
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b923cd9f56d2165d0800000000000000
+      internalID: -3071123554883063141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_140
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 183
+        width: 50
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83dde7d7101796bc0800000000000000
+      internalID: -3789373360241189576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_141
+      rect:
+        serializedVersion: 2
+        x: 495
+        y: 183
+        width: 50
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7def9117c08effe40800000000000000
+      internalID: 5692523594154376919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_142
+      rect:
+        serializedVersion: 2
+        x: 559
+        y: 183
+        width: 50
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19f189319c5f42480800000000000000
+      internalID: -8924738317575512175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_143
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 183
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c999315e23963ba0800000000000000
+      internalID: -6109534017340991035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_144
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 167
+        width: 24
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27f5cf514de366fb0800000000000000
+      internalID: -4654964084217979022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_145
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 183
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77a40dce3f81ae1b0800000000000000
+      internalID: -5626657348516820361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_146
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 167
+        width: 50
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01aec29892bf0e6d0800000000000000
+      internalID: -2963092398996133360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_147
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 151
+        width: 58
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5afe6f96fcb148b70800000000000000
+      internalID: 8900269341240913829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_148
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 174
+        width: 18
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d3ed2707af1967f0800000000000000
+      internalID: -618928671546285104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_149
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 151
+        width: 66
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 806e6209e76466c80800000000000000
+      internalID: -8329892951376861688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_150
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 158
+        width: 18
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa437fe0d48429910800000000000000
+      internalID: 1842614693348717743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_151
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 151
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 330440fddc1c7e220800000000000000
+      internalID: 2515192006863765555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_152
+      rect:
+        serializedVersion: 2
+        x: 451
+        y: 151
+        width: 90
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e40350780165aa20800000000000000
+      internalID: 3072969009622353125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_153
+      rect:
+        serializedVersion: 2
+        x: 562
+        y: 167
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cae84ec3a9cc17e90800000000000000
+      internalID: -7029612580529992020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_154
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 167
+        width: 16
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 031e4fb4f1cdc74f0800000000000000
+      internalID: -829546204366577360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_155
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 167
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bd8fe45826ccf560800000000000000
+      internalID: 7348966568487783856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_156
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 151
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 540ae6d4c6469f660800000000000000
+      internalID: 7420072277387944005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_157
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 151
+        width: 22
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cfad1330bbcb65a0800000000000000
+      internalID: -6526899277311135803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_158
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 119
+        width: 37
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f72cd3b08f4cb340800000000000000
+      internalID: 4880863510354733047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_159
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 151
+        width: 18
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91c70dae2945b4640800000000000000
+      internalID: 5065235195889744921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_160
+      rect:
+        serializedVersion: 2
+        x: 562
+        y: 151
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57b1455771a9b5c20800000000000000
+      internalID: 3196317786092870517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_161
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 151
+        width: 16
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c37d447f8d3c36300800000000000000
+      internalID: 244254141436974908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_162
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 151
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b68c040d9553d7ba0800000000000000
+      internalID: -6089652461272774549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_163
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 119
+        width: 75
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f99c1714484c1210800000000000000
+      internalID: 1304997449313327603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_164
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 103
+        width: 50
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e2864af03b2297c0800000000000000
+      internalID: -4066140024204786974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_165
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 88
+        width: 50
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24bb53c10467df270800000000000000
+      internalID: 8285908907154848578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_166
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 135
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: feb1081dc6419d920800000000000000
+      internalID: 3015463883105115119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_167
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 135
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c16b57a484a0e9da0800000000000000
+      internalID: -5936295953224583652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_168
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 135
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9820b5a612068310800000000000000
+      internalID: 1406814229892180127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_169
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 103
+        width: 62
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 512e9c7a2d89795a0800000000000000
+      internalID: -6514570305442553323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_170
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 135
+        width: 16
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e061e0b3c6dc52e0800000000000000
+      internalID: -2135595987305930527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_171
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 135
+        width: 14
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9a773e1c1953fae0800000000000000
+      internalID: -1516770672192816482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_172
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 119
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccc40bb80e1cd5230800000000000000
+      internalID: 3629270044890909900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_173
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 119
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2405096ba63b0e70800000000000000
+      internalID: 9082413183351981102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_174
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 119
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07835350524f51500800000000000000
+      internalID: 366467384538904688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_175
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 119
+        width: 16
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afc2af1e7907bc230800000000000000
+      internalID: 3660142919802301690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_176
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 119
+        width: 18
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 895d4e943aaab5a70800000000000000
+      internalID: 8816828313804002712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_177
+      rect:
+        serializedVersion: 2
+        x: 468
+        y: 87
+        width: 40
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcc61c1a58fd3af00800000000000000
+      internalID: 1126990096810208463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_178
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 121
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cedbafa87eed53040800000000000000
+      internalID: 4626849278243552748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_179
+      rect:
+        serializedVersion: 2
+        x: 543
+        y: 119
+        width: 18
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 356a4ddd13c945b70800000000000000
+      internalID: 8886899702697862739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_180
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 103
+        width: 32
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 554bd3e04c1a5cdf0800000000000000
+      internalID: -160544348277197739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_181
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 103
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8745f788bb2199df0800000000000000
+      internalID: -173086514018823048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_182
+      rect:
+        serializedVersion: 2
+        x: 435
+        y: 103
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e52fae02d5c6afb30800000000000000
+      internalID: 4321885939655438942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_183
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 105
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7c644d2f34f29c40800000000000000
+      internalID: 5517741045661854845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_184
+      rect:
+        serializedVersion: 2
+        x: 543
+        y: 103
+        width: 18
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fcb6d599afbbca60800000000000000
+      internalID: 7695455123376880880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_185
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 103
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74fcc520216259240800000000000000
+      internalID: 4797782836824035143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_186
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 87
+        width: 66
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f19fba3dae70a800800000000000000
+      internalID: 621636031057203705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_187
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 87
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dde0a93998c76fbc0800000000000000
+      internalID: -3749672709410648355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_188
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 87
+        width: 22
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7707ae6f862561860800000000000000
+      internalID: 7500272840204775543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_189
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 71
+        width: 98
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5172eb03b82401920800000000000000
+      internalID: 2958938120768071445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_190
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 71
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e5b126a0b6c357e0800000000000000
+      internalID: -1777858965877443095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_191
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 89
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc967f80fcd69fcb0800000000000000
+      internalID: -4829708389402056243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_192
+      rect:
+        serializedVersion: 2
+        x: 543
+        y: 87
+        width: 18
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b6dde3961a1acee0800000000000000
+      internalID: -1240150063113709895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_193
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 87
+        width: 16
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aaf43be48c325d3b0800000000000000
+      internalID: -5488441227660275798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_194
+      rect:
+        serializedVersion: 2
+        x: 593
+        y: 87
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63c31e8ac9c388ff0800000000000000
+      internalID: -33710353659380682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_195
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 42
+        width: 78
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e48b25d37da1b8bd0800000000000000
+      internalID: -2626976445891430322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_196
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 39
+        width: 48
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 514a1e84e08997b90800000000000000
+      internalID: -7243591338529020907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_197
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 24
+        width: 50
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab18b0b164adc6fd0800000000000000
+      internalID: -2347261311130566214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_198
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 71
+        width: 18
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e55168190960ef00800000000000000
+      internalID: 1144029793136760297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_199
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 71
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c1daad0495b02920800000000000000
+      internalID: 2963568202298872258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_200
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 71
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7fccfbcb5ad2bef0800000000000000
+      internalID: -93772554422136963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_201
+      rect:
+        serializedVersion: 2
+        x: 479
+        y: 47
+        width: 82
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edec7126788392c70800000000000000
+      internalID: 8946744288865668830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_202
+      rect:
+        serializedVersion: 2
+        x: 579
+        y: 71
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a458f783c23780b0800000000000000
+      internalID: -5726552585797086040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_203
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 71
+        width: 10
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 217cbca0a44243c40800000000000000
+      internalID: 5491053746098784018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_204
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 23
+        width: 82
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 048c7d6eb1aae73c0800000000000000
+      internalID: -4359860352434321344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_205
+      rect:
+        serializedVersion: 2
+        x: 335
+        y: 23
+        width: 130
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca6c095939e67e390800000000000000
+      internalID: -7789135450365442388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_206
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 55
+        width: 15
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e500fe95665b08680800000000000000
+      internalID: -8754798224408117154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_207
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 55
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a65e4ba58b2ba18f0800000000000000
+      internalID: -568945898043415190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_208
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 45
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 714665bdf8b3e65d0800000000000000
+      internalID: -3067448807146494953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_209
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 23
+        width: 66
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34024f84e4fb2c730800000000000000
+      internalID: 4017984160520216643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_210
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 23
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49b701a93ccf6f790800000000000000
+      internalID: -7496526612678018156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_211
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 23
+        width: 22
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99a49f480663c3320800000000000000
+      internalID: 2538964078105807513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_212
+      rect:
+        serializedVersion: 2
+        x: 479
+        y: 23
+        width: 82
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2c1a9a467f4c0660800000000000000
+      internalID: 7353339661065526318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_213
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 23
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c6d0cc4179018b20800000000000000
+      internalID: 3134797197850236615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_214
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 23
+        width: 16
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68a56c94179122190800000000000000
+      internalID: -7988794814642103674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mapa_Completo_215
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 23
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 821b83dd64ce0a860800000000000000
+      internalID: 7539285565321556264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Mapa_Completo_0: 3691384995737142897
+      Mapa_Completo_1: 8708495187902036654
+      Mapa_Completo_10: -2961485513635120787
+      Mapa_Completo_100: 8554397469839678909
+      Mapa_Completo_101: -7565704286191032395
+      Mapa_Completo_102: -3493106458362360671
+      Mapa_Completo_103: -6331833591240204089
+      Mapa_Completo_104: 3209349272317029437
+      Mapa_Completo_105: -3940669649928452194
+      Mapa_Completo_106: -9013546931489162633
+      Mapa_Completo_107: -951863046593033964
+      Mapa_Completo_108: 9141388738625029620
+      Mapa_Completo_109: 2853328032073489354
+      Mapa_Completo_11: 8718084629587898203
+      Mapa_Completo_110: 1062193312878241227
+      Mapa_Completo_111: 973870928184991062
+      Mapa_Completo_112: -960332604083956313
+      Mapa_Completo_113: -2815536406887114466
+      Mapa_Completo_114: -212774080205222795
+      Mapa_Completo_115: 4281714352808064728
+      Mapa_Completo_116: -8676748768670560453
+      Mapa_Completo_117: 4786818867961486523
+      Mapa_Completo_118: 4951296934175250299
+      Mapa_Completo_119: 6294853472919693512
+      Mapa_Completo_12: -8231334341640828451
+      Mapa_Completo_120: 48734154766395404
+      Mapa_Completo_121: -3454055481072771867
+      Mapa_Completo_122: 1758174733041398950
+      Mapa_Completo_123: 1094548617272552841
+      Mapa_Completo_124: 7380482644667149967
+      Mapa_Completo_125: 2292476532941099418
+      Mapa_Completo_126: -8972332365930364819
+      Mapa_Completo_127: -1663096666169203132
+      Mapa_Completo_128: -6538976616724561254
+      Mapa_Completo_129: 5239832911426353334
+      Mapa_Completo_13: -5013053491522359820
+      Mapa_Completo_130: -2433310871648900680
+      Mapa_Completo_131: -2025688715987729978
+      Mapa_Completo_132: -7967107764003406183
+      Mapa_Completo_133: 1971875457889175135
+      Mapa_Completo_134: -4733030796365036209
+      Mapa_Completo_135: 5952007906386654983
+      Mapa_Completo_136: 2142599787758680567
+      Mapa_Completo_137: -636290379890273457
+      Mapa_Completo_138: 6286626845565346293
+      Mapa_Completo_139: -3071123554883063141
+      Mapa_Completo_14: 537842194774507602
+      Mapa_Completo_140: -3789373360241189576
+      Mapa_Completo_141: 5692523594154376919
+      Mapa_Completo_142: -8924738317575512175
+      Mapa_Completo_143: -6109534017340991035
+      Mapa_Completo_144: -4654964084217979022
+      Mapa_Completo_145: -5626657348516820361
+      Mapa_Completo_146: -2963092398996133360
+      Mapa_Completo_147: 8900269341240913829
+      Mapa_Completo_148: -618928671546285104
+      Mapa_Completo_149: -8329892951376861688
+      Mapa_Completo_15: 3231979461008948786
+      Mapa_Completo_150: 1842614693348717743
+      Mapa_Completo_151: 2515192006863765555
+      Mapa_Completo_152: 3072969009622353125
+      Mapa_Completo_153: -7029612580529992020
+      Mapa_Completo_154: -829546204366577360
+      Mapa_Completo_155: 7348966568487783856
+      Mapa_Completo_156: 7420072277387944005
+      Mapa_Completo_157: -6526899277311135803
+      Mapa_Completo_158: 4880863510354733047
+      Mapa_Completo_159: 5065235195889744921
+      Mapa_Completo_16: 2451394413287637106
+      Mapa_Completo_160: 3196317786092870517
+      Mapa_Completo_161: 244254141436974908
+      Mapa_Completo_162: -6089652461272774549
+      Mapa_Completo_163: 1304997449313327603
+      Mapa_Completo_164: -4066140024204786974
+      Mapa_Completo_165: 8285908907154848578
+      Mapa_Completo_166: 3015463883105115119
+      Mapa_Completo_167: -5936295953224583652
+      Mapa_Completo_168: 1406814229892180127
+      Mapa_Completo_169: -6514570305442553323
+      Mapa_Completo_17: 2448872871973545450
+      Mapa_Completo_170: -2135595987305930527
+      Mapa_Completo_171: -1516770672192816482
+      Mapa_Completo_172: 3629270044890909900
+      Mapa_Completo_173: 9082413183351981102
+      Mapa_Completo_174: 366467384538904688
+      Mapa_Completo_175: 3660142919802301690
+      Mapa_Completo_176: 8816828313804002712
+      Mapa_Completo_177: 1126990096810208463
+      Mapa_Completo_178: 4626849278243552748
+      Mapa_Completo_179: 8886899702697862739
+      Mapa_Completo_18: -4892087712767853195
+      Mapa_Completo_180: -160544348277197739
+      Mapa_Completo_181: -173086514018823048
+      Mapa_Completo_182: 4321885939655438942
+      Mapa_Completo_183: 5517741045661854845
+      Mapa_Completo_184: 7695455123376880880
+      Mapa_Completo_185: 4797782836824035143
+      Mapa_Completo_186: 621636031057203705
+      Mapa_Completo_187: -3749672709410648355
+      Mapa_Completo_188: 7500272840204775543
+      Mapa_Completo_189: 2958938120768071445
+      Mapa_Completo_19: 2155218853517318625
+      Mapa_Completo_190: -1777858965877443095
+      Mapa_Completo_191: -4829708389402056243
+      Mapa_Completo_192: -1240150063113709895
+      Mapa_Completo_193: -5488441227660275798
+      Mapa_Completo_194: -33710353659380682
+      Mapa_Completo_195: -2626976445891430322
+      Mapa_Completo_196: -7243591338529020907
+      Mapa_Completo_197: -2347261311130566214
+      Mapa_Completo_198: 1144029793136760297
+      Mapa_Completo_199: 2963568202298872258
+      Mapa_Completo_2: -7796705084601411400
+      Mapa_Completo_20: 5015064019155653602
+      Mapa_Completo_200: -93772554422136963
+      Mapa_Completo_201: 8946744288865668830
+      Mapa_Completo_202: -5726552585797086040
+      Mapa_Completo_203: 5491053746098784018
+      Mapa_Completo_204: -4359860352434321344
+      Mapa_Completo_205: -7789135450365442388
+      Mapa_Completo_206: -8754798224408117154
+      Mapa_Completo_207: -568945898043415190
+      Mapa_Completo_208: -3067448807146494953
+      Mapa_Completo_209: 4017984160520216643
+      Mapa_Completo_21: 726161031198722547
+      Mapa_Completo_210: -7496526612678018156
+      Mapa_Completo_211: 2538964078105807513
+      Mapa_Completo_212: 7353339661065526318
+      Mapa_Completo_213: 3134797197850236615
+      Mapa_Completo_214: -7988794814642103674
+      Mapa_Completo_215: 7539285565321556264
+      Mapa_Completo_22: -5263492554180307919
+      Mapa_Completo_23: -812748070983764120
+      Mapa_Completo_24: -9143623965367711955
+      Mapa_Completo_25: -5180120087846103681
+      Mapa_Completo_26: -6198230457870409971
+      Mapa_Completo_27: -4353575486139271558
+      Mapa_Completo_28: -8198577155718045046
+      Mapa_Completo_29: -6889867892023908836
+      Mapa_Completo_3: -6504679758419988040
+      Mapa_Completo_30: 2147907751012342487
+      Mapa_Completo_31: -1054366590743724393
+      Mapa_Completo_32: 2034279796749422722
+      Mapa_Completo_33: -5132365182452295605
+      Mapa_Completo_34: -2721152601503204024
+      Mapa_Completo_35: -7928192045535302881
+      Mapa_Completo_36: -4967571535482003687
+      Mapa_Completo_37: -5682034631462514504
+      Mapa_Completo_38: -6488162831234245118
+      Mapa_Completo_39: -8917114359865155693
+      Mapa_Completo_4: -6605954206457646557
+      Mapa_Completo_40: -3207687254231966351
+      Mapa_Completo_41: -8801976924013419103
+      Mapa_Completo_42: 1580069817282477774
+      Mapa_Completo_43: 2854176922449720374
+      Mapa_Completo_44: -5656181654621453382
+      Mapa_Completo_45: 2907932977359843451
+      Mapa_Completo_46: -6524250693699847750
+      Mapa_Completo_47: -8809660264321727946
+      Mapa_Completo_48: -3011716915281522301
+      Mapa_Completo_49: 8130995818273031896
+      Mapa_Completo_5: -6764818298287963813
+      Mapa_Completo_50: -8168547905872128321
+      Mapa_Completo_51: 1252473385922711630
+      Mapa_Completo_52: 7156323552662706447
+      Mapa_Completo_53: -6321256162584642876
+      Mapa_Completo_54: 6459787103772777780
+      Mapa_Completo_55: -6721360482005778765
+      Mapa_Completo_56: -7502413560862718544
+      Mapa_Completo_57: 6325676476816191831
+      Mapa_Completo_58: -6215465810095591883
+      Mapa_Completo_59: -8764568163234987493
+      Mapa_Completo_6: -3830593257250950952
+      Mapa_Completo_60: 1363791956614969346
+      Mapa_Completo_61: 8417092514251436015
+      Mapa_Completo_62: 8825952692435922474
+      Mapa_Completo_63: -2149736742251794202
+      Mapa_Completo_64: -2013624831968947889
+      Mapa_Completo_65: 9116197178877681952
+      Mapa_Completo_66: 7460427016932564500
+      Mapa_Completo_67: -862342553305076596
+      Mapa_Completo_68: 222978585034994288
+      Mapa_Completo_69: -5348845791932735799
+      Mapa_Completo_7: 1033055179812281029
+      Mapa_Completo_70: 7791861389063041019
+      Mapa_Completo_71: -2461058565289206221
+      Mapa_Completo_72: -2442183591650887288
+      Mapa_Completo_73: 6634965363941209962
+      Mapa_Completo_74: -7038049465050398312
+      Mapa_Completo_75: -1696911400826038943
+      Mapa_Completo_76: -566891845666837468
+      Mapa_Completo_77: 8977294296480778156
+      Mapa_Completo_78: 6252959076419845650
+      Mapa_Completo_79: 2799328466068493102
+      Mapa_Completo_8: 7879721722028101061
+      Mapa_Completo_80: -403687156094390003
+      Mapa_Completo_81: -5369277835846017388
+      Mapa_Completo_82: 3584939911898855988
+      Mapa_Completo_83: 6744699252939574294
+      Mapa_Completo_84: -4246196287285032743
+      Mapa_Completo_85: 982887226355399704
+      Mapa_Completo_86: -6379377578618211326
+      Mapa_Completo_87: 4459752639807023533
+      Mapa_Completo_88: 3430192978639592684
+      Mapa_Completo_89: 6805132108484421594
+      Mapa_Completo_9: -9168539822577304323
+      Mapa_Completo_90: -8469245168588062991
+      Mapa_Completo_91: 1514459016615628375
+      Mapa_Completo_92: 6365883140858309612
+      Mapa_Completo_93: -2092165848515510444
+      Mapa_Completo_94: 8556122495655498611
+      Mapa_Completo_95: -4079383755808358240
+      Mapa_Completo_96: 5915913937549700184
+      Mapa_Completo_97: -6612485630455793649
+      Mapa_Completo_98: 2242821444999516547
+      Mapa_Completo_99: 1789723137095892415
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

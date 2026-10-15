@@ -1,0 +1,1809 @@
+fileFormatVersion: 2
+guid: 5748ed09f93c2464ca3c605240e54aa0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2764076197535869634
+    second: Decoracion_Interiores_0
+  - first:
+      213: 2049875360956110831
+    second: Decoracion_Interiores_1
+  - first:
+      213: -579404413066316680
+    second: Decoracion_Interiores_2
+  - first:
+      213: -3586455245288203146
+    second: Decoracion_Interiores_3
+  - first:
+      213: -5207039221528286780
+    second: Decoracion_Interiores_4
+  - first:
+      213: -2790450566232725892
+    second: Decoracion_Interiores_5
+  - first:
+      213: 5321655077899229942
+    second: Decoracion_Interiores_6
+  - first:
+      213: 542971144192250641
+    second: Decoracion_Interiores_7
+  - first:
+      213: -1544645802123627352
+    second: Decoracion_Interiores_8
+  - first:
+      213: 6163580051813690021
+    second: Decoracion_Interiores_9
+  - first:
+      213: -4413714472313026843
+    second: Decoracion_Interiores_10
+  - first:
+      213: -7457235125285697505
+    second: Decoracion_Interiores_11
+  - first:
+      213: 2504901298939690503
+    second: Decoracion_Interiores_12
+  - first:
+      213: 6557904050407163966
+    second: Decoracion_Interiores_13
+  - first:
+      213: 9103306304777826623
+    second: Decoracion_Interiores_14
+  - first:
+      213: -5910632004719922782
+    second: Decoracion_Interiores_15
+  - first:
+      213: -4711204768093275376
+    second: Decoracion_Interiores_16
+  - first:
+      213: 5530198211993883632
+    second: Decoracion_Interiores_17
+  - first:
+      213: -5439499761508429057
+    second: Decoracion_Interiores_18
+  - first:
+      213: -1607538178956611623
+    second: Decoracion_Interiores_19
+  - first:
+      213: -525755331680902976
+    second: Decoracion_Interiores_20
+  - first:
+      213: 2280918039703226124
+    second: Decoracion_Interiores_21
+  - first:
+      213: 1818424044767149144
+    second: Decoracion_Interiores_22
+  - first:
+      213: -2139540246059741371
+    second: Decoracion_Interiores_23
+  - first:
+      213: -4024512292910224927
+    second: Decoracion_Interiores_24
+  - first:
+      213: -5867611833833616083
+    second: Decoracion_Interiores_25
+  - first:
+      213: -7910091654372729749
+    second: Decoracion_Interiores_26
+  - first:
+      213: -5712917532395052539
+    second: Decoracion_Interiores_27
+  - first:
+      213: 7897174221869217682
+    second: Decoracion_Interiores_28
+  - first:
+      213: -1520907822126362417
+    second: Decoracion_Interiores_29
+  - first:
+      213: 6879233612960799749
+    second: Decoracion_Interiores_30
+  - first:
+      213: 8901690058161041895
+    second: Decoracion_Interiores_31
+  - first:
+      213: 2425330606011294395
+    second: Decoracion_Interiores_32
+  - first:
+      213: -2926443766609681616
+    second: Decoracion_Interiores_33
+  - first:
+      213: 6717516553906507523
+    second: Decoracion_Interiores_34
+  - first:
+      213: -6741304125075473273
+    second: Decoracion_Interiores_35
+  - first:
+      213: -6153393514648241644
+    second: Decoracion_Interiores_36
+  - first:
+      213: -5422096435693189358
+    second: Decoracion_Interiores_37
+  - first:
+      213: 2597183864234685226
+    second: Decoracion_Interiores_38
+  - first:
+      213: -8114359371693242907
+    second: Decoracion_Interiores_39
+  - first:
+      213: -3158547802715523169
+    second: Decoracion_Interiores_40
+  - first:
+      213: -3496219760386015904
+    second: Decoracion_Interiores_41
+  - first:
+      213: 2427649259975507441
+    second: Decoracion_Interiores_42
+  - first:
+      213: 2159518295883629863
+    second: Decoracion_Interiores_43
+  - first:
+      213: -4384701526082685334
+    second: Decoracion_Interiores_44
+  - first:
+      213: 7682933775325718112
+    second: Decoracion_Interiores_45
+  - first:
+      213: 4431983865381535246
+    second: Decoracion_Interiores_46
+  - first:
+      213: -4923182644179421131
+    second: Decoracion_Interiores_47
+  - first:
+      213: -3368316933403786349
+    second: Decoracion_Interiores_48
+  - first:
+      213: 6022595584939207986
+    second: Decoracion_Interiores_49
+  - first:
+      213: 2921830503939672960
+    second: Decoracion_Interiores_50
+  - first:
+      213: 4694756686542283526
+    second: Decoracion_Interiores_51
+  - first:
+      213: 4710749523237553729
+    second: Decoracion_Interiores_52
+  - first:
+      213: -2862781521007709794
+    second: Decoracion_Interiores_53
+  - first:
+      213: -6357587887536828911
+    second: Decoracion_Interiores_54
+  - first:
+      213: -8687058929640320329
+    second: Decoracion_Interiores_55
+  - first:
+      213: -4884939426265917356
+    second: Decoracion_Interiores_56
+  - first:
+      213: 8990418111877036055
+    second: Decoracion_Interiores_57
+  - first:
+      213: -3647679794237813952
+    second: Decoracion_Interiores_58
+  - first:
+      213: 7815497316726265416
+    second: Decoracion_Interiores_59
+  - first:
+      213: 6192282211650269821
+    second: Decoracion_Interiores_60
+  - first:
+      213: -4794573084873819500
+    second: Decoracion_Interiores_61
+  - first:
+      213: -790935175171365979
+    second: Decoracion_Interiores_62
+  - first:
+      213: -5071970713736317716
+    second: Decoracion_Interiores_63
+  - first:
+      213: 3554321809322047098
+    second: Decoracion_Interiores_64
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Decoracion_Interiores_0
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 239
+        width: 24
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2caec3e28a8fb5620800000000000000
+      internalID: 2764076197535869634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_1
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 242
+        width: 14
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe75d93b7ce927c10800000000000000
+      internalID: 2049875360956110831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_2
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 242
+        width: 14
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87473e191ca85f7f0800000000000000
+      internalID: -579404413066316680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_3
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 243
+        width: 50
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67c92cdc4f95a3ec0800000000000000
+      internalID: -3586455245288203146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_4
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 211
+        width: 50
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c9a7458a61ecb7b0800000000000000
+      internalID: -5207039221528286780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_5
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 210
+        width: 12
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7629649ef35649d0800000000000000
+      internalID: -2790450566232725892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_6
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 226
+        width: 6
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fa565719115ad940800000000000000
+      internalID: 5321655077899229942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_7
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 210
+        width: 12
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 113dddcf065098700800000000000000
+      internalID: 542971144192250641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_8
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 242
+        width: 50
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a47f9ca3d0509ae0800000000000000
+      internalID: -1544645802123627352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_9
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 195
+        width: 42
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5aae90da66f698550800000000000000
+      internalID: 6163580051813690021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_10
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 226
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e608c182165fb2c0800000000000000
+      internalID: -4413714472313026843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_11
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 226
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f18c7c6e924928890800000000000000
+      internalID: -7457235125285697505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_12
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 210
+        width: 6
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70ef6b8b57233c220800000000000000
+      internalID: 2504901298939690503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_13
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 210
+        width: 50
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e384d931dfa520b50800000000000000
+      internalID: 6557904050407163966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_14
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 210
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f313bd15ad0755e70800000000000000
+      internalID: 9103306304777826623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_15
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 210
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a13d90f18739fda0800000000000000
+      internalID: -5910632004719922782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_16
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 194
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01b7ca579307e9eb0800000000000000
+      internalID: -4711204768093275376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_17
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 194
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f3556b39f53fbc40800000000000000
+      internalID: 5530198211993883632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_18
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 178
+        width: 50
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff2d77f59c30384b0800000000000000
+      internalID: -5439499761508429057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_19
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 178
+        width: 50
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9dfa9681b80e0b9e0800000000000000
+      internalID: -1607538178956611623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_20
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 178
+        width: 50
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c06468bf4424b8f0800000000000000
+      internalID: -525755331680902976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_21
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 146
+        width: 58
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c078a4e4fd277af10800000000000000
+      internalID: 2280918039703226124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_22
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 169
+        width: 18
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85cff57c8075c3910800000000000000
+      internalID: 1818424044767149144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_23
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 162
+        width: 16
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54f05f26b73de42e0800000000000000
+      internalID: -2139540246059741371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_24
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 162
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e9a4e2746f0628c0800000000000000
+      internalID: -4024512292910224927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_25
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 153
+        width: 18
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2d0874002e029ea0800000000000000
+      internalID: -5867611833833616083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_26
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 146
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6cd450cc85b93290800000000000000
+      internalID: -7910091654372729749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_27
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 146
+        width: 90
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 502ed7ac5c3a7b0b0800000000000000
+      internalID: -5712917532395052539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_28
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 162
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 297f2ef1d16689d60800000000000000
+      internalID: 7897174221869217682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_29
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 146
+        width: 18
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc09b06d466a4eae0800000000000000
+      internalID: -1520907822126362417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_30
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 146
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50c9473f582f77f50800000000000000
+      internalID: 6879233612960799749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_31
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 146
+        width: 16
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e1b059d1f7298b70800000000000000
+      internalID: 8901690058161041895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_32
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 146
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb2af22165188a120800000000000000
+      internalID: 2425330606011294395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_33
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 98
+        width: 62
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 033e21436ee2367d0800000000000000
+      internalID: -2926443766609681616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_34
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 130
+        width: 16
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30f476007b9693d50800000000000000
+      internalID: 6717516553906507523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_35
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 130
+        width: 14
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78c300e7d931272a0800000000000000
+      internalID: -6741304125075473273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_36
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 114
+        width: 16
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41af2345331ca9aa0800000000000000
+      internalID: -6153393514648241644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_37
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 114
+        width: 18
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 217889ce408d0c4b0800000000000000
+      internalID: -5422096435693189358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_38
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 82
+        width: 40
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a23b51cc6fc0b0420800000000000000
+      internalID: 2597183864234685226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_39
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 116
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e5cc56a421046f80800000000000000
+      internalID: -8114359371693242907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_40
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 114
+        width: 18
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f97fc0512859a24d0800000000000000
+      internalID: -3158547802715523169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_41
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 98
+        width: 32
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06d7d75d6aeea7fc0800000000000000
+      internalID: -3496219760386015904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_42
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 98
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fd7414c32eb0b120800000000000000
+      internalID: 2427649259975507441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_43
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 98
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 725c910d27628fd10800000000000000
+      internalID: 2159518295883629863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_44
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 100
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a667ab371396623c0800000000000000
+      internalID: -4384701526082685334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_45
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 98
+        width: 18
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 066e32f00934f9a60800000000000000
+      internalID: 7682933775325718112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_46
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 98
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0e345a08d1918d30800000000000000
+      internalID: 4431983865381535246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_47
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 66
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 538315128775dabb0800000000000000
+      internalID: -4923182644179421131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_48
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 84
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 393c88d58955141d0800000000000000
+      internalID: -3368316933403786349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_49
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 82
+        width: 18
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23d232286ce849350800000000000000
+      internalID: 6022595584939207986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_50
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 82
+        width: 16
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08b8931ec5d6c8820800000000000000
+      internalID: 2921830503939672960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_51
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 82
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6032e302550272140800000000000000
+      internalID: 4694756686542283526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_52
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 66
+        width: 18
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1464a669bb1ff5140800000000000000
+      internalID: 4710749523237553729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_53
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 66
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9178c2df5b5548d0800000000000000
+      internalID: -2862781521007709794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_54
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 66
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11e8a0f008f45c7a0800000000000000
+      internalID: -6357587887536828911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_55
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 42
+        width: 82
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b257e3fded517780800000000000000
+      internalID: -8687058929640320329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_56
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 66
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4589e1c2975353cb0800000000000000
+      internalID: -4884939426265917356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_57
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 66
+        width: 10
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7183ba4b3a164cc70800000000000000
+      internalID: 8990418111877036055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_58
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 18
+        width: 130
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04bc51aad86d06dc0800000000000000
+      internalID: -3647679794237813952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_59
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 50
+        width: 15
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 846dc7ab669367c60800000000000000
+      internalID: 7815497316726265416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_60
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 50
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7272660dd76fe550800000000000000
+      internalID: 6192282211650269821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_61
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 18
+        width: 82
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49a727a9e21467db0800000000000000
+      internalID: -4794573084873819500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_62
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 18
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a3ac8316a80605f0800000000000000
+      internalID: -790935175171365979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_63
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 18
+        width: 16
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce4ff80228dbc99b0800000000000000
+      internalID: -5071970713736317716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Decoracion_Interiores_64
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 18
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a76701e9adc735130800000000000000
+      internalID: 3554321809322047098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Decoracion_Interiores_0: 2764076197535869634
+      Decoracion_Interiores_1: 2049875360956110831
+      Decoracion_Interiores_10: -4413714472313026843
+      Decoracion_Interiores_11: -7457235125285697505
+      Decoracion_Interiores_12: 2504901298939690503
+      Decoracion_Interiores_13: 6557904050407163966
+      Decoracion_Interiores_14: 9103306304777826623
+      Decoracion_Interiores_15: -5910632004719922782
+      Decoracion_Interiores_16: -4711204768093275376
+      Decoracion_Interiores_17: 5530198211993883632
+      Decoracion_Interiores_18: -5439499761508429057
+      Decoracion_Interiores_19: -1607538178956611623
+      Decoracion_Interiores_2: -579404413066316680
+      Decoracion_Interiores_20: -525755331680902976
+      Decoracion_Interiores_21: 2280918039703226124
+      Decoracion_Interiores_22: 1818424044767149144
+      Decoracion_Interiores_23: -2139540246059741371
+      Decoracion_Interiores_24: -4024512292910224927
+      Decoracion_Interiores_25: -5867611833833616083
+      Decoracion_Interiores_26: -7910091654372729749
+      Decoracion_Interiores_27: -5712917532395052539
+      Decoracion_Interiores_28: 7897174221869217682
+      Decoracion_Interiores_29: -1520907822126362417
+      Decoracion_Interiores_3: -3586455245288203146
+      Decoracion_Interiores_30: 6879233612960799749
+      Decoracion_Interiores_31: 8901690058161041895
+      Decoracion_Interiores_32: 2425330606011294395
+      Decoracion_Interiores_33: -2926443766609681616
+      Decoracion_Interiores_34: 6717516553906507523
+      Decoracion_Interiores_35: -6741304125075473273
+      Decoracion_Interiores_36: -6153393514648241644
+      Decoracion_Interiores_37: -5422096435693189358
+      Decoracion_Interiores_38: 2597183864234685226
+      Decoracion_Interiores_39: -8114359371693242907
+      Decoracion_Interiores_4: -5207039221528286780
+      Decoracion_Interiores_40: -3158547802715523169
+      Decoracion_Interiores_41: -3496219760386015904
+      Decoracion_Interiores_42: 2427649259975507441
+      Decoracion_Interiores_43: 2159518295883629863
+      Decoracion_Interiores_44: -4384701526082685334
+      Decoracion_Interiores_45: 7682933775325718112
+      Decoracion_Interiores_46: 4431983865381535246
+      Decoracion_Interiores_47: -4923182644179421131
+      Decoracion_Interiores_48: -3368316933403786349
+      Decoracion_Interiores_49: 6022595584939207986
+      Decoracion_Interiores_5: -2790450566232725892
+      Decoracion_Interiores_50: 2921830503939672960
+      Decoracion_Interiores_51: 4694756686542283526
+      Decoracion_Interiores_52: 4710749523237553729
+      Decoracion_Interiores_53: -2862781521007709794
+      Decoracion_Interiores_54: -6357587887536828911
+      Decoracion_Interiores_55: -8687058929640320329
+      Decoracion_Interiores_56: -4884939426265917356
+      Decoracion_Interiores_57: 8990418111877036055
+      Decoracion_Interiores_58: -3647679794237813952
+      Decoracion_Interiores_59: 7815497316726265416
+      Decoracion_Interiores_6: 5321655077899229942
+      Decoracion_Interiores_60: 6192282211650269821
+      Decoracion_Interiores_61: -4794573084873819500
+      Decoracion_Interiores_62: -790935175171365979
+      Decoracion_Interiores_63: -5071970713736317716
+      Decoracion_Interiores_64: 3554321809322047098
+      Decoracion_Interiores_7: 542971144192250641
+      Decoracion_Interiores_8: -1544645802123627352
+      Decoracion_Interiores_9: 6163580051813690021
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
