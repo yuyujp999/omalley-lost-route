@@ -1,0 +1,782 @@
+fileFormatVersion: 2
+guid: 838546dc94dd6b7409869a7f021efaa8
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4763950745765127319
+    second: pirata_bram_ilde_0
+  - first:
+      213: -8014918690784511819
+    second: pirata_bram_ilde_1
+  - first:
+      213: -8882623251114577324
+    second: pirata_bram_ilde_2
+  - first:
+      213: -6223936636437978781
+    second: pirata_bram_ilde_3
+  - first:
+      213: 1189068606103701654
+    second: pirata_bram_ilde_4
+  - first:
+      213: -1991433763332424490
+    second: pirata_bram_ilde_5
+  - first:
+      213: -4180772802639516965
+    second: pirata_bram_ilde_6
+  - first:
+      213: -2151984219222103030
+    second: pirata_bram_ilde_7
+  - first:
+      213: -5095137607999961989
+    second: pirata_bram_ilde_8
+  - first:
+      213: 4149661083726441707
+    second: pirata_bram_ilde_9
+  - first:
+      213: -395513714598465110
+    second: pirata_bram_ilde_10
+  - first:
+      213: 8316017481615608625
+    second: pirata_bram_ilde_11
+  - first:
+      213: -3760901988705639026
+    second: pirata_bram_ilde_12
+  - first:
+      213: 7198549606527488300
+    second: pirata_bram_ilde_13
+  - first:
+      213: -6105149546600874477
+    second: pirata_bram_ilde_14
+  - first:
+      213: -5032490731976200632
+    second: pirata_bram_ilde_15
+  - first:
+      213: 3650736484139407991
+    second: pirata_bram_ilde_16
+  - first:
+      213: -2512623100127520774
+    second: pirata_bram_ilde_17
+  - first:
+      213: 5595262727067895176
+    second: pirata_bram_ilde_18
+  - first:
+      213: -3523878107865279266
+    second: pirata_bram_ilde_19
+  - first:
+      213: 7162922842320313772
+    second: pirata_bram_ilde_20
+  - first:
+      213: 8728935210000358458
+    second: pirata_bram_ilde_21
+  - first:
+      213: -8925727665207090715
+    second: pirata_bram_ilde_22
+  - first:
+      213: -7300836756752197633
+    second: pirata_bram_ilde_23
+  - first:
+      213: -1975878660469155145
+    second: pirata_bram_ilde_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 230
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: pirata_bram_ilde_0
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 542
+        width: 400
+        height: 411
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96b5637890c03edb0800000000000000
+      internalID: -4763950745765127319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_ilde_1
+      rect:
+        serializedVersion: 2
+        x: 557
+        y: 541
+        width: 403
+        height: 413
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b876246ae945c090800000000000000
+      internalID: -8014918690784511819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_ilde_2
+      rect:
+        serializedVersion: 2
+        x: 1066
+        y: 541
+        width: 408
+        height: 413
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 452b0bb17359ab480800000000000000
+      internalID: -8882623251114577324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_ilde_3
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 46
+        width: 405
+        height: 420
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3612390ea9220a9a0800000000000000
+      internalID: -6223936636437978781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_ilde_4
+      rect:
+        serializedVersion: 2
+        x: 554
+        y: 47
+        width: 407
+        height: 419
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6984168e89b608010800000000000000
+      internalID: 1189068606103701654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_ilde_5
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 46
+        width: 411
+        height: 419
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dcf9d61b810d54e0800000000000000
+      internalID: -1991433763332424490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_ilde_6
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 913
+        width: 37
+        height: 33
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdaae046949eaf5c0800000000000000
+      internalID: -4180772802639516965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_ilde_7
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 905
+        width: 23
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0c250b11cd9222e0800000000000000
+      internalID: -2151984219222103030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_ilde_8
+      rect:
+        serializedVersion: 2
+        x: 1486
+        y: 914
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b74cd69375f6a49b0800000000000000
+      internalID: -5095137607999961989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_ilde_9
+      rect:
+        serializedVersion: 2
+        x: 1490
+        y: 917
+        width: 25
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bece6c115ce869930800000000000000
+      internalID: 4149661083726441707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_ilde_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 553
+        width: 1
+        height: 1
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa130914f5ad28af0800000000000000
+      internalID: -395513714598465110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_ilde_11
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 0
+        width: 2
+        height: 1
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13b03a1e6dd686370800000000000000
+      internalID: 8316017481615608625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_ilde_12
+      rect:
+        serializedVersion: 2
+        x: 998
+        y: 535
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e85e32041979ecbc0800000000000000
+      internalID: -3760901988705639026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_ilde_13
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 494
+        width: 27
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2159134ab266e360800000000000000
+      internalID: 7198549606527488300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_ilde_14
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 0
+        width: 86
+        height: 1
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31eb73675d6264ba0800000000000000
+      internalID: -6105149546600874477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_ilde_15
+      rect:
+        serializedVersion: 2
+        x: 1470
+        y: 473
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84eec11b750092ab0800000000000000
+      internalID: -5032490731976200632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_ilde_16
+      rect:
+        serializedVersion: 2
+        x: 1478
+        y: 469
+        width: 23
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77a10b96d750aa230800000000000000
+      internalID: 3650736484139407991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_ilde_17
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1023
+        width: 1
+        height: 1
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af755765a9e512dd0800000000000000
+      internalID: -2512623100127520774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_ilde_18
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 449
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8858dd72ecd56ad40800000000000000
+      internalID: 5595262727067895176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_ilde_19
+      rect:
+        serializedVersion: 2
+        x: 516
+        y: 431
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed41aecf78ba81fc0800000000000000
+      internalID: -3523878107865279266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_ilde_20
+      rect:
+        serializedVersion: 2
+        x: 1031
+        y: 417
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cad9802df50d76360800000000000000
+      internalID: 7162922842320313772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_ilde_21
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 399
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3c987b5358632970800000000000000
+      internalID: 8728935210000358458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_ilde_22
+      rect:
+        serializedVersion: 2
+        x: 1012
+        y: 247
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e16471aaf1712480800000000000000
+      internalID: -8925727665207090715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_ilde_23
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 143
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff79ba6b6a73eaa90800000000000000
+      internalID: -7300836756752197633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_ilde_24
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 0
+        width: 14
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ba1673b3d44494e0800000000000000
+      internalID: -1975878660469155145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: f79d8df8bad71ac4eaf6fd4750e11f8c
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      pirata_bram_ilde_0: -4763950745765127319
+      pirata_bram_ilde_1: -8014918690784511819
+      pirata_bram_ilde_10: -395513714598465110
+      pirata_bram_ilde_11: 8316017481615608625
+      pirata_bram_ilde_12: -3760901988705639026
+      pirata_bram_ilde_13: 7198549606527488300
+      pirata_bram_ilde_14: -6105149546600874477
+      pirata_bram_ilde_15: -5032490731976200632
+      pirata_bram_ilde_16: 3650736484139407991
+      pirata_bram_ilde_17: -2512623100127520774
+      pirata_bram_ilde_18: 5595262727067895176
+      pirata_bram_ilde_19: -3523878107865279266
+      pirata_bram_ilde_2: -8882623251114577324
+      pirata_bram_ilde_20: 7162922842320313772
+      pirata_bram_ilde_21: 8728935210000358458
+      pirata_bram_ilde_22: -8925727665207090715
+      pirata_bram_ilde_23: -7300836756752197633
+      pirata_bram_ilde_24: -1975878660469155145
+      pirata_bram_ilde_3: -6223936636437978781
+      pirata_bram_ilde_4: 1189068606103701654
+      pirata_bram_ilde_5: -1991433763332424490
+      pirata_bram_ilde_6: -4180772802639516965
+      pirata_bram_ilde_7: -2151984219222103030
+      pirata_bram_ilde_8: -5095137607999961989
+      pirata_bram_ilde_9: 4149661083726441707
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

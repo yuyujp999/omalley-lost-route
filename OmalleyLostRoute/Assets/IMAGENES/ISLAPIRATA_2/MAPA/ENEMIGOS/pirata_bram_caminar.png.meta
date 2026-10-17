@@ -1,0 +1,1042 @@
+fileFormatVersion: 2
+guid: 7083a5ad9395bf84baec49400967fe7f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1470950110090755322
+    second: pirata_bram_caminar_0
+  - first:
+      213: 1726440429831561161
+    second: pirata_bram_caminar_1
+  - first:
+      213: 3941343564686219621
+    second: pirata_bram_caminar_2
+  - first:
+      213: 7865725162269397734
+    second: pirata_bram_caminar_3
+  - first:
+      213: -9220349523306933862
+    second: pirata_bram_caminar_4
+  - first:
+      213: -1704638000795156980
+    second: pirata_bram_caminar_5
+  - first:
+      213: -9087032875513392431
+    second: pirata_bram_caminar_6
+  - first:
+      213: -1670989001217060049
+    second: pirata_bram_caminar_7
+  - first:
+      213: -5474730973534778948
+    second: pirata_bram_caminar_8
+  - first:
+      213: -4008563004969153057
+    second: pirata_bram_caminar_9
+  - first:
+      213: 1059892033362769947
+    second: pirata_bram_caminar_10
+  - first:
+      213: 3322423004956543755
+    second: pirata_bram_caminar_11
+  - first:
+      213: -8246520611814125512
+    second: pirata_bram_caminar_12
+  - first:
+      213: 5935724174658203714
+    second: pirata_bram_caminar_13
+  - first:
+      213: 2968938351002008037
+    second: pirata_bram_caminar_14
+  - first:
+      213: 4654225012148376039
+    second: pirata_bram_caminar_15
+  - first:
+      213: -4969017165508075409
+    second: pirata_bram_caminar_16
+  - first:
+      213: 6186500144416016077
+    second: pirata_bram_caminar_17
+  - first:
+      213: 8845329563443016790
+    second: pirata_bram_caminar_18
+  - first:
+      213: -7818635091733242254
+    second: pirata_bram_caminar_19
+  - first:
+      213: -7474902908495703552
+    second: pirata_bram_caminar_20
+  - first:
+      213: 3839838594591408782
+    second: pirata_bram_caminar_21
+  - first:
+      213: 6329812694131980743
+    second: pirata_bram_caminar_22
+  - first:
+      213: 8037526511099362463
+    second: pirata_bram_caminar_23
+  - first:
+      213: 8228811693003305074
+    second: pirata_bram_caminar_24
+  - first:
+      213: -4112055517641392930
+    second: pirata_bram_caminar_25
+  - first:
+      213: -5297408459395441322
+    second: pirata_bram_caminar_26
+  - first:
+      213: 5788813112494667374
+    second: pirata_bram_caminar_27
+  - first:
+      213: -2295423333702370988
+    second: pirata_bram_caminar_28
+  - first:
+      213: 4029871838815958369
+    second: pirata_bram_caminar_29
+  - first:
+      213: 4985047363839429118
+    second: pirata_bram_caminar_30
+  - first:
+      213: 2806192364475612822
+    second: pirata_bram_caminar_31
+  - first:
+      213: 4072584630758125244
+    second: pirata_bram_caminar_32
+  - first:
+      213: 6092494136029059325
+    second: pirata_bram_caminar_33
+  - first:
+      213: 268829237026245489
+    second: pirata_bram_caminar_34
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 230
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: pirata_bram_caminar_0
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 521
+        width: 433
+        height: 439
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60308b51ba2269be0800000000000000
+      internalID: -1470950110090755322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_caminar_1
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 521
+        width: 424
+        height: 439
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cf9bf18c6c85f710800000000000000
+      internalID: 1726440429831561161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_caminar_2
+      rect:
+        serializedVersion: 2
+        x: 1047
+        y: 519
+        width: 424
+        height: 440
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 569d4e6071772b630800000000000000
+      internalID: 3941343564686219621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_caminar_3
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 34
+        width: 437
+        height: 429
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e25be55c5ba82d60800000000000000
+      internalID: 7865725162269397734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_caminar_4
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 34
+        width: 436
+        height: 429
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a911956c5fcba0080800000000000000
+      internalID: -9220349523306933862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_caminar_5
+      rect:
+        serializedVersion: 2
+        x: 1050
+        y: 29
+        width: 435
+        height: 432
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0ef8f315c8e758e0800000000000000
+      internalID: -1704638000795156980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_caminar_6
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 1023
+        width: 1
+        height: 1
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d25ab0bebf54e180800000000000000
+      internalID: -9087032875513392431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_caminar_7
+      rect:
+        serializedVersion: 2
+        x: 990
+        y: 941
+        width: 35
+        height: 43
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f235fde4b547fc8e0800000000000000
+      internalID: -1670989001217060049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_caminar_8
+      rect:
+        serializedVersion: 2
+        x: 1026
+        y: 905
+        width: 23
+        height: 27
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb981a99f29d504b0800000000000000
+      internalID: -5474730973534778948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_caminar_9
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 761
+        width: 21
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdd8a0d6f29be58c0800000000000000
+      internalID: -4008563004969153057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_caminar_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b18bad4503e75be00800000000000000
+      internalID: 1059892033362769947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_caminar_11
+      rect:
+        serializedVersion: 2
+        x: 750
+        y: 491
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0b450cbe1e9b1e20800000000000000
+      internalID: 3322423004956543755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_caminar_12
+      rect:
+        serializedVersion: 2
+        x: 926
+        y: 449
+        width: 85
+        height: 67
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 830d1eb02397e8d80800000000000000
+      internalID: -8246520611814125512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_caminar_13
+      rect:
+        serializedVersion: 2
+        x: 1010
+        y: 481
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 240733320bdef5250800000000000000
+      internalID: 5935724174658203714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_caminar_14
+      rect:
+        serializedVersion: 2
+        x: 1260
+        y: 478
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e9328b33b9c33920800000000000000
+      internalID: 2968938351002008037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_caminar_15
+      rect:
+        serializedVersion: 2
+        x: 1454
+        y: 497
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e197d94df0279040800000000000000
+      internalID: 4654225012148376039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_caminar_16
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 471
+        width: 17
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f60a21707318a0bb0800000000000000
+      internalID: -4969017165508075409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_caminar_17
+      rect:
+        serializedVersion: 2
+        x: 1027
+        y: 479
+        width: 20
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc6c1d69a1ddad550800000000000000
+      internalID: 6186500144416016077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_caminar_18
+      rect:
+        serializedVersion: 2
+        x: 1046
+        y: 469
+        width: 11
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65438469f5ce0ca70800000000000000
+      internalID: 8845329563443016790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_caminar_19
+      rect:
+        serializedVersion: 2
+        x: 1504
+        y: 481
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27e16d81fc0ae7390800000000000000
+      internalID: -7818635091733242254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_caminar_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0025490986fc34890800000000000000
+      internalID: -7474902908495703552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_caminar_21
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e82c4718bd8d94530800000000000000
+      internalID: 3839838594591408782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_caminar_22
+      rect:
+        serializedVersion: 2
+        x: 996
+        y: 421
+        width: 37
+        height: 51
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c9be78cb1308d750800000000000000
+      internalID: 6329812694131980743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_caminar_23
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9cbcd6f6c70b8f60800000000000000
+      internalID: 8037526511099362463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_caminar_24
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 457
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 270fa0df2ac923270800000000000000
+      internalID: 8228811693003305074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_caminar_25
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 399
+        width: 29
+        height: 27
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edcbc461b4b0fe6c0800000000000000
+      internalID: -4112055517641392930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_caminar_26
+      rect:
+        serializedVersion: 2
+        x: 1028
+        y: 409
+        width: 18
+        height: 25
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65dd593b213db76b0800000000000000
+      internalID: -5297408459395441322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_caminar_27
+      rect:
+        serializedVersion: 2
+        x: 1032
+        y: 399
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e663e59fadef55050800000000000000
+      internalID: 5788813112494667374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_caminar_28
+      rect:
+        serializedVersion: 2
+        x: 494
+        y: 261
+        width: 19
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 459f681c3a40520e0800000000000000
+      internalID: -2295423333702370988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_caminar_29
+      rect:
+        serializedVersion: 2
+        x: 486
+        y: 199
+        width: 43
+        height: 60
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 165b9f2161bfce730800000000000000
+      internalID: 4029871838815958369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_caminar_30
+      rect:
+        serializedVersion: 2
+        x: 1006
+        y: 233
+        width: 17
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef9852e5a227e2540800000000000000
+      internalID: 4985047363839429118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_caminar_31
+      rect:
+        serializedVersion: 2
+        x: 1016
+        y: 225
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69e7bff661991f620800000000000000
+      internalID: 2806192364475612822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_caminar_32
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 181
+        width: 17
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbead0ae42ab48830800000000000000
+      internalID: 4072584630758125244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_caminar_33
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 153
+        width: 21
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df899262323ec8450800000000000000
+      internalID: 6092494136029059325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pirata_bram_caminar_34
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 79
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17b403a44c21bb300800000000000000
+      internalID: 268829237026245489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 14642fa3da7894a4f927de50aa0a7415
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      pirata_bram_caminar_0: -1470950110090755322
+      pirata_bram_caminar_1: 1726440429831561161
+      pirata_bram_caminar_10: 1059892033362769947
+      pirata_bram_caminar_11: 3322423004956543755
+      pirata_bram_caminar_12: -8246520611814125512
+      pirata_bram_caminar_13: 5935724174658203714
+      pirata_bram_caminar_14: 2968938351002008037
+      pirata_bram_caminar_15: 4654225012148376039
+      pirata_bram_caminar_16: -4969017165508075409
+      pirata_bram_caminar_17: 6186500144416016077
+      pirata_bram_caminar_18: 8845329563443016790
+      pirata_bram_caminar_19: -7818635091733242254
+      pirata_bram_caminar_2: 3941343564686219621
+      pirata_bram_caminar_20: -7474902908495703552
+      pirata_bram_caminar_21: 3839838594591408782
+      pirata_bram_caminar_22: 6329812694131980743
+      pirata_bram_caminar_23: 8037526511099362463
+      pirata_bram_caminar_24: 8228811693003305074
+      pirata_bram_caminar_25: -4112055517641392930
+      pirata_bram_caminar_26: -5297408459395441322
+      pirata_bram_caminar_27: 5788813112494667374
+      pirata_bram_caminar_28: -2295423333702370988
+      pirata_bram_caminar_29: 4029871838815958369
+      pirata_bram_caminar_3: 7865725162269397734
+      pirata_bram_caminar_30: 4985047363839429118
+      pirata_bram_caminar_31: 2806192364475612822
+      pirata_bram_caminar_32: 4072584630758125244
+      pirata_bram_caminar_33: 6092494136029059325
+      pirata_bram_caminar_34: 268829237026245489
+      pirata_bram_caminar_4: -9220349523306933862
+      pirata_bram_caminar_5: -1704638000795156980
+      pirata_bram_caminar_6: -9087032875513392431
+      pirata_bram_caminar_7: -1670989001217060049
+      pirata_bram_caminar_8: -5474730973534778948
+      pirata_bram_caminar_9: -4008563004969153057
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

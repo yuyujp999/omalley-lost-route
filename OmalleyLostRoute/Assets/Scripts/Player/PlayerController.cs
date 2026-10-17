@@ -6,6 +6,28 @@ using System.Collections;
 public class PlayerController : MonoBehaviour
 {
     // =========================================================
+    // ISLA (selector por Player)
+    // =========================================================
+    // Cada Player lleva su propio valor en el Inspector.
+    // Isla 1 se queda en "Tropical" (valor por defecto), asi que
+    // su comportamiento NO cambia. En la escena IslaPirata, pon
+    // este campo en "Pirata".
+    // Todo lo que sea solo de la isla 2 va dentro de
+    // AplicarAjustesIslaPirata() o de un if (EsIslaPirata).
+
+    public enum IslaActual
+    {
+        Tropical,
+        Pirata
+    }
+
+    [Header("Isla")]
+    [SerializeField] private IslaActual isla = IslaActual.Tropical;
+
+    public bool EsIslaTropical => isla == IslaActual.Tropical;
+    public bool EsIslaPirata => isla == IslaActual.Pirata;
+
+    // =========================================================
     // MOVIMIENTO
     // =========================================================
 
@@ -328,6 +350,34 @@ public class PlayerController : MonoBehaviour
                 anim.gameObject.name
             );
         }
+
+        // Ajustes que dependen de la isla (ver selector arriba).
+        if (EsIslaPirata)
+        {
+            AplicarAjustesIslaPirata();
+        }
+        else
+        {
+            AplicarAjustesIslaTropical();
+        }
+    }
+
+    // =========================================================
+    // AJUSTES POR ISLA
+    // =========================================================
+
+    // Solo se ejecuta si el Player esta en "Pirata".
+    // Pon aqui lo que quieras cambiar SOLO en la isla 2.
+    void AplicarAjustesIslaPirata()
+    {
+        // (vacio por ahora)
+    }
+
+    // Solo se ejecuta si el Player esta en "Tropical" (isla 1).
+    // Dejalo vacio para no alterar la isla 1.
+    void AplicarAjustesIslaTropical()
+    {
+        // (vacio a proposito)
     }
 
     // =========================================================
