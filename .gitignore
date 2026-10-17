@@ -128,3 +128,7 @@ InitTestScene*.unity*
 
 # Unity generated files
 sysinfo.txt
+
+CodeCoverage/
+TestCoverageResults_*.xml
+TestCoverageResults_*.xml.meta
