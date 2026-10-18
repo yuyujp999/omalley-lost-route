@@ -1,0 +1,990 @@
+fileFormatVersion: 2
+guid: 433f2c1b3ca079242b13a2e730be28f2
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1915717476480144639
+    second: "bola_ca\xF1on_0"
+  - first:
+      213: -3808335266585819484
+    second: "bola_ca\xF1on_1"
+  - first:
+      213: 5116780053508639938
+    second: "bola_ca\xF1on_2"
+  - first:
+      213: 8491048139451988749
+    second: "bola_ca\xF1on_3"
+  - first:
+      213: 2797876238482735526
+    second: "bola_ca\xF1on_4"
+  - first:
+      213: 5601562803374498937
+    second: "bola_ca\xF1on_5"
+  - first:
+      213: -606299612789929195
+    second: "bola_ca\xF1on_6"
+  - first:
+      213: -6170619867084598603
+    second: "bola_ca\xF1on_7"
+  - first:
+      213: 657582503040766164
+    second: "bola_ca\xF1on_8"
+  - first:
+      213: -7499423868047719541
+    second: "bola_ca\xF1on_9"
+  - first:
+      213: -254250746241807523
+    second: "bola_ca\xF1on_10"
+  - first:
+      213: -5397492754888071963
+    second: "bola_ca\xF1on_11"
+  - first:
+      213: -4200998136043252964
+    second: "bola_ca\xF1on_12"
+  - first:
+      213: -2081077069468548700
+    second: "bola_ca\xF1on_13"
+  - first:
+      213: -8076176792445970070
+    second: "bola_ca\xF1on_14"
+  - first:
+      213: -5274905567744911378
+    second: "bola_ca\xF1on_15"
+  - first:
+      213: 4501027484698102477
+    second: "bola_ca\xF1on_16"
+  - first:
+      213: -5264787185479261818
+    second: "bola_ca\xF1on_17"
+  - first:
+      213: -4124379017527947374
+    second: "bola_ca\xF1on_18"
+  - first:
+      213: -8716616797046680397
+    second: "bola_ca\xF1on_19"
+  - first:
+      213: -127928135857210949
+    second: "bola_ca\xF1on_20"
+  - first:
+      213: 343611700619174431
+    second: "bola_ca\xF1on_21"
+  - first:
+      213: 8074161903440061417
+    second: "bola_ca\xF1on_22"
+  - first:
+      213: 4360359572784735691
+    second: "bola_ca\xF1on_23"
+  - first:
+      213: -2136542144658098001
+    second: "bola_ca\xF1on_24"
+  - first:
+      213: 3944306365606878705
+    second: "bola_ca\xF1on_25"
+  - first:
+      213: -3972306345662335397
+    second: "bola_ca\xF1on_26"
+  - first:
+      213: -6863815638534380088
+    second: "bola_ca\xF1on_27"
+  - first:
+      213: -280605913221723054
+    second: "bola_ca\xF1on_28"
+  - first:
+      213: -8607916212650580019
+    second: "bola_ca\xF1on_29"
+  - first:
+      213: -4703566125463393678
+    second: "bola_ca\xF1on_30"
+  - first:
+      213: 7544216189611407198
+    second: "bola_ca\xF1on_31"
+  - first:
+      213: 1872928476908818134
+    second: "bola_ca\xF1on_32"
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: "bola_ca\xF1on_0"
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 72
+        width: 810
+        height: 881
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff45b9b15eef59a10800000000000000
+      internalID: 1915717476480144639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "bola_ca\xF1on_1"
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 897
+        width: 10
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a64f81a043162bc0800000000000000
+      internalID: -3808335266585819484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "bola_ca\xF1on_2"
+      rect:
+        serializedVersion: 2
+        x: 631
+        y: 895
+        width: 31
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cccf2b4954720740800000000000000
+      internalID: 5116780053508639938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "bola_ca\xF1on_3"
+      rect:
+        serializedVersion: 2
+        x: 690
+        y: 856
+        width: 391
+        height: 206
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0bf6ca9b4346d570800000000000000
+      internalID: 8491048139451988749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "bola_ca\xF1on_4"
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 865
+        width: 7
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a105487d9d04d620800000000000000
+      internalID: 2797876238482735526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "bola_ca\xF1on_5"
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 865
+        width: 11
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 974ad2af0bfbcbd40800000000000000
+      internalID: 5601562803374498937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "bola_ca\xF1on_6"
+      rect:
+        serializedVersion: 2
+        x: 671
+        y: 872
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51b0338e6bdf597f0800000000000000
+      internalID: -606299612789929195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "bola_ca\xF1on_7"
+      rect:
+        serializedVersion: 2
+        x: 677
+        y: 865
+        width: 14
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b2547a9ced8d5aa0800000000000000
+      internalID: -6170619867084598603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "bola_ca\xF1on_8"
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 665
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d0d1407dc3302900800000000000000
+      internalID: 657582503040766164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "bola_ca\xF1on_9"
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 613
+        width: 9
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b830ee4c9b1bce790800000000000000
+      internalID: -7499423868047719541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "bola_ca\xF1on_10"
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 632
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5b016a1b48b87cf0800000000000000
+      internalID: -254250746241807523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "bola_ca\xF1on_11"
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 630
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e4e623cfe04815b0800000000000000
+      internalID: -5397492754888071963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "bola_ca\xF1on_12"
+      rect:
+        serializedVersion: 2
+        x: 928
+        y: 632
+        width: 36
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c13501ff37e03b5c0800000000000000
+      internalID: -4200998136043252964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "bola_ca\xF1on_13"
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 605
+        width: 28
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a1cd1c6e678e13e0800000000000000
+      internalID: -2081077069468548700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "bola_ca\xF1on_14"
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 590
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6911072ff7abef80800000000000000
+      internalID: -8076176792445970070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "bola_ca\xF1on_15"
+      rect:
+        serializedVersion: 2
+        x: 962
+        y: 599
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee795d27555cbc6b0800000000000000
+      internalID: -5274905567744911378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "bola_ca\xF1on_16"
+      rect:
+        serializedVersion: 2
+        x: 967
+        y: 596
+        width: 45
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dca43bd56acd67e30800000000000000
+      internalID: 4501027484698102477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "bola_ca\xF1on_17"
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 588
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 681ea77e2f7bfe6b0800000000000000
+      internalID: -5264787185479261818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "bola_ca\xF1on_18"
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 574
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29f0c2da22343c6c0800000000000000
+      internalID: -4124379017527947374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "bola_ca\xF1on_19"
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 565
+        width: 26
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b454d8a43b580780800000000000000
+      internalID: -8716616797046680397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "bola_ca\xF1on_20"
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 557
+        width: 34
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb9f379c902893ef0800000000000000
+      internalID: -127928135857210949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "bola_ca\xF1on_21"
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 531
+        width: 34
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f12e21c6501c4c400800000000000000
+      internalID: 343611700619174431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "bola_ca\xF1on_22"
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 564
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e36981f87f2d0070800000000000000
+      internalID: 8074161903440061417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "bola_ca\xF1on_23"
+      rect:
+        serializedVersion: 2
+        x: 985
+        y: 572
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc5eec4edeb138c30800000000000000
+      internalID: 4360359572784735691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "bola_ca\xF1on_24"
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 563
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa8b0044d3a7952e0800000000000000
+      internalID: -2136542144658098001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "bola_ca\xF1on_25"
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 537
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fd5f4fddbdfcb630800000000000000
+      internalID: 3944306365606878705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "bola_ca\xF1on_26"
+      rect:
+        serializedVersion: 2
+        x: 317
+        y: 535
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5634cfbc688fd8c0800000000000000
+      internalID: -3972306345662335397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "bola_ca\xF1on_27"
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 448
+        width: 58
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c52365fa04deb0a0800000000000000
+      internalID: -6863815638534380088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "bola_ca\xF1on_28"
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 488
+        width: 6
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25c8b8c98661b1cf0800000000000000
+      internalID: -280605913221723054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "bola_ca\xF1on_29"
+      rect:
+        serializedVersion: 2
+        x: 962
+        y: 153
+        width: 262
+        height: 375
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc7e2a0bfc98a8880800000000000000
+      internalID: -8607916212650580019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "bola_ca\xF1on_30"
+      rect:
+        serializedVersion: 2
+        x: 966
+        y: 487
+        width: 6
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27aa13a878399beb0800000000000000
+      internalID: -4703566125463393678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "bola_ca\xF1on_31"
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 452
+        width: 17
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e57f98a47a072b860800000000000000
+      internalID: 7544216189611407198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "bola_ca\xF1on_32"
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 452
+        width: 22
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6de0ddbc68afdf910800000000000000
+      internalID: 1872928476908818134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      "bola_ca\xF1on_0": 1915717476480144639
+      "bola_ca\xF1on_1": -3808335266585819484
+      "bola_ca\xF1on_10": -254250746241807523
+      "bola_ca\xF1on_11": -5397492754888071963
+      "bola_ca\xF1on_12": -4200998136043252964
+      "bola_ca\xF1on_13": -2081077069468548700
+      "bola_ca\xF1on_14": -8076176792445970070
+      "bola_ca\xF1on_15": -5274905567744911378
+      "bola_ca\xF1on_16": 4501027484698102477
+      "bola_ca\xF1on_17": -5264787185479261818
+      "bola_ca\xF1on_18": -4124379017527947374
+      "bola_ca\xF1on_19": -8716616797046680397
+      "bola_ca\xF1on_2": 5116780053508639938
+      "bola_ca\xF1on_20": -127928135857210949
+      "bola_ca\xF1on_21": 343611700619174431
+      "bola_ca\xF1on_22": 8074161903440061417
+      "bola_ca\xF1on_23": 4360359572784735691
+      "bola_ca\xF1on_24": -2136542144658098001
+      "bola_ca\xF1on_25": 3944306365606878705
+      "bola_ca\xF1on_26": -3972306345662335397
+      "bola_ca\xF1on_27": -6863815638534380088
+      "bola_ca\xF1on_28": -280605913221723054
+      "bola_ca\xF1on_29": -8607916212650580019
+      "bola_ca\xF1on_3": 8491048139451988749
+      "bola_ca\xF1on_30": -4703566125463393678
+      "bola_ca\xF1on_31": 7544216189611407198
+      "bola_ca\xF1on_32": 1872928476908818134
+      "bola_ca\xF1on_4": 2797876238482735526
+      "bola_ca\xF1on_5": 5601562803374498937
+      "bola_ca\xF1on_6": -606299612789929195
+      "bola_ca\xF1on_7": -6170619867084598603
+      "bola_ca\xF1on_8": 657582503040766164
+      "bola_ca\xF1on_9": -7499423868047719541
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

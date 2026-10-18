@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -21,15 +22,20 @@ public class ProgresoMapa : MonoBehaviour
 
     public void AgregarFragmento()
     {
-        if (fragmentos < totalFragmentos)
-        {
-            fragmentos++;
+        if (fragmentos >= totalFragmentos)
+            return;
 
-            ActualizarProgreso();
+        EstablecerFragmentos(fragmentos + 1);
+    }
 
-            Debug.Log("Fragmento recogido. Progreso: " +
-                      fragmentos + "/" + totalFragmentos);
-        }
+    public void EstablecerFragmentos(int cantidad)
+    {
+        fragmentos = Mathf.Clamp(cantidad, 0, totalFragmentos);
+        ActualizarProgreso();
+
+        Debug.Log(
+            $"ProgresoMapa: {fragmentos}/{totalFragmentos}"
+        );
     }
 
     private void ActualizarProgreso()
@@ -40,10 +46,12 @@ public class ProgresoMapa : MonoBehaviour
         if (spritesProgreso == null || spritesProgreso.Length == 0)
             return;
 
-        if (fragmentos >= 0 && fragmentos < spritesProgreso.Length)
-        {
-            imagenProgreso.sprite = spritesProgreso[fragmentos];
-        }
+        int indice = Mathf.Clamp(
+            fragmentos, 0, spritesProgreso.Length - 1
+        );
+
+        if (spritesProgreso[indice] != null)
+            imagenProgreso.sprite = spritesProgreso[indice];
     }
 
     public int ObtenerFragmentos()

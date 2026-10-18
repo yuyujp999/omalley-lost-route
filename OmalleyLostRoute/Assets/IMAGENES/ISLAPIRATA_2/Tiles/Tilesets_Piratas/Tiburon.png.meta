@@ -1,0 +1,322 @@
+fileFormatVersion: 2
+guid: 3a1e0ef94f5989a45bc8e580bd15e7b7
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8241434280262767464
+    second: Tiburon_0
+  - first:
+      213: -5162354225293547464
+    second: Tiburon_1
+  - first:
+      213: -1941388215828451782
+    second: Tiburon_2
+  - first:
+      213: -4391140047675219685
+    second: Tiburon_3
+  - first:
+      213: -8723119532872683072
+    second: Tiburon_4
+  - first:
+      213: -7086616431651419219
+    second: Tiburon_5
+  - first:
+      213: 3552250981184749652
+    second: Tiburon_6
+  - first:
+      213: -5176426620423021060
+    second: Tiburon_7
+  - first:
+      213: 7572213699029305460
+    second: Tiburon_8
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 150
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Tiburon_0
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 0
+        width: 220
+        height: 724
+      alignment: 9
+      pivot: {x: 0.45120004, y: 0.82326657}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8631aca10d47f5270800000000000000
+      internalID: 8241434280262767464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tiburon_1
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 0
+        width: 287
+        height: 724
+      alignment: 9
+      pivot: {x: 0.6047412, y: 0.8217837}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83824a4fe22ab58b0800000000000000
+      internalID: -5162354225293547464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tiburon_2
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 0
+        width: 307
+        height: 724
+      alignment: 9
+      pivot: {x: 0.6223978, y: 0.82326657}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3e6a6024bdce05e0800000000000000
+      internalID: -1941388215828451782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tiburon_3
+      rect:
+        serializedVersion: 2
+        x: 911
+        y: 0
+        width: 305
+        height: 724
+      alignment: 9
+      pivot: {x: 0.6020796, y: 0.82326657}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b11a35354698f03c0800000000000000
+      internalID: -4391140047675219685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tiburon_4
+      rect:
+        serializedVersion: 2
+        x: 1240
+        y: 0
+        width: 293
+        height: 724
+      alignment: 9
+      pivot: {x: 0.6282455, y: 0.8247494}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c13add700141f680800000000000000
+      internalID: -8723119532872683072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tiburon_5
+      rect:
+        serializedVersion: 2
+        x: 1574
+        y: 0
+        width: 293
+        height: 724
+      alignment: 9
+      pivot: {x: 0.5916044, y: 0.8262323}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dab88f3e6e747ad90800000000000000
+      internalID: -7086616431651419219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tiburon_6
+      rect:
+        serializedVersion: 2
+        x: 1867
+        y: 0
+        width: 277
+        height: 724
+      alignment: 9
+      pivot: {x: 0.62015027, y: 0.82474935}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 450cc8e52712c4130800000000000000
+      internalID: 3552250981184749652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 150e15accb4c2bf459e070b4f84b3609
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":7.0,"y":1.0},"gridSpriteSize":{"x":310.0,"y":724.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Tiburon_0: 8241434280262767464
+      Tiburon_1: -5162354225293547464
+      Tiburon_2: -1941388215828451782
+      Tiburon_3: -4391140047675219685
+      Tiburon_4: -8723119532872683072
+      Tiburon_5: -7086616431651419219
+      Tiburon_6: 3552250981184749652
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

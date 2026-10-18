@@ -27,6 +27,15 @@ public class ContadorMonedas : MonoBehaviour
         }
     }
 
+    // Total de monedas recogidas (ya con el x2 aplicado).
+    public int TotalMonedas
+    {
+        get
+        {
+            return monedas;
+        }
+    }
+
     private void Awake()
     {
         instancia = this;
@@ -35,6 +44,12 @@ public class ContadorMonedas : MonoBehaviour
     private void Start()
     {
         ActualizarTexto();
+    }
+
+    private void OnDestroy()
+    {
+        if (instancia == this)
+            instancia = null;
     }
 
     // =========================================================
@@ -50,11 +65,7 @@ public class ContadorMonedas : MonoBehaviour
     {
         int cantidadFinal = cantidad;
 
-        // =====================================================
-        // SI LA BOLSA DE ORO ESTÁ ACTIVA
-        // LAS MONEDAS VALEN X2
-        // =====================================================
-
+        // Si la Bolsa de Oro está activa, las monedas valen x2
         if (monedasDoblesActivas)
         {
             cantidadFinal *= 2;

@@ -1,3 +1,4 @@
+
 using UnityEngine;
 
 public class FragmentoMapa : MonoBehaviour
@@ -13,19 +14,18 @@ public class FragmentoMapa : MonoBehaviour
 
     private void Start()
     {
-        // Buscar el progreso del mapa automáticamente.
         if (progresoMapa == null)
         {
             progresoMapa =
                 FindFirstObjectByType<ProgresoMapa>();
         }
 
-        // Buscar el banner automáticamente.
         if (bannerCompletado == null)
         {
             bannerCompletado =
-                FindFirstObjectByType
-                <BannerFragmentosCompletados>(FindObjectsInactive.Include);
+                FindFirstObjectByType<BannerFragmentosCompletados>(
+                    FindObjectsInactive.Include
+                );
         }
     }
 
@@ -44,7 +44,6 @@ public class FragmentoMapa : MonoBehaviour
         if (recogido)
             return;
 
-        // Comprobar que el objeto sea el jugador.
         bool esJugador = objeto.CompareTag("Player");
 
         if (!esJugador)
@@ -58,9 +57,6 @@ public class FragmentoMapa : MonoBehaviour
         if (!esJugador)
             return;
 
-        recogido = true;
-
-        // Buscar el progreso si aún no está asignado.
         if (progresoMapa == null)
         {
             progresoMapa =
@@ -72,24 +68,37 @@ public class FragmentoMapa : MonoBehaviour
             Debug.LogError(
                 "No se encontró ningún ProgresoMapa."
             );
-
-            recogido = false;
             return;
         }
 
-        // Registrar el fragmento recogido.
+        recogido = true;
+
+        // Registrar el fragmento una sola vez.
         progresoMapa.AgregarFragmento();
 
-        Debug.Log("¡FRAGMENTO RECOGIDO!");
+        int cantidad = progresoMapa.ObtenerFragmentos();
 
-        // Comprobar si ya se reunieron los cuatro fragmentos.
-        if (progresoMapa.ObtenerFragmentos() >= 4)
+        // Sincronizar el contador que utiliza LevelManager.
+        if (LevelManager.Instance != null)
+        {
+            LevelManager.Instance.RegistrarFragmentosMapa(cantidad);
+        }
+        else
+        {
+            Debug.LogWarning(
+                "No se encontró LevelManager. " +
+                "El fragmento se registró en ProgresoMapa."
+            );
+        }
+
+        Debug.Log($"¡FRAGMENTO RECOGIDO! {cantidad}/4");
+
+        if (cantidad >= 4)
         {
             if (bannerCompletado == null)
             {
                 bannerCompletado =
-                    FindFirstObjectByType
-                    <BannerFragmentosCompletados>(
+                    FindFirstObjectByType<BannerFragmentosCompletados>(
                         FindObjectsInactive.Include
                     );
             }
@@ -97,21 +106,15 @@ public class FragmentoMapa : MonoBehaviour
             if (bannerCompletado != null)
             {
                 bannerCompletado.MostrarBanner();
-
-                Debug.Log(
-                    "¡MAPA COMPLETO! Mostrando banner."
-                );
             }
             else
             {
-                Debug.LogError(
-                    "No se encontró BannerFragmentosCompletados. " +
-                    "Revisa que el banner tenga el script asignado."
+                Debug.LogWarning(
+                    "No se encontró BannerFragmentosCompletados."
                 );
             }
         }
 
-        // Eliminar únicamente el fragmento recogido.
         Destroy(gameObject);
     }
 }

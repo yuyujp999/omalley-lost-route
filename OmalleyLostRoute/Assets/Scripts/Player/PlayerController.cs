@@ -71,9 +71,34 @@ public class PlayerController : MonoBehaviour
     [Header("Agacharse")]
     public float crouchColliderHeight = 0.5f;
 
+    [Tooltip("Tiempo mínimo (segundos) agachado al soltar la tecla. 0 = se levanta apenas sueltas.")]
+    public float tiempoMinimoAgachado = 0f;
+
+    [Tooltip("Nombre EXACTO del estado de agacharse en el Animator. Mientras mantengas el botón, la animación se queda en la pose agachada.")]
+    public string nombreEstadoAgachado = "Omalley_Abajo";
+
+    [Tooltip("Si está desactivado, el jugador no se desplaza mientras mantiene agachado (se queda en la pose). Actívalo si quieres poder arrastrarte agachado.")]
+    public bool moverseAgachado = false;
+
+    [Tooltip("Número de cuadro (empezando en 0) donde se queda congelada la animación mientras mantienes el botón. Si tu animación tiene cuadros 0-4 y el 4 es el de levantarse, usa 3.")]
+    public int cuadroPoseAgachado = 3;
+
+    // Punto de la animación (0 a 1) donde se congela la pose.
+    // Se calcula solo con la duración real del clip.
+    private float normalizadoPoseAgachado = -1f;
+
+    private bool yaEntroEnAgachado = false;
+    private bool avisoEstadoAgachadoMostrado = false;
+
+    // Si el nombre del campo no existe en el Animator, se detecta
+    // solo el estado que entra al agacharse y se usa ese.
+    private int hashAgachadoDetectado = 0;
+    private int ultimoHashDiagnosticoAgachado = 0;
+
     private float normalColliderHeight;
     private Vector2 normalColliderOffset;
     private bool isCrouching = false;
+    private float tiempoInicioAgachado = 0f;
 
     // =========================================================
     // MACHETE
@@ -138,6 +163,20 @@ public class PlayerController : MonoBehaviour
     public float tiempoAhogadoAntesDeGameOver = 2f;
 
     private bool muerteEnAgua = false;
+
+    // =========================================================
+    // MUERTE EN EL AIRE (CAER A LA PLATAFORMA)
+    // =========================================================
+
+    [Header("Muerte en el aire")]
+    [Tooltip("Si muere en el aire, cae hasta la plataforma en vez de quedarse flotando.")]
+    public bool caerAlMorirEnAire = true;
+
+    [Tooltip("Tiempo máximo (segundos) de caída antes de congelarlo por seguridad.")]
+    public float tiempoMaximoCaidaMuerte = 3f;
+
+    private bool cayendoPorMuerte = false;
+    private float inicioCaidaMuerte = 0f;
 
     // =========================================================
     // COMPONENTES
@@ -660,6 +699,13 @@ public class PlayerController : MonoBehaviour
                 velocidadDeslizEsquina;
         }
 
+        // Agachado: no se desplaza (así el Animator no lo saca de
+        // la pose agachada hacia Correr).
+        if (isCrouching && !moverseAgachado)
+        {
+            velocidadX = 0f;
+        }
+
         rb.linearVelocity =
             new Vector2(
                 velocidadX,
@@ -742,9 +788,12 @@ public class PlayerController : MonoBehaviour
         }
         else if (
             !crouchInput &&
-            isCrouching
+            isCrouching &&
+            Time.time - tiempoInicioAgachado >= tiempoMinimoAgachado
         )
         {
+            // Solo se levanta cuando ya pasó el tiempo mínimo
+            // agachado (así no sube de golpe al soltar la tecla).
             Levantarse();
         }
 
@@ -772,6 +821,52 @@ public class PlayerController : MonoBehaviour
         // =====================================================
 
         ActualizarAnimaciones(movimiento);
+    }
+
+    // =========================================================
+    // FIXED UPDATE (CAÍDA AL MORIR EN EL AIRE)
+    // =========================================================
+
+    void FixedUpdate()
+    {
+        if (!cayendoPorMuerte)
+        {
+            return;
+        }
+
+        bool aterrizo =
+            DetectGround() &&
+            rb.linearVelocity.y <= 0.01f;
+
+        bool tiempoAgotado =
+            Time.time - inicioCaidaMuerte >
+            tiempoMaximoCaidaMuerte;
+
+        if (aterrizo || tiempoAgotado)
+        {
+            CongelarCuerpoMuerte();
+        }
+    }
+
+    // Congela por completo al jugador muerto (ya en el suelo).
+    void CongelarCuerpoMuerte()
+    {
+        cayendoPorMuerte = false;
+
+        rb.linearVelocity =
+            Vector2.zero;
+
+        rb.angularVelocity =
+            0f;
+
+        rb.bodyType =
+            RigidbodyType2D.Kinematic;
+
+        rb.gravityScale =
+            0f;
+
+        rb.constraints =
+            RigidbodyConstraints2D.FreezeAll;
     }
 
     // =========================================================
@@ -931,6 +1026,13 @@ public class PlayerController : MonoBehaviour
             velocidad = 0f;
         }
 
+        // Agachado: el Animator recibe Speed = 0 para que la
+        // transición Abajo -> Correr (Speed > 0.1) no se dispare.
+        if (isCrouching)
+        {
+            velocidad = 0f;
+        }
+
         SetFloatSiExiste(
             "Speed",
             velocidad
@@ -1002,6 +1104,13 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
+        // Mientras mantenga el botón de agacharse, la animación
+        // se queda en la pose agachada.
+        if (isCrouching)
+        {
+            MantenerPoseAgachado();
+        }
+
         if (shieldActive)
         {
             ForzarAnimacionEscudoSiHaceFalta();
@@ -1010,6 +1119,211 @@ public class PlayerController : MonoBehaviour
         {
             ForzarAnimacionNormalSiHaceFalta();
         }
+    }
+
+    // =========================================================
+    // MANTENER POSE AGACHADO
+    // =========================================================
+    // Si el Animator termina la animación de agacharse y regresa
+    // a Espera aunque el botón siga presionado, aquí se vuelve a
+    // dejar en el último cuadro de la animación agachada.
+
+    void MantenerPoseAgachado()
+    {
+        if (anim == null || !isCrouching)
+        {
+            return;
+        }
+
+        int hashCompleto =
+            Animator.StringToHash(
+                "Base Layer." + nombreEstadoAgachado
+            );
+
+        int hashCorto =
+            Animator.StringToHash(nombreEstadoAgachado);
+
+        bool nombreValido =
+            anim.HasState(0, hashCompleto);
+
+        AnimatorStateInfo actual =
+            anim.GetCurrentAnimatorStateInfo(0);
+
+        // DIAGNÓSTICO: avisa en la consola en qué animación está.
+        if (actual.shortNameHash != ultimoHashDiagnosticoAgachado)
+        {
+            ultimoHashDiagnosticoAgachado =
+                actual.shortNameHash;
+
+            AnimatorClipInfo[] clips =
+                anim.GetCurrentAnimatorClipInfo(0);
+
+            string nombreClip =
+                clips.Length > 0 && clips[0].clip != null
+                    ? clips[0].clip.name
+                    : "(sin clip)";
+
+            Debug.Log(
+                "🧎 AGACHADO: el Animator está en el clip '" +
+                nombreClip +
+                "' | estado configurado '" +
+                nombreEstadoAgachado +
+                "' existe: " +
+                nombreValido
+            );
+        }
+
+        if (!nombreValido)
+        {
+            if (!avisoEstadoAgachadoMostrado)
+            {
+                avisoEstadoAgachadoMostrado = true;
+
+                Debug.LogWarning(
+                    "⚠️ No existe el estado de agacharse '" +
+                    nombreEstadoAgachado +
+                    "' en el Animator. Se intentará detectar " +
+                    "solo. Si falla, escribe el nombre exacto " +
+                    "en 'Nombre Estado Agachado' del Player."
+                );
+            }
+
+            if (hashAgachadoDetectado == 0)
+            {
+                // Estado al que entra el Animator al agacharse
+                // (el que no es de locomoción, escudo ni escalera).
+                int candidato =
+                    anim.IsInTransition(0)
+                        ? anim.GetNextAnimatorStateInfo(0)
+                            .shortNameHash
+                        : actual.shortNameHash;
+
+                if (
+                    Time.time - tiempoInicioAgachado < 0.4f &&
+                    !EstaEnLista(candidato, hashesNormalesLocomocion) &&
+                    !EstaEnLista(candidato, hashesEscudo) &&
+                    candidato != hashCortoEstadoEscalera
+                )
+                {
+                    hashAgachadoDetectado = candidato;
+
+                    Debug.Log(
+                        "🧎 Estado de agacharse detectado solo."
+                    );
+                }
+                else
+                {
+                    return;
+                }
+            }
+
+            hashCompleto = hashAgachadoDetectado;
+
+            hashCorto = hashAgachadoDetectado;
+        }
+
+        bool enAgachado =
+            actual.shortNameHash == hashCorto;
+
+        bool yendoAAgachado =
+            anim.IsInTransition(0) &&
+            anim.GetNextAnimatorStateInfo(0).shortNameHash ==
+            hashCorto;
+
+        if (enAgachado || yendoAAgachado)
+        {
+            yaEntroEnAgachado = true;
+        }
+
+        if (enAgachado && !anim.IsInTransition(0))
+        {
+            // Calcular (una vez) en qué punto del clip está el
+            // cuadro agachado, usando la duración real del clip.
+            if (normalizadoPoseAgachado < 0f)
+            {
+                CalcularNormalizadoPoseAgachado();
+            }
+
+            float punto = PuntoPoseAgachado();
+
+            // Al llegar al cuadro agachado se queda ahí, sin pasar
+            // al cuadro de levantarse.
+            if (actual.normalizedTime >= punto)
+            {
+                anim.Play(hashCompleto, 0, punto);
+                anim.Update(0f);
+            }
+
+            return;
+        }
+
+        if (yendoAAgachado)
+        {
+            return;
+        }
+
+        if (yaEntroEnAgachado)
+        {
+            // El Animator se salió solo: regresar a la pose.
+            anim.Play(hashCompleto, 0, PuntoPoseAgachado());
+            anim.Update(0f);
+        }
+        else if (Time.time - tiempoInicioAgachado > 0.25f)
+        {
+            // Nunca entró a la animación: forzarla desde el inicio.
+            anim.Play(hashCompleto, 0, 0f);
+            anim.Update(0f);
+        }
+    }
+
+    // Punto (0 a 1) donde se congela la pose agachada.
+    float PuntoPoseAgachado()
+    {
+        // Si aún no se pudo leer el clip, se usa 0.75 (3 de 4).
+        return normalizadoPoseAgachado >= 0f
+            ? normalizadoPoseAgachado
+            : 0.75f;
+    }
+
+    // Convierte "cuadroPoseAgachado" a un punto de la animación
+    // usando la duración y los cuadros por segundo del clip.
+    void CalcularNormalizadoPoseAgachado()
+    {
+        if (anim == null)
+        {
+            return;
+        }
+
+        AnimatorClipInfo[] clips =
+            anim.GetCurrentAnimatorClipInfo(0);
+
+        if (clips.Length == 0 || clips[0].clip == null)
+        {
+            return;
+        }
+
+        AnimationClip clip = clips[0].clip;
+
+        if (clip.length <= 0f || clip.frameRate <= 0f)
+        {
+            return;
+        }
+
+        // Mitad del cuadro, para caer dentro de ese cuadro y no
+        // en el borde con el anterior o el siguiente.
+        float tiempo =
+            (cuadroPoseAgachado + 0.5f) / clip.frameRate;
+
+        normalizadoPoseAgachado =
+            Mathf.Clamp(tiempo / clip.length, 0f, 0.999f);
+
+        Debug.Log(
+            "🧎 Pose agachada fija en el cuadro " +
+            cuadroPoseAgachado +
+            " (clip '" + clip.name + "', " +
+            clip.frameRate + " fps, " +
+            clip.length + " s)."
+        );
     }
 
     bool EstaEnLista(
@@ -1676,6 +1990,14 @@ public class PlayerController : MonoBehaviour
 
         isCrouching = true;
 
+        // Se guarda el momento en que se agachó para mantener
+        // la postura un tiempo mínimo.
+        tiempoInicioAgachado = Time.time;
+
+        yaEntroEnAgachado = false;
+
+        ultimoHashDiagnosticoAgachado = 0;
+
         col.size =
             new Vector2(
                 col.size.x,
@@ -1949,6 +2271,19 @@ public class PlayerController : MonoBehaviour
             {
                 continue;
             }
+            
+    // PIRATAS: quitar un corazon por cada golpe
+    PirataVida pirata =
+        hit.GetComponentInParent<PirataVida>();
+
+    if (pirata != null)
+    {
+        pirata.RecibirDanio(1);
+        Debug.Log("O'Malley golpeó al pirata.");
+        Debug.Log("VIDA DEL PIRATA: recibió daño");
+        return;
+    }
+
 
             Cangrejo cangrejo =
                 hit.GetComponentInParent<Cangrejo>();
@@ -2301,6 +2636,39 @@ public class PlayerController : MonoBehaviour
 
         col.offset =
             normalColliderOffset;
+
+        // =====================================================
+        // MUERTE EN EL AIRE: CAER HASTA LA PLATAFORMA
+        // =====================================================
+        // Si no está en el suelo (y no murió ahogado), en lugar
+        // de quedarse flotando se le devuelve la gravedad y cae
+        // en vertical hasta tocar la plataforma. Al aterrizar,
+        // FixedUpdate lo congela por completo.
+
+        if (
+            caerAlMorirEnAire &&
+            !muerteEnAgua &&
+            !DetectGround()
+        )
+        {
+            cayendoPorMuerte = true;
+
+            inicioCaidaMuerte = Time.time;
+
+            rb.bodyType =
+                RigidbodyType2D.Dynamic;
+
+            rb.gravityScale =
+                gravedadOriginal;
+
+            // Sin movimiento horizontal ni giro; solo cae.
+            rb.constraints =
+                RigidbodyConstraints2D.FreezePositionX |
+                RigidbodyConstraints2D.FreezeRotation;
+
+            rb.linearVelocity =
+                Vector2.zero;
+        }
 
         ReproducirAnimacionMuerte();
 
