@@ -191,7 +191,7 @@ public class CangrejoMovimiento : MonoBehaviour
 
                 if (sistemaVidas != null)
                 {
-                    sistemaVidas.RecibirDano(dano);
+                    sistemaVidas.RecibirDano(dano, ImagenDerrotaUI.TipoMuerte.Cangrejo);
                 }
 
                 Debug.Log(

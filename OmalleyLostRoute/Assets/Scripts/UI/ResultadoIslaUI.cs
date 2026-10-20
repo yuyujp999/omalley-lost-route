@@ -1,57 +1,145 @@
+
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
 public class ResultadoIslaUI : MonoBehaviour
 {
-    [Header("Las cuatro estrellas grises (de la 1 a la 4)")]
-    [SerializeField] private Image[] estrellasGrises = new Image[4];
+    [Header("FRAGMENTOS")]
+    [SerializeField] private TextMeshProUGUI textoFragmentos;
 
-    [Header("Monedas")]
+    [Header("MONEDAS")]
     [SerializeField] private TextMeshProUGUI textoMonedas;
 
-    [Header("Botones")]
+    [Header("IMAGENES ALEATORIAS DE VICTORIA")]
+    [SerializeField] private Image imagenVictoria;
+    [SerializeField] private Sprite[] imagenesVictoria = new Sprite[3];
+
+    [Header("IMAGENES ALEATORIAS DE TIENDA")]
+    [SerializeField] private Image imagenTienda;
+    [SerializeField] private Sprite[] imagenesTienda = new Sprite[2];
+
+    [Header("BOTONES")]
     [SerializeField] private GameObject btnSiguienteIsla;
     [SerializeField] private GameObject btnReintentar;
     [SerializeField] private GameObject btnMenuPrincipal;
 
     public void MostrarResultado(int fragmentosRecogidos, int monedasRecogidas)
     {
+        // Evitar valores incorrectos.
         fragmentosRecogidos = Mathf.Clamp(fragmentosRecogidos, 0, 4);
         monedasRecogidas = Mathf.Max(0, monedasRecogidas);
 
-        if (estrellasGrises != null)
+        // Mostrar los fragmentos recogidos.
+        if (textoFragmentos != null)
         {
-            for (int i = 0; i < estrellasGrises.Length; i++)
-            {
-                if (estrellasGrises[i] == null)
-                    continue;
-
-                // Una gris desaparece por cada fragmento recogido,
-                // dejando ver la dorada que está debajo.
-                bool mostrarGris = i >= fragmentosRecogidos;
-                estrellasGrises[i].gameObject.SetActive(mostrarGris);
-            }
+            textoFragmentos.text = fragmentosRecogidos + "/4";
+        }
+        else
+        {
+            Debug.LogWarning(
+                "ResultadoIslaUI: falta asignar TextoFragmentos."
+            );
         }
 
+        // Mostrar las monedas recogidas.
         if (textoMonedas != null)
+        {
             textoMonedas.text = monedasRecogidas.ToString();
+        }
         else
-            Debug.LogWarning("ResultadoIslaUI: falta asignar Texto Monedas.");
+        {
+            Debug.LogWarning(
+                "ResultadoIslaUI: falta asignar TextoMonedas."
+            );
+        }
 
-        bool islaCompleta = fragmentosRecogidos >= 4;
+        // Elegir una imagen aleatoria de victoria.
+        AsignarSpriteAleatorio(
+            imagenVictoria,
+            imagenesVictoria
+        );
 
+        // Elegir una imagen aleatoria de tienda.
+        AsignarSpriteAleatorio(
+            imagenTienda,
+            imagenesTienda
+        );
+
+        // Comprobar si consiguió todos los fragmentos.
+        bool tieneTodosLosFragmentos = fragmentosRecogidos == 4;
+
+        // Mostrar SIGUIENTE solamente con 4/4.
         if (btnSiguienteIsla != null)
-            btnSiguienteIsla.SetActive(islaCompleta);
+        {
+            btnSiguienteIsla.SetActive(tieneTodosLosFragmentos);
+        }
 
+        // Mostrar REINTENTAR cuando falten fragmentos.
         if (btnReintentar != null)
-            btnReintentar.SetActive(!islaCompleta);
+        {
+            btnReintentar.SetActive(!tieneTodosLosFragmentos);
+        }
 
+        // El menú principal siempre estará disponible.
         if (btnMenuPrincipal != null)
+        {
             btnMenuPrincipal.SetActive(true);
+        }
 
         Debug.Log(
             $"ResultadoIslaUI: {fragmentosRecogidos}/4 fragmentos, " +
-            $"{monedasRecogidas} monedas.");
+            $"{monedasRecogidas} monedas."
+        );
+    }
+
+    private void AsignarSpriteAleatorio(
+        Image destino,
+        Sprite[] opciones
+    )
+    {
+        if (destino == null ||
+            opciones == null ||
+            opciones.Length == 0)
+        {
+            return;
+        }
+
+        // Contar solamente los sprites asignados.
+        int disponibles = 0;
+
+        foreach (Sprite sprite in opciones)
+        {
+            if (sprite != null)
+            {
+                disponibles++;
+            }
+        }
+
+        if (disponibles == 0)
+        {
+            return;
+        }
+
+        // Elegir una opción aleatoria.
+        int elegido = Random.Range(0, disponibles);
+
+        foreach (Sprite sprite in opciones)
+        {
+            if (sprite == null)
+            {
+                continue;
+            }
+
+            if (elegido == 0)
+            {
+                destino.sprite = sprite;
+                destino.enabled = true;
+             destino.preserveAspect = false;
+                return;
+            }
+
+            elegido--;
+        }
     }
 }

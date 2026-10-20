@@ -472,7 +472,7 @@ public class PirataPatrulla : MonoBehaviour
         // Preferido: pasa por el PlayerController (respeta escudo e invulnerabilidad).
         if (controladorJugador != null)
         {
-            controladorJugador.TakeDamage();
+            controladorJugador.AplicarDanoAlJugador(danioJugador, ImagenDerrotaUI.TipoMuerte.Pirata);
             return;
         }
 
@@ -491,7 +491,7 @@ public class PirataPatrulla : MonoBehaviour
         }
 
         if (!sistemaVidas.EstaMuerto())
-            sistemaVidas.RecibirDano(danioJugador);
+            sistemaVidas.RecibirDano(danioJugador, ImagenDerrotaUI.TipoMuerte.Pirata);
     }
 
     private void RegresarAPatrulla()

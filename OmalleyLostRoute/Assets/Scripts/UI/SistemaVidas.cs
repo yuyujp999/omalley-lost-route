@@ -1,474 +1,482 @@
+
 using UnityEngine;
 using TMPro;
 
 public class SistemaVidas : MonoBehaviour
 {
-    // =========================================================
+    // =====================================================
     // VIDAS
-    // =========================================================
+    // =====================================================
 
     [Header("VIDAS")]
     public int vidasMaximas = 3;
 
     private int vidasActuales;
 
-
-    // =========================================================
+    // =====================================================
     // CONTADOR DE VIDAS
-    // =========================================================
+    // =====================================================
 
     [Header("CONTADOR DE VIDAS")]
     public TMP_Text textoContadorVidas;
 
-
-    // =========================================================
+    // =====================================================
     // CORAZONES LLENOS
-    // =========================================================
+    // =====================================================
 
     [Header("CORAZONES LLENOS")]
     public GameObject corazon1Completo;
     public GameObject corazon2Completo;
     public GameObject corazon3Completo;
 
-
-    // =========================================================
+    // =====================================================
     // CORAZONES VACÍOS
-    // =========================================================
+    // =====================================================
 
     [Header("CORAZONES VACÍOS")]
     public GameObject corazon1Vacio;
     public GameObject corazon2Vacio;
     public GameObject corazon3Vacio;
 
-
-    // =========================================================
+    // =====================================================
     // JUGADOR
-    // =========================================================
+    // =====================================================
 
     [Header("JUGADOR")]
     public Animator animatorJugador;
     public PlayerController playerController;
 
+    // =====================================================
+    // CAUSA DE MUERTE
+    // =====================================================
 
-    // =========================================================
+    [Header("CAUSA DE MUERTE")]
+
+    public ImagenDerrotaUI.TipoMuerte causaMuerte =
+        ImagenDerrotaUI.TipoMuerte.Estructura;
+
+    // =====================================================
     // ESTADO
-    // =========================================================
+    // =====================================================
 
     private bool estaMuerto = false;
+    private bool causaConocida;
+    private float proximoDanoPermitido;
 
-
-    // =========================================================
+    // =====================================================
     // START
-    // =========================================================
+    // =====================================================
 
-    void Start()
+    private void Start()
     {
-        // =====================================================
-        // INICIALIZAR VIDAS
-        // =====================================================
+        vidasActuales = Mathf.Max(1, vidasMaximas);
 
-        vidasActuales = vidasMaximas;
+        estaMuerto = false;
 
+        causaMuerte =
+            ImagenDerrotaUI.TipoMuerte.Estructura;
 
-        // =====================================================
-        // BUSCAR PLAYER CONTROLLER
-        // =====================================================
+        // Buscar PlayerController
 
         if (playerController == null)
         {
-            playerController = FindFirstObjectByType<PlayerController>();
+            playerController =
+                GetComponent<PlayerController>();
         }
 
+        if (playerController == null)
+        {
+            playerController =
+                GetComponentInParent<PlayerController>();
+        }
 
-        // =====================================================
-        // BUSCAR ANIMATOR
-        // =====================================================
+        if (playerController == null)
+        {
+            playerController =
+                FindFirstObjectByType<PlayerController>();
+        }
 
-        BuscarAnimatorJugador();
+        // Buscar Animator
 
+        if (animatorJugador == null)
+        {
+            BuscarAnimatorJugador();
+        }
 
-        // =====================================================
-        // COMPROBACIONES
-        // =====================================================
+        // Comprobaciones
 
         if (playerController == null)
         {
             Debug.LogError(
-                "❌ SistemaVidas NO encontró PlayerController."
-            );
+                "SistemaVidas NO encontró PlayerController.");
         }
         else
         {
             Debug.Log(
-                "🟢 SistemaVidas encontró PlayerController."
-            );
+                "SistemaVidas encontró PlayerController.");
         }
-
 
         if (animatorJugador == null)
         {
             Debug.LogWarning(
-                "⚠️ SistemaVidas no encontró Animator directamente. " +
-                "La muerte será controlada por PlayerController."
-            );
+                "SistemaVidas no encontró Animator. " +
+                "La muerte será controlada por PlayerController.");
         }
         else
         {
             Debug.Log(
-                "🟢 SistemaVidas encontró Animator: " +
-                animatorJugador.gameObject.name
-            );
+                "SistemaVidas encontró Animator: " +
+                animatorJugador.gameObject.name);
         }
 
-
-        // =====================================================
-        // ACTUALIZAR HUD
-        // =====================================================
+        // Actualizar HUD
 
         ActualizarVidas();
 
-
-        // =====================================================
-        // ACTUALIZAR LEVEL MANAGER
-        // =====================================================
+        // Actualizar LevelManager
 
         ActualizarLevelManager();
     }
 
-
-    // =========================================================
+    // =====================================================
     // BUSCAR ANIMATOR
-    // =========================================================
+    // =====================================================
 
-    void BuscarAnimatorJugador()
+    private void BuscarAnimatorJugador()
     {
         if (playerController == null)
-        {
             return;
-        }
-
-
-        // Animator en el mismo PlayerController
 
         animatorJugador =
             playerController.GetComponent<Animator>();
 
-
-        // Animator en hijos
-
         if (animatorJugador == null)
         {
             animatorJugador =
-                playerController.GetComponentInChildren<Animator>();
+                playerController
+                .GetComponentInChildren<Animator>();
         }
 
-
-        // Animator en padres
-
         if (animatorJugador == null)
         {
             animatorJugador =
-                playerController.GetComponentInParent<Animator>();
+                playerController
+                .GetComponentInParent<Animator>();
         }
     }
 
+    // =====================================================
+    // REGISTRAR CAUSA DE MUERTE
+    // =====================================================
 
-    // =========================================================
-    // RECIBIR DAÑO
-    // =========================================================
+    public void RegistrarCausaMuerte(
+        ImagenDerrotaUI.TipoMuerte tipo)
+    {
+        if (estaMuerto)
+            return;
+
+        causaMuerte = tipo;
+        causaConocida = true;
+
+        if (LevelManager.Instance != null)
+        {
+            LevelManager.Instance
+                .RegistrarCausaMuerte(tipo);
+        }
+
+        Debug.Log(
+            "Causa de muerte registrada: " +
+            causaMuerte);
+    }
+
+    // =====================================================
+    // RECIBIR DAÑO NORMAL
+    // =====================================================
 
     public void RecibirDano(int dano)
     {
-        // =====================================================
-        // SI YA MURIÓ
-        // =====================================================
-
-        if (estaMuerto)
-        {
-            return;
-        }
-
-
-        // =====================================================
-        // SEGURIDAD
-        // =====================================================
-
-        if (dano <= 0)
-        {
-            return;
-        }
-
-
-        // =====================================================
-        // ESCUDO PIRATA: BLOQUEA EL DAÑO DE TODOS LOS ENEMIGOS
-        // =====================================================
-
-        if (
-            playerController != null &&
-            playerController.TieneEscudo()
-        )
-        {
-            Debug.Log(
-                "🛡️ SistemaVidas: daño bloqueado por el escudo."
-            );
-
-            return;
-        }
-
-
-        // =====================================================
-        // RESTAR VIDAS
-        // =====================================================
-
-        vidasActuales -= dano;
-
-
-        // =====================================================
-        // EVITAR NEGATIVOS
-        // =====================================================
-
-        if (vidasActuales < 0)
-        {
-            vidasActuales = 0;
-        }
-
-
-        Debug.Log(
-            "❤️ VIDAS ACTUALES: " +
-            vidasActuales
-        );
-
-
-        // =====================================================
-        // ACTUALIZAR CORAZONES Y CONTADOR
-        // =====================================================
-
-        ActualizarVidas();
-
-
-        // =====================================================
-        // ACTUALIZAR LEVEL MANAGER
-        // =====================================================
-
-        ActualizarLevelManager();
-
-
-        // =====================================================
-        // SI LLEGA A 0
-        // =====================================================
-
-        if (vidasActuales <= 0)
-        {
-            Morir();
-        }
+        AplicarDano(dano, null);
     }
 
-
-    // =========================================================
-    // MUERTE
-    // =========================================================
-
-    void Morir()
+    public void RecibirDano(int dano, ImagenDerrotaUI.TipoMuerte tipo)
     {
-        if (estaMuerto)
-        {
+        AplicarDano(dano, tipo);
+    }
+
+    private void AplicarDano(int dano, ImagenDerrotaUI.TipoMuerte? tipo)
+    {
+        if (estaMuerto || dano <= 0 || Time.time < proximoDanoPermitido)
             return;
+
+        if (playerController != null && !playerController.PuedeRecibirDano())
+            return;
+
+        // Todas las rutas comparten la misma ventana de inmunidad.
+        // La reserva ocurre antes de restar vidas para evitar impactos duplicados.
+        float inmunidad = playerController != null
+            ? Mathf.Max(0f, playerController.invulnerabilityTime) : 0f;
+        proximoDanoPermitido = Time.time + Mathf.Max(0.001f, inmunidad);
+        causaConocida = tipo.HasValue;
+        if (tipo.HasValue)
+            RegistrarCausaMuerte(tipo.Value);
+        else
+        {
+            Debug.LogWarning("Dano aplicado sin causa: se usara el sprite de respaldo si es mortal.", this);
+            if (LevelManager.Instance != null)
+                LevelManager.Instance.LimpiarCausaMuerte();
         }
 
+        vidasActuales = Mathf.Max(0, vidasActuales - dano);
+        ActualizarVidas();
+        ActualizarLevelManager();
+
+        if (vidasActuales <= 0)
+            Morir();
+        else if (playerController != null)
+            playerController.NotificarDanoAplicado();
+    }
+
+    // =====================================================
+    // MUERTE POR AGUA
+    // =====================================================
+
+    public void MorirPorAgua()
+    {
+        MuerteInstantanea(
+            ImagenDerrotaUI.TipoMuerte.Agua);
+    }
+
+    // =====================================================
+    // MUERTE POR ESTRUCTURA
+    // =====================================================
+
+    public void MorirPorEstructura()
+    {
+        MuerteInstantanea(
+            ImagenDerrotaUI.TipoMuerte.Estructura);
+    }
+
+    // =====================================================
+    // MUERTE INSTANTÁNEA
+    // =====================================================
+
+    public void MuerteInstantanea(
+        ImagenDerrotaUI.TipoMuerte tipo)
+    {
+        if (estaMuerto || (playerController != null && playerController.EstaMuerto()))
+            return;
+
+        if (tipo != ImagenDerrotaUI.TipoMuerte.Agua &&
+            playerController != null && !playerController.PuedeRecibirDano())
+            return;
+        RegistrarCausaMuerte(tipo);
+
+        vidasActuales = 0;
+
+        ActualizarVidas();
+        ActualizarLevelManager();
+
+        Morir();
+    }
+
+    public void MuerteSinCausa()
+    {
+        if (estaMuerto)
+            return;
+        causaConocida = false;
+        Debug.LogWarning("Muerte directa sin causa. Se usara la imagen de respaldo.", this);
+        vidasActuales = 0;
+        ActualizarVidas();
+        ActualizarLevelManager();
+        Morir();
+    }
+
+    // =====================================================
+    // MUERTE DEL JUGADOR
+    // =====================================================
+
+    private void Morir()
+    {
+        if (estaMuerto)
+            return;
 
         estaMuerto = true;
 
+        Debug.Log(
+            "SISTEMA DE VIDAS: OMALLEY MURIÓ.");
 
         Debug.Log(
-            "💀💀💀 SISTEMA DE VIDAS: OMALLEY MURIÓ 💀💀💀"
-        );
+            "CAUSA DE MUERTE: " +
+            causaMuerte);
 
+        // Asegurar causa en LevelManager
 
-        // =====================================================
-        // AVISAR AL PLAYER CONTROLLER
-        // =====================================================
+        if (LevelManager.Instance != null)
+        {
+            if (causaConocida)
+                LevelManager.Instance.RegistrarCausaMuerte(causaMuerte);
+            else
+                LevelManager.Instance.LimpiarCausaMuerte();
+        }
+
+        // AVISAR A PLAYER CONTROLLER
 
         if (playerController != null)
         {
-            playerController.MorirJugador();
+            if (causaConocida && causaMuerte == ImagenDerrotaUI.TipoMuerte.Agua)
+                playerController.MorirJugadorEnAgua();
+            else
+                playerController.MorirJugador();
         }
         else
         {
             Debug.LogError(
-                "❌ NO SE PUEDE MATAR AL PLAYER: " +
-                "PlayerController no encontrado."
-            );
+                "PlayerController no encontrado.");
 
+            if (LevelManager.Instance != null)
+                LevelManager.Instance.IniciarSecuenciaDerrota();
 
-            // Respaldo
+            // Animación de respaldo
 
-            if (animatorJugador != null)
+            if (animatorJugador != null &&
+                TieneTrigger(animatorJugador, "Muerte"))
             {
-                if (
-                    TieneTrigger(
-                        animatorJugador,
-                        "Muerte"
-                    )
-                )
-                {
-                    animatorJugador.SetTrigger(
-                        "Muerte"
-                    );
-                }
+                animatorJugador.SetTrigger("Muerte");
             }
 
-
-            // Si no hay PlayerController,
-            // mostrar Game Over directamente.
+            // Mostrar derrota de respaldo
 
             if (LevelManager.Instance != null)
             {
-                LevelManager.Instance.PlayerDied();
+                StartCoroutine(MostrarDerrotaDeRespaldo());
             }
         }
     }
 
+    private System.Collections.IEnumerator MostrarDerrotaDeRespaldo()
+    {
+        // Sin controlador, tampoco adelantar el panel al trigger de muerte.
+        yield return null;
+        float espera = 1.2f;
+        if (animatorJugador != null)
+        {
+            animatorJugador.Update(0f);
+            AnimatorStateInfo estado = animatorJugador.GetCurrentAnimatorStateInfo(0);
+            espera = Mathf.Max(espera, estado.length);
+        }
+        yield return new WaitForSecondsRealtime(espera);
+        if (LevelManager.Instance != null)
+            LevelManager.Instance.PlayerDied();
+    }
 
-    // =========================================================
+    // =====================================================
     // COMPROBAR TRIGGER
-    // =========================================================
+    // =====================================================
 
-    bool TieneTrigger(
+    private bool TieneTrigger(
         Animator animator,
-        string nombre
-    )
+        string nombre)
     {
         if (animator == null)
-        {
             return false;
-        }
-
 
         foreach (
             AnimatorControllerParameter parametro
-            in animator.parameters
-        )
+            in animator.parameters)
         {
-            if (
-                parametro.name == nombre &&
+            if (parametro.name == nombre &&
                 parametro.type ==
-                AnimatorControllerParameterType.Trigger
-            )
+                AnimatorControllerParameterType.Trigger)
             {
                 return true;
             }
         }
 
-
         return false;
     }
 
-
-    // =========================================================
+    // =====================================================
     // ACTUALIZAR VIDAS
-    // =========================================================
+    // =====================================================
 
-    void ActualizarVidas()
+    private void ActualizarVidas()
     {
-        // =====================================================
-        // ACTUALIZAR CONTADOR DE TEXTO
-        // =====================================================
+        // CONTADOR DE TEXTO
 
         if (textoContadorVidas != null)
         {
-            textoContadorVidas.text = " " + vidasActuales;
+            textoContadorVidas.text =
+                " " + vidasActuales;
         }
 
-
-        // =====================================================
         // CORAZÓN 1
-        // =====================================================
 
         if (corazon1Completo != null)
         {
             corazon1Completo.SetActive(
-                vidasActuales >= 1
-            );
+                vidasActuales >= 1);
         }
-
 
         if (corazon1Vacio != null)
         {
             corazon1Vacio.SetActive(
-                vidasActuales < 1
-            );
+                vidasActuales < 1);
         }
 
-
-        // =====================================================
         // CORAZÓN 2
-        // =====================================================
 
         if (corazon2Completo != null)
         {
             corazon2Completo.SetActive(
-                vidasActuales >= 2
-            );
+                vidasActuales >= 2);
         }
-
 
         if (corazon2Vacio != null)
         {
             corazon2Vacio.SetActive(
-                vidasActuales < 2
-            );
+                vidasActuales < 2);
         }
 
-
-        // =====================================================
         // CORAZÓN 3
-        // =====================================================
 
         if (corazon3Completo != null)
         {
             corazon3Completo.SetActive(
-                vidasActuales >= 3
-            );
+                vidasActuales >= 3);
         }
-
 
         if (corazon3Vacio != null)
         {
             corazon3Vacio.SetActive(
-                vidasActuales < 3
-            );
+                vidasActuales < 3);
         }
     }
 
-
-    // =========================================================
+    // =====================================================
     // ACTUALIZAR LEVEL MANAGER
-    // =========================================================
+    // =====================================================
 
-    void ActualizarLevelManager()
+    private void ActualizarLevelManager()
     {
         if (LevelManager.Instance != null)
         {
             LevelManager.Instance.UpdateLives(
-                vidasActuales
-            );
+                vidasActuales);
         }
     }
 
-
-    // =========================================================
+    // =====================================================
     // CONSULTAR SI ESTÁ MUERTO
-    // =========================================================
+    // =====================================================
 
     public bool EstaMuerto()
     {
         return estaMuerto;
     }
 
-
-    // =========================================================
+    // =====================================================
     // CONSULTAR VIDAS ACTUALES
-    // =========================================================
+    // =====================================================
 
     public int ObtenerVidas()
     {

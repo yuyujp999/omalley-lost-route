@@ -24,7 +24,8 @@ public class TrampaMortal : MonoBehaviour
             if (sistemaVidas != null)
             {
                 sistemaVidas.RecibirDano(
-                    sistemaVidas.ObtenerVidas()
+                    sistemaVidas.ObtenerVidas(),
+                    ImagenDerrotaUI.TipoMuerte.Estructura
                 );
             }
         }

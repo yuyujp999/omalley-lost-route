@@ -8,6 +8,6 @@ public class Obstacle : MonoBehaviour
         if (!collision.gameObject.CompareTag("Player")) return;
 
         PlayerController player = collision.gameObject.GetComponent<PlayerController>();
-        if (player != null) player.TakeDamage();
+        if (player != null) player.TakeDamage(ImagenDerrotaUI.TipoMuerte.Estructura);
     }
 }

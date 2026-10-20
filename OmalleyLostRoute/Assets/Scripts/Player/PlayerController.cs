@@ -2318,50 +2318,42 @@ public class PlayerController : MonoBehaviour
     // RECIBIR DAÑO
     // =========================================================
 
+    public bool PuedeRecibirDano()
+    {
+        return !isDead && !isInvulnerable && !shieldActive && !subiendoEscalera;
+    }
+
+    public void NotificarDanoAplicado()
+    {
+        if (!isDead && !isInvulnerable)
+            StartCoroutine(InvulnerabilityFrames());
+    }
+
     public void TakeDamage()
     {
-        if (
-            isDead ||
-            isInvulnerable
-        )
-        {
+        AplicarDanoAlJugador(1, null);
+    }
+
+    public void TakeDamage(ImagenDerrotaUI.TipoMuerte tipo)
+    {
+        AplicarDanoAlJugador(1, tipo);
+    }
+
+    public void AplicarDanoAlJugador(int dano, ImagenDerrotaUI.TipoMuerte? tipo)
+    {
+        if (!PuedeRecibirDano())
             return;
-        }
-
-        // ESCUDO BLOQUEA TODO
-        if (shieldActive)
-        {
-            Debug.Log(
-                "🛡️ ATAQUE BLOQUEADO POR EL ESCUDO"
-            );
-
-            return;
-        }
-
-        if (subiendoEscalera)
-        {
-            return;
-        }
-
+        if (sistemaVidas == null)
+            sistemaVidas = FindFirstObjectByType<SistemaVidas>();
         if (sistemaVidas == null)
         {
-            sistemaVidas =
-                FindFirstObjectByType<SistemaVidas>();
-        }
-
-        if (sistemaVidas == null)
-        {
+            Debug.LogError("No se encontro SistemaVidas para aplicar dano.", this);
             return;
         }
-
-        sistemaVidas.RecibirDano(1);
-
-        if (!sistemaVidas.EstaMuerto())
-        {
-            StartCoroutine(
-                InvulnerabilityFrames()
-            );
-        }
+        if (tipo.HasValue)
+            sistemaVidas.RecibirDano(dano, tipo.Value);
+        else
+            sistemaVidas.RecibirDano(dano);
     }
 
     IEnumerator InvulnerabilityFrames()
@@ -2526,6 +2518,15 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
+        if (sistemaVidas == null)
+            sistemaVidas = FindFirstObjectByType<SistemaVidas>();
+        if (sistemaVidas != null && !sistemaVidas.EstaMuerto())
+        {
+            sistemaVidas.MorirPorAgua();
+            return;
+        }
+        if (LevelManager.Instance != null)
+            LevelManager.Instance.RegistrarCausaMuerte(ImagenDerrotaUI.TipoMuerte.Agua);
         muerteEnAgua = true;
 
         // Muerte normal: detiene movimiento, congela, reproduce
@@ -2544,7 +2545,16 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
+        if (sistemaVidas == null)
+            sistemaVidas = FindFirstObjectByType<SistemaVidas>();
+        if (sistemaVidas != null && !sistemaVidas.EstaMuerto())
+        {
+            sistemaVidas.MuerteSinCausa();
+            return;
+        }
         isDead = true;
+        if (LevelManager.Instance != null)
+            LevelManager.Instance.IniciarSecuenciaDerrota();
 
         // Detener la música normal del gameplay.
         MusicaGameplay musica =
@@ -2722,8 +2732,9 @@ public class PlayerController : MonoBehaviour
 
         SetSubiendo(false);
 
-        if (muerteEnAgua && ReproducirAnimacionAhogado())
+        if (muerteEnAgua)
         {
+            ReproducirAnimacionAhogado();
             return;
         }
 
@@ -2788,7 +2799,7 @@ public class PlayerController : MonoBehaviour
             Debug.LogWarning(
                 "⚠️ No existe el estado '" +
                 nombreEstadoAhogado +
-                "' en el Animator. Se usa la animación de muerte normal."
+                "' en el Animator. Configura Omalley_Ahogado; no se sustituye por muerte normal."
             );
 
             return false;
@@ -2821,9 +2832,19 @@ public class PlayerController : MonoBehaviour
                 ? tiempoAhogadoAntesDeGameOver
                 : tiempoMuerteAntesDeGameOver;
 
-        yield return new WaitForSecondsRealtime(
-            espera
-        );
+        yield return null; // Permitir que el Animator procese el trigger.
+        if (anim != null)
+        {
+            AnimatorStateInfo estado = anim.IsInTransition(0)
+                ? anim.GetNextAnimatorStateInfo(0) : anim.GetCurrentAnimatorStateInfo(0);
+            if (estado.IsName(nombreAnimacionMuerte) || estado.IsName(nombreEstadoAhogado))
+            {
+                float velocidad = Mathf.Abs(anim.speed * estado.speed * estado.speedMultiplier);
+                if (velocidad > 0f)
+                    espera = Mathf.Max(espera, estado.length / velocidad);
+            }
+        }
+        yield return new WaitForSecondsRealtime(espera);
 
         if (LevelManager.Instance != null)
         {
@@ -3128,7 +3149,22 @@ public class PlayerController : MonoBehaviour
             )
         )
         {
-            TakeDamage();
+            // Estos enemigos ya aplican su ataque desde su propio script.
+            // No agregar un segundo golpe por el contacto fisico.
+            Collider2D origen = collision.collider;
+            if (origen.GetComponentInParent<CangrejoMovimiento>() != null ||
+                origen.GetComponentInParent<Serpiente>() != null ||
+                origen.GetComponentInParent<SerpientePerseguidora>() != null ||
+                origen.GetComponentInParent<PirataPatrulla>() != null ||
+                origen.GetComponentInParent<Obstacle>() != null)
+                return;
+
+            if (origen.GetComponentInParent<Cangrejo>() != null)
+                TakeDamage(ImagenDerrotaUI.TipoMuerte.Cangrejo);
+            else if (origen.GetComponentInParent<PirataVida>() != null)
+                TakeDamage(ImagenDerrotaUI.TipoMuerte.Pirata);
+            else
+                TakeDamage(); // Hazard por si solo no identifica una estructura.
         }
     }
 

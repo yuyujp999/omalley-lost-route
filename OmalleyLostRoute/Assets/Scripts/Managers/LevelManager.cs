@@ -1,3 +1,4 @@
+
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -8,6 +9,10 @@ public class LevelManager : MonoBehaviour
 {
     public static LevelManager Instance;
 
+    // =====================================================
+    // PROGRESO DEL NIVEL
+    // =====================================================
+
     [Header("PROGRESO DEL NIVEL")]
     public int totalFragments = 4;
 
@@ -16,15 +21,27 @@ public class LevelManager : MonoBehaviour
 
     private ProgresoMapa progresoMapa;
 
+    // =====================================================
+    // UI
+    // =====================================================
+
     [Header("UI")]
     public TextMeshProUGUI coinsText;
     public TextMeshProUGUI fragmentsText;
     public Image shieldIcon;
     public GameObject[] lifeIcons;
 
+    // =====================================================
+    // PANELES
+    // =====================================================
+
     [Header("PANELES")]
     public GameObject panelNivelCompletado;
     public GameObject panelDerrota;
+
+    // =====================================================
+    // CONFIGURACIÓN
+    // =====================================================
 
     [Header("CONFIGURACIÓN")]
     public bool pausarAlCompletar = true;
@@ -32,8 +49,24 @@ public class LevelManager : MonoBehaviour
     public bool IsGoldRushActive { get; private set; }
 
     private bool jugadorMuerto;
+    private bool secuenciaDerrotaIniciada;
+    private bool causaMuerteRegistrada;
+    private int monedasAlMorir;
     private bool nivelCompletado;
     private Coroutine goldRushRoutine;
+
+    // =====================================================
+    // TIPO DE DERROTA
+    // =====================================================
+
+    [Header("TIPO DE DERROTA")]
+
+    public ImagenDerrotaUI.TipoMuerte causaMuerte =
+        ImagenDerrotaUI.TipoMuerte.Estructura;
+
+    // =====================================================
+    // AWAKE
+    // =====================================================
 
     private void Awake()
     {
@@ -49,51 +82,88 @@ public class LevelManager : MonoBehaviour
         BuscarProgresoMapa();
     }
 
+    // =====================================================
+    // START
+    // =====================================================
+
     private void Start()
     {
         Time.timeScale = 1f;
 
         jugadorMuerto = false;
         nivelCompletado = false;
+
         currentFragments = 0;
         totalCoins = 0;
+
+        causaMuerte =
+            ImagenDerrotaUI.TipoMuerte.Estructura;
 
         BuscarPaneles();
         BuscarProgresoMapa();
 
         if (progresoMapa != null)
+        {
             progresoMapa.EstablecerFragmentos(0);
+        }
 
         ActualizarUI();
 
         if (shieldIcon != null)
+        {
             shieldIcon.enabled = false;
+        }
 
         if (panelNivelCompletado != null)
+        {
             panelNivelCompletado.SetActive(false);
+        }
 
         if (panelDerrota != null)
+        {
             panelDerrota.SetActive(false);
+        }
     }
+
+    // =====================================================
+    // BUSCAR PANELES
+    // =====================================================
 
     private void BuscarPaneles()
     {
         if (panelNivelCompletado == null)
+        {
             panelNivelCompletado =
-                BuscarObjetoInclusoDesactivado("PanelCompletado");
+                BuscarObjetoInclusoDesactivado(
+                    "PanelCompletado");
+        }
 
         if (panelDerrota == null)
+        {
             panelDerrota =
-                BuscarObjetoInclusoDesactivado("PanelDerrota");
+                BuscarObjetoInclusoDesactivado(
+                    "PanelDerrota");
+        }
 
         if (panelNivelCompletado == null)
-            Debug.LogError("No se encontró PanelCompletado.");
+        {
+            Debug.LogError(
+                "No se encontró PanelCompletado.");
+        }
 
         if (panelDerrota == null)
-            Debug.LogWarning("No se encontró PanelDerrota.");
+        {
+            Debug.LogWarning(
+                "No se encontró PanelDerrota.");
+        }
     }
 
-    private GameObject BuscarObjetoInclusoDesactivado(string nombre)
+    // =====================================================
+    // BUSCAR OBJETOS DESACTIVADOS
+    // =====================================================
+
+    private GameObject BuscarObjetoInclusoDesactivado(
+        string nombre)
     {
         Transform[] objetos =
             Resources.FindObjectsOfTypeAll<Transform>();
@@ -110,41 +180,54 @@ public class LevelManager : MonoBehaviour
         return null;
     }
 
+    // =====================================================
+    // BUSCAR PROGRESO MAPA
+    // =====================================================
+
     private void BuscarProgresoMapa()
     {
         if (progresoMapa == null)
-            progresoMapa = FindFirstObjectByType<ProgresoMapa>();
+        {
+            progresoMapa =
+                FindFirstObjectByType<ProgresoMapa>();
+        }
     }
 
-    // Si existe ContadorMonedas, ese es el total real (incluye el x2).
+    // =====================================================
+    // OBTENER MONEDAS REALES
+    // =====================================================
+
     private int ObtenerMonedasTotales()
     {
         if (ContadorMonedas.instancia != null)
+        {
             return ContadorMonedas.instancia.TotalMonedas;
+        }
 
         return totalCoins;
     }
 
-    // =========================
+    // =====================================================
     // MONEDAS
-    // =========================
+    // =====================================================
 
     public void AddCoins(int amount)
     {
-        if (jugadorMuerto || nivelCompletado)
+        if (jugadorMuerto || nivelCompletado || secuenciaDerrotaIniciada)
             return;
 
         totalCoins += amount;
+
         UpdateCoinsUI();
     }
 
-    // =========================
+    // =====================================================
     // FRAGMENTOS
-    // =========================
+    // =====================================================
 
     public void AddFragment()
     {
-        if (jugadorMuerto || nivelCompletado)
+        if (jugadorMuerto || nivelCompletado || secuenciaDerrotaIniciada)
             return;
 
         RegistrarFragmentosMapa(currentFragments + 1);
@@ -152,42 +235,46 @@ public class LevelManager : MonoBehaviour
 
     public void RegistrarFragmentosMapa(int cantidad)
     {
-        if (jugadorMuerto || nivelCompletado)
+        if (jugadorMuerto || nivelCompletado || secuenciaDerrotaIniciada)
             return;
 
         currentFragments = Mathf.Clamp(
-            cantidad, 0, Mathf.Max(0, totalFragments));
+            cantidad,
+            0,
+            Mathf.Max(0, totalFragments));
 
         BuscarProgresoMapa();
 
         if (progresoMapa != null &&
-            progresoMapa.ObtenerFragmentos() != currentFragments)
+            progresoMapa.ObtenerFragmentos() !=
+            currentFragments)
         {
-            progresoMapa.EstablecerFragmentos(currentFragments);
+            progresoMapa.EstablecerFragmentos(
+                currentFragments);
         }
 
         UpdateFragmentsUI();
 
         Debug.Log(
-            $"Fragmentos recogidos: {currentFragments}/{totalFragments}");
+            $"Fragmentos recogidos: " +
+            $"{currentFragments}/{totalFragments}");
 
-        // OJO: ya NO se completa la isla aquí.
-        // La isla termina al llegar a la cueva (CompletarNivelPorCueva).
+        // La isla NO termina al recoger fragmentos.
+        // Termina al llegar a la cueva.
     }
 
-    // =========================
+    // =====================================================
     // COMPLETAR NIVEL
-    // =========================
+    // =====================================================
 
     public void LevelComplete()
     {
-        if (jugadorMuerto || nivelCompletado)
+        if (jugadorMuerto || nivelCompletado || secuenciaDerrotaIniciada)
             return;
 
         BuscarPaneles();
         BuscarProgresoMapa();
 
-        // Recuperar el total real de fragmentos recogidos.
         if (progresoMapa != null)
         {
             currentFragments = Mathf.Clamp(
@@ -197,92 +284,178 @@ public class LevelManager : MonoBehaviour
         }
 
         currentFragments = Mathf.Clamp(
-            currentFragments, 0, Mathf.Max(0, totalFragments));
+            currentFragments,
+            0,
+            Mathf.Max(0, totalFragments));
 
         nivelCompletado = true;
 
         UpdateFragmentsUI();
 
-        int monedasFinales = ObtenerMonedasTotales();
+        int monedasFinales =
+            ObtenerMonedasTotales();
 
         Debug.Log(
-            $"ISLA COMPLETADA: {currentFragments}/{totalFragments} " +
+            $"ISLA COMPLETADA: " +
+            $"{currentFragments}/{totalFragments} " +
             $"| Monedas: {monedasFinales}");
 
         if (panelNivelCompletado != null)
         {
             ResultadoIslaUI resultadoUI =
                 panelNivelCompletado
-                    .GetComponentInChildren<ResultadoIslaUI>(true);
+                .GetComponentInChildren<ResultadoIslaUI>(
+                    true);
 
             if (resultadoUI != null)
             {
-                resultadoUI.MostrarResultado(currentFragments, monedasFinales);
+                resultadoUI.MostrarResultado(
+                    currentFragments,
+                    monedasFinales);
             }
             else
             {
                 Debug.LogError(
-                    "No se encontró ResultadoIslaUI en PanelCompletado.");
+                    "No se encontró ResultadoIslaUI " +
+                    "en PanelCompletado.");
             }
 
             panelNivelCompletado.SetActive(true);
-            panelNivelCompletado.transform.SetAsLastSibling();
+
+            panelNivelCompletado.transform
+                .SetAsLastSibling();
         }
         else
         {
             Debug.LogError(
-                "No se encontró PanelCompletado. Asigna el panel en el Inspector.");
+                "No se encontró PanelCompletado. " +
+                "Asigna el panel en el Inspector.");
         }
 
         if (pausarAlCompletar)
+        {
             Time.timeScale = 0f;
+        }
     }
+
+    // =====================================================
+    // COMPLETAR POR CUEVA
+    // =====================================================
 
     public void CompletarNivelPorCueva()
     {
-        Debug.Log("Cueva alcanzada. Completando nivel...");
+        Debug.Log(
+            "Cueva alcanzada. Completando nivel...");
+
         LevelComplete();
     }
 
-    // =========================
+    // =====================================================
+    // REGISTRAR CAUSA DE MUERTE
+    // =====================================================
+
+    public void RegistrarCausaMuerte(
+        ImagenDerrotaUI.TipoMuerte tipo)
+    {
+        if (jugadorMuerto || nivelCompletado || secuenciaDerrotaIniciada)
+            return;
+
+        causaMuerte = tipo;
+        causaMuerteRegistrada = true;
+
+        Debug.Log(
+            "Causa de muerte registrada: " +
+            causaMuerte);
+    }
+
+    public void LimpiarCausaMuerte()
+    {
+        if (!jugadorMuerto && !nivelCompletado && !secuenciaDerrotaIniciada)
+            causaMuerteRegistrada = false;
+    }
+
+    public void IniciarSecuenciaDerrota()
+    {
+        if (jugadorMuerto || nivelCompletado || secuenciaDerrotaIniciada)
+            return;
+        monedasAlMorir = ObtenerMonedasTotales();
+        secuenciaDerrotaIniciada = true;
+    }
+
+    // =====================================================
     // DERROTA
-    // =========================
+    // =====================================================
 
     public void PlayerDied()
     {
         if (nivelCompletado || jugadorMuerto)
             return;
 
+        IniciarSecuenciaDerrota();
         jugadorMuerto = true;
 
         BuscarPaneles();
 
         if (panelDerrota != null)
         {
+            ImagenDerrotaUI imagenUI =
+                panelDerrota
+                .GetComponent<ImagenDerrotaUI>();
+
+            if (imagenUI == null)
+            {
+                imagenUI =
+                    panelDerrota
+                    .GetComponentInChildren<ImagenDerrotaUI>(
+                        true);
+            }
+
+            if (imagenUI != null)
+            {
+                imagenUI.MostrarDerrota(
+                    causaMuerteRegistrada ? (ImagenDerrotaUI.TipoMuerte?)causaMuerte : null,
+                    monedasAlMorir);
+
+                Debug.Log(
+                    "Imagen de derrota seleccionada: " +
+                    causaMuerte);
+            }
+            else
+            {
+                Debug.LogWarning(
+                    "No se encontró ImagenDerrotaUI " +
+                    "en PanelDerrota.");
+            }
+
             panelDerrota.SetActive(true);
+
             panelDerrota.transform.SetAsLastSibling();
 
-            Debug.Log("Panel de derrota activado.");
+            Debug.Log(
+                "Panel de derrota activado.");
         }
         else
         {
-            Debug.LogError("No se encontró PanelDerrota.");
+            Debug.LogError(
+                "No se encontró PanelDerrota.");
         }
     }
 
-    // =========================
+    // =====================================================
     // ESCUDO
-    // =========================
+    // =====================================================
 
     public void UpdateShield(bool active)
     {
         if (shieldIcon != null)
+        {
             shieldIcon.enabled = active;
+        }
     }
 
-    // =========================
+    // =====================================================
     // VIDAS
-    // =========================
+    // =====================================================
 
     public void UpdateLives(int lives)
     {
@@ -292,20 +465,26 @@ public class LevelManager : MonoBehaviour
         for (int i = 0; i < lifeIcons.Length; i++)
         {
             if (lifeIcons[i] != null)
+            {
                 lifeIcons[i].SetActive(i < lives);
+            }
         }
     }
 
-    // =========================
+    // =====================================================
     // GOLD RUSH
-    // =========================
+    // =====================================================
 
     public void ActivateGoldRush(float duration)
     {
         if (goldRushRoutine != null)
+        {
             StopCoroutine(goldRushRoutine);
+        }
 
-        goldRushRoutine = StartCoroutine(GoldRushCoroutine(duration));
+        goldRushRoutine =
+            StartCoroutine(
+                GoldRushCoroutine(duration));
     }
 
     private IEnumerator GoldRushCoroutine(float duration)
@@ -318,21 +497,35 @@ public class LevelManager : MonoBehaviour
         goldRushRoutine = null;
     }
 
-    // =========================
-    // ACTUALIZAR UI
-    // =========================
+    // =====================================================
+    // ACTUALIZAR MONEDAS
+    // =====================================================
 
     private void UpdateCoinsUI()
     {
         if (coinsText != null)
-            coinsText.text = totalCoins.ToString();
+        {
+            coinsText.text =
+                totalCoins.ToString();
+        }
     }
+
+    // =====================================================
+    // ACTUALIZAR FRAGMENTOS
+    // =====================================================
 
     private void UpdateFragmentsUI()
     {
         if (fragmentsText != null)
-            fragmentsText.text = $"{currentFragments}/{totalFragments}";
+        {
+            fragmentsText.text =
+                $"{currentFragments}/{totalFragments}";
+        }
     }
+
+    // =====================================================
+    // ACTUALIZAR TODA LA UI
+    // =====================================================
 
     private void ActualizarUI()
     {
@@ -340,9 +533,9 @@ public class LevelManager : MonoBehaviour
         UpdateFragmentsUI();
     }
 
-    // =========================
-    // REINTENTAR
-    // =========================
+    // =====================================================
+    // REINTENTAR NIVEL
+    // =====================================================
 
     public void ReintentarNivel()
     {
@@ -352,9 +545,9 @@ public class LevelManager : MonoBehaviour
             SceneManager.GetActiveScene().buildIndex);
     }
 
-    // =========================
+    // =====================================================
     // SIGUIENTE ISLA
-    // =========================
+    // =====================================================
 
     public void SiguienteNivel()
     {
@@ -371,23 +564,31 @@ public class LevelManager : MonoBehaviour
         else
         {
             Debug.LogWarning(
-                "No existe una siguiente isla en Build Settings.");
+                "No existe una siguiente isla " +
+                "en Build Settings.");
         }
     }
 
-    // =========================
+    // =====================================================
     // MENÚ PRINCIPAL
-    // =========================
+    // =====================================================
 
     public void VolverAlMenu()
     {
         Time.timeScale = 1f;
+
         SceneManager.LoadScene("MainMenu");
     }
+
+    // =====================================================
+    // LIMPIAR INSTANCIA
+    // =====================================================
 
     private void OnDestroy()
     {
         if (Instance == this)
+        {
             Instance = null;
+        }
     }
 }

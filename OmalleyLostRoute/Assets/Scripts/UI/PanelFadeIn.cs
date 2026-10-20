@@ -65,6 +65,19 @@ public class PanelFadeIn : MonoBehaviour
         if (grupo == null)
             grupo = GetComponent<CanvasGroup>();
 
+        // La derrota tiene su propia secuencia coordinada de marco y titulo.
+        // Evitar una segunda entrada por alpha/escala encima de esa secuencia.
+        AnimacionPanelDerrota entradaDerrota = GetComponent<AnimacionPanelDerrota>();
+        if (entradaDerrota != null && entradaDerrota.enabled)
+        {
+            if (animacionActual != null) StopCoroutine(animacionActual);
+            animacionActual = null;
+            grupo.alpha = 1f;
+            grupo.interactable = true;
+            grupo.blocksRaycasts = true;
+            return;
+        }
+
         // Detener una animación anterior si existiera.
         if (animacionActual != null)
         {

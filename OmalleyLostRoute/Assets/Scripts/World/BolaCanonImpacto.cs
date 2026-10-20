@@ -84,7 +84,15 @@ public class BolaCanonImpacto : MonoBehaviour
                 // detener movimiento y música del gameplay,
                 // reproducir música de muerte,
                 // activar la animación y mostrar la derrota.
-                jugador.MorirJugador();
+                SistemaVidas vidas = FindFirstObjectByType<SistemaVidas>();
+                if (vidas != null)
+                    vidas.RecibirDano(vidas.ObtenerVidas(), ImagenDerrotaUI.TipoMuerte.Estructura);
+                else
+                {
+                    if (LevelManager.Instance != null)
+                        LevelManager.Instance.RegistrarCausaMuerte(ImagenDerrotaUI.TipoMuerte.Estructura);
+                    jugador.MorirJugador();
+                }
             }
             else
             {

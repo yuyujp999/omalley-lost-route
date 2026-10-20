@@ -439,7 +439,7 @@ public class Serpiente : EnemyBase
 
         if (vidas != null)
         {
-            vidas.RecibirDano(dano);
+            vidas.RecibirDano(dano, ImagenDerrotaUI.TipoMuerte.Serpiente);
 
             Debug.Log(
                 "🐍 La serpiente hizo " +
