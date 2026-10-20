@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: c250ffee34d6de045beebbfba47839e3
+guid: 40a5647f28ae4934fb80090ff45c31cb
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -5186893157416957067
-    second: logo_isla_completada_0
+      213: -2350117354396294707
+    second: fondo_isla_pirata_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: logo_isla_completada_0
+      name: fondo_isla_pirata_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1563
-        height: 1001
+        width: 2080
+        height: 756
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 57b024897247408b0800000000000000
-      internalID: -5186893157416957067
+      spriteID: dc16ab6b7b4b26fd0800000000000000
+      internalID: -2350117354396294707
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      logo_isla_completada_0: -5186893157416957067
+      fondo_isla_pirata_0: -2350117354396294707
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

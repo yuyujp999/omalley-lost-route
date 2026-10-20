@@ -1,5 +1,7 @@
+
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 public class BotonAnimadoUI : MonoBehaviour,
     IPointerEnterHandler,
@@ -15,11 +17,26 @@ public class BotonAnimadoUI : MonoBehaviour,
     public float escalaPresionada = 0.95f;
     public float velocidad = 10f;
 
+    [Header("Destello blanco")]
+    public Color colorBrillo = Color.white;
+    public Vector2 distanciaContorno = new Vector2(1.5f, -1.5f);
+
     private Vector3 escalaObjetivo;
+    private Outline contorno;
 
     private void Awake()
     {
         escalaObjetivo = Vector3.one * escalaNormal;
+
+        contorno = GetComponent<Outline>();
+
+        if (contorno == null)
+            contorno = gameObject.AddComponent<Outline>();
+
+        contorno.effectColor = colorBrillo;
+        contorno.effectDistance = distanciaContorno;
+        contorno.useGraphicAlpha = true;
+        contorno.enabled = false;
     }
 
     private void Update()
@@ -64,10 +81,20 @@ public class BotonAnimadoUI : MonoBehaviour,
     private void Activar()
     {
         escalaObjetivo = Vector3.one * escalaSeleccionada;
+
+        if (contorno != null)
+        {
+            contorno.effectColor = colorBrillo;
+            contorno.effectDistance = distanciaContorno;
+            contorno.enabled = true;
+        }
     }
 
     private void Desactivar()
     {
         escalaObjetivo = Vector3.one * escalaNormal;
+
+        if (contorno != null)
+            contorno.enabled = false;
     }
 }
