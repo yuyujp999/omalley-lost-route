@@ -26,6 +26,9 @@ public class PausaUI : MonoBehaviour
     public bool permitirTeclaEscape = true;
     public bool mostrarDiagnostico = true;
 
+    public AnimacionPanelPausa animacionPanelPausa;
+    public ImagenTiendaPausaUI imagenTiendaPausa;
+
     private Vector2 posicionFinal;
     private Vector2 posicionAbajo;
 
@@ -132,9 +135,16 @@ public class PausaUI : MonoBehaviour
         if (panelPausa == null || grupo == null)
             return;
 
-        CalcularPosicionAbajo();
-
-        panelPausa.anchoredPosition = posicionAbajo;
+        if (animacionPanelPausa != null)
+        {
+            animacionPanelPausa.Restaurar();
+            panelPausa.anchoredPosition = posicionFinal;
+        }
+        else
+        {
+            CalcularPosicionAbajo();
+            panelPausa.anchoredPosition = posicionAbajo;
+        }
 
         grupo.alpha = 0f;
         grupo.interactable = false;
@@ -151,13 +161,19 @@ public class PausaUI : MonoBehaviour
         grupo.interactable = true;
         grupo.blocksRaycasts = true;
 
-        panelPausa.localScale = Vector3.one;
+        // Conservar la escala que se acomodo en la escena.
     }
 
 
     // =========================================================
     // CONECTAR BOTONES
     // =========================================================
+
+    private static Button.ButtonClickedEvent EventosDe(Button boton)
+    {
+        BotonAnimadoUI arcade = boton.GetComponent<BotonAnimadoUI>();
+        return arcade != null ? arcade.EventosClick : boton.onClick;
+    }
 
     private void ConectarBotones()
     {
@@ -169,20 +185,20 @@ public class PausaUI : MonoBehaviour
 
         if (botonContinuar != null)
         {
-            botonContinuar.onClick.RemoveListener(CerrarPausa);
-            botonContinuar.onClick.AddListener(CerrarPausa);
+            EventosDe(botonContinuar).RemoveListener(CerrarPausa);
+            EventosDe(botonContinuar).AddListener(CerrarPausa);
         }
 
         if (botonReiniciar != null)
         {
-            botonReiniciar.onClick.RemoveListener(Reiniciar);
-            botonReiniciar.onClick.AddListener(Reiniciar);
+            EventosDe(botonReiniciar).RemoveListener(Reiniciar);
+            EventosDe(botonReiniciar).AddListener(Reiniciar);
         }
 
         if (botonMenu != null)
         {
-            botonMenu.onClick.RemoveListener(IrAlMenu);
-            botonMenu.onClick.AddListener(IrAlMenu);
+            EventosDe(botonMenu).RemoveListener(IrAlMenu);
+            EventosDe(botonMenu).AddListener(IrAlMenu);
         }
     }
 
@@ -199,6 +215,17 @@ public class PausaUI : MonoBehaviour
             return;
 
         estaPausado = true;
+
+        if (animacionPanelPausa != null)
+        {
+            panelPausa.gameObject.SetActive(true);
+            panelPausa.anchoredPosition = posicionFinal;
+            Time.timeScale = 0f;
+            if (imagenTiendaPausa != null) imagenTiendaPausa.ElegirImagen();
+            animacionPanelPausa.Reproducir();
+            Mostrar();
+            return;
+        }
 
         CalcularPosicionAbajo();
 
@@ -235,6 +262,14 @@ public class PausaUI : MonoBehaviour
     {
         if (!estaPausado)
             return;
+
+        if (animacionPanelPausa != null)
+        {
+            Ocultar();
+            Time.timeScale = 1f;
+            estaPausado = false;
+            return;
+        }
 
         if (animacionActual != null)
             StopCoroutine(animacionActual);
