@@ -1,3 +1,4 @@
+```yaml
 name: Build O'Malley Lost Route
 
 on:
@@ -5,6 +6,7 @@ on:
     branches:
       - main
       - develop
+      - multimedia
 
   workflow_dispatch:
 
@@ -39,7 +41,6 @@ jobs:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
-
         with:
           projectPath: OmalleyLostRoute
           targetPlatform: StandaloneWindows64
@@ -51,3 +52,35 @@ jobs:
         with:
           name: OMalley-Lost-Route-Windows
           path: build/StandaloneWindows64
+
+  # 5. Notificar el resultado de CI en Discord
+  notify:
+    name: Notificar resultado en Discord
+    needs: build
+    if: always()
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Enviar notificación
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          BUILD_STATUS: ${{ needs.build.result }}
+          BRANCH_NAME: ${{ github.ref_name }}
+          COMMIT_SHA: ${{ github.sha }}
+          ACTOR: ${{ github.actor }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          MESSAGE="Proyecto: O'Malley Lost Route
+          Estado de compilación: ${BUILD_STATUS}
+          Rama: ${BRANCH_NAME}
+          Commit: ${COMMIT_SHA}
+          Autor: ${ACTOR}
+          Repositorio: ${REPOSITORY}"
+
+          PAYLOAD=$(jq -n --arg content "$MESSAGE" '{content: $content}')
+
+          curl --fail-with-body -sS \
+            -H "Content-Type: application/json" \
+            -d "$PAYLOAD" \
+            "$DISCORD_WEBHOOK_URL"
+```
