@@ -15,6 +15,23 @@ public class MainMenuManager : MonoBehaviour
     public GameObject ajustesPanel;
     public GameObject mapaPanel;
     public GameObject menuPrincipalPanel;
+    public GameObject creditosPanel;
+
+    private void Awake()
+    {
+        TogglePanel(creditosPanel, false);
+    }
+
+    public void AbrirCreditos()
+    {
+        if (creditosPanel == null)
+        {
+            return;
+        }
+
+        TogglePanel(menuPrincipalPanel, false);
+        TogglePanel(creditosPanel, true);
+    }
 
     /// <summary>
     /// Botón "INICIAR JUEGO".
@@ -56,6 +73,7 @@ public class MainMenuManager : MonoBehaviour
         TogglePanel(tiendaPanel, false);
         TogglePanel(ajustesPanel, false);
         TogglePanel(mapaPanel, false);
+        TogglePanel(creditosPanel, false);
         TogglePanel(menuPrincipalPanel, true);
     }
 
