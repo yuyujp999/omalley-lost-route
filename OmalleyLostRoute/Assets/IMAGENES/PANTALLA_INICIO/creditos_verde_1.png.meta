@@ -1,46 +1,37 @@
 fileFormatVersion: 2
-guid: 7eac2e27c95402a44aa0174ca82970b2
+guid: 10a4781674c5c1148adced1dc0ea6f77
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 7678172908172047281
-    second: creditos_btn_0
+      213: 485690259316789550
+    second: creditos_verde_0
   - first:
-      213: 8861999529466917270
-    second: creditos_btn_1
+      213: -6049903194585272577
+    second: creditos_verde_1
   - first:
-      213: 6034076516352793678
-    second: creditos_btn_2
+      213: -804242531249517197
+    second: creditos_verde_2
   - first:
-      213: -454727627990258151
-    second: creditos_btn_3
+      213: -2540218511454308143
+    second: creditos_verde_3
   - first:
-      213: -1850784350804114008
-    second: creditos_btn_4
+      213: 8910000137156255266
+    second: creditos_verde_4
   - first:
-      213: 1088028045381327056
-    second: creditos_btn_5
+      213: 5196222007174711327
+    second: creditos_verde_5
   - first:
-      213: 5456565669475205477
-    second: creditos_btn_6
+      213: -1181056793819090571
+    second: creditos_verde_6
   - first:
-      213: 4801127370599600850
-    second: creditos_btn_7
+      213: -6575835964986861696
+    second: creditos_verde_7
   - first:
-      213: -723910813283796712
-    second: creditos_btn_8
+      213: 2088122945203239933
+    second: creditos_verde_8
   - first:
-      213: -3023093362087404835
-    second: creditos_btn_9
-  - first:
-      213: 5957653475853925694
-    second: creditos_btn_10
-  - first:
-      213: -8187789104427191410
-    second: creditos_btn_11
-  - first:
-      213: -9118827263113597276
-    second: creditos_btn_12
+      213: 2152286314891851656
+    second: creditos_verde_9
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -151,287 +142,221 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: creditos_btn_0
+      name: creditos_verde_0
       rect:
         serializedVersion: 2
-        x: 30
+        x: 161
         y: 0
-        width: 1376
-        height: 1062
+        width: 1151
+        height: 1084
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 1b37f9b44995e8a60800000000000000
-      internalID: 7678172908172047281
+      spriteID: e21d171b7b48db600800000000000000
+      internalID: 485690259316789550
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: creditos_btn_1
+      name: creditos_verde_1
       rect:
         serializedVersion: 2
-        x: 1191
-        y: 1047
-        width: 9
-        height: 15
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 691fd818e952cfa70800000000000000
-      internalID: 8861999529466917270
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: creditos_btn_2
-      rect:
-        serializedVersion: 2
-        x: 1356
-        y: 944
-        width: 13
+        x: 145
+        y: 864
+        width: 7
         height: 11
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: e4c1cb82f985db350800000000000000
-      internalID: 6034076516352793678
+      spriteID: ffe6e39291d6a0ca0800000000000000
+      internalID: -6049903194585272577
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: creditos_btn_3
+      name: creditos_verde_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 622
+        width: 116
+        height: 183
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37d8c9bcda1c6d4f0800000000000000
+      internalID: -804242531249517197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: creditos_verde_3
+      rect:
+        serializedVersion: 2
+        x: 1352
+        y: 786
+        width: 30
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d8f4e4f8b45fbcd0800000000000000
+      internalID: -2540218511454308143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: creditos_verde_4
       rect:
         serializedVersion: 2
         x: 1370
-        y: 875
-        width: 14
-        height: 15
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 91ea510b1ab70b9f0800000000000000
-      internalID: -454727627990258151
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: creditos_btn_4
-      rect:
-        serializedVersion: 2
-        x: 548
-        y: 82
-        width: 7
-        height: 12
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8a508765071b056e0800000000000000
-      internalID: -1850784350804114008
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: creditos_btn_5
-      rect:
-        serializedVersion: 2
-        x: 578
-        y: 43
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 0d8dd9e1eb3791f00800000000000000
-      internalID: 1088028045381327056
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: creditos_btn_6
-      rect:
-        serializedVersion: 2
-        x: 588
-        y: 47
-        width: 6
+        y: 767
+        width: 10
         height: 10
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 56149a6f09d99bb40800000000000000
-      internalID: 5456565669475205477
+      spriteID: 22e51e3eaeda6ab70800000000000000
+      internalID: 8910000137156255266
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: creditos_btn_7
+      name: creditos_verde_5
       rect:
         serializedVersion: 2
-        x: 852
-        y: 37
-        width: 16
-        height: 25
+        x: 1386
+        y: 733
+        width: 28
+        height: 31
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 2d29ef5f7e701a240800000000000000
-      internalID: 4801127370599600850
+      spriteID: f1847bf7260bc1840800000000000000
+      internalID: 5196222007174711327
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: creditos_btn_8
+      name: creditos_verde_6
       rect:
         serializedVersion: 2
-        x: 645
-        y: 17
+        x: 1386
+        y: 703
+        width: 12
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 571f9d08a1b0c9fe0800000000000000
+      internalID: -1181056793819090571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: creditos_verde_7
+      rect:
+        serializedVersion: 2
+        x: 1411
+        y: 712
         width: 7
-        height: 10
+        height: 9
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 819b72563f624f5f0800000000000000
-      internalID: -723910813283796712
+      spriteID: 08758b5b700fdb4a0800000000000000
+      internalID: -6575835964986861696
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: creditos_btn_9
+      name: creditos_verde_8
       rect:
         serializedVersion: 2
-        x: 663
-        y: 17
-        width: 9
-        height: 13
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: dda50fdaa90db06d0800000000000000
-      internalID: -3023093362087404835
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: creditos_btn_10
-      rect:
-        serializedVersion: 2
-        x: 672
-        y: 7
-        width: 34
-        height: 21
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e3df4237546dda250800000000000000
-      internalID: 5957653475853925694
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: creditos_btn_11
-      rect:
-        serializedVersion: 2
-        x: 754
-        y: 14
-        width: 19
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e83bdc6b0312f5e80800000000000000
-      internalID: -8187789104427191410
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: creditos_btn_12
-      rect:
-        serializedVersion: 2
-        x: 786
-        y: 15
-        width: 33
+        x: 1384
+        y: 666
+        width: 28
         height: 27
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4ae67f5faea637180800000000000000
-      internalID: -9118827263113597276
+      spriteID: dfb7e2c51c08afc10800000000000000
+      internalID: 2088122945203239933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: creditos_verde_9
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 525
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 887301600057edd10800000000000000
+      internalID: 2152286314891851656
       vertices: []
       indices: 
       edges: []
@@ -440,7 +365,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: ed9a4490dbe23aa428e61e82f512023d
     internalID: 0
     vertices: []
     indices: 
@@ -450,19 +375,16 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      creditos_btn_0: 7678172908172047281
-      creditos_btn_1: 8861999529466917270
-      creditos_btn_10: 5957653475853925694
-      creditos_btn_11: -8187789104427191410
-      creditos_btn_12: -9118827263113597276
-      creditos_btn_2: 6034076516352793678
-      creditos_btn_3: -454727627990258151
-      creditos_btn_4: -1850784350804114008
-      creditos_btn_5: 1088028045381327056
-      creditos_btn_6: 5456565669475205477
-      creditos_btn_7: 4801127370599600850
-      creditos_btn_8: -723910813283796712
-      creditos_btn_9: -3023093362087404835
+      creditos_verde_0: 485690259316789550
+      creditos_verde_1: -6049903194585272577
+      creditos_verde_2: -804242531249517197
+      creditos_verde_3: -2540218511454308143
+      creditos_verde_4: 8910000137156255266
+      creditos_verde_5: 5196222007174711327
+      creditos_verde_6: -1181056793819090571
+      creditos_verde_7: -6575835964986861696
+      creditos_verde_8: 2088122945203239933
+      creditos_verde_9: 2152286314891851656
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

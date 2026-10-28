@@ -17,9 +17,23 @@ public class MainMenuManager : MonoBehaviour
     public GameObject menuPrincipalPanel;
     public GameObject creditosPanel;
 
+    [Header("Selector de islas (recursos existentes)")]
+    public RectTransform botonCreditos;
+    public Sprite imagenIslas;
+    public Sprite imagenIslasSeleccionada;
+    public Sprite pergaminoIslas;
+    public TMPro.TMP_Text textoReferencia;
+
     private void Awake()
     {
+        Time.timeScale = 1f;
         TogglePanel(creditosPanel, false);
+        if (menuPrincipalPanel != null && botonCreditos != null && imagenIslas != null &&
+            imagenIslasSeleccionada != null && textoReferencia != null)
+        {
+            gameObject.AddComponent<SelectorIslasUI>().Configurar(menuPrincipalPanel, botonCreditos,
+                imagenIslas, imagenIslasSeleccionada, pergaminoIslas, textoReferencia.font);
+        }
     }
 
     public void AbrirCreditos()
@@ -38,7 +52,7 @@ public class MainMenuManager : MonoBehaviour
     /// </summary>
     public void IniciarJuego()
     {
-        ControladorCarga.CargarEscena(gameSceneName);
+        ControladorCarga.CargarEscena(ProgresoIslas.EscenaParaJugar);
     }
 
     /// <summary>

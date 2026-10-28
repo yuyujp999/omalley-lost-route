@@ -15,6 +15,10 @@ public sealed class BotonArcadeMenuUI : MonoBehaviour, IPointerEnterHandler, IPo
     [Header("COMPATIBILIDAD DE JUGAR")]
     [Tooltip("En reposo/hover conserva el material original y deja el sprite a Button.SpriteSwap. El material de profundidad solo se aplica al presionar y recuperar.")]
     public bool renderNativoSinPresion;
+    [Tooltip("Solo intercambia sprites; sin borde animado ni hundimiento visual.")]
+    public bool soloCambioSprite;
+    [Tooltip("Borde de hover con imagen fija y sin shader de hundimiento.")]
+    public bool bordeSinHundimiento;
     [Header("BORDE INDEPENDIENTE")]
     public Color colorNormal = Color.white;
     public Color colorHover = new Color(0.15f, 1f, 0.05f, 1f);
@@ -103,13 +107,19 @@ public sealed class BotonArcadeMenuUI : MonoBehaviour, IPointerEnterHandler, IPo
         borde.color = Color.white;
         borde.material = bordeMaterial;
         borde.enabled = false;
+        if (bordeSinHundimiento)
+        {
+            SpriteBotonFijoUI correccion = imagen.GetComponent<SpriteBotonFijoUI>();
+            if (correccion != null)
+                borde.gameObject.AddComponent<SpriteBotonFijoUI>().CopiarAlineacion(correccion);
+        }
         listo = true;
     }
 
     private void OnEnable()
     {
         if (!listo) return;
-        imagen.material = renderNativoSinPresion ? materialOriginal : profundidadMaterial;
+        imagen.material = renderNativoSinPresion || soloCambioSprite || bordeSinHundimiento ? materialOriginal : profundidadMaterial;
         // El controlador anterior pintaba verde al seleccionar con teclado.
         // Conservarlo mediante SpriteSwap nativo, sin imponer override en LateUpdate.
         if (renderNativoSinPresion && boton.spriteState.selectedSprite == null)
@@ -140,6 +150,12 @@ public sealed class BotonArcadeMenuUI : MonoBehaviour, IPointerEnterHandler, IPo
     {
         if (!Disponible) { presionado = false; encima = false; puntero = int.MinValue; }
         bool activo = Disponible && (encima || seleccionado && !seleccionPorPuntero || presionado || accionPendiente != null);
+        if (soloCambioSprite)
+        {
+            imagen.overrideSprite = activo ? spriteVerde : spriteNormal;
+            borde.enabled = false;
+            return;
+        }
         hover = Mathf.MoveTowards(hover, activo ? 1f : 0f, dt / Mathf.Max(0.01f, duracionTransicion));
         bool mostrar = Disponible && (activo || brilloSiempreActivo && !brilloSoloHover);
         visibilidad = Mathf.MoveTowards(visibilidad, mostrar ? 1f : 0f, dt / Mathf.Max(0.01f, duracionTransicion));
@@ -157,7 +173,10 @@ public sealed class BotonArcadeMenuUI : MonoBehaviour, IPointerEnterHandler, IPo
         }
         else
             imagen.overrideSprite = elegido;
-        borde.sprite = elegido;
+        // La correccion de malla del borde usa la misma referencia normal que
+        // la cara para seguir su contorno, incluso con margenes transparentes.
+        borde.sprite = bordeSinHundimiento ? imagen.sprite : elegido;
+        if (bordeSinHundimiento) borde.overrideSprite = elegido;
         borde.enabled = visibilidad > 0.001f;
         Vector4 uv = UnityEngine.Sprites.DataUtility.GetOuterUV(elegido);
         Vector4 rect = new Vector4(uv.x, uv.y, uv.z - uv.x, uv.w - uv.y);
@@ -173,6 +192,7 @@ public sealed class BotonArcadeMenuUI : MonoBehaviour, IPointerEnterHandler, IPo
         AplicarBorde(bordeMaterial, rect, tamano, luz);
         Material bordeRender = borde.materialForRendering;
         if (bordeRender != bordeMaterial) AplicarBorde(bordeRender, rect, tamano, luz);
+        if (bordeSinHundimiento) return;
         float p = presion * presion * (3f - 2f * presion) * profundidadHundimiento;
         if (renderNativoSinPresion)
         {
