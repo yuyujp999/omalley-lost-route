@@ -167,7 +167,7 @@ TextureImporter:
         width: 166
         height: 261
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -176,6 +176,72 @@ TextureImporter:
       bones: []
       spriteID: 1d22b189e109f5348b7c7bb3033b1951
       internalID: -568862173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: madera_2_3
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 454
+        width: 324
+        height: 235
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3155bca2df26804f949b017d9a04be6
+      internalID: -2123564841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: madera_2_4
+      rect:
+        serializedVersion: 2
+        x: 956
+        y: 701
+        width: 298
+        height: 309
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86e235cf8ef33c049871c0450df2a4b7
+      internalID: -1010270523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: madera_2_5
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 231
+        width: 305
+        height: 215
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 460924f2ece15fb4094bf6cddf594e1a
+      internalID: -1738981017
       vertices: []
       indices: 
       edges: []
@@ -197,6 +263,9 @@ TextureImporter:
       madera_2_0: -5523133203197742346
       madera_2_1: 866523644
       madera_2_2: -568862173
+      madera_2_3: -2123564841
+      madera_2_4: -1010270523
+      madera_2_5: -1738981017
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

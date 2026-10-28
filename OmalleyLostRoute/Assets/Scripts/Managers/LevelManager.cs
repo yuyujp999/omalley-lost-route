@@ -551,6 +551,26 @@ public class LevelManager : MonoBehaviour
 
     public void SiguienteNivel()
     {
+        // Isla 2 tiene un destino explicito, independiente del orden del build.
+        // Conservar el comportamiento existente de las demas islas.
+        if (SceneManager.GetActiveScene().name == "IslaPirata")
+        {
+            const string escenaIsla3 = "Assets/ESCENAS/IslaTesoro.unity";
+
+            if (SceneUtility.GetBuildIndexByScenePath(escenaIsla3) < 0 ||
+                !Application.CanStreamedLevelBeLoaded(escenaIsla3))
+            {
+                Debug.LogError(
+                    "No se puede cargar IslaTesoro. Comprueba que la escena " +
+                    "este incluida y habilitada en Build Settings.", this);
+                return;
+            }
+
+            Time.timeScale = 1f;
+            SceneManager.LoadScene(escenaIsla3, LoadSceneMode.Single);
+            return;
+        }
+
         Time.timeScale = 1f;
 
         int siguienteEscena =

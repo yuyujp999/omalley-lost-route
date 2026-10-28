@@ -1,0 +1,1302 @@
+fileFormatVersion: 2
+guid: 5ccf88b37138d6e478cd1d22c74c1c29
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8563321098840068217
+    second: marco_2_pausa_0
+  - first:
+      213: -1300928006663623605
+    second: marco_2_pausa_1
+  - first:
+      213: 4185428884961821223
+    second: marco_2_pausa_2
+  - first:
+      213: -3730391563475474111
+    second: marco_2_pausa_3
+  - first:
+      213: -208223288756538988
+    second: marco_2_pausa_4
+  - first:
+      213: 205626013159253748
+    second: marco_2_pausa_5
+  - first:
+      213: 7197273017359456534
+    second: marco_2_pausa_6
+  - first:
+      213: 3491646504507013429
+    second: marco_2_pausa_7
+  - first:
+      213: 3208387709109146054
+    second: marco_2_pausa_8
+  - first:
+      213: 2288472504364629568
+    second: marco_2_pausa_9
+  - first:
+      213: -517306973731538441
+    second: marco_2_pausa_10
+  - first:
+      213: 8773210076016858958
+    second: marco_2_pausa_11
+  - first:
+      213: -6835721706160260174
+    second: marco_2_pausa_12
+  - first:
+      213: 5160918435479231239
+    second: marco_2_pausa_13
+  - first:
+      213: -376325885022835933
+    second: marco_2_pausa_14
+  - first:
+      213: -4520203851275980177
+    second: marco_2_pausa_15
+  - first:
+      213: -5113990398495967972
+    second: marco_2_pausa_16
+  - first:
+      213: 5742657667843532975
+    second: marco_2_pausa_17
+  - first:
+      213: 5965529275944925099
+    second: marco_2_pausa_18
+  - first:
+      213: -2039654372767261002
+    second: marco_2_pausa_19
+  - first:
+      213: -2635214600392719068
+    second: marco_2_pausa_20
+  - first:
+      213: -4165928575433399002
+    second: marco_2_pausa_21
+  - first:
+      213: 595311251180268372
+    second: marco_2_pausa_22
+  - first:
+      213: 7122336435411688772
+    second: marco_2_pausa_23
+  - first:
+      213: 8615019140490637046
+    second: marco_2_pausa_24
+  - first:
+      213: 1874132783014381698
+    second: marco_2_pausa_25
+  - first:
+      213: 276108919834356587
+    second: marco_2_pausa_26
+  - first:
+      213: 3776975956583845374
+    second: marco_2_pausa_27
+  - first:
+      213: 5758958280948226155
+    second: marco_2_pausa_28
+  - first:
+      213: 8078507341088274200
+    second: marco_2_pausa_29
+  - first:
+      213: -3935444400023372061
+    second: marco_2_pausa_30
+  - first:
+      213: -356080064032109424
+    second: marco_2_pausa_31
+  - first:
+      213: -3337884947377590713
+    second: marco_2_pausa_32
+  - first:
+      213: 235071519693120551
+    second: marco_2_pausa_33
+  - first:
+      213: 3176626812450084955
+    second: marco_2_pausa_34
+  - first:
+      213: -715148450202986687
+    second: marco_2_pausa_35
+  - first:
+      213: 5322695276686200720
+    second: marco_2_pausa_36
+  - first:
+      213: -260030844731438936
+    second: marco_2_pausa_37
+  - first:
+      213: 1357685420103766478
+    second: marco_2_pausa_38
+  - first:
+      213: 4968790104835044502
+    second: marco_2_pausa_39
+  - first:
+      213: 7318503009724969062
+    second: marco_2_pausa_40
+  - first:
+      213: -413886307377191431
+    second: marco_2_pausa_41
+  - first:
+      213: 2371488739134500871
+    second: marco_2_pausa_42
+  - first:
+      213: -2303906718970275916
+    second: marco_2_pausa_43
+  - first:
+      213: 5271684598358219425
+    second: marco_2_pausa_44
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: marco_2_pausa_0
+      rect:
+        serializedVersion: 2
+        x: 220
+        y: 911
+        width: 55
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97058f14b2707d670800000000000000
+      internalID: 8563321098840068217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marco_2_pausa_1
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 934
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4c257cdedc22fde0800000000000000
+      internalID: -1300928006663623605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marco_2_pausa_2
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 925
+        width: 43
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7220fc04561a51a30800000000000000
+      internalID: 4185428884961821223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marco_2_pausa_3
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 949
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1492ee133acfa3cc0800000000000000
+      internalID: -3730391563475474111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marco_2_pausa_4
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 929
+        width: 33
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 491f3b7a50e3c1df0800000000000000
+      internalID: -208223288756538988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marco_2_pausa_5
+      rect:
+        serializedVersion: 2
+        x: 454
+        y: 924
+        width: 11
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f6efeef4c78ad200800000000000000
+      internalID: 205626013159253748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marco_2_pausa_6
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 929
+        width: 59
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 619d63f2da9d1e360800000000000000
+      internalID: 7197273017359456534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marco_2_pausa_7
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 909
+        width: 60
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 539ff5e0ff1d47030800000000000000
+      internalID: 3491646504507013429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marco_2_pausa_8
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 910
+        width: 175
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c11e276f9b768c20800000000000000
+      internalID: 3208387709109146054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marco_2_pausa_9
+      rect:
+        serializedVersion: 2
+        x: 774
+        y: 925
+        width: 28
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04ef6ec2e9942cf10800000000000000
+      internalID: 2288472504364629568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marco_2_pausa_10
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 943
+        width: 41
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f936e65c0822d8f0800000000000000
+      internalID: -517306973731538441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marco_2_pausa_11
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 948
+        width: 39
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e47dcd8e414b0c970800000000000000
+      internalID: 8773210076016858958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marco_2_pausa_12
+      rect:
+        serializedVersion: 2
+        x: 948
+        y: 933
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bbf3e05353a221a0800000000000000
+      internalID: -6835721706160260174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marco_2_pausa_13
+      rect:
+        serializedVersion: 2
+        x: 984
+        y: 913
+        width: 32
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70b118d29f34f9740800000000000000
+      internalID: 5160918435479231239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marco_2_pausa_14
+      rect:
+        serializedVersion: 2
+        x: 1022
+        y: 941
+        width: 21
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32bed67f99507caf0800000000000000
+      internalID: -376325885022835933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marco_2_pausa_15
+      rect:
+        serializedVersion: 2
+        x: 1088
+        y: 931
+        width: 19
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f62b75cdb820541c0800000000000000
+      internalID: -4520203851275980177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marco_2_pausa_16
+      rect:
+        serializedVersion: 2
+        x: 1112
+        y: 927
+        width: 41
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c15b3e0e3d47709b0800000000000000
+      internalID: -5113990398495967972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marco_2_pausa_17
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 951
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa8ac7619b402bf40800000000000000
+      internalID: 5742657667843532975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marco_2_pausa_18
+      rect:
+        serializedVersion: 2
+        x: 1224
+        y: 929
+        width: 51
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba7f3ed0541d9c250800000000000000
+      internalID: 5965529275944925099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marco_2_pausa_19
+      rect:
+        serializedVersion: 2
+        x: 1358
+        y: 927
+        width: 11
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6be92ae8721b1b3e0800000000000000
+      internalID: -2039654372767261002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marco_2_pausa_20
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 925
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4254bac6846dd6bd0800000000000000
+      internalID: -2635214600392719068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marco_2_pausa_21
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 929
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 625a4ad5806af26c0800000000000000
+      internalID: -4165928575433399002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marco_2_pausa_22
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 923
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45ba469cd68f24800800000000000000
+      internalID: 595311251180268372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marco_2_pausa_23
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 911
+        width: 47
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44d1983904f97d260800000000000000
+      internalID: 7122336435411688772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marco_2_pausa_24
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 935
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fea2229342be8770800000000000000
+      internalID: 8615019140490637046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marco_2_pausa_25
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 927
+        width: 31
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2888c7926d1420a10800000000000000
+      internalID: 1874132783014381698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marco_2_pausa_26
+      rect:
+        serializedVersion: 2
+        x: 1174
+        y: 931
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6b2b06899fe4d300800000000000000
+      internalID: 276108919834356587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marco_2_pausa_27
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 912
+        width: 43
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efd0f590f938a6430800000000000000
+      internalID: 3776975956583845374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marco_2_pausa_28
+      rect:
+        serializedVersion: 2
+        x: 495
+        y: 905
+        width: 21
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6896345b0eebef40800000000000000
+      internalID: 5758958280948226155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marco_2_pausa_29
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 911
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 817b3fcff9f9c1070800000000000000
+      internalID: 8078507341088274200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marco_2_pausa_30
+      rect:
+        serializedVersion: 2
+        x: 1066
+        y: 905
+        width: 21
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ee7e474b2e7269c0800000000000000
+      internalID: -3935444400023372061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marco_2_pausa_31
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 27
+        width: 1516
+        height: 883
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09c84cf7113fe0bf0800000000000000
+      internalID: -356080064032109424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marco_2_pausa_32
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 79
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74e6f6243537da1d0800000000000000
+      internalID: -3337884947377590713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marco_2_pausa_33
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 131
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 724ae1c3d44234300800000000000000
+      internalID: 235071519693120551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marco_2_pausa_34
+      rect:
+        serializedVersion: 2
+        x: 486
+        y: 129
+        width: 18
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5891146145a51c20800000000000000
+      internalID: 3176626812450084955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marco_2_pausa_35
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 79
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 147daf706484316f0800000000000000
+      internalID: -715148450202986687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marco_2_pausa_36
+      rect:
+        serializedVersion: 2
+        x: 1036
+        y: 87
+        width: 27
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09fc78e37230ed940800000000000000
+      internalID: 5322695276686200720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marco_2_pausa_37
+      rect:
+        serializedVersion: 2
+        x: 1054
+        y: 57
+        width: 37
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a8432d035f246cf0800000000000000
+      internalID: -260030844731438936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marco_2_pausa_38
+      rect:
+        serializedVersion: 2
+        x: 1071
+        y: 110
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec1130e32b777d210800000000000000
+      internalID: 1357685420103766478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marco_2_pausa_39
+      rect:
+        serializedVersion: 2
+        x: 1086
+        y: 134
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6943b2a4640b4f440800000000000000
+      internalID: 4968790104835044502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marco_2_pausa_40
+      rect:
+        serializedVersion: 2
+        x: 1089
+        y: 99
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 660b84656bb809560800000000000000
+      internalID: 7318503009724969062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marco_2_pausa_41
+      rect:
+        serializedVersion: 2
+        x: 1220
+        y: 113
+        width: 11
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f56267a894914af0800000000000000
+      internalID: -413886307377191431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marco_2_pausa_42
+      rect:
+        serializedVersion: 2
+        x: 1292
+        y: 87
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70073fc817839e020800000000000000
+      internalID: 2371488739134500871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marco_2_pausa_43
+      rect:
+        serializedVersion: 2
+        x: 1376
+        y: 113
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b71424bb01e600e0800000000000000
+      internalID: -2303906718970275916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: marco_2_pausa_44
+      rect:
+        serializedVersion: 2
+        x: 1432
+        y: 65
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1aa1a0d2639c82940800000000000000
+      internalID: 5271684598358219425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      marco_2_pausa_0: 8563321098840068217
+      marco_2_pausa_1: -1300928006663623605
+      marco_2_pausa_10: -517306973731538441
+      marco_2_pausa_11: 8773210076016858958
+      marco_2_pausa_12: -6835721706160260174
+      marco_2_pausa_13: 5160918435479231239
+      marco_2_pausa_14: -376325885022835933
+      marco_2_pausa_15: -4520203851275980177
+      marco_2_pausa_16: -5113990398495967972
+      marco_2_pausa_17: 5742657667843532975
+      marco_2_pausa_18: 5965529275944925099
+      marco_2_pausa_19: -2039654372767261002
+      marco_2_pausa_2: 4185428884961821223
+      marco_2_pausa_20: -2635214600392719068
+      marco_2_pausa_21: -4165928575433399002
+      marco_2_pausa_22: 595311251180268372
+      marco_2_pausa_23: 7122336435411688772
+      marco_2_pausa_24: 8615019140490637046
+      marco_2_pausa_25: 1874132783014381698
+      marco_2_pausa_26: 276108919834356587
+      marco_2_pausa_27: 3776975956583845374
+      marco_2_pausa_28: 5758958280948226155
+      marco_2_pausa_29: 8078507341088274200
+      marco_2_pausa_3: -3730391563475474111
+      marco_2_pausa_30: -3935444400023372061
+      marco_2_pausa_31: -356080064032109424
+      marco_2_pausa_32: -3337884947377590713
+      marco_2_pausa_33: 235071519693120551
+      marco_2_pausa_34: 3176626812450084955
+      marco_2_pausa_35: -715148450202986687
+      marco_2_pausa_36: 5322695276686200720
+      marco_2_pausa_37: -260030844731438936
+      marco_2_pausa_38: 1357685420103766478
+      marco_2_pausa_39: 4968790104835044502
+      marco_2_pausa_4: -208223288756538988
+      marco_2_pausa_40: 7318503009724969062
+      marco_2_pausa_41: -413886307377191431
+      marco_2_pausa_42: 2371488739134500871
+      marco_2_pausa_43: -2303906718970275916
+      marco_2_pausa_44: 5271684598358219425
+      marco_2_pausa_5: 205626013159253748
+      marco_2_pausa_6: 7197273017359456534
+      marco_2_pausa_7: 3491646504507013429
+      marco_2_pausa_8: 3208387709109146054
+      marco_2_pausa_9: 2288472504364629568
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

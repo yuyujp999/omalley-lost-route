@@ -38,7 +38,7 @@ public class MainMenuManager : MonoBehaviour
     /// </summary>
     public void IniciarJuego()
     {
-        SceneManager.LoadScene(gameSceneName);
+        ControladorCarga.CargarEscena(gameSceneName);
     }
 
     /// <summary>

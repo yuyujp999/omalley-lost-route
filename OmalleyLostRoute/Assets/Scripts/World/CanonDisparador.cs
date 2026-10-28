@@ -3,12 +3,22 @@ using UnityEngine;
 
 public class CanonDisparador : MonoBehaviour
 {
+    public enum DireccionDisparo
+    {
+        Derecha,
+        Izquierda,
+        Arriba,
+        Abajo
+    }
+
     [Header("Configuracion")]
     public GameObject bolaPrefab;
     public Transform puntoDisparo;
     public float intervaloDisparo = 2f;
     public float velocidadBola = 8f;
-    public bool disparaDerecha = true;
+
+    [Header("Direccion del disparo")]
+    public DireccionDisparo direccionDisparo = DireccionDisparo.Derecha;
 
     private float temporizador;
 
@@ -38,12 +48,28 @@ public class CanonDisparador : MonoBehaviour
 
         if (rb != null)
         {
-            float direccion = disparaDerecha ? 1f : -1f;
+            Vector2 direccion = Vector2.right;
 
-            rb.linearVelocity = new Vector2(
-                direccion * velocidadBola,
-                0f
-            );
+            switch (direccionDisparo)
+            {
+                case DireccionDisparo.Derecha:
+                    direccion = Vector2.right;
+                    break;
+
+                case DireccionDisparo.Izquierda:
+                    direccion = Vector2.left;
+                    break;
+
+                case DireccionDisparo.Arriba:
+                    direccion = Vector2.up;
+                    break;
+
+                case DireccionDisparo.Abajo:
+                    direccion = Vector2.down;
+                    break;
+            }
+
+            rb.linearVelocity = direccion * velocidadBola;
         }
 
         Destroy(bola, 5f);

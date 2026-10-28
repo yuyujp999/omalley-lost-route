@@ -193,6 +193,46 @@ public class PlayerController : MonoBehaviour
     private bool isGrounded = false;
     private bool isDead = false;
 
+    private PlataformaMovil soporteCircular;
+    private float velocidadHorizontalRelativa;
+    private RigidbodyInterpolation2D interpolacionAntesDelSoporte;
+    private bool interpolacionCircularActiva;
+
+    private bool SobreCircular => soporteCircular != null && soporteCircular.EsSoporteCircular;
+
+    void CambiarSoporteCircular(PlataformaMovil siguiente)
+    {
+        if (!interpolacionCircularActiva && siguiente != null)
+        {
+            interpolacionAntesDelSoporte = rb.interpolation;
+            rb.interpolation = RigidbodyInterpolation2D.Interpolate;
+            interpolacionCircularActiva = true;
+        }
+        else if (interpolacionCircularActiva && siguiente == null && rb != null)
+        {
+            rb.interpolation = interpolacionAntesDelSoporte;
+            interpolacionCircularActiva = false;
+        }
+        soporteCircular = siguiente;
+    }
+
+    void OnDisable()
+    {
+        CambiarSoporteCircular(null);
+    }
+
+    public void TransportarEnCircular(PlataformaMovil plataforma, Vector2 velocidadSoporte)
+    {
+        if (!SobreCircular || soporteCircular != plataforma || !isActiveAndEnabled ||
+            isDead || subiendoEscalera || rb.bodyType != RigidbodyType2D.Dynamic)
+            return;
+
+        // Asignar, no sumar al resultado del paso anterior. La gravedad y el
+        // contacto resuelven el apoyo vertical sin teletransportar al jugador.
+        float relativaX = shieldActive && shieldAttacking ? 0f : velocidadHorizontalRelativa;
+        rb.linearVelocity = new Vector2(relativaX + velocidadSoporte.x, velocidadSoporte.y);
+    }
+
     // =========================================================
     // FÍSICA (FRICCIÓN Y ESQUINAS)
     // =========================================================
@@ -625,6 +665,9 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        if (!SobreCircular || isDead || subiendoEscalera)
+            CambiarSoporteCircular(null);
+
         if (isDead)
         {
             return;
@@ -689,6 +732,7 @@ public class PlayerController : MonoBehaviour
         // jugador está quieto, lo deslizamos hacia afuera.
         if (
             deslizarDeEsquinas &&
+            !SobreCircular &&
             isGrounded &&
             esquinaDireccion != 0 &&
             Mathf.Abs(movimiento) < 0.01f
@@ -706,9 +750,11 @@ public class PlayerController : MonoBehaviour
             velocidadX = 0f;
         }
 
+        velocidadHorizontalRelativa = velocidadX;
+
         rb.linearVelocity =
             new Vector2(
-                velocidadX,
+                velocidadX + (SobreCircular ? soporteCircular.VelocidadSoporteCircular.x : 0f),
                 rb.linearVelocity.y
             );
 
@@ -914,6 +960,14 @@ public class PlayerController : MonoBehaviour
         if (!isGrounded)
         {
             return;
+        }
+
+        // Desconectar antes del siguiente FixedUpdate: no arrastrar el salto
+        // con los contactos registrados en el paso de fisica anterior.
+        if (SobreCircular)
+        {
+            CambiarSoporteCircular(null);
+            rb.linearVelocity = new Vector2(velocidadHorizontalRelativa, rb.linearVelocity.y);
         }
 
         enParteSuperiorEscalera = false;
@@ -2056,9 +2110,12 @@ public class PlayerController : MonoBehaviour
     bool DetectGround()
     {
         esquinaDireccion = 0;
+        PlataformaMovil siguienteSoporteCircular = null;
+        float distanciaSoporteCircular = float.PositiveInfinity;
 
         if (col == null || !col.enabled)
         {
+            CambiarSoporteCircular(null);
             return false;
         }
 
@@ -2120,6 +2177,19 @@ public class PlayerController : MonoBehaviour
 
                 golpeRayos[i] = true;
 
+                PlataformaMovil plataforma = otro.GetComponentInParent<PlataformaMovil>();
+                if (plataforma != null && plataforma.EsSoporteCircular &&
+                    rb.linearVelocity.y <= Mathf.Max(0f, plataforma.VelocidadSoporteCircular.y) + 0.1f)
+                {
+                    // Preferir el apoyo mas cercano al centro de los pies.
+                    float distanciaCentro = Mathf.Abs(origen.x - limites.center.x);
+                    if (distanciaCentro < distanciaSoporteCircular)
+                    {
+                        siguienteSoporteCircular = plataforma;
+                        distanciaSoporteCircular = distanciaCentro;
+                    }
+                }
+
                 break;
             }
 
@@ -2128,6 +2198,8 @@ public class PlayerController : MonoBehaviour
                 totalGolpes++;
             }
         }
+
+        CambiarSoporteCircular(siguienteSoporteCircular);
 
         if (totalGolpes == 0)
         {

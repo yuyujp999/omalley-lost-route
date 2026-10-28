@@ -3,6 +3,7 @@ using System.Text;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using UnityEngine.Events;
 
 public class PausaUI : MonoBehaviour
 {
@@ -47,6 +48,7 @@ public class PausaUI : MonoBehaviour
 
     private void Awake()
     {
+        if (!enabled) return;
         Inicializar();
         ConectarBotones();
     }
@@ -177,29 +179,27 @@ public class PausaUI : MonoBehaviour
 
     private void ConectarBotones()
     {
-        if (botonPausa != null)
-        {
-            botonPausa.onClick.RemoveListener(AbrirPausa);
-            botonPausa.onClick.AddListener(AbrirPausa);
-        }
+        ConectarSiFalta(botonPausa, AbrirPausa);
+        ConectarSiFalta(botonContinuar, CerrarPausa);
+        ConectarSiFalta(botonReiniciar, Reiniciar);
+        ConectarSiFalta(botonMenu, IrAlMenu);
+    }
 
-        if (botonContinuar != null)
+    private static void ConectarSiFalta(Button boton, UnityAction accion)
+    {
+        if (boton == null) return;
+        Button.ButtonClickedEvent eventos = EventosDe(boton);
+        // Los eventos guardados en las escenas ya ejecutan la accion. Evitar
+        // cargar dos veces una escena al agregar tambien el listener dinamico.
+        for (int i = 0; i < eventos.GetPersistentEventCount(); i++)
         {
-            EventosDe(botonContinuar).RemoveListener(CerrarPausa);
-            EventosDe(botonContinuar).AddListener(CerrarPausa);
+            if (eventos.GetPersistentTarget(i) == accion.Target as UnityEngine.Object &&
+                eventos.GetPersistentMethodName(i) == accion.Method.Name &&
+                eventos.GetPersistentListenerState(i) != UnityEventCallState.Off)
+                return;
         }
-
-        if (botonReiniciar != null)
-        {
-            EventosDe(botonReiniciar).RemoveListener(Reiniciar);
-            EventosDe(botonReiniciar).AddListener(Reiniciar);
-        }
-
-        if (botonMenu != null)
-        {
-            EventosDe(botonMenu).RemoveListener(IrAlMenu);
-            EventosDe(botonMenu).AddListener(IrAlMenu);
-        }
+        eventos.RemoveListener(accion);
+        eventos.AddListener(accion);
     }
 
 

@@ -478,7 +478,7 @@ TextureImporter:
         serializedVersion: 2
         x: 410
         y: 526
-        width: 90
+        width: 98
         height: 294
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -591,7 +591,7 @@ TextureImporter:
         width: 133
         height: 92
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -600,6 +600,72 @@ TextureImporter:
       bones: []
       spriteID: 222b69d90e225694d948b7ba06915217
       internalID: 706639651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elementos_decoraciones_22
+      rect:
+        serializedVersion: 2
+        x: 1294
+        y: 772
+        width: 108
+        height: 241
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d0ad05abc57ab14cb6c9f21a26e5ab5
+      internalID: -618885287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elementos_decoraciones_23
+      rect:
+        serializedVersion: 2
+        x: 872
+        y: 374
+        width: 67
+        height: 68
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8d0d98f4f7d6574fade176fbfeb83b6
+      internalID: -1959342528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elementos_decoraciones_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 8
+        width: 139
+        height: 121
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca583bed2cde7a449b1e717514046708
+      internalID: 550349202
       vertices: []
       indices: 
       edges: []
@@ -633,6 +699,9 @@ TextureImporter:
       elementos_decoraciones_2: 1527022432750198300
       elementos_decoraciones_20: -1412728479
       elementos_decoraciones_21: 706639651
+      elementos_decoraciones_22: -618885287
+      elementos_decoraciones_23: -1959342528
+      elementos_decoraciones_24: 550349202
       elementos_decoraciones_3: 528137077
       elementos_decoraciones_4: -814076760
       elementos_decoraciones_5: 1573717622
