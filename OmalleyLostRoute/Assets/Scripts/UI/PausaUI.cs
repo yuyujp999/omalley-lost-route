@@ -56,7 +56,7 @@ public class PausaUI : MonoBehaviour
 
     private void Update()
     {
-        if (permitirTeclaEscape && Input.GetKeyDown(KeyCode.Escape))
+        if ((permitirTeclaEscape && Input.GetKeyDown(KeyCode.Escape)) || EntradaMando.Pausa)
         {
             if (estaPausado)
                 CerrarPausa();
@@ -210,6 +210,9 @@ public class PausaUI : MonoBehaviour
     public void AbrirPausa()
     {
         Inicializar();
+
+        // No abrir pausa sobre una victoria, derrota u otro panel modal.
+        if (NavegacionMandoUI.BloqueaJuego || Time.timeScale == 0f) return;
 
         if (panelPausa == null || estaPausado)
             return;

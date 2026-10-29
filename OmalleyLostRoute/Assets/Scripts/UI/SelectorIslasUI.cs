@@ -129,14 +129,16 @@ public class SelectorIslasUI : MonoBehaviour
         menu.SetActive(false);
         panel.SetActive(true);
         panel.transform.SetAsLastSibling();
-        if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(primeraIsla.gameObject);
+        if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(
+            EntradaMando.Conectado ? primeraIsla.gameObject : null);
     }
 
     public void Cerrar()
     {
         panel.SetActive(false);
         menu.SetActive(true);
-        if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(acceso.gameObject);
+        if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(
+            EntradaMando.Conectado ? acceso.gameObject : null);
     }
 
     private void Elegir(string escena)

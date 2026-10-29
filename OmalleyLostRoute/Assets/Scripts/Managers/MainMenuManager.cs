@@ -28,6 +28,8 @@ public class MainMenuManager : MonoBehaviour
     {
         Time.timeScale = 1f;
         TogglePanel(creditosPanel, false);
+        ConectarRegreso(tiendaPanel);
+        ConectarRegreso(ajustesPanel);
         if (menuPrincipalPanel != null && botonCreditos != null && imagenIslas != null &&
             imagenIslasSeleccionada != null && textoReferencia != null)
         {
@@ -103,6 +105,19 @@ public class MainMenuManager : MonoBehaviour
 #else
         Application.Quit();
 #endif
+    }
+
+    // Estos dos botones existentes no tenian ningun OnClick en MainMenu.
+    private void ConectarRegreso(GameObject panel)
+    {
+        if (panel == null) return;
+        foreach (UnityEngine.UI.Button boton in panel.GetComponentsInChildren<UnityEngine.UI.Button>(true))
+        {
+            if (boton.name != "BtnVolver") continue;
+            BotonAnimadoUI efecto = boton.GetComponent<BotonAnimadoUI>();
+            var eventos = efecto != null ? efecto.EventosClick : boton.onClick;
+            if (eventos.GetPersistentEventCount() == 0) eventos.AddListener(VolverAlMenu);
+        }
     }
 
     private void TogglePanel(GameObject panel, bool activo)

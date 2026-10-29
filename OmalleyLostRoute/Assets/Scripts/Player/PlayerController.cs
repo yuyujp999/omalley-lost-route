@@ -665,6 +665,10 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        // No consumir un salto/ataque al confirmar o cerrar un panel.
+        if (Time.timeScale == 0f || NavegacionMandoUI.BloqueaJuego ||
+            Time.frameCount <= NavegacionMandoUI.UltimoFrameUI + 1) return;
+
         if (!SobreCircular || isDead || subiendoEscalera)
             CambiarSoporteCircular(null);
 
@@ -718,7 +722,7 @@ public class PlayerController : MonoBehaviour
         }
 
         float movimientoControl =
-            Input.GetAxisRaw("Horizontal");
+            EntradaMando.Horizontal;
 
         float movimiento =
             movimientoTeclado != 0f
@@ -810,7 +814,7 @@ public class PlayerController : MonoBehaviour
 
         if (
             Input.GetKeyDown(KeyCode.W) ||
-            Input.GetButtonDown("Jump")
+            Input.GetKeyDown(KeyCode.Space) || EntradaMando.Confirmar
         )
         {
             IntentarSaltar();
@@ -822,7 +826,7 @@ public class PlayerController : MonoBehaviour
 
         bool crouchInput =
             Input.GetKey(KeyCode.S) ||
-            Input.GetKey(KeyCode.JoystickButton1);
+            EntradaMando.Agacharse;
 
         if (
             crouchInput &&
@@ -850,7 +854,7 @@ public class PlayerController : MonoBehaviour
         if (
             (
                 Input.GetKeyDown(KeyCode.Q) ||
-                Input.GetKeyDown(KeyCode.JoystickButton2)
+                EntradaMando.Atacar
             )
             &&
             Time.time >= nextAttackTime
