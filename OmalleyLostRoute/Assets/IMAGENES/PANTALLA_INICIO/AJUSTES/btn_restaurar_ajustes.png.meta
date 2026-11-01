@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 8d27e0ae0e7d5cd4a835f8d6f0225525
+guid: e1fc9f147d958bb4ab229a9177e36589
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -5059598489724377042
-    second: fondo_vol_2_0
+      213: -3065777093991976514
+    second: btn_restaurar_ajustes_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -98,17 +98,30 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: fondo_vol_2_0
+      name: btn_restaurar_ajustes_0
       rect:
         serializedVersion: 2
-        x: 0
+        x: 17
         y: 0
-        width: 1983
-        height: 793
+        width: 1492
+        height: 275
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: e2820e10bf1b8c9b0800000000000000
-      internalID: -5059598489724377042
+      spriteID: eb13418e9fb2475d0800000000000000
+      internalID: -3065777093991976514
       vertices: []
       indices: 
       edges: []
@@ -137,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      fondo_vol_2_0: -5059598489724377042
+      btn_restaurar_ajustes_0: -3065777093991976514
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

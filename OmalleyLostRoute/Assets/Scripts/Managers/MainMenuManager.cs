@@ -16,6 +16,7 @@ public class MainMenuManager : MonoBehaviour
     public GameObject mapaPanel;
     public GameObject menuPrincipalPanel;
     public GameObject creditosPanel;
+    [SerializeField] private UnityEngine.Video.VideoPlayer videoCreditos;
 
     [Header("Selector de islas (recursos existentes)")]
     public RectTransform botonCreditos;
@@ -24,10 +25,18 @@ public class MainMenuManager : MonoBehaviour
     public Sprite pergaminoIslas;
     public TMPro.TMP_Text textoReferencia;
 
+    private static readonly Unity.Profiling.ProfilerMarker mostrarCreditosMarker =
+        new Unity.Profiling.ProfilerMarker("Creditos.MostrarPreparados");
+    private AjustesAudioUI presentacionAjustes;
+    private CanvasGroup grupoCreditos;
+    private CreditosCinematograficos carruselCreditos;
+    private bool solicitarCreditos, primerFotogramaListo, preparandoCreditos, fotogramaPendiente;
+
     private void Awake()
     {
         Time.timeScale = 1f;
-        TogglePanel(creditosPanel, false);
+        InicializarCreditos();
+        InicializarAjustes();
         ConectarRegreso(tiendaPanel);
         ConectarRegreso(ajustesPanel);
         if (menuPrincipalPanel != null && botonCreditos != null && imagenIslas != null &&
@@ -45,8 +54,9 @@ public class MainMenuManager : MonoBehaviour
             return;
         }
 
-        TogglePanel(menuPrincipalPanel, false);
-        TogglePanel(creditosPanel, true);
+        solicitarCreditos = true;
+        if (primerFotogramaListo || videoCreditos == null) MostrarCreditos();
+        else PrepararVideoCreditos();
     }
 
     /// <summary>
@@ -120,11 +130,153 @@ public class MainMenuManager : MonoBehaviour
         }
     }
 
+    private void InicializarAjustes()
+    {
+        if (ajustesPanel == null) return;
+        Transform controles = ajustesPanel.transform.Find("PergaminoAjustes/ControlesAudioAjustes");
+        Transform fondo = ajustesPanel.transform.Find("VideoAjustes");
+        if (controles == null || !controles.gameObject.activeSelf) return;
+        presentacionAjustes = controles.GetComponent<AjustesAudioUI>();
+        if (presentacionAjustes == null) return;
+        var video = fondo != null && fondo.gameObject.activeSelf
+            ? fondo.GetComponent<UnityEngine.Video.VideoPlayer>() : null;
+        presentacionAjustes.PrepararPresentacion(ajustesPanel, video);
+    }
+
+    private void InicializarCreditos()
+    {
+        if (creditosPanel == null) return;
+        grupoCreditos = creditosPanel.GetComponent<CanvasGroup>();
+        if (grupoCreditos == null) grupoCreditos = creditosPanel.AddComponent<CanvasGroup>();
+        OcultarGrupoCreditos();
+        // Keep only the current panel resident. Inactive legacy children stay inactive.
+        Transform contenido = creditosPanel.transform.Find("MascaraCreditos/ContenidoCreditos");
+        if (contenido != null && contenido.gameObject.activeSelf)
+            carruselCreditos = contenido.GetComponent<CreditosCinematograficos>();
+        if (carruselCreditos != null) carruselCreditos.enabled = false;
+        creditosPanel.SetActive(true);
+        if (videoCreditos == null) return;
+        videoCreditos.playOnAwake = false;
+        videoCreditos.isLooping = true;
+        videoCreditos.prepareCompleted += VideoCreditosPreparado;
+        videoCreditos.frameReady += PrimerFotogramaCreditos;
+        videoCreditos.errorReceived += ErrorVideoCreditos;
+    }
+
+    private void Start()
+    {
+        // Awake/OnEnable of current UI components have finished before preparation.
+        if (carruselCreditos != null) carruselCreditos.Distribuir();
+        PrepararVideoCreditos();
+    }
+
+    private void PrepararVideoCreditos()
+    {
+        if (videoCreditos == null || preparandoCreditos || primerFotogramaListo) return;
+        preparandoCreditos = true;
+        videoCreditos.sendFrameReadyEvents = true;
+        videoCreditos.Prepare();
+    }
+
+    private void VideoCreditosPreparado(UnityEngine.Video.VideoPlayer video)
+    {
+        if (!preparandoCreditos || !video.isPrepared) return;
+        // Prepare alone does not guarantee a decoded frame in the Render Texture.
+        video.Play();
+    }
+
+    private void PrimerFotogramaCreditos(UnityEngine.Video.VideoPlayer video, long fotograma)
+    {
+        if (!preparandoCreditos || fotogramaPendiente) return;
+        video.Pause();
+        video.sendFrameReadyEvents = false;
+        fotogramaPendiente = true;
+        StartCoroutine(ConfirmarFotogramaCreditos(video));
+    }
+
+    private System.Collections.IEnumerator ConfirmarFotogramaCreditos(UnityEngine.Video.VideoPlayer video)
+    {
+        // Cross a render boundary so the ready frame can reach the existing target texture.
+        // This is not a timed delay: UI initialization and rendering finish while hidden.
+        yield return null;
+        fotogramaPendiente = false;
+        if (!preparandoCreditos || video == null || !video.isPrepared) yield break;
+        preparandoCreditos = false;
+        primerFotogramaListo = true;
+        if (solicitarCreditos) MostrarCreditos();
+    }
+
+    private void MostrarCreditos()
+    {
+        if (!solicitarCreditos || grupoCreditos == null) return;
+        using (mostrarCreditosMarker.Auto())
+        {
+            if (carruselCreditos != null) carruselCreditos.enabled = true;
+            if (videoCreditos != null) videoCreditos.Play();
+            grupoCreditos.alpha = 1;
+            grupoCreditos.interactable = true;
+            grupoCreditos.blocksRaycasts = true;
+            TogglePanel(menuPrincipalPanel, false);
+        }
+    }
+
+    private void OcultarGrupoCreditos()
+    {
+        grupoCreditos.alpha = 0;
+        grupoCreditos.interactable = false;
+        grupoCreditos.blocksRaycasts = false;
+    }
+
+    private void CerrarCreditos()
+    {
+        solicitarCreditos = false;
+        if (grupoCreditos == null) return;
+        bool estabaVisible = grupoCreditos.alpha > 0;
+        OcultarGrupoCreditos();
+        if (carruselCreditos != null) carruselCreditos.enabled = false;
+        if (!estabaVisible || videoCreditos == null) return;
+        // Reset while hidden, never discard preparation in the click/open path.
+        videoCreditos.Stop();
+        primerFotogramaListo = false;
+        preparandoCreditos = false;
+        PrepararVideoCreditos();
+    }
+
+    private void ErrorVideoCreditos(UnityEngine.Video.VideoPlayer video, string mensaje)
+    {
+        preparandoCreditos = false;
+        primerFotogramaListo = false;
+        video.sendFrameReadyEvents = false;
+        solicitarCreditos = false;
+        Debug.LogError("No se pudo preparar VideoCreditos: " + mensaje, video);
+        // Keep the working menu visible instead of exposing an incomplete panel.
+    }
+
+    private void OnDestroy()
+    {
+        if (videoCreditos == null) return;
+        videoCreditos.prepareCompleted -= VideoCreditosPreparado;
+        videoCreditos.frameReady -= PrimerFotogramaCreditos;
+        videoCreditos.errorReceived -= ErrorVideoCreditos;
+        videoCreditos.sendFrameReadyEvents = false;
+        videoCreditos.Stop();
+    }
+
     private void TogglePanel(GameObject panel, bool activo)
     {
-        if (panel != null)
+        if (panel == null) return;
+        if (panel == ajustesPanel && presentacionAjustes != null)
         {
-            panel.SetActive(activo);
+            if (activo) presentacionAjustes.MostrarPreparada();
+            else presentacionAjustes.OcultarPresentacion();
+            return;
         }
+        if (panel == creditosPanel && grupoCreditos != null)
+        {
+            if (activo) AbrirCreditos();
+            else CerrarCreditos();
+            return;
+        }
+        panel.SetActive(activo);
     }
 }

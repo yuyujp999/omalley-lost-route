@@ -21,6 +21,8 @@ public class CameraFollow : MonoBehaviour
     public bool usarLimites = true;
 
     private Camera cam;
+    private PlayerController jugador;
+    private Transform ultimoTarget;
 
     private void Awake()
     {
@@ -34,6 +36,15 @@ public class CameraFollow : MonoBehaviour
 
         if (cam == null)
             cam = GetComponent<Camera>();
+
+        if (cam == null || !cam.orthographic)
+            return;
+
+        if (ultimoTarget != target)
+        {
+            ultimoTarget = target;
+            jugador = target.GetComponentInParent<PlayerController>();
+        }
 
         // ==========================================
         // POSICIÓN DESEADA
@@ -125,6 +136,14 @@ public class CameraFollow : MonoBehaviour
             );
         }
 
+        // El encuadre solo avanza. Evitar que el suavizado pendiente
+        // empuje al jugador cuando este regresa al borde izquierdo.
+        if (jugador != null)
+            nuevaPosicion.x = Mathf.Min(nuevaPosicion.x,
+                jugador.BordeIzquierdo + cameraHalfWidth);
+
+        nuevaPosicion.x = Mathf.Max(transform.position.x, nuevaPosicion.x);
+
         // Mantener Z
         nuevaPosicion.z = transform.position.z;
 
@@ -135,5 +154,9 @@ public class CameraFollow : MonoBehaviour
         }
 
         transform.position = nuevaPosicion;
+
+        if (jugador != null)
+            jugador.AplicarLimiteCamara(this,
+                nuevaPosicion.x - cameraHalfWidth);
     }
 }

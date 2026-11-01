@@ -45,6 +45,7 @@ public sealed class BotonArcadeMenuUI : MonoBehaviour, IPointerEnterHandler, IPo
     private Sprite overrideOriginal;
     private SpriteState estadoSpritesOriginal;
     private bool seleccionNativaAjustada;
+    private bool alinearBorde;
     private Button.ButtonClickedEvent originales, puente;
     private Coroutine accionPendiente;
     private bool listo, encima, seleccionado, presionado, seleccionPorPuntero;
@@ -107,12 +108,10 @@ public sealed class BotonArcadeMenuUI : MonoBehaviour, IPointerEnterHandler, IPo
         borde.color = Color.white;
         borde.material = bordeMaterial;
         borde.enabled = false;
-        if (bordeSinHundimiento)
-        {
-            SpriteBotonFijoUI correccion = imagen.GetComponent<SpriteBotonFijoUI>();
-            if (correccion != null)
-                borde.gameObject.AddComponent<SpriteBotonFijoUI>().CopiarAlineacion(correccion);
-        }
+        SpriteBotonFijoUI correccion = imagen.GetComponent<SpriteBotonFijoUI>();
+        alinearBorde = correccion != null;
+        if (alinearBorde)
+            borde.gameObject.AddComponent<SpriteBotonFijoUI>().CopiarAlineacion(correccion);
         listo = true;
     }
 
@@ -175,8 +174,8 @@ public sealed class BotonArcadeMenuUI : MonoBehaviour, IPointerEnterHandler, IPo
             imagen.overrideSprite = elegido;
         // La correccion de malla del borde usa la misma referencia normal que
         // la cara para seguir su contorno, incluso con margenes transparentes.
-        borde.sprite = bordeSinHundimiento ? imagen.sprite : elegido;
-        if (bordeSinHundimiento) borde.overrideSprite = elegido;
+        borde.sprite = bordeSinHundimiento || alinearBorde ? imagen.sprite : elegido;
+        if (bordeSinHundimiento || alinearBorde) borde.overrideSprite = elegido;
         borde.enabled = visibilidad > 0.001f;
         Vector4 uv = UnityEngine.Sprites.DataUtility.GetOuterUV(elegido);
         Vector4 rect = new Vector4(uv.x, uv.y, uv.z - uv.x, uv.w - uv.y);

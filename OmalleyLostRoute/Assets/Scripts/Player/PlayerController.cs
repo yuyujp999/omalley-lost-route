@@ -3,7 +3,7 @@ using System.Collections;
 
 [RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(BoxCollider2D))]
-public class PlayerController : MonoBehaviour
+public partial class PlayerController : MonoBehaviour
 {
     // =========================================================
     // ISLA (selector por Player)
@@ -63,6 +63,73 @@ public class PlayerController : MonoBehaviour
 
     [Header("Límite del escenario")]
     public float minX = -31.5f;
+
+    private CameraFollow camaraLimite;
+    private float bordeCamara;
+    private Collider2D[] collidersLimite;
+
+    // Incluye offsets, escala invertida y cambios de tamano al agacharse.
+    // Los triggers de ataques/deteccion no forman parte del cuerpo fisico.
+    public float BordeIzquierdo
+    {
+        get
+        {
+            float borde = float.PositiveInfinity;
+            if (collidersLimite != null)
+                foreach (Collider2D cuerpo in collidersLimite)
+                    if (cuerpo != null && cuerpo.enabled && !cuerpo.isTrigger &&
+                        cuerpo.gameObject.activeInHierarchy && cuerpo.attachedRigidbody == rb)
+                        borde = Mathf.Min(borde, cuerpo.bounds.min.x);
+
+            return float.IsPositiveInfinity(borde) ? transform.position.x : borde;
+        }
+    }
+
+    public void AplicarLimiteCamara(CameraFollow origen, float borde)
+    {
+        camaraLimite = origen;
+        bordeCamara = borde;
+        RespetarLimiteIzquierdo(false);
+    }
+
+    void RespetarLimiteIzquierdo(bool anticiparPaso)
+    {
+        if (rb == null || isDead || subiendoEscalera)
+            return;
+
+        // Conservar minX como limite del pivote del escenario existente.
+        float distancia = rb.position.x - minX;
+        if (camaraLimite != null && camaraLimite.isActiveAndEnabled &&
+            camaraLimite.target != null &&
+            camaraLimite.target.GetComponentInParent<PlayerController>() == this)
+        {
+            // Los bounds pueden corresponder a la pose interpolada de dibujo.
+            // Resolver el limite usando la posicion real de fisica.
+            float bordeFisico = BordeIzquierdo + rb.position.x - transform.position.x;
+            distancia = Mathf.Min(distancia, bordeFisico - bordeCamara);
+        }
+
+        // Respaldo para desplazamientos externos (plataformas/contactos).
+        // El movimiento normal llega al borde limitando velocidad, sin
+        // teletransportar al jugador en cada Update.
+        if (distancia < 0f)
+        {
+            Vector2 posicion = rb.position;
+            posicion.x -= distancia;
+            rb.position = posicion;
+            distancia = 0f;
+        }
+
+        Vector2 velocidad = rb.linearVelocity;
+        float minimaVelocidad = anticiparPaso
+            ? -distancia / Time.fixedDeltaTime
+            : (distancia <= 0f ? 0f : float.NegativeInfinity);
+        if (velocidad.x < minimaVelocidad)
+        {
+            velocidad.x = minimaVelocidad;
+            rb.linearVelocity = velocidad;
+        }
+    }
 
     // =========================================================
     // AGACHARSE
@@ -218,6 +285,8 @@ public class PlayerController : MonoBehaviour
 
     void OnDisable()
     {
+        EventoDiagnosticoEscalera("PLAYER_DESACTIVADO", true);
+        CerrarDiagnosticoEscalera();
         CambiarSoporteCircular(null);
     }
 
@@ -231,6 +300,7 @@ public class PlayerController : MonoBehaviour
         // contacto resuelven el apoyo vertical sin teletransportar al jugador.
         float relativaX = shieldActive && shieldAttacking ? 0f : velocidadHorizontalRelativa;
         rb.linearVelocity = new Vector2(relativaX + velocidadSoporte.x, velocidadSoporte.y);
+        RespetarLimiteIzquierdo(true);
     }
 
     // =========================================================
@@ -336,6 +406,15 @@ public class PlayerController : MonoBehaviour
     private int hashCompletoEstadoEscalera;
     private bool avisoEstadoEscaleraMostrado = false;
 
+    private AnimationClip clipEscaleraSincronizado;
+    private Vector3 posicionVisualEscaleraAnterior;
+    private float recorridoVisualEscalera;
+    private float distanciaInicialEscalera;
+    private bool salidaVisualEscalera;
+    private float tiempoSalidaEscalera;
+    private int frameFinSalidaEscalera = -1;
+    private float tramoVisualSalidaEscalera;
+
     // Nombre real del bool de escalera en el Animator
     // (se detecta automáticamente en Awake).
     private string nombreParametroSubiendo = null;
@@ -349,6 +428,7 @@ public class PlayerController : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
 
         col = GetComponent<BoxCollider2D>();
+        collidersLimite = GetComponentsInChildren<Collider2D>(true);
 
         anim = GetComponent<Animator>();
 
@@ -637,6 +717,12 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
+        if (subiendoEscalera && clipEscaleraSincronizado != null)
+        {
+            SincronizarAnimacionEscalera();
+            return;
+        }
+
         AnimatorStateInfo estado =
             anim.GetCurrentAnimatorStateInfo(0);
 
@@ -650,13 +736,13 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
-        anim.Play(
+        ReproducirAnimatorDiagnosticado(
             hashCompletoEstadoEscalera,
             0,
             0f
         );
 
-        anim.Update(0f);
+        EvaluarAnimatorDiagnosticado(0f);
     }
 
     // =========================================================
@@ -766,24 +852,7 @@ public class PlayerController : MonoBehaviour
         // LÍMITE
         // =====================================================
 
-        Vector3 posicion =
-            transform.position;
-
-        if (posicion.x < minX)
-        {
-            posicion.x = minX;
-
-            transform.position = posicion;
-
-            if (rb.linearVelocity.x < 0f)
-            {
-                rb.linearVelocity =
-                    new Vector2(
-                        0f,
-                        rb.linearVelocity.y
-                    );
-            }
-        }
+        RespetarLimiteIzquierdo(false);
 
         // =====================================================
         // GIRAR
@@ -879,6 +948,8 @@ public class PlayerController : MonoBehaviour
 
     void FixedUpdate()
     {
+        RespetarLimiteIzquierdo(true);
+
         if (!cayendoPorMuerte)
         {
             return;
@@ -1146,36 +1217,44 @@ public class PlayerController : MonoBehaviour
 
     void LateUpdate()
     {
-        if (
-            anim == null ||
-            isDead
-        )
+        ObservarDiagnosticoEscalera("ANTES_LATE (tras evaluacion automatica)", false);
+        try
         {
-            return;
-        }
+            if (
+                anim == null ||
+                isDead
+            )
+            {
+                return;
+            }
 
-        // Mientras sube la escalera, asegurar que el Animator
-        // siga en la animación de escalera.
-        if (subiendoEscalera)
-        {
-            ForzarAnimacionEscalera();
-            return;
-        }
+            // Mientras sube la escalera, asegurar que el Animator
+            // siga en la animación de escalera.
+            if (subiendoEscalera)
+            {
+                ForzarAnimacionEscalera();
+                return;
+            }
 
-        // Mientras mantenga el botón de agacharse, la animación
-        // se queda en la pose agachada.
-        if (isCrouching)
-        {
-            MantenerPoseAgachado();
-        }
+            // Mientras mantenga el botón de agacharse, la animación
+            // se queda en la pose agachada.
+            if (isCrouching)
+            {
+                MantenerPoseAgachado();
+            }
 
-        if (shieldActive)
-        {
-            ForzarAnimacionEscudoSiHaceFalta();
+            if (shieldActive)
+            {
+                ForzarAnimacionEscudoSiHaceFalta();
+            }
+            else
+            {
+                ForzarAnimacionNormalSiHaceFalta();
+            }
         }
-        else
+        finally
         {
-            ForzarAnimacionNormalSiHaceFalta();
+            ObservarDiagnosticoEscalera("DESPUES_LATE (pose final del controlador)", true);
         }
     }
 
@@ -1308,8 +1387,8 @@ public class PlayerController : MonoBehaviour
             // al cuadro de levantarse.
             if (actual.normalizedTime >= punto)
             {
-                anim.Play(hashCompleto, 0, punto);
-                anim.Update(0f);
+                ReproducirAnimatorDiagnosticado(hashCompleto, 0, punto);
+                EvaluarAnimatorDiagnosticado(0f);
             }
 
             return;
@@ -1323,14 +1402,14 @@ public class PlayerController : MonoBehaviour
         if (yaEntroEnAgachado)
         {
             // El Animator se salió solo: regresar a la pose.
-            anim.Play(hashCompleto, 0, PuntoPoseAgachado());
-            anim.Update(0f);
+            ReproducirAnimatorDiagnosticado(hashCompleto, 0, PuntoPoseAgachado());
+            EvaluarAnimatorDiagnosticado(0f);
         }
         else if (Time.time - tiempoInicioAgachado > 0.25f)
         {
             // Nunca entró a la animación: forzarla desde el inicio.
-            anim.Play(hashCompleto, 0, 0f);
-            anim.Update(0f);
+            ReproducirAnimatorDiagnosticado(hashCompleto, 0, 0f);
+            EvaluarAnimatorDiagnosticado(0f);
         }
     }
 
@@ -1491,13 +1570,13 @@ public class PlayerController : MonoBehaviour
 
         if (TieneEstadoAnimator(estadoDestino))
         {
-            anim.Play(
+            ReproducirAnimatorDiagnosticado(
                 estadoDestino,
                 0,
                 0f
             );
 
-            anim.Update(0f);
+            EvaluarAnimatorDiagnosticado(0f);
         }
     }
 
@@ -1610,13 +1689,13 @@ public class PlayerController : MonoBehaviour
         ultimoEstadoEscudo =
             identificador;
 
-        anim.Play(
+        ReproducirAnimatorDiagnosticado(
             nombreEstado,
             0,
             0f
         );
 
-        anim.Update(0f);
+        EvaluarAnimatorDiagnosticado(0f);
     }
 
     // =========================================================
@@ -1725,6 +1804,9 @@ public class PlayerController : MonoBehaviour
 
         subiendoEscalera = true;
 
+        PrepararAnimacionEscalera();
+        IniciarDiagnosticoEscalera();
+
         terminandoEscalera = false;
 
         enParteSuperiorEscalera = false;
@@ -1802,7 +1884,7 @@ public class PlayerController : MonoBehaviour
             // estuviera corriendo o en plena transición.
             ForzarAnimacionEscalera();
 
-            anim.Update(0f);
+            EvaluarAnimatorDiagnosticado(0f);
         }
     }
 
@@ -1893,6 +1975,8 @@ public class PlayerController : MonoBehaviour
                 )
             );
 
+        ActualizarSalidaVisualEscalera(distancia);
+
         if (distancia <= 0.03f)
         {
             transform.position =
@@ -1904,6 +1988,25 @@ public class PlayerController : MonoBehaviour
 
     void TerminarSubidaEscalera()
     {
+        // Verificar la llegada aqui, ademas de en el llamador. La correccion
+        // visual no debe poder completar ni adelantar el recorrido fisico.
+        if (clipEscaleraSincronizado != null && destinoEscalera != null &&
+            Vector2.Distance(transform.position, ObtenerPosicionFinalEscalera(destinoEscalera)) > 0.03f)
+        {
+            EventoDiagnosticoEscalera("FIN_RECHAZADO_CON_DISTANCIA_FISICA_PENDIENTE", true);
+            return;
+        }
+
+        // Llegar fisicamente no autoriza Idle: la salida debe terminar y
+        // su ultima pose debe pasar por LateUpdate al menos un fotograma.
+        // Un destino destruido conserva la salida de seguridad original.
+        if (destinoEscalera != null && clipEscaleraSincronizado != null &&
+            !PuedeFinalizarSalidaEscalera())
+        {
+            EventoDiagnosticoEscalera("LLEGADA_FISICA_SALIDA_AUN_BLOQUEADA", true);
+            return;
+        }
+
         if (terminandoEscalera)
         {
             return;
@@ -1925,6 +2028,8 @@ public class PlayerController : MonoBehaviour
                 posicionFinal;
         }
 
+        EventoDiagnosticoEscalera("FIN_LOGICO_ANTES_DE_LIBERAR_ESTADO", false);
+        MarcarFinDiagnosticoEscalera();
         subiendoEscalera = false;
 
         enParteSuperiorEscalera = true;
@@ -1971,7 +2076,16 @@ public class PlayerController : MonoBehaviour
                 0f
             );
 
-            anim.Update(0f);
+            // La salida ya mostro sus tres poses y alcanzo el destino.
+            // No dejar avanzar el clip en bucle durante los 0.25 s de la
+            // transicion: al superar tiempo normalizado 1 reaparece la pose
+            // inicial de escalada. Entrar a Espera sin volver a evaluar ese
+            // tramo; el movimiento normal conserva sus transiciones propias.
+            if (clipEscaleraSincronizado != null &&
+                anim.HasState(0, Animator.StringToHash(NORMAL_ESPERA)))
+                ReproducirAnimatorDiagnosticado(NORMAL_ESPERA, 0, 0f);
+
+            EvaluarAnimatorDiagnosticado(0f);
         }
 
         StartCoroutine(
@@ -2033,6 +2147,116 @@ public class PlayerController : MonoBehaviour
     public bool EstaSubiendoEscalera()
     {
         return subiendoEscalera;
+    }
+
+    void PrepararAnimacionEscalera()
+    {
+        clipEscaleraSincronizado = null;
+        salidaVisualEscalera = false;
+        tiempoSalidaEscalera = 0f;
+        frameFinSalidaEscalera = -1;
+        // El controlador y el clip son compartidos con otras escenas.
+        // Aplicar esta correccion solo a las dos islas solicitadas.
+        string escena = gameObject.scene.name;
+        if ((escena != "IslaTropical" && escena != "IslaPirata") ||
+            anim == null || anim.runtimeAnimatorController == null ||
+            nombreEstadoEscalera != "Omalley_Subiendo")
+            return;
+
+        foreach (AnimationClip clip in anim.runtimeAnimatorController.animationClips)
+            if (clip.name == nombreEstadoEscalera)
+            {
+                clipEscaleraSincronizado = clip;
+                break;
+            }
+
+        posicionVisualEscaleraAnterior = transform.position;
+        recorridoVisualEscalera = 0f;
+        distanciaInicialEscalera = Vector2.Distance(transform.position,
+            ObtenerPosicionFinalEscalera(destinoEscalera));
+        if (clipEscaleraSincronizado != null)
+        {
+            // La incorporacion comienza como maximo a medio cuerpo del
+            // destino. En recorridos cortos repartir las 8 poses distintas
+            // (5 de escalada + 3 de salida) sin reservar una espera arriba.
+            tramoVisualSalidaEscalera = Mathf.Min(
+                distanciaInicialEscalera * (3f / 8f),
+                Mathf.Min(normalColliderHeight * Mathf.Abs(transform.lossyScale.y) * 0.5f,
+                    velocidadEscalera * 3f / clipEscaleraSincronizado.frameRate));
+        }
+    }
+
+    void SincronizarAnimacionEscalera()
+    {
+        // El reloj visual avanza solo con el desplazamiento real. Una pausa
+        // conserva la pose; no altera Animator.speed ni la velocidad fisica.
+        recorridoVisualEscalera += Vector2.Distance(posicionVisualEscaleraAnterior,
+            transform.position);
+        posicionVisualEscaleraAnterior = transform.position;
+
+        float restante = destinoEscalera != null
+            ? Vector2.Distance(transform.position, ObtenerPosicionFinalEscalera(destinoEscalera))
+            : 0f;
+        float tiempoVisual = CalcularMuestraVisualEscalera(recorridoVisualEscalera,
+            velocidadEscalera, restante, tramoVisualSalidaEscalera,
+            clipEscaleraSincronizado.frameRate);
+
+        ReproducirAnimatorDiagnosticado(hashCompletoEstadoEscalera, 0,
+            tiempoVisual / clipEscaleraSincronizado.length);
+        EvaluarAnimatorDiagnosticado(0f);
+
+        // La ultima pose se presenta durante el ultimo tercio de la salida,
+        // no despues de llegar. No hay un reloj adicional que retenga al jugador.
+        if (salidaVisualEscalera && restante <= tramoVisualSalidaEscalera / 3f &&
+            frameFinSalidaEscalera < 0)
+        {
+            frameFinSalidaEscalera = Time.frameCount;
+            EventoDiagnosticoEscalera("ULTIMA_POSE_SALIDA_PRESENTADA", false);
+        }
+    }
+
+    static float CalcularMuestraVisualEscalera(float recorrido, float velocidad,
+        float restante, float tramoSalida, float cuadrosPorSegundo)
+    {
+        int muestra;
+        if (tramoSalida > 0f && restante <= tramoSalida)
+        {
+            float progreso = Mathf.Clamp01(1f - restante / tramoSalida);
+            muestra = 9 + Mathf.Min(2, Mathf.FloorToInt(progreso * 3f));
+        }
+        else
+        {
+            // Las claves 5..8 repiten subiendo_1 y subiendo_3 y producen
+            // retenciones de 2/7 s. Reutilizar las cinco poses distintas,
+            // cada una a la cadencia original de 7 fps, sin editar el clip.
+            muestra = Mathf.FloorToInt(Mathf.Repeat(recorrido / velocidad * cuadrosPorSegundo, 5f));
+        }
+        // Muestrear el centro de la clave para evitar errores de redondeo.
+        return (muestra + 0.5f) / cuadrosPorSegundo;
+    }
+
+    void ActualizarSalidaVisualEscalera(float restante)
+    {
+        if (clipEscaleraSincronizado == null) return;
+
+        if (!salidaVisualEscalera)
+        {
+            if (restante > tramoVisualSalidaEscalera) return;
+            salidaVisualEscalera = true;
+            EventoDiagnosticoEscalera("INICIO_SALIDA_VISUAL", false);
+        }
+
+        // Solo para el registro: expresa progreso espacial, no gobierna un
+        // temporizador ni agrega tiempo al recorrido fisico.
+        tiempoSalidaEscalera = tramoVisualSalidaEscalera > 0f
+            ? Mathf.Clamp01(1f - restante / tramoVisualSalidaEscalera) *
+                3f / clipEscaleraSincronizado.frameRate : 0f;
+    }
+
+    bool PuedeFinalizarSalidaEscalera()
+    {
+        return salidaVisualEscalera && frameFinSalidaEscalera >= 0 &&
+            Time.frameCount > frameFinSalidaEscalera;
     }
 
     // =========================================================
@@ -2268,13 +2492,13 @@ public class PlayerController : MonoBehaviour
                     )
                 )
                 {
-                    anim.Play(
+                    ReproducirAnimatorDiagnosticado(
                         ESCUDO_ATAQUE,
                         0,
                         0f
                     );
 
-                    anim.Update(0f);
+                    EvaluarAnimatorDiagnosticado(0f);
                 }
                 else
                 {
@@ -2347,7 +2571,7 @@ public class PlayerController : MonoBehaviour
             {
                 continue;
             }
-            
+
     // PIRATAS: quitar un corazon por cada golpe
     PirataVida pirata =
         hit.GetComponentInParent<PirataVida>();
@@ -2504,7 +2728,7 @@ public class PlayerController : MonoBehaviour
                 velocidad
             );
 
-            anim.Update(0f);
+            EvaluarAnimatorDiagnosticado(0f);
         }
     }
 
@@ -2843,13 +3067,13 @@ public class PlayerController : MonoBehaviour
             )
         )
         {
-            anim.Play(
+            ReproducirAnimatorDiagnosticado(
                 hashMuerte,
                 0,
                 0f
             );
 
-            anim.Update(0f);
+            EvaluarAnimatorDiagnosticado(0f);
         }
     }
 
@@ -2886,13 +3110,13 @@ public class PlayerController : MonoBehaviour
             nombreAnimacionMuerte
         );
 
-        anim.Play(
+        ReproducirAnimatorDiagnosticado(
             hashAhogado,
             0,
             0f
         );
 
-        anim.Update(0f);
+        EvaluarAnimatorDiagnosticado(0f);
 
         return true;
     }

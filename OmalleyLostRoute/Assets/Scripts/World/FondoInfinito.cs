@@ -2,16 +2,16 @@ using UnityEngine;
 
 public class FondoInfinito : MonoBehaviour
 {
-    [Header("Fondo que se repetirá")]
+    [Header("Fondo que se repetirÃ¡")]
     [SerializeField] private SpriteRenderer fondoOriginal;
 
-    [Header("Cámara")]
+    [Header("CÃ¡mara")]
     [SerializeField] private Camera camara;
 
     [Header("Cantidad de fondos")]
     [SerializeField] private int cantidadFondos = 3;
 
-    [Header("Ajuste para eliminar líneas")]
+    [Header("Ajuste para eliminar lÃ­neas")]
     [SerializeField] private float solapamiento = 0.05f;
 
     private SpriteRenderer[] fondos;
@@ -25,7 +25,7 @@ public class FondoInfinito : MonoBehaviour
             return;
         }
 
-        // Si no asignaste cámara, buscar la cámara principal
+        // Si no asignaste cÃ¡mara, buscar la cÃ¡mara principal
         if (camara == null)
         {
             camara = Camera.main;
@@ -49,7 +49,7 @@ public class FondoInfinito : MonoBehaviour
 
             fondos[i] = copia.GetComponent<SpriteRenderer>();
 
-            // Colocar cada fondo inmediatamente después del anterior
+            // Colocar cada fondo inmediatamente despuÃ©s del anterior
             float ancho = fondoOriginal.bounds.size.x;
 
             Vector3 posicion = fondoOriginal.transform.position;
@@ -65,7 +65,7 @@ public class FondoInfinito : MonoBehaviour
         if (camara == null || fondos == null)
             return;
 
-        // Borde izquierdo de la cámara
+        // Borde izquierdo de la cÃ¡mara
         float limiteIzquierdo =
             camara.transform.position.x -
             camara.orthographicSize * camara.aspect;
@@ -75,8 +75,8 @@ public class FondoInfinito : MonoBehaviour
         {
             float bordeDerecho = fondos[i].bounds.max.x;
 
-            // Si el fondo ya quedó completamente atrás
-            // de la cámara, mandarlo al final
+            // Si el fondo ya quedÃ³ completamente atrÃ¡s
+            // de la cÃ¡mara, mandarlo al final
             if (bordeDerecho < limiteIzquierdo)
             {
                 MoverAlFinal(fondos[i]);
@@ -86,7 +86,7 @@ public class FondoInfinito : MonoBehaviour
 
     void MoverAlFinal(SpriteRenderer fondo)
     {
-        // Buscar el fondo que está más a la derecha
+        // Buscar el fondo que estÃ¡ mÃ¡s a la derecha
         float posicionDerecha = fondos[0].bounds.max.x;
 
         for (int i = 1; i < fondos.Length; i++)
@@ -97,7 +97,7 @@ public class FondoInfinito : MonoBehaviour
             }
         }
 
-        // Mover el fondo detrás del último
+        // Mover el fondo detrÃ¡s del Ãºltimo
         Vector3 nuevaPosicion = fondo.transform.position;
 
         nuevaPosicion.x =
@@ -107,4 +107,5 @@ public class FondoInfinito : MonoBehaviour
 
         fondo.transform.position = nuevaPosicion;
     }
+
 }

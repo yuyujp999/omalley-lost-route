@@ -49,6 +49,8 @@ public class Serpiente : EnemyBase
 
     private bool reaccionando = false;
 
+    private readonly PisotonSerpiente pisoton = new PisotonSerpiente();
+
     // Colliders para que el jugador la atraviese mientras está
     // aturdida (igual que el cangrejo).
     private Collider2D[] colliders;
@@ -65,6 +67,12 @@ public class Serpiente : EnemyBase
 
         // Guardar colliders
         colliders = GetComponentsInChildren<Collider2D>();
+
+        // Igual que los cangrejos: detectar sin crear una pared fisica.
+        foreach (Collider2D cuerpo in colliders)
+            cuerpo.isTrigger = true;
+
+        pisoton.Inicializar(colliders);
 
         collidersActivosOriginalmente =
             new bool[colliders.Length];
@@ -334,75 +342,37 @@ public class Serpiente : EnemyBase
     // DETECTAR PISOTÓN
     // =========================================================
 
-    void ComprobarPisoton(
-        Collider2D colliderJugador,
-        Collider2D miCollider
-    )
+    void FixedUpdate()
     {
-        if (EstaMuerto() || reaccionando)
-        {
-            return;
-        }
-
-        if (
-            colliderJugador == null ||
-            miCollider == null
-        )
-        {
-            return;
-        }
-
-        if (!colliderJugador.CompareTag("Player"))
-        {
-            return;
-        }
-
-        // Los pies del jugador deben estar a la altura de la
-        // parte de arriba de la serpiente (o más arriba).
-        float piesJugador =
-            colliderJugador.bounds.min.y;
-
-        float cimaSerpiente =
-            miCollider.bounds.max.y;
-
-        if (piesJugador >= cimaSerpiente - toleranciaPisada)
-        {
-            Reaccionar();
-        }
+        pisoton.RegistrarPaso();
     }
 
-    // Si el collider de la serpiente es sólido
-    void OnCollisionEnter2D(Collision2D collision)
-    {
-        ComprobarPisoton(
-            collision.collider,
-            collision.otherCollider
-        );
-    }
-
-    void OnCollisionStay2D(Collision2D collision)
-    {
-        ComprobarPisoton(
-            collision.collider,
-            collision.otherCollider
-        );
-    }
-
-    // Si el collider de la serpiente tiene Is Trigger
     void OnTriggerEnter2D(Collider2D other)
     {
-        ComprobarPisoton(
-            other,
-            GetComponentInChildren<Collider2D>()
-        );
+        ComprobarPisoton(other);
     }
 
     void OnTriggerStay2D(Collider2D other)
     {
-        ComprobarPisoton(
-            other,
-            GetComponentInChildren<Collider2D>()
-        );
+        ComprobarPisoton(other);
+    }
+
+    void ComprobarPisoton(Collider2D other)
+    {
+        if (EstaMuerto() || reaccionando || !pisoton.EsPisoton(other))
+            return;
+
+        Reaccionar();
+
+        // El Player rebota sobre contactos solidos desde su controlador.
+        // Al usar triggers, conservar esa misma opcion y fuerza aqui.
+        PlayerController player = other.attachedRigidbody.GetComponent<PlayerController>();
+        if (player != null && player.rebotarSobreEnemigos)
+        {
+            Rigidbody2D cuerpo = other.attachedRigidbody;
+            cuerpo.linearVelocity = new Vector2(cuerpo.linearVelocity.x,
+                player.fuerzaReboteEnemigo);
+        }
     }
 
     // =========================================================
@@ -499,5 +469,93 @@ public class Serpiente : EnemyBase
 
             Die();
         }
+    }
+}
+// Valida la trayectoria del cuerpo fisico, no la proximidad ni los triggers
+// de ataque. Compartido por las dos variantes sin agregar componentes.
+internal sealed class PisotonSerpiente
+{
+    private Collider2D[] serpiente;
+    private Collider2D[] jugador;
+    private Bounds[] anterioresSerpiente;
+    private Bounds[] anterioresJugador;
+    private bool[] activosSerpiente;
+    private bool[] activosJugador;
+    private Rigidbody2D rbJugador;
+    private bool registrado;
+
+    public void Inicializar(Collider2D[] cuerpos)
+    {
+        serpiente = cuerpos;
+        anterioresSerpiente = new Bounds[cuerpos.Length];
+        activosSerpiente = new bool[cuerpos.Length];
+    }
+
+    public void RegistrarPaso()
+    {
+        if (rbJugador == null)
+        {
+            GameObject player = GameObject.FindGameObjectWithTag("Player");
+            if (player == null) return;
+            rbJugador = player.GetComponent<Rigidbody2D>();
+            if (rbJugador == null) return;
+            jugador = player.GetComponentsInChildren<Collider2D>(true);
+            anterioresJugador = new Bounds[jugador.Length];
+            activosJugador = new bool[jugador.Length];
+        }
+
+        for (int i = 0; i < serpiente.Length; i++)
+        {
+            Collider2D c = serpiente[i];
+            activosSerpiente[i] = c != null && c.enabled && c.gameObject.activeInHierarchy;
+            if (activosSerpiente[i]) anterioresSerpiente[i] = c.bounds;
+        }
+        for (int i = 0; i < jugador.Length; i++)
+        {
+            Collider2D c = jugador[i];
+            activosJugador[i] = c != null && c.enabled && !c.isTrigger &&
+                c.gameObject.activeInHierarchy && c.attachedRigidbody == rbJugador;
+            if (activosJugador[i]) anterioresJugador[i] = c.bounds;
+        }
+        registrado = true;
+    }
+
+    public bool EsPisoton(Collider2D otro)
+    {
+        if (!registrado || otro == null || otro.isTrigger ||
+            otro.attachedRigidbody != rbJugador || rbJugador == null ||
+            rbJugador.linearVelocity.y >= -0.01f)
+            return false;
+
+        PlayerController player = rbJugador.GetComponent<PlayerController>();
+        if (player == null || player.EstaMuerto()) return false;
+
+        int indice = System.Array.IndexOf(jugador, otro);
+        if (indice < 0 || !activosJugador[indice]) return false;
+        Bounds antes = anterioresJugador[indice];
+        Bounds ahora = otro.bounds;
+        for (int i = 0; i < serpiente.Length; i++)
+        {
+            Collider2D c = serpiente[i];
+            if (!activosSerpiente[i] || c == null || !c.enabled ||
+                !c.gameObject.activeInHierarchy) continue;
+            Bounds cimaAntes = anterioresSerpiente[i];
+            Bounds cimaAhora = c.bounds;
+            float separacionAntes = antes.min.y - cimaAntes.max.y;
+            float separacionAhora = ahora.min.y - cimaAhora.max.y;
+
+            // Debe cruzar la cara superior desde arriba en este paso.
+            // No aceptar solapamientos laterales que ya existian.
+            if (separacionAntes < 0f || separacionAhora > 0f ||
+                separacionAhora >= separacionAntes) continue;
+            float t = separacionAntes / (separacionAntes - separacionAhora);
+            float pieMinX = Mathf.Lerp(antes.min.x, ahora.min.x, t);
+            float pieMaxX = Mathf.Lerp(antes.max.x, ahora.max.x, t);
+            float cimaMinX = Mathf.Lerp(cimaAntes.min.x, cimaAhora.min.x, t);
+            float cimaMaxX = Mathf.Lerp(cimaAntes.max.x, cimaAhora.max.x, t);
+            if (Mathf.Min(pieMaxX, cimaMaxX) - Mathf.Max(pieMinX, cimaMinX) > 0.001f)
+                return true;
+        }
+        return false;
     }
 }

@@ -15,7 +15,7 @@ public class MusicaGameplay : MonoBehaviour
         if (musicaFondo != null)
         {
             musicaFondo.loop = true;
-            musicaFondo.volume = 0.3f;
+            AplicarVolumen();
             musicaFondo.Play();
         }
         else
@@ -23,6 +23,20 @@ public class MusicaGameplay : MonoBehaviour
             Debug.LogError("No hay un AudioSource asignado a MusicaGameplay.");
         }
     }
+
+    private void OnEnable()
+    {
+        if (musicaFondo == null) musicaFondo = GetComponent<AudioSource>();
+        ConfiguracionAudio.Cambio += AplicarVolumen;
+        AplicarVolumen();
+    }
+
+    private void AplicarVolumen()
+    {
+        if (musicaFondo != null) musicaFondo.volume = 0.3f * ConfiguracionAudio.Musica;
+    }
+
+    private void OnDisable() { ConfiguracionAudio.Cambio -= AplicarVolumen; }
 
     public void DetenerMusica()
     {

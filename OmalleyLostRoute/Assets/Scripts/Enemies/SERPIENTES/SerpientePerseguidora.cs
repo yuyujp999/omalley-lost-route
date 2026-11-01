@@ -191,6 +191,8 @@ public class SerpientePerseguidora : EnemyBase
 
     private bool reaccionando = false;
 
+    private readonly PisotonSerpiente pisoton = new PisotonSerpiente();
+
     // Colliders para que el jugador la atraviese mientras está
     // aturdida (igual que el cangrejo).
     private Collider2D[] colliders;
@@ -239,6 +241,12 @@ public class SerpientePerseguidora : EnemyBase
         // -----------------------------------------------------
 
         colliders = GetComponentsInChildren<Collider2D>();
+
+        // Igual que los cangrejos: detectar sin crear una pared fisica.
+        foreach (Collider2D cuerpo in colliders)
+            cuerpo.isTrigger = true;
+
+        pisoton.Inicializar(colliders);
 
         collidersActivosOriginalmente =
             new bool[colliders.Length];
@@ -685,77 +693,38 @@ public class SerpientePerseguidora : EnemyBase
     // DETECTAR PISOTÓN
     // =========================================================
 
-    void ComprobarPisoton(
-        Collider2D colliderJugador,
-        Collider2D miCollider
-    )
+    void FixedUpdate()
     {
-        if (EstaMuerto() || reaccionando)
-        {
-            return;
-        }
-
-        if (
-            colliderJugador == null ||
-            miCollider == null
-        )
-        {
-            return;
-        }
-
-        if (!colliderJugador.CompareTag("Player"))
-        {
-            return;
-        }
-
-        // Los pies del jugador deben estar a la altura de la
-        // parte de arriba de la serpiente (o más arriba).
-        float piesJugador =
-            colliderJugador.bounds.min.y;
-
-        float cimaSerpiente =
-            miCollider.bounds.max.y;
-
-        if (piesJugador >= cimaSerpiente - toleranciaPisada)
-        {
-            Reaccionar();
-        }
+        pisoton.RegistrarPaso();
     }
 
-    // Si el collider de la serpiente es sólido
-    void OnCollisionEnter2D(Collision2D collision)
-    {
-        ComprobarPisoton(
-            collision.collider,
-            collision.otherCollider
-        );
-    }
-
-    void OnCollisionStay2D(Collision2D collision)
-    {
-        ComprobarPisoton(
-            collision.collider,
-            collision.otherCollider
-        );
-    }
-
-    // Si el collider de la serpiente tiene Is Trigger
     void OnTriggerEnter2D(Collider2D other)
     {
-        ComprobarPisoton(
-            other,
-            GetComponentInChildren<Collider2D>()
-        );
+        ComprobarPisoton(other);
     }
 
     void OnTriggerStay2D(Collider2D other)
     {
-        ComprobarPisoton(
-            other,
-            GetComponentInChildren<Collider2D>()
-        );
+        ComprobarPisoton(other);
     }
 
+    void ComprobarPisoton(Collider2D other)
+    {
+        if (EstaMuerto() || reaccionando || !pisoton.EsPisoton(other))
+            return;
+
+        Reaccionar();
+
+        // El Player rebota sobre contactos solidos desde su controlador.
+        // Al usar triggers, conservar esa misma opcion y fuerza aqui.
+        PlayerController player = other.attachedRigidbody.GetComponent<PlayerController>();
+        if (player != null && player.rebotarSobreEnemigos)
+        {
+            Rigidbody2D cuerpo = other.attachedRigidbody;
+            cuerpo.linearVelocity = new Vector2(cuerpo.linearVelocity.x,
+                player.fuerzaReboteEnemigo);
+        }
+    }
 
     // =========================================================
     // PERSEGUIR AL JUGADOR
