@@ -7,7 +7,6 @@ using UnityEngine.UI;
 public class ControladorCarga : MonoBehaviour
 {
     private const string EscenaCarga = "Assets/ESCENAS/PantallaCarga.unity";
-    private const string DestinoPredeterminado = "IslaTropical";
     private static string destinoPendiente;
 
     [SerializeField] private GameObject fondoCarga;
@@ -66,7 +65,7 @@ public class ControladorCarga : MonoBehaviour
     private void Awake()
     {
         inicioPresentacion = Time.realtimeSinceStartupAsDouble;
-        destino = destinoPendiente ?? DestinoPredeterminado;
+        destino = destinoPendiente ?? ProgresoIslas.EscenaParaJugar;
         destinoPendiente = null; // Consumir la solicitud; no reutilizar destinos viejos.
         Time.timeScale = 1f;
 

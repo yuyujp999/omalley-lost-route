@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-/// <summary>Uso exclusivo de los cuatro botones de la escena MainMenu.</summary>
+/// <summary>Efecto arcade compartido por MainMenu y el boton de salto de CinematicaFinal.</summary>
 [DisallowMultipleComponent, RequireComponent(typeof(Button), typeof(Image))]
 [AddComponentMenu("Omalley/Menu principal/Boton Arcade Menu UI")]
 public sealed class BotonArcadeMenuUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler,
@@ -58,9 +58,9 @@ public sealed class BotonArcadeMenuUI : MonoBehaviour, IPointerEnterHandler, IPo
 
     private void Awake()
     {
-        if (gameObject.scene.name != "MainMenu")
+        if (gameObject.scene.name != "MainMenu" && gameObject.scene.name != "CinematicaFinal")
         {
-            Debug.LogWarning("BotonArcadeMenuUI solo funciona en MainMenu.", this);
+            Debug.LogWarning("BotonArcadeMenuUI solo funciona en MainMenu y CinematicaFinal.", this);
             enabled = false;
             return;
         }

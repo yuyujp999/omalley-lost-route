@@ -68,23 +68,25 @@ public class ResultadoIslaUI : MonoBehaviour
 
         // Comprobar si consiguió todos los fragmentos.
         bool tieneTodosLosFragmentos = fragmentosRecogidos == 4;
+        bool esIslaTesoro = gameObject.scene.name == "IslaTesoro";
 
         // Mostrar SIGUIENTE solamente con 4/4.
         if (btnSiguienteIsla != null)
         {
-            btnSiguienteIsla.SetActive(tieneTodosLosFragmentos);
+            btnSiguienteIsla.SetActive(tieneTodosLosFragmentos && !esIslaTesoro);
         }
 
         // Mostrar REINTENTAR cuando falten fragmentos.
         if (btnReintentar != null)
         {
-            btnReintentar.SetActive(!tieneTodosLosFragmentos);
+            // Tesoro solo llega a este panel si no pudo activar el final.
+            btnReintentar.SetActive(!tieneTodosLosFragmentos || esIslaTesoro);
         }
 
-        // El menú principal siempre estará disponible.
+        // En el resultado de Tesoro solo se ofrece Reintentar.
         if (btnMenuPrincipal != null)
         {
-            btnMenuPrincipal.SetActive(true);
+            btnMenuPrincipal.SetActive(!esIslaTesoro);
         }
 
         Debug.Log(

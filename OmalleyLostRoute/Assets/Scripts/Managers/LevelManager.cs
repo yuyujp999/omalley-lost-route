@@ -289,9 +289,36 @@ public class LevelManager : MonoBehaviour
             Mathf.Max(0, totalFragments));
 
         nivelCompletado = true;
-        ProgresoIslas.RegistrarCompletada(SceneManager.GetActiveScene().name);
+        string escenaActual = gameObject.scene.name;
+        bool esIslaTesoro = escenaActual == "IslaTesoro";
+        bool mapaActualCompleto = currentFragments == ProgresoIslas.FragmentosPorIsla;
+        // Los ocho fragmentos anteriores y los cuatro actuales deben estar presentes
+        // antes de registrar el final. Repetir Tesoro tambien exige recoger sus 4/4.
+        bool puedeTerminarCampana = esIslaTesoro && mapaActualCompleto &&
+            ProgresoIslas.EstaDesbloqueada(escenaActual);
+
+        if (!esIslaTesoro || puedeTerminarCampana)
+            ProgresoIslas.RegistrarCompletada(escenaActual, currentFragments);
 
         UpdateFragmentsUI();
+
+        if (puedeTerminarCampana && ProgresoIslas.FragmentosGuardados == 12)
+        {
+            // RegistrarCompletada ya ejecuta PlayerPrefs.Save antes de cambiar escena.
+            if (panelNivelCompletado != null) panelNivelCompletado.SetActive(false);
+            const string final = "CinematicaFinal";
+            if (!Application.CanStreamedLevelBeLoaded(final))
+            {
+                Debug.LogError("Escena no habilitada en Build Settings: " + final, this);
+                return;
+            }
+            Time.timeScale = 1f;
+            SceneManager.LoadScene(final, LoadSceneMode.Single);
+            return;
+        }
+
+        if (esIslaTesoro && mapaActualCompleto)
+            Debug.LogWarning("No se puede activar el final: faltan islas anteriores completadas. No se registra Tesoro.", this);
 
         int monedasFinales =
             ObtenerMonedasTotales();
@@ -543,7 +570,7 @@ public class LevelManager : MonoBehaviour
         Time.timeScale = 1f;
 
         SceneManager.LoadScene(
-            SceneManager.GetActiveScene().buildIndex);
+            gameObject.scene.path, LoadSceneMode.Single);
     }
 
     // =====================================================
@@ -552,8 +579,11 @@ public class LevelManager : MonoBehaviour
 
     public void SiguienteNivel()
     {
-        if (!nivelCompletado) return;
-        string destino = ProgresoIslas.SiguienteEscena(SceneManager.GetActiveScene().name);
+        if (!nivelCompletado || currentFragments != ProgresoIslas.FragmentosPorIsla) return;
+        // Tesoro termina automaticamente en la cueva, nunca desde este boton.
+        if (gameObject.scene.name != "IslaTropical" && gameObject.scene.name != "IslaPirata") return;
+        string destino = ProgresoIslas.SiguienteEscena(gameObject.scene.name);
+        if (!ProgresoIslas.EstaDesbloqueada(destino)) return;
         if (!Application.CanStreamedLevelBeLoaded(destino))
         {
             Debug.LogError("Escena no habilitada en Build Settings: " + destino, this);
@@ -569,6 +599,7 @@ public class LevelManager : MonoBehaviour
 
     public void VolverAlMenu()
     {
+        // La meta ya guarda las victorias validas. Salir no registra progreso adicional.
         Time.timeScale = 1f;
 
         SceneManager.LoadScene("MainMenu");

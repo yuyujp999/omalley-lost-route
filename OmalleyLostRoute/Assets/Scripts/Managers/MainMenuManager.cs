@@ -32,9 +32,35 @@ public class MainMenuManager : MonoBehaviour
     private CreditosCinematograficos carruselCreditos;
     private bool solicitarCreditos, primerFotogramaListo, preparandoCreditos, fotogramaPendiente;
 
+    private bool entradaDirectaACreditos;
+    private static bool abrirCreditosAlIniciar;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ReiniciarSolicitudCreditos()
+    {
+        abrirCreditosAlIniciar = false;
+    }
+
+    public static void CargarConCreditos()
+    {
+        const string escena = "Assets/ESCENAS/MainMenu.unity";
+        if (!Application.CanStreamedLevelBeLoaded(escena))
+        {
+            Debug.LogError("MainMenu debe estar habilitada en Build Profiles para mostrar los creditos.");
+            return;
+        }
+
+        abrirCreditosAlIniciar = true;
+        SceneManager.LoadScene(escena, LoadSceneMode.Single);
+    }
+
     private void Awake()
     {
+        // Consumir antes de inicializar la UI, incluso si no se llega a Start.
+        entradaDirectaACreditos = abrirCreditosAlIniciar;
+        abrirCreditosAlIniciar = false;
         Time.timeScale = 1f;
+        if (entradaDirectaACreditos) TogglePanel(menuPrincipalPanel, false);
         InicializarCreditos();
         InicializarAjustes();
         ConectarRegreso(tiendaPanel);
@@ -42,9 +68,12 @@ public class MainMenuManager : MonoBehaviour
         if (menuPrincipalPanel != null && botonCreditos != null && imagenIslas != null &&
             imagenIslasSeleccionada != null && textoReferencia != null)
         {
-            gameObject.AddComponent<SelectorIslasUI>().Configurar(menuPrincipalPanel, botonCreditos,
+            SelectorIslasUI selector = GetComponent<SelectorIslasUI>();
+            if (selector == null) selector = gameObject.AddComponent<SelectorIslasUI>();
+            selector.Configurar(menuPrincipalPanel, botonCreditos,
                 imagenIslas, imagenIslasSeleccionada, pergaminoIslas, textoReferencia.font);
         }
+        if (entradaDirectaACreditos) AbrirCreditos();
     }
 
     public void AbrirCreditos()
@@ -55,8 +84,11 @@ public class MainMenuManager : MonoBehaviour
         }
 
         solicitarCreditos = true;
-        if (primerFotogramaListo || videoCreditos == null) MostrarCreditos();
-        else PrepararVideoCreditos();
+        // La llegada desde la cinematica muestra la UI antes del primer render.
+        // La decodificacion del fondo no debe mantener visible el menu.
+        if (entradaDirectaACreditos || primerFotogramaListo || videoCreditos == null)
+            MostrarCreditos();
+        if (!primerFotogramaListo) PrepararVideoCreditos();
     }
 
     /// <summary>
@@ -64,6 +96,13 @@ public class MainMenuManager : MonoBehaviour
     /// </summary>
     public void IniciarJuego()
     {
+        if (ProgresoIslas.TodasCompletadas)
+        {
+            SelectorIslasUI selector = GetComponent<SelectorIslasUI>();
+            if (selector != null) selector.Abrir();
+            else Debug.LogError("Falta configurar el selector de islas en MainMenu.", this);
+            return;
+        }
         ControladorCarga.CargarEscena(ProgresoIslas.EscenaParaJugar);
     }
 
@@ -212,11 +251,16 @@ public class MainMenuManager : MonoBehaviour
         using (mostrarCreditosMarker.Auto())
         {
             if (carruselCreditos != null) carruselCreditos.enabled = true;
-            if (videoCreditos != null) videoCreditos.Play();
+            if (videoCreditos != null && primerFotogramaListo) videoCreditos.Play();
             grupoCreditos.alpha = 1;
             grupoCreditos.interactable = true;
             grupoCreditos.blocksRaycasts = true;
             TogglePanel(menuPrincipalPanel, false);
+            if (entradaDirectaACreditos && (primerFotogramaListo || videoCreditos == null))
+            {
+                Canvas.ForceUpdateCanvases();
+                FinCinematicaFinal.RetirarCubierta();
+            }
         }
     }
 
@@ -229,6 +273,8 @@ public class MainMenuManager : MonoBehaviour
 
     private void CerrarCreditos()
     {
+        if (entradaDirectaACreditos) FinCinematicaFinal.RetirarCubierta();
+        entradaDirectaACreditos = false;
         solicitarCreditos = false;
         if (grupoCreditos == null) return;
         bool estabaVisible = grupoCreditos.alpha > 0;
@@ -247,13 +293,20 @@ public class MainMenuManager : MonoBehaviour
         preparandoCreditos = false;
         primerFotogramaListo = false;
         video.sendFrameReadyEvents = false;
-        solicitarCreditos = false;
+        if (!entradaDirectaACreditos) solicitarCreditos = false;
         Debug.LogError("No se pudo preparar VideoCreditos: " + mensaje, video);
-        // Keep the working menu visible instead of exposing an incomplete panel.
+        // Si falla el fondo, mostrar la UI existente y permitir Volver.
+        if (entradaDirectaACreditos)
+        {
+            MostrarCreditos();
+            Canvas.ForceUpdateCanvases();
+            FinCinematicaFinal.RetirarCubierta();
+        }
     }
 
     private void OnDestroy()
     {
+        if (entradaDirectaACreditos) FinCinematicaFinal.RetirarCubierta();
         if (videoCreditos == null) return;
         videoCreditos.prepareCompleted -= VideoCreditosPreparado;
         videoCreditos.frameReady -= PrimerFotogramaCreditos;
