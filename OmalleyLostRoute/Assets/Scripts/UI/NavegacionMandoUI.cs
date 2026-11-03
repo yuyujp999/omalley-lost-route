@@ -123,6 +123,8 @@ public sealed class NavegacionMandoUI : MonoBehaviour
         // Solo enlaces de navegacion: no cambiar transiciones, sprites ni animaciones.
         foreach (Selectable opcion in opciones)
         {
+            // El selector conserva su fila explicita y omite las islas bloqueadas.
+            if (panel.name == "PanelSeleccionIslas") continue;
             Navigation nav = opcion.navigation;
             nav.mode = Navigation.Mode.Explicit;
             nav.selectOnUp = BuscarVecino(opcion, Vector2.up);
@@ -154,7 +156,7 @@ public sealed class NavegacionMandoUI : MonoBehaviour
         foreach (Selectable opcion in opciones)
             if (opcion.name == "BtnIniciarJuego" || opcion.name == "BtnContinuar" ||
                 opcion.name == "BtnSiguienteIsla" || opcion.name == "BtnReintentar" ||
-                opcion.name == "ISLA TROPICAL") return opcion;
+                opcion.name == "ISLA TROPICAL" || opcion.name == "Isla_Tropical") return opcion;
         return opciones.Count > 0 ? opciones[0] : null;
     }
 

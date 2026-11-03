@@ -12,6 +12,7 @@ public sealed class AjustesAudioUI : MonoBehaviour
     CanvasGroup presentacion;
     UnityEngine.Video.VideoPlayer videoFondo;
     bool preparacionIniciada, preparada, aperturaSolicitada, primerFramePendiente;
+    bool fondoCompartidoSolicitado;
     bool[] silenciosOriginales;
     static readonly Unity.Profiling.ProfilerMarker mostrarMarker =
         new Unity.Profiling.ProfilerMarker("Ajustes.MostrarPreparados");
@@ -81,6 +82,7 @@ public sealed class AjustesAudioUI : MonoBehaviour
             preparacionIniciada = false;
             preparada = true;
             if (aperturaSolicitada) MostrarPreparada();
+            if (fondoCompartidoSolicitado) MostrarFondoCompartido();
             yield break;
         }
         videoFondo.Pause();
@@ -124,6 +126,29 @@ public sealed class AjustesAudioUI : MonoBehaviour
         preparacionIniciada = false;
         preparada = true;
         if (aperturaSolicitada) MostrarPreparada();
+        if (fondoCompartidoSolicitado) MostrarFondoCompartido();
+    }
+
+    // Comparte solo el video; no muestra Ajustes ni activa sus controles.
+    public void MostrarFondoCompartido()
+    {
+        fondoCompartidoSolicitado = true;
+        if (!preparada)
+        {
+            IniciarPreparacion();
+            return;
+        }
+        if (videoFondo == null) return;
+        if (videoFondo.frameCount > 0 && videoFondo.frame >= (long)videoFondo.frameCount - 1)
+            videoFondo.time = 0;
+        videoFondo.Play();
+    }
+
+    public void OcultarFondoCompartido()
+    {
+        fondoCompartidoSolicitado = false;
+        if (preparada && videoFondo != null && presentacion != null && presentacion.alpha == 0)
+            videoFondo.Pause();
     }
 
     public void MostrarPreparada()

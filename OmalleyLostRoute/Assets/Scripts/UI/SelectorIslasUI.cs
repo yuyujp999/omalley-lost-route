@@ -9,11 +9,19 @@ public class SelectorIslasUI : MonoBehaviour
 {
     private readonly Button[] botonesIslas = new Button[3];
     private readonly TMP_Text[] etiquetasIslas = new TMP_Text[3];
+    private readonly GameObject[] islasBloqueadas = new GameObject[3];
+    private readonly Image[] indicadores = new Image[3];
+    private static readonly string[] objetosIslas = { "Isla_Tropical", "Isla_Pirata", "Isla_Tesoro" };
+    [SerializeField] private Sprite estadoCompletada;
+    [SerializeField] private Sprite estadoNoCompletada;
     private static readonly string[] nombresIslas = { "ISLA TROPICAL", "ISLA PIRATA", "ISLA TESORO" };
+    private bool configurado;
     private GameObject panel;
     private GameObject menu;
+    private AjustesAudioUI fondoCompartido;
     private Button acceso;
     private Button primeraIsla;
+    private Button botonRegreso;
     private TMP_FontAsset fuente;
     private Sprite normal;
     private Sprite seleccionado;
@@ -25,27 +33,18 @@ public class SelectorIslasUI : MonoBehaviour
 
     private void ActualizarVisibilidad()
     {
-        bool desbloqueado = ProgresoIslas.TodasCompletadas;
-        if (acceso != null)
-        {
-            if (!desbloqueado && EventSystem.current != null &&
-                EventSystem.current.currentSelectedGameObject == acceso.gameObject)
-                EventSystem.current.SetSelectedGameObject(null);
-            acceso.interactable = desbloqueado;
-            acceso.gameObject.SetActive(desbloqueado);
-        }
-        if (!desbloqueado && panel != null && panel.activeSelf)
-        {
-            panel.SetActive(false);
-            if (menu != null) menu.SetActive(true);
-        }
+        // El acceso al selector es permanente; el progreso limita cada isla, no el panel.
+        if (acceso == null) return;
+        acceso.interactable = true;
+        acceso.gameObject.SetActive(true);
     }
 
     public void Configurar(GameObject menuPrincipal, RectTransform creditos,
         Sprite naranja, Sprite verde, Sprite pergamino, TMP_FontAsset font)
     {
         // Awake puede encontrar un componente ya conectado en el Inspector.
-        if (panel != null) return;
+        if (configurado) return;
+        configurado = true;
         menu = menuPrincipal;
         fuente = font;
         normal = naranja;
@@ -77,6 +76,52 @@ public class SelectorIslasUI : MonoBehaviour
         }
         ActualizarVisibilidad();
 
+        PrepararPanelEdicion(menuPrincipal, naranja, verde, pergamino, font);
+        // El estado guardado para editar nunca determina la visibilidad al iniciar.
+        panel.SetActive(false);
+        ConfigurarFondoVideo(GetComponent<MainMenuManager>().ajustesPanel);
+        Transform papel = panel.transform.Find("Pergamino");
+        for (int i = 0; i < nombresIslas.Length; i++)
+        {
+            string destino = ProgresoIslas.Escenas[i];
+            Transform isla = papel.Find(objetosIslas[i]) ?? papel.Find(nombresIslas[i]);
+            botonesIslas[i] = isla.GetComponent<Button>();
+            Transform bloqueada = papel.Find(objetosIslas[i] + "_Bloq");
+            islasBloqueadas[i] = bloqueada != null ? bloqueada.gameObject : null;
+            Transform indicador = papel.Find("Estado_" + objetosIslas[i]);
+            indicadores[i] = indicador != null ? indicador.GetComponent<Image>() : null;
+            Transform etiqueta = papel.Find(nombresIslas[i] + " (Etiqueta)");
+            etiquetasIslas[i] = etiqueta != null ? etiqueta.GetComponent<TMP_Text>() : null;
+            // Registrar en el evento conservado por el arcade, no en su puente temporal.
+            BotonArcadeMenuUI efectoIsla = isla.GetComponent<BotonArcadeMenuUI>();
+            var eventosIsla = efectoIsla != null ? efectoIsla.EventosClick : botonesIslas[i].onClick;
+            eventosIsla.AddListener(() => Elegir(destino));
+        }
+        primeraIsla = botonesIslas[0];
+        Transform regreso = panel.transform.Find("BotonRegresar") ?? papel.Find("BotonRegresar") ?? papel.Find("Cerrar");
+        botonRegreso = regreso.GetComponent<Button>();
+        BotonArcadeMenuUI efectoRegreso = regreso.GetComponent<BotonArcadeMenuUI>();
+        var eventosRegreso = efectoRegreso != null ? efectoRegreso.EventosClick : botonRegreso.onClick;
+        // MainMenu ya guarda Cerrar en este boton; el fallback generado aun necesita conexion.
+        if (eventosRegreso.GetPersistentEventCount() == 0) eventosRegreso.AddListener(Cerrar);
+        ActualizarEstadoIslas();
+    }
+
+    // Compartir la construccion conserva exactamente los mismos RectTransform y recursos.
+    // No consulta progreso, no conecta navegacion ni modifica otros paneles.
+    public void PrepararPanelEdicion(GameObject menuPrincipal, Sprite naranja,
+        Sprite verde, Sprite pergamino, TMP_FontAsset font)
+    {
+        menu = menuPrincipal;
+        fuente = font;
+        normal = naranja;
+        seleccionado = verde;
+        Transform existente = menu.transform.parent.Find("PanelSeleccionIslas");
+        if (existente != null)
+        {
+            panel = existente.gameObject;
+            return;
+        }
         panel = new GameObject("PanelSeleccionIslas", typeof(RectTransform), typeof(Image));
         // Construir oculto: ningun hijo debe habilitarse antes de abrir el selector.
         panel.SetActive(false);
@@ -97,16 +142,16 @@ public class SelectorIslasUI : MonoBehaviour
         CrearTexto(papel.transform, "ELIGE TU ISLA", new Vector2(0.5f, 0.83f), new Vector2(600, 70), 44);
         for (int i = 0; i < nombresIslas.Length; i++)
         {
-            string destino = ProgresoIslas.Escenas[i];
-            Button boton = CrearBoton(nombresIslas[i], papel.transform, "", () => Elegir(destino));
+            Button boton = CrearBoton(nombresIslas[i], papel.transform, "", null);
             botonesIslas[i] = boton;
             RectTransform isla = (RectTransform)boton.transform;
             isla.anchorMin = isla.anchorMax = new Vector2(0.25f + i * 0.25f, 0.53f);
             isla.sizeDelta = new Vector2(175, 175);
             etiquetasIslas[i] = CrearTexto(papel.transform, nombresIslas[i], new Vector2(0.25f + i * 0.25f, 0.35f), new Vector2(240, 65), 25);
+            etiquetasIslas[i].name = nombresIslas[i] + " (Etiqueta)";
             if (i == 0) primeraIsla = boton;
         }
-        Button cerrar = CrearBoton("Cerrar", papel.transform, "VOLVER AL MENÚ", Cerrar);
+        Button cerrar = CrearBoton("Cerrar", papel.transform, "VOLVER AL MENÚ", null);
         cerrar.image.sprite = null;
         cerrar.transition = Selectable.Transition.ColorTint;
         cerrar.image.color = new Color(0.22f, 0.12f, 0.055f);
@@ -114,7 +159,45 @@ public class SelectorIslasUI : MonoBehaviour
         volver.anchorMin = volver.anchorMax = new Vector2(0.5f, 0.2f);
         volver.sizeDelta = new Vector2(340, 65);
         panel.SetActive(false);
-        ActualizarEstadoIslas();
+    }
+
+    // Una superficie adicional comparte la textura existente; no crea un reproductor.
+    public void ConfigurarFondoVideo(GameObject ajustes)
+    {
+        if (panel == null || ajustes == null) return;
+        Transform origen = ajustes.transform.Find("VideoAjustes");
+        if (origen == null) return;
+        RawImage imagenOrigen = origen.GetComponent<RawImage>();
+        if (imagenOrigen == null || imagenOrigen.texture == null) return;
+        fondoCompartido = ajustes.GetComponentInChildren<AjustesAudioUI>(true);
+        Transform existente = panel.transform.Find("FondoVideoIslas");
+        RawImage imagen;
+        if (existente == null)
+        {
+            var objeto = new GameObject("FondoVideoIslas", typeof(RectTransform), typeof(RawImage));
+            objeto.transform.SetParent(panel.transform, false);
+            imagen = objeto.GetComponent<RawImage>();
+        }
+        else imagen = existente.GetComponent<RawImage>();
+        if (imagen == null) return;
+        RectTransform rect = imagen.rectTransform;
+        RectTransform referencia = imagenOrigen.rectTransform;
+        rect.anchorMin = referencia.anchorMin;
+        rect.anchorMax = referencia.anchorMax;
+        rect.pivot = referencia.pivot;
+        rect.sizeDelta = referencia.sizeDelta;
+        rect.anchoredPosition3D = referencia.anchoredPosition3D;
+        rect.localRotation = referencia.localRotation;
+        rect.localScale = referencia.localScale;
+        imagen.texture = imagenOrigen.texture;
+        imagen.uvRect = imagenOrigen.uvRect;
+        imagen.color = imagenOrigen.color;
+        imagen.material = imagenOrigen.material;
+        imagen.raycastTarget = false;
+        imagen.transform.SetAsFirstSibling();
+        // Conservar el color serializado, pero dejar de dibujar la cubierta estatica.
+        Image cubierta = panel.GetComponent<Image>();
+        if (cubierta != null) cubierta.enabled = false;
     }
 
     private void ActualizarEstadoIslas()
@@ -125,9 +208,41 @@ public class SelectorIslasUI : MonoBehaviour
             bool completada = (completadas & (1 << i)) != 0;
             bool disponible = ProgresoIslas.EstaDesbloqueada(ProgresoIslas.Escenas[i]);
             botonesIslas[i].interactable = disponible;
-            etiquetasIslas[i].text = nombresIslas[i] + "\n" +
+            if (islasBloqueadas[i] != null)
+            {
+                botonesIslas[i].gameObject.SetActive(disponible);
+                islasBloqueadas[i].SetActive(!disponible);
+            }
+            if (indicadores[i] != null)
+                indicadores[i].sprite = completada ? estadoCompletada : estadoNoCompletada;
+            if (etiquetasIslas[i] != null) etiquetasIslas[i].text = nombresIslas[i] + "\n" +
                 (completada ? "COMPLETADA" : disponible ? "DISPONIBLE" : "BLOQUEADA");
         }
+        ConfigurarNavegacionIslas();
+    }
+
+    private void ConfigurarNavegacionIslas()
+    {
+        primeraIsla = null;
+        Button anterior = null;
+        foreach (Button isla in botonesIslas)
+        {
+            if (!isla.gameObject.activeSelf || !isla.interactable) continue;
+            if (primeraIsla == null) primeraIsla = isla;
+            Navigation nav = new Navigation { mode = Navigation.Mode.Explicit,
+                selectOnLeft = anterior, selectOnUp = botonRegreso, selectOnDown = botonRegreso };
+            isla.navigation = nav;
+            if (anterior != null)
+            {
+                Navigation previa = anterior.navigation;
+                previa.selectOnRight = isla;
+                anterior.navigation = previa;
+            }
+            anterior = isla;
+        }
+        if (botonRegreso != null)
+            botonRegreso.navigation = new Navigation { mode = Navigation.Mode.Explicit,
+                selectOnDown = primeraIsla, selectOnUp = anterior };
     }
 
     private Button CrearBoton(string nombre, Transform padre, string texto, UnityAction accion)
@@ -142,7 +257,7 @@ public class SelectorIslasUI : MonoBehaviour
         boton.transition = Selectable.Transition.SpriteSwap;
         boton.spriteState = new SpriteState { highlightedSprite = seleccionado,
             selectedSprite = seleccionado, pressedSprite = seleccionado };
-        boton.onClick.AddListener(accion);
+        if (accion != null) boton.onClick.AddListener(accion);
         if (!string.IsNullOrEmpty(texto))
         {
             TextMeshProUGUI etiqueta = CrearTexto(objeto.transform, texto, new Vector2(0.5f, 0.5f), new Vector2(320, 60), 28);
@@ -170,9 +285,9 @@ public class SelectorIslasUI : MonoBehaviour
     public void Abrir()
     {
         ActualizarVisibilidad();
-        if (!ProgresoIslas.TodasCompletadas) return;
         if (panel == null) return;
         ActualizarEstadoIslas();
+        if (fondoCompartido != null) fondoCompartido.MostrarFondoCompartido();
         menu.SetActive(false);
         panel.SetActive(true);
         panel.transform.SetAsLastSibling();
@@ -182,6 +297,7 @@ public class SelectorIslasUI : MonoBehaviour
 
     public void Cerrar()
     {
+        if (fondoCompartido != null) fondoCompartido.OcultarFondoCompartido();
         panel.SetActive(false);
         menu.SetActive(true);
         if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(
@@ -190,7 +306,7 @@ public class SelectorIslasUI : MonoBehaviour
 
     private void Elegir(string escena)
     {
-        if (ProgresoIslas.TodasCompletadas && ProgresoIslas.EstaDesbloqueada(escena))
+        if (ProgresoIslas.EstaDesbloqueada(escena))
             ControladorCarga.CargarEscena(escena);
     }
 }
