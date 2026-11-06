@@ -60,6 +60,8 @@ public class MainMenuManager : MonoBehaviour
         entradaDirectaACreditos = abrirCreditosAlIniciar;
         abrirCreditosAlIniciar = false;
         Time.timeScale = 1f;
+        // La tienda puede quedar visible al editar su composicion. En Play empieza cerrada.
+        TogglePanel(tiendaPanel, false);
         if (entradaDirectaACreditos) TogglePanel(menuPrincipalPanel, false);
         InicializarCreditos();
         InicializarAjustes();
