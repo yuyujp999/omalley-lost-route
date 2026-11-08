@@ -132,3 +132,10 @@ sysinfo.txt
 CodeCoverage/
 TestCoverageResults_*.xml
 TestCoverageResults_*.xml.meta
+
+# Respaldos locales y resultados de revisiones (no forman parte del juego)
+/.codex-backups/
+/.tmp-circular/
+/Backups/
+/artifacts/
+/docs/TIENDA*

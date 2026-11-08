@@ -4,6 +4,7 @@ Shader "Omalley/MainMenu/BordeArcade"
  {
   [PerRendererData] _MainTex ("Sprite", 2D) = "white" {}
   _GlowStrength ("Intensidad resplandor", Range(0,4)) = 1.5
+  _BaseIntensity ("Luz uniforme del contorno", Float) = 0.35
   _GlowColor ("Luz", Color) = (1,0.48,0.06,1)
   _UVRect ("UV sprite", Vector) = (0,0,1,1)
   _Size ("Tamano UI", Vector) = (200,80,0,0)
@@ -36,7 +37,7 @@ Shader "Omalley/MainMenu/BordeArcade"
    struct appdata { float4 vertex:POSITION; fixed4 color:COLOR; float2 uv:TEXCOORD0; UNITY_VERTEX_INPUT_INSTANCE_ID };
    struct v2f { float4 vertex:SV_POSITION; float4 color:COLOR; float2 p:TEXCOORD0; float4 local:TEXCOORD1; UNITY_VERTEX_OUTPUT_STEREO };
    sampler2D _MainTex;
-   float _GlowStrength;
+   float _GlowStrength, _BaseIntensity;
    float4 _UVRect, _Size, _Effect, _GlowColor, _ClipRect;
    v2f vert(appdata v)
    {
@@ -72,7 +73,7 @@ Shader "Omalley/MainMenu/BordeArcade"
     float phase=atan2(pos.y,pos.x)/6.28318530718+0.5;
     float trail=frac(_Effect.z-phase);
     float spark=exp(-trail*32);
-    float intensity=(0.35+spark*1.6)*saturate(_Effect.w);
+    float intensity=(_BaseIntensity+spark*1.6)*saturate(_Effect.w);
     float opacity=saturate((edge*intensity+halo*0.45*saturate(_Effect.w))*_GlowStrength)*_GlowColor.a*i.color.a;
     #ifdef UNITY_UI_CLIP_RECT
     opacity*=UnityGet2DClipping(i.local.xy,_ClipRect);
