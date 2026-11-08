@@ -53,6 +53,8 @@ public class LevelManager : MonoBehaviour
     private bool causaMuerteRegistrada;
     private int monedasAlMorir;
     private bool nivelCompletado;
+    // Nuevo identificador por intento; no se guarda progreso a mitad de la isla.
+    private readonly string intentoTienda = System.Guid.NewGuid().ToString("N");
     private Coroutine goldRushRoutine;
 
     // =====================================================
@@ -299,6 +301,12 @@ public class LevelManager : MonoBehaviour
 
         if (!esIslaTesoro || puedeTerminarCampana)
             ProgresoIslas.RegistrarCompletada(escenaActual, currentFragments);
+
+        // Solo una victoria valida acredita el HUD temporal. Antes de cargar el final.
+        // nivelCompletado y el identificador impiden transferir dos veces este intento.
+        if (mapaActualCompleto && System.Array.IndexOf(ProgresoIslas.Escenas, escenaActual) >= 0 &&
+            (!esIslaTesoro || puedeTerminarCampana))
+            TiendaGuardado.AcreditarVictoria(intentoTienda, ObtenerMonedasTotales());
 
         UpdateFragmentsUI();
 

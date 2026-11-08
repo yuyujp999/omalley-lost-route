@@ -2,6 +2,7 @@ Shader "Omalley/MainMenu/HundimientoArcade"
 {
  Properties
  {
+  _DeformationStrength ("Deformacion de superficie", Range(0,1)) = 1
   [PerRendererData] _MainTex ("Sprite", 2D) = "white" {}
   _BevelColor ("Bisel", Color) = (0.22,0.11,0.055,1)
   _InnerShadowStrength ("Sombra interior al presionar", Range(0,1)) = 0.85
@@ -38,7 +39,7 @@ Shader "Omalley/MainMenu/HundimientoArcade"
    struct v2f { float4 vertex:SV_POSITION; float4 color:COLOR; float2 p:TEXCOORD0; float4 local:TEXCOORD1; UNITY_VERTEX_OUTPUT_STEREO };
    sampler2D _MainTex;
    float4 _UVRect, _Size, _Effect, _BevelColor, _Relief, _ClipRect;
-   float _InnerShadowStrength;
+   float _InnerShadowStrength, _DeformationStrength;
    v2f vert(appdata v)
    {
     v2f o; UNITY_SETUP_INSTANCE_ID(v); UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
@@ -67,7 +68,7 @@ Shader "Omalley/MainMenu/HundimientoArcade"
     }
     float2 centered=p-0.5;
     float pin=pow(saturate(1-max(abs(centered.x),abs(centered.y))*2),2)*saturate(inner);
-    float2 sampleP=p+centered*(0.06*saturate(_Relief.x)*pin);
+    float2 sampleP=p+centered*(0.06*saturate(_Relief.x)*pin*_DeformationStrength);
     fixed4 tex=tex2D(_MainTex,_UVRect.xy+saturate(sampleP)*_UVRect.zw);
     // Pared interior localizada: nunca aplicar un filtro sobre toda la cara.
     float width=max(1,_Relief.y);

@@ -4,7 +4,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 /// <summary>Efecto arcade compartido por MainMenu y el boton de salto de CinematicaFinal.</summary>
-[DisallowMultipleComponent, RequireComponent(typeof(Button), typeof(Image))]
+[DisallowMultipleComponent, RequireComponent(typeof(Button))]
 [AddComponentMenu("Omalley/Menu principal/Boton Arcade Menu UI")]
 public sealed class BotonArcadeMenuUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler,
     IPointerDownHandler, IPointerUpHandler, ISelectHandler, IDeselectHandler, ISubmitHandler
@@ -39,6 +39,29 @@ public sealed class BotonArcadeMenuUI : MonoBehaviour, IPointerEnterHandler, IPo
     [Min(0.01f)] public float duracionRecuperacion = 0.12f;
     [Min(0f)] public float esperaOnClick = 0.10f;
 
+    [Header("SUPERFICIES COMPUESTAS (opcional, tienda)")]
+    public Image imagenObjetivo;
+    public Image[] superficiesAdicionales = new Image[0];
+    [Tooltip("Zona hija con prioridad de hover/foco. No cambia los eventos de otros botones del menu.")]
+    public BotonArcadeMenuUI zonaPrioritaria;
+    public bool contornoUniforme;
+    [System.NonSerialized] public bool resaltadoPersistente;
+    private Material[] materialesAdicionales, originalesAdicionales;
+
+    public void CambiarSprite(Sprite sprite)
+    {
+        spriteNormal = spriteVerde = sprite;
+        if (imagen == null) return;
+        // SpriteBotonFijoUI necesita conservar el sprite base como referencia de area.
+        if (!alinearBorde) imagen.sprite = sprite;
+        imagen.overrideSprite = sprite;
+        // Restaurar el estado actual, nunca el precio que tenia al abrir la tienda.
+        overrideOriginal = sprite;
+        SpriteState estado = boton.spriteState;
+        estado.highlightedSprite = estado.pressedSprite = estado.selectedSprite = estado.disabledSprite = sprite;
+        boton.spriteState = estado;
+    }
+
     private Button boton;
     private Image imagen, borde;
     private Material bordeMaterial, profundidadMaterial, materialOriginal;
@@ -65,8 +88,8 @@ public sealed class BotonArcadeMenuUI : MonoBehaviour, IPointerEnterHandler, IPo
             return;
         }
         boton = GetComponent<Button>();
-        imagen = GetComponent<Image>();
-        if (imagen.type != Image.Type.Simple || boton.targetGraphic != imagen ||
+        imagen = imagenObjetivo != null ? imagenObjetivo : GetComponent<Image>();
+        if (imagen == null || imagen.type != Image.Type.Simple || boton.targetGraphic != imagen ||
             boton.transition != Selectable.Transition.SpriteSwap)
         {
             Debug.LogError("Menu arcade requiere Image Simple y Button Sprite Swap con esta Image como Target Graphic.", this);
@@ -95,7 +118,7 @@ public sealed class BotonArcadeMenuUI : MonoBehaviour, IPointerEnterHandler, IPo
         bordeMaterial = new Material(contorno) { name = "Borde MainMenu (instancia)", hideFlags = HideFlags.DontSave };
         profundidadMaterial = new Material(profundidad) { name = "Profundidad MainMenu (instancia)", hideFlags = HideFlags.DontSave };
         var objeto = new GameObject("BordeArcadeMenu (runtime)", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(LayoutElement));
-        objeto.transform.SetParent(transform, false);
+        objeto.transform.SetParent(imagen.transform, false);
         objeto.GetComponent<LayoutElement>().ignoreLayout = true;
         var rect = (RectTransform)objeto.transform;
         rect.anchorMin = Vector2.zero; rect.anchorMax = Vector2.one;
@@ -112,6 +135,16 @@ public sealed class BotonArcadeMenuUI : MonoBehaviour, IPointerEnterHandler, IPo
         alinearBorde = correccion != null;
         if (alinearBorde)
             borde.gameObject.AddComponent<SpriteBotonFijoUI>().CopiarAlineacion(correccion);
+        materialesAdicionales = new Material[superficiesAdicionales.Length];
+        originalesAdicionales = new Material[superficiesAdicionales.Length];
+        for (int i = 0; i < superficiesAdicionales.Length; i++)
+        {
+            if (superficiesAdicionales[i] == null) continue;
+            originalesAdicionales[i] = superficiesAdicionales[i].material;
+            materialesAdicionales[i] = new Material(profundidad) { hideFlags = HideFlags.DontSave };
+            // Personajes y banners conservan su geometria y UV incluso al presionar.
+            materialesAdicionales[i].SetFloat("_DeformationStrength", 0f);
+        }
         listo = true;
     }
 
@@ -148,7 +181,11 @@ public sealed class BotonArcadeMenuUI : MonoBehaviour, IPointerEnterHandler, IPo
     private void ActualizarVisuales(float dt)
     {
         if (!Disponible) { presionado = false; encima = false; puntero = int.MinValue; }
-        bool activo = Disponible && (encima || seleccionado && !seleccionPorPuntero || presionado || accionPendiente != null);
+        bool hijaActiva = zonaPrioritaria != null && zonaPrioritaria.isActiveAndEnabled &&
+            (zonaPrioritaria.encima || zonaPrioritaria.presionado || zonaPrioritaria.accionPendiente != null ||
+             zonaPrioritaria.seleccionado && !zonaPrioritaria.seleccionPorPuntero);
+        bool activo = Disponible && !hijaActiva &&
+            (encima || seleccionado && !seleccionPorPuntero || presionado || accionPendiente != null);
         if (soloCambioSprite)
         {
             imagen.overrideSprite = activo ? spriteVerde : spriteNormal;
@@ -157,11 +194,14 @@ public sealed class BotonArcadeMenuUI : MonoBehaviour, IPointerEnterHandler, IPo
         }
         hover = Mathf.MoveTowards(hover, activo ? 1f : 0f, dt / Mathf.Max(0.01f, duracionTransicion));
         bool mostrar = Disponible && (activo || brilloSiempreActivo && !brilloSoloHover);
-        visibilidad = Mathf.MoveTowards(visibilidad, mostrar ? 1f : 0f, dt / Mathf.Max(0.01f, duracionTransicion));
-        bool hundido = Disponible && (presionado || accionPendiente != null);
+        // Un unico borde: hover intenso o indicador tenue y estatico de seleccion.
+        float objetivo = mostrar ? 1f : Disponible && resaltadoPersistente ? 0.2f : 0f;
+        visibilidad = Mathf.MoveTowards(visibilidad, objetivo, dt / Mathf.Max(0.01f, duracionTransicion));
+        bool hundido = Disponible && !hijaActiva && (presionado || accionPendiente != null);
         presion = Mathf.MoveTowards(presion, hundido ? 1f : 0f,
             dt / Mathf.Max(0.01f, hundido ? duracionPresion : duracionRecuperacion));
-        fase = Mathf.Repeat(fase + dt * velocidadRecorrido, 1f);
+        ActualizarSuperficies();
+        if (mostrar || !contornoUniforme) fase = Mathf.Repeat(fase + dt * velocidadRecorrido, 1f);
         Sprite elegido = activo ? spriteVerde : spriteNormal;
         if (!Disponible && boton.spriteState.disabledSprite != null) elegido = boton.spriteState.disabledSprite;
         if (renderNativoSinPresion)
@@ -182,7 +222,8 @@ public sealed class BotonArcadeMenuUI : MonoBehaviour, IPointerEnterHandler, IPo
         Vector2 size = imagen.GetPixelAdjustedRect().size;
         if (imagen.preserveAspect)
         {
-            float aspect = elegido.rect.width / elegido.rect.height;
+            Sprite referencia = alinearBorde ? imagen.sprite : elegido;
+            float aspect = referencia.rect.width / referencia.rect.height;
             if (size.x / Mathf.Max(1f, size.y) > aspect) size.x = size.y * aspect;
             else size.y = size.x / aspect;
         }
@@ -217,12 +258,40 @@ public sealed class BotonArcadeMenuUI : MonoBehaviour, IPointerEnterHandler, IPo
         }
     }
 
+    private void ActualizarSuperficies()
+    {
+        float p = presion * presion * (3f - 2f * presion) * profundidadHundimiento;
+        for (int i = 0; i < superficiesAdicionales.Length; i++)
+        {
+            Image superficie = superficiesAdicionales[i];
+            if (superficie == null || materialesAdicionales[i] == null) continue;
+            if (p <= 0f) { superficie.material = originalesAdicionales[i]; continue; }
+            Sprite sprite = superficie.overrideSprite != null ? superficie.overrideSprite : superficie.sprite;
+            if (sprite == null) continue;
+            Vector4 uv = UnityEngine.Sprites.DataUtility.GetOuterUV(sprite);
+            Vector2 size = superficie.GetPixelAdjustedRect().size;
+            if (superficie.preserveAspect)
+            {
+                float aspect = sprite.rect.width / sprite.rect.height;
+                if (size.x / Mathf.Max(1f, size.y) > aspect) size.x = size.y * aspect;
+                else size.y = size.x / aspect;
+            }
+            Vector4 rect = new Vector4(uv.x, uv.y, uv.z - uv.x, uv.w - uv.y);
+            Vector4 tamano = new Vector4(Mathf.Max(1f, size.x), Mathf.Max(1f, size.y), 0, 0);
+            AplicarProfundidad(materialesAdicionales[i], rect, tamano, p);
+            superficie.material = materialesAdicionales[i];
+            if (superficie.materialForRendering != materialesAdicionales[i])
+                AplicarProfundidad(superficie.materialForRendering, rect, tamano, p);
+        }
+    }
+
     private void AplicarBorde(Material material, Vector4 rect, Vector4 size, Color luz)
     {
         material.SetVector("_UVRect", rect); material.SetVector("_Size", size);
         material.SetColor("_GlowColor", luz);
         material.SetVector("_Effect", new Vector4(grosorLinea, radioResplandor, fase, visibilidad));
         material.SetFloat("_GlowStrength", intensidadResplandor);
+        material.SetFloat("_BaseIntensity", contornoUniforme ? 0.85f : 0.35f);
     }
     private void AplicarProfundidad(Material material, Vector4 rect, Vector4 size, float p)
     {
@@ -283,11 +352,16 @@ public sealed class BotonArcadeMenuUI : MonoBehaviour, IPointerEnterHandler, IPo
         }
         if (imagen != null) { imagen.material = materialOriginal; imagen.overrideSprite = overrideOriginal; }
         if (borde != null) borde.enabled = false;
+        if (originalesAdicionales != null)
+            for (int i = 0; i < superficiesAdicionales.Length; i++)
+                if (superficiesAdicionales[i] != null) superficiesAdicionales[i].material = originalesAdicionales[i];
         encima = seleccionado = presionado = seleccionPorPuntero = false;
         puntero = int.MinValue; hover = presion = visibilidad = 0f;
     }
     private void OnDestroy()
     {
+        if (materialesAdicionales != null)
+            foreach (Material material in materialesAdicionales) if (material != null) Destroy(material);
         if (bordeMaterial != null) Destroy(bordeMaterial);
         if (profundidadMaterial != null) Destroy(profundidadMaterial);
         if (borde != null) Destroy(borde.gameObject);
