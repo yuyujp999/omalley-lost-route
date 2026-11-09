@@ -23,12 +23,13 @@ public sealed class TiendaUI : MonoBehaviour
     public Image personajeVistaPrevia;
     public Image bannerDescripcion;
     public TMP_Text textoMonedas;
-    public Sprite obtenido;
+    public Sprite equipar;
     public Sprite equipado;
     public AlineacionVistaPreviaUI alineacionVistaPrevia;
     public AvisoMonedasUI avisoMonedas;
 
     private int seleccionado;
+    private int ultimoEquipado = -1;
     private bool inicializado;
     private UnityAction[] seleccionar, actuar;
     private readonly float[] siguienteAccion = new float[4];
@@ -36,7 +37,7 @@ public sealed class TiendaUI : MonoBehaviour
     private void Start()
     {
         if (tarjetas == null || tarjetas.Length != 4 || personajeVistaPrevia == null ||
-            bannerDescripcion == null || textoMonedas == null || obtenido == null || equipado == null ||
+            bannerDescripcion == null || textoMonedas == null || equipar == null || equipado == null ||
             alineacionVistaPrevia == null || avisoMonedas == null)
         {
             Debug.LogError("TiendaUI: faltan referencias de la tienda.", this);
@@ -61,17 +62,27 @@ public sealed class TiendaUI : MonoBehaviour
     private void OnEnable()
     {
         TiendaGuardado.Cambio += Refrescar;
-        if (inicializado) Refrescar();
+        if (inicializado)
+        {
+            ultimoEquipado = -1;
+            Refrescar();
+        }
     }
 
     public void Seleccionar(int indice)
     {
         if (!inicializado || indice < 0 || indice >= 4) return;
+        MostrarVistaPrevia(indice);
+        if (TiendaGuardado.Leer().Posee(indice)) TiendaGuardado.Equipar(indice);
+        Refrescar();
+    }
+
+    private void MostrarVistaPrevia(int indice)
+    {
         seleccionado = indice;
         personajeVistaPrevia.sprite = tarjetas[indice].personaje;
         alineacionVistaPrevia.Alinear(tarjetas[indice].contenidoVisible);
         bannerDescripcion.sprite = tarjetas[indice].descripcion;
-        Refrescar();
     }
 
     public void Accionar(int indice)
@@ -79,12 +90,17 @@ public sealed class TiendaUI : MonoBehaviour
         if (!inicializado || indice < 0 || indice >= 4) return;
         if (Time.unscaledTime < siguienteAccion[indice]) return;
         siguienteAccion[indice] = Time.unscaledTime + 0.4f;
-        // Compra/equipamiento no ejecutan la seleccion de la tarjeta ni cambian la vista previa.
         TiendaDatos datos = TiendaGuardado.Leer();
         if (datos.Posee(indice))
             TiendaGuardado.Equipar(indice);
         else if (!TiendaGuardado.Comprar(indice))
+        {
             avisoMonedas.Mostrar();
+            Refrescar();
+            return;
+        }
+        // Tambien al pulsar EQUIPADO tras previsualizar otra tarjeta.
+        MostrarVistaPrevia(indice);
         Refrescar();
     }
 
@@ -92,11 +108,16 @@ public sealed class TiendaUI : MonoBehaviour
     {
         if (!inicializado) return;
         TiendaDatos datos = TiendaGuardado.Leer();
+        if (ultimoEquipado != datos.equipado)
+        {
+            ultimoEquipado = datos.equipado;
+            MostrarVistaPrevia(datos.equipado);
+        }
         textoMonedas.text = datos.monedas.ToString();
         for (int i = 0; i < 4; i++)
         {
             tarjetas[i].accion.CambiarSprite(datos.equipado == i ? equipado :
-                datos.Posee(i) ? obtenido : tarjetas[i].precio);
+                datos.Posee(i) ? equipar : tarjetas[i].precio);
             tarjetas[i].seleccion.resaltadoPersistente = seleccionado == i;
         }
     }

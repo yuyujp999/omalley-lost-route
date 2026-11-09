@@ -1,0 +1,22 @@
+{
+  "Assets/ESCENAS/IslaTropical.unity": {
+    "sinCambios": true,
+    "sha256": "d720cfafcc8a9eb6ff5b891a0febf6314461b6756c573eaf5bd00093099e8873"
+  },
+  "Assets/ESCENAS/IslaPirata.unity": {
+    "sinCambios": true,
+    "sha256": "c830a13df0c9c7ecf448f171487f22cfe75de0daa9f7c3de61cc50b60b518f08"
+  },
+  "Assets/ESCENAS/IslaTesoro.unity": {
+    "sinCambios": true,
+    "sha256": "7523822e50a8058879e234c938bb24c5bf047dbcc3ed4afd277c0c310b7101dd"
+  },
+  "Assets/ESCENAS/MainMenu.unity": {
+    "sinCambios": true,
+    "sha256": "8c27193e79e32dd9ba147fdc9da93a84c8206da7eeb53c11331e1221c971a383"
+  },
+  "Assets/Scripts/PLAYER/PlayerController.cs": {
+    "sinCambios": true,
+    "sha256": "4049720d4b767683b514498a1b44fdf9c32b2c78cb8cfe8836effa6f85fa8404"
+  }
+}

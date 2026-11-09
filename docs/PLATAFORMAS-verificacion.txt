@@ -1,0 +1,820 @@
+ESCENA IslaTropical
+REGRESION suelo=True aire=True salto=True fuerza=9
+CLONE SueloTropical(Clone) cells=12 bounds=Center: (-4.58, 1.30, 0.00), Extents: (0.00, 0.00, 0.00) shapes=0 layer=8 grid=GridQA (UnityEngine.Grid)
+SHAPECOPY PlataformasCaen  original=Center: (92.00, -0.50, 0.00), Extents: (24.00, 0.50, 0.00) copia=Center: (92.00, -0.50, 0.00), Extents: (24.00, 0.50, 0.00) shapes=14
+SHAPECOPY PuenteAnimado original=Center: (47.56, 0.22, 0.00), Extents: (6.00, 1.00, 0.00) copia=Center: (47.56, 0.22, 0.00), Extents: (6.00, 1.00, 0.00) shapes=7
+CLONE PuenteAnimado(Clone) cells=0 bounds=Center: (3.90, 0.61, 0.00), Extents: (0.00, 0.00, 0.00) shapes=0 layer=8 grid=GridQA (UnityEngine.Grid)
+RAY x=67,500000 y=0,500000 collider=JugadorQA
+RAY x=67,950000 y=0,500000 collider=JugadorQA
+RAY x=68,050000 y=0,500000 collider=JugadorQA
+RAY x=68,500000 y=0,500000 collider=JugadorQA
+RAY x=68,500000 y=0,500000 collider=JugadorQA
+RAY x=68,950000 y=0,000000 collider=PlataformasCaen _ShapesQA
+RAY x=69,050000 y=0,000000 collider=PlataformasCaen _ShapesQA
+RAY x=69,500000 y=0,000000 collider=PlataformasCaen _ShapesQA
+SIM rango=68..69 v=5 variante=0 fase=0 final=(68.999980, 0.969051) minY=0,969051 objetivo=68,9 PASS=True
+SIM rango=68..69 v=5 variante=4 fase=0 final=(68.999980, 0.969051) minY=0,969051 objetivo=68,9 PASS=True
+SIM rango=68..69 v=-5 variante=0 fase=0 final=(68.000020, 0.969051) minY=0,969051 objetivo=68,1 PASS=True
+SIM rango=68..69 v=-5 variante=4 fase=0 final=(68.000020, 0.969051) minY=0,969051 objetivo=68,1 PASS=True
+CLONE SueloTropical(Clone) cells=12 bounds=Center: (-4.58, 1.30, 0.00), Extents: (0.00, 0.00, 0.00) shapes=0 layer=8 grid=GridQA (UnityEngine.Grid)
+SHAPECOPY PlataformasCaen  original=Center: (92.00, -0.50, 0.00), Extents: (24.00, 0.50, 0.00) copia=Center: (92.00, -0.50, 0.00), Extents: (24.00, 0.50, 0.00) shapes=14
+SHAPECOPY PuenteAnimado original=Center: (47.56, 0.22, 0.00), Extents: (6.00, 1.00, 0.00) copia=Center: (47.56, 0.22, 0.00), Extents: (6.00, 1.00, 0.00) shapes=7
+CLONE PuenteAnimado(Clone) cells=0 bounds=Center: (3.90, 0.61, 0.00), Extents: (0.00, 0.00, 0.00) shapes=0 layer=8 grid=GridQA (UnityEngine.Grid)
+RAY x=68,500000 y=0,500000 collider=JugadorQA
+RAY x=68,950000 y=0,500000 collider=JugadorQA
+RAY x=69,050000 y=0,500000 collider=JugadorQA
+RAY x=69,500000 y=0,500000 collider=JugadorQA
+RAY x=69,500000 y=0,500000 collider=JugadorQA
+RAY x=69,950000 y=0,000000 collider=PlataformasCaen _ShapesQA
+RAY x=70,050000 y=0,000000 collider=PlataformasCaen _ShapesQA
+RAY x=70,500000 y=0,000000 collider=PlataformasCaen _ShapesQA
+SIM rango=69..70 v=5 variante=0 fase=0 final=(69.999980, 0.969051) minY=0,969051 objetivo=69,9 PASS=True
+SIM rango=69..70 v=5 variante=4 fase=0 final=(69.999980, 0.969051) minY=0,969051 objetivo=69,9 PASS=True
+SIM rango=69..70 v=-5 variante=0 fase=0 final=(69.000020, 0.969051) minY=0,969051 objetivo=69,1 PASS=True
+SIM rango=69..70 v=-5 variante=4 fase=0 final=(69.000020, 0.969051) minY=0,969051 objetivo=69,1 PASS=True
+CLONE SueloTropical(Clone) cells=12 bounds=Center: (-4.58, 1.30, 0.00), Extents: (0.00, 0.00, 0.00) shapes=0 layer=8 grid=GridQA (UnityEngine.Grid)
+SHAPECOPY PlataformasCaen  original=Center: (92.00, -0.50, 0.00), Extents: (24.00, 0.50, 0.00) copia=Center: (92.00, -0.50, 0.00), Extents: (24.00, 0.50, 0.00) shapes=14
+SHAPECOPY PuenteAnimado original=Center: (47.56, 0.22, 0.00), Extents: (6.00, 1.00, 0.00) copia=Center: (47.56, 0.22, 0.00), Extents: (6.00, 1.00, 0.00) shapes=7
+CLONE PuenteAnimado(Clone) cells=0 bounds=Center: (3.90, 0.61, 0.00), Extents: (0.00, 0.00, 0.00) shapes=0 layer=8 grid=GridQA (UnityEngine.Grid)
+RAY x=69,500000 y=0,500000 collider=JugadorQA
+RAY x=69,950000 y=0,500000 collider=JugadorQA
+RAY x=70,050000 y=0,500000 collider=JugadorQA
+RAY x=70,500000 y=0,500000 collider=JugadorQA
+RAY x=70,500000 y=0,500000 collider=JugadorQA
+RAY x=70,950000 y=0,000000 collider=PlataformasCaen _ShapesQA
+RAY x=71,050000 y=0,000000 collider=PlataformasCaen _ShapesQA
+RAY x=71,500000 y=0,000000 collider=PlataformasCaen _ShapesQA
+SIM rango=70..71 v=5 variante=0 fase=0 final=(70.999980, 0.969051) minY=0,969051 objetivo=70,9 PASS=True
+SIM rango=70..71 v=5 variante=4 fase=0 final=(70.999980, 0.969051) minY=0,969051 objetivo=70,9 PASS=True
+SIM rango=70..71 v=-5 variante=0 fase=0 final=(70.000020, 0.969051) minY=0,969051 objetivo=70,1 PASS=True
+SIM rango=70..71 v=-5 variante=4 fase=0 final=(70.000020, 0.969051) minY=0,969051 objetivo=70,1 PASS=True
+CLONE SueloTropical(Clone) cells=12 bounds=Center: (-4.58, 1.30, 0.00), Extents: (0.00, 0.00, 0.00) shapes=0 layer=8 grid=GridQA (UnityEngine.Grid)
+SHAPECOPY PlataformasCaen  original=Center: (92.00, -0.50, 0.00), Extents: (24.00, 0.50, 0.00) copia=Center: (92.00, -0.50, 0.00), Extents: (24.00, 0.50, 0.00) shapes=14
+SHAPECOPY PuenteAnimado original=Center: (47.56, 0.22, 0.00), Extents: (6.00, 1.00, 0.00) copia=Center: (47.56, 0.22, 0.00), Extents: (6.00, 1.00, 0.00) shapes=7
+CLONE PuenteAnimado(Clone) cells=0 bounds=Center: (3.90, 0.61, 0.00), Extents: (0.00, 0.00, 0.00) shapes=0 layer=8 grid=GridQA (UnityEngine.Grid)
+RAY x=70,500000 y=0,500000 collider=JugadorQA
+RAY x=70,950000 y=0,500000 collider=JugadorQA
+RAY x=71,050000 y=0,500000 collider=JugadorQA
+RAY x=71,500000 y=0,500000 collider=JugadorQA
+RAY x=71,500000 y=0,500000 collider=JugadorQA
+RAY x=71,950000 y=0,000000 collider=PlataformasCaen _ShapesQA
+RAY x=72,050000 y=0,000000 collider=PlataformasCaen _ShapesQA
+RAY x=72,500000 y=0,000000 collider=PlataformasCaen _ShapesQA
+SIM rango=71..72 v=5 variante=0 fase=0 final=(71.999980, 0.969051) minY=0,969051 objetivo=71,9 PASS=True
+SIM rango=71..72 v=5 variante=4 fase=0 final=(71.999980, 0.969051) minY=0,969051 objetivo=71,9 PASS=True
+SIM rango=71..72 v=-5 variante=0 fase=0 final=(71.000020, 0.969051) minY=0,969051 objetivo=71,1 PASS=True
+SIM rango=71..72 v=-5 variante=4 fase=0 final=(71.000020, 0.969051) minY=0,969051 objetivo=71,1 PASS=True
+CLONE SueloTropical(Clone) cells=12 bounds=Center: (-4.58, 1.30, 0.00), Extents: (0.00, 0.00, 0.00) shapes=0 layer=8 grid=GridQA (UnityEngine.Grid)
+SHAPECOPY PlataformasCaen  original=Center: (92.00, -0.50, 0.00), Extents: (24.00, 0.50, 0.00) copia=Center: (92.00, -0.50, 0.00), Extents: (24.00, 0.50, 0.00) shapes=14
+SHAPECOPY PuenteAnimado original=Center: (47.56, 0.22, 0.00), Extents: (6.00, 1.00, 0.00) copia=Center: (47.56, 0.22, 0.00), Extents: (6.00, 1.00, 0.00) shapes=7
+CLONE PuenteAnimado(Clone) cells=0 bounds=Center: (3.90, 0.61, 0.00), Extents: (0.00, 0.00, 0.00) shapes=0 layer=8 grid=GridQA (UnityEngine.Grid)
+RAY x=71,500000 y=0,500000 collider=JugadorQA
+RAY x=71,950000 y=0,500000 collider=JugadorQA
+RAY x=72,050000 y=0,500000 collider=JugadorQA
+RAY x=72,500000 y=0,500000 collider=JugadorQA
+RAY x=72,500000 y=0,500000 collider=JugadorQA
+RAY x=72,950000 y=0,000000 collider=PlataformasCaen _ShapesQA
+RAY x=73,050000 y=0,000000 collider=PlataformasCaen _ShapesQA
+RAY x=73,500000 y=0,000000 collider=PlataformasCaen _ShapesQA
+SIM rango=72..73 v=5 variante=0 fase=0 final=(72.999980, 0.969051) minY=0,969051 objetivo=72,9 PASS=True
+SIM rango=72..73 v=5 variante=4 fase=0 final=(72.999980, 0.969051) minY=0,969051 objetivo=72,9 PASS=True
+SIM rango=72..73 v=-5 variante=0 fase=0 final=(72.000020, 0.969051) minY=0,969051 objetivo=72,1 PASS=True
+SIM rango=72..73 v=-5 variante=4 fase=0 final=(72.000020, 0.969051) minY=0,969051 objetivo=72,1 PASS=True
+CLONE SueloTropical(Clone) cells=12 bounds=Center: (-4.58, 1.30, 0.00), Extents: (0.00, 0.00, 0.00) shapes=0 layer=8 grid=GridQA (UnityEngine.Grid)
+SHAPECOPY PlataformasCaen  original=Center: (92.00, -0.50, 0.00), Extents: (24.00, 0.50, 0.00) copia=Center: (92.00, -0.50, 0.00), Extents: (24.00, 0.50, 0.00) shapes=14
+SHAPECOPY PuenteAnimado original=Center: (47.56, 0.22, 0.00), Extents: (6.00, 1.00, 0.00) copia=Center: (47.56, 0.22, 0.00), Extents: (6.00, 1.00, 0.00) shapes=7
+CLONE PuenteAnimado(Clone) cells=0 bounds=Center: (3.90, 0.61, 0.00), Extents: (0.00, 0.00, 0.00) shapes=0 layer=8 grid=GridQA (UnityEngine.Grid)
+RAY x=72,500000 y=0,500000 collider=JugadorQA
+RAY x=72,950000 y=0,500000 collider=JugadorQA
+RAY x=73,050000 y=0,500000 collider=JugadorQA
+RAY x=73,500000 y=0,500000 collider=JugadorQA
+RAY x=73,500000 y=0,500000 collider=JugadorQA
+RAY x=73,950000 y=0,000000 collider=PlataformasCaen _ShapesQA
+RAY x=74,050000 y=0,000000 collider=PlataformasCaen _ShapesQA
+RAY x=74,500000 y=0,000000 collider=PlataformasCaen _ShapesQA
+SIM rango=73..74 v=5 variante=0 fase=0 final=(73.999980, 0.969051) minY=0,969051 objetivo=73,9 PASS=True
+SIM rango=73..74 v=5 variante=4 fase=0 final=(73.999980, 0.969051) minY=0,969051 objetivo=73,9 PASS=True
+SIM rango=73..74 v=-5 variante=0 fase=0 final=(73.000020, 0.969051) minY=0,969051 objetivo=73,1 PASS=True
+SIM rango=73..74 v=-5 variante=4 fase=0 final=(73.000020, 0.969051) minY=0,969051 objetivo=73,1 PASS=True
+CLONE SueloTropical(Clone) cells=12 bounds=Center: (-4.58, 1.30, 0.00), Extents: (0.00, 0.00, 0.00) shapes=0 layer=8 grid=GridQA (UnityEngine.Grid)
+SHAPECOPY PlataformasCaen  original=Center: (92.00, -0.50, 0.00), Extents: (24.00, 0.50, 0.00) copia=Center: (92.00, -0.50, 0.00), Extents: (24.00, 0.50, 0.00) shapes=14
+SHAPECOPY PuenteAnimado original=Center: (47.56, 0.22, 0.00), Extents: (6.00, 1.00, 0.00) copia=Center: (47.56, 0.22, 0.00), Extents: (6.00, 1.00, 0.00) shapes=7
+CLONE PuenteAnimado(Clone) cells=0 bounds=Center: (3.90, 0.61, 0.00), Extents: (0.00, 0.00, 0.00) shapes=0 layer=8 grid=GridQA (UnityEngine.Grid)
+RAY x=73,500000 y=0,500000 collider=JugadorQA
+RAY x=73,950000 y=0,500000 collider=JugadorQA
+RAY x=74,050000 y=0,500000 collider=JugadorQA
+RAY x=74,500000 y=0,500000 collider=JugadorQA
+RAY x=74,500000 y=0,500000 collider=JugadorQA
+RAY x=74,950000 y=0,000000 collider=PlataformasCaen _ShapesQA
+RAY x=75,050000 y=0,000000 collider=PlataformasCaen _ShapesQA
+RAY x=75,500000 y=0,000000 collider=PlataformasCaen _ShapesQA
+SIM rango=74..75 v=5 variante=0 fase=0 final=(74.999980, 0.969051) minY=0,969051 objetivo=74,9 PASS=True
+SIM rango=74..75 v=5 variante=4 fase=0 final=(74.999980, 0.969051) minY=0,969051 objetivo=74,9 PASS=True
+SIM rango=74..75 v=-5 variante=0 fase=0 final=(74.000020, 0.969051) minY=0,969051 objetivo=74,1 PASS=True
+SIM rango=74..75 v=-5 variante=4 fase=0 final=(74.000020, 0.969051) minY=0,969051 objetivo=74,1 PASS=True
+CLONE SueloTropical(Clone) cells=12 bounds=Center: (-4.58, 1.30, 0.00), Extents: (0.00, 0.00, 0.00) shapes=0 layer=8 grid=GridQA (UnityEngine.Grid)
+SHAPECOPY PlataformasCaen  original=Center: (92.00, -0.50, 0.00), Extents: (24.00, 0.50, 0.00) copia=Center: (92.00, -0.50, 0.00), Extents: (24.00, 0.50, 0.00) shapes=14
+SHAPECOPY PuenteAnimado original=Center: (47.56, 0.22, 0.00), Extents: (6.00, 1.00, 0.00) copia=Center: (47.56, 0.22, 0.00), Extents: (6.00, 1.00, 0.00) shapes=7
+CLONE PuenteAnimado(Clone) cells=0 bounds=Center: (3.90, 0.61, 0.00), Extents: (0.00, 0.00, 0.00) shapes=0 layer=8 grid=GridQA (UnityEngine.Grid)
+RAY x=74,500000 y=0,500000 collider=JugadorQA
+RAY x=74,950000 y=0,500000 collider=JugadorQA
+RAY x=75,050000 y=0,500000 collider=JugadorQA
+RAY x=75,500000 y=0,500000 collider=JugadorQA
+RAY x=75,500000 y=0,500000 collider=JugadorQA
+RAY x=75,950000 y=0,000000 collider=PlataformasCaen _ShapesQA
+RAY x=76,050000 y=0,000000 collider=PlataformasCaen _ShapesQA
+RAY x=76,500000 y=0,000000 collider=PlataformasCaen _ShapesQA
+SIM rango=75..76 v=5 variante=0 fase=0 final=(75.999980, 0.969051) minY=0,969051 objetivo=75,9 PASS=True
+SIM rango=75..76 v=5 variante=4 fase=0 final=(75.999980, 0.969051) minY=0,969051 objetivo=75,9 PASS=True
+SIM rango=75..76 v=-5 variante=0 fase=0 final=(75.000020, 0.969051) minY=0,969051 objetivo=75,1 PASS=True
+SIM rango=75..76 v=-5 variante=4 fase=0 final=(75.000020, 0.969051) minY=0,969051 objetivo=75,1 PASS=True
+CLONE SueloTropical(Clone) cells=12 bounds=Center: (-4.58, 1.30, 0.00), Extents: (0.00, 0.00, 0.00) shapes=0 layer=8 grid=GridQA (UnityEngine.Grid)
+SHAPECOPY PlataformasCaen  original=Center: (92.00, -0.50, 0.00), Extents: (24.00, 0.50, 0.00) copia=Center: (92.00, -0.50, 0.00), Extents: (24.00, 0.50, 0.00) shapes=14
+SHAPECOPY PuenteAnimado original=Center: (47.56, 0.22, 0.00), Extents: (6.00, 1.00, 0.00) copia=Center: (47.56, 0.22, 0.00), Extents: (6.00, 1.00, 0.00) shapes=7
+CLONE PuenteAnimado(Clone) cells=0 bounds=Center: (3.90, 0.61, 0.00), Extents: (0.00, 0.00, 0.00) shapes=0 layer=8 grid=GridQA (UnityEngine.Grid)
+RAY x=75,500000 y=0,500000 collider=JugadorQA
+RAY x=75,950000 y=0,500000 collider=JugadorQA
+RAY x=76,050000 y=0,500000 collider=JugadorQA
+RAY x=76,500000 y=0,500000 collider=JugadorQA
+RAY x=76,500000 y=0,500000 collider=JugadorQA
+RAY x=76,950000 y=0,000000 collider=PlataformasCaen _ShapesQA
+RAY x=77,050000 y=0,000000 collider=PlataformasCaen _ShapesQA
+RAY x=77,500000 y=0,000000 collider=PlataformasCaen _ShapesQA
+SIM rango=76..77 v=5 variante=0 fase=0 final=(76.999980, 0.969051) minY=0,969051 objetivo=76,9 PASS=True
+SIM rango=76..77 v=5 variante=4 fase=0 final=(76.999980, 0.969051) minY=0,969051 objetivo=76,9 PASS=True
+SIM rango=76..77 v=-5 variante=0 fase=0 final=(76.000020, 0.969051) minY=0,969051 objetivo=76,1 PASS=True
+SIM rango=76..77 v=-5 variante=4 fase=0 final=(76.000020, 0.969051) minY=0,969051 objetivo=76,1 PASS=True
+CLONE SueloTropical(Clone) cells=12 bounds=Center: (-4.58, 1.30, 0.00), Extents: (0.00, 0.00, 0.00) shapes=0 layer=8 grid=GridQA (UnityEngine.Grid)
+SHAPECOPY PlataformasCaen  original=Center: (92.00, -0.50, 0.00), Extents: (24.00, 0.50, 0.00) copia=Center: (92.00, -0.50, 0.00), Extents: (24.00, 0.50, 0.00) shapes=14
+SHAPECOPY PuenteAnimado original=Center: (47.56, 0.22, 0.00), Extents: (6.00, 1.00, 0.00) copia=Center: (47.56, 0.22, 0.00), Extents: (6.00, 1.00, 0.00) shapes=7
+CLONE PuenteAnimado(Clone) cells=0 bounds=Center: (3.90, 0.61, 0.00), Extents: (0.00, 0.00, 0.00) shapes=0 layer=8 grid=GridQA (UnityEngine.Grid)
+RAY x=76,500000 y=0,500000 collider=JugadorQA
+RAY x=76,950000 y=0,500000 collider=JugadorQA
+RAY x=77,050000 y=0,500000 collider=JugadorQA
+RAY x=77,500000 y=0,500000 collider=JugadorQA
+RAY x=77,500000 y=0,500000 collider=JugadorQA
+RAY x=77,950000 y=0,000000 collider=PlataformasCaen _ShapesQA
+RAY x=78,050000 y=0,000000 collider=
+RAY x=78,500000 y=0,000000 collider=
+SIM rango=77..78 v=5 variante=0 fase=0 final=(77.999980, 0.969051) minY=0,969051 objetivo=77,9 PASS=True
+SIM rango=77..78 v=5 variante=4 fase=0 final=(77.999980, 0.969051) minY=0,969051 objetivo=77,9 PASS=True
+SIM rango=77..78 v=-5 variante=0 fase=0 final=(77.000020, 0.969051) minY=0,969051 objetivo=77,1 PASS=True
+SIM rango=77..78 v=-5 variante=4 fase=0 final=(77.000020, 0.969051) minY=0,969051 objetivo=77,1 PASS=True
+CLONE SueloTropical(Clone) cells=12 bounds=Center: (-4.58, 1.30, 0.00), Extents: (0.00, 0.00, 0.00) shapes=0 layer=8 grid=GridQA (UnityEngine.Grid)
+SHAPECOPY PlataformasCaen  original=Center: (92.00, -0.50, 0.00), Extents: (24.00, 0.50, 0.00) copia=Center: (92.00, -0.50, 0.00), Extents: (24.00, 0.50, 0.00) shapes=14
+SHAPECOPY PuenteAnimado original=Center: (47.56, 0.22, 0.00), Extents: (6.00, 1.00, 0.00) copia=Center: (47.56, 0.22, 0.00), Extents: (6.00, 1.00, 0.00) shapes=7
+CLONE PuenteAnimado(Clone) cells=0 bounds=Center: (3.90, 0.61, 0.00), Extents: (0.00, 0.00, 0.00) shapes=0 layer=8 grid=GridQA (UnityEngine.Grid)
+RAY x=109,500000 y=0,500000 collider=JugadorQA
+RAY x=109,950000 y=0,500000 collider=JugadorQA
+RAY x=110,050000 y=0,500000 collider=JugadorQA
+RAY x=110,500000 y=0,500000 collider=JugadorQA
+RAY x=110,500000 y=0,500000 collider=JugadorQA
+RAY x=110,950000 y=0,000000 collider=PlataformasCaen _ShapesQA
+RAY x=111,050000 y=0,000000 collider=PlataformasCaen _ShapesQA
+RAY x=111,500000 y=0,000000 collider=PlataformasCaen _ShapesQA
+SIM rango=110..111 v=5 variante=0 fase=0 final=(111.000000, 0.969051) minY=0,969051 objetivo=110,9 PASS=True
+SIM rango=110..111 v=5 variante=4 fase=0 final=(111.000000, 0.969051) minY=0,969051 objetivo=110,9 PASS=True
+SIM rango=110..111 v=-5 variante=0 fase=0 final=(110.000000, 0.969051) minY=0,969051 objetivo=110,1 PASS=True
+SIM rango=110..111 v=-5 variante=4 fase=0 final=(110.000000, 0.969051) minY=0,969051 objetivo=110,1 PASS=True
+CLONE SueloTropical(Clone) cells=12 bounds=Center: (-4.58, 1.30, 0.00), Extents: (0.00, 0.00, 0.00) shapes=0 layer=8 grid=GridQA (UnityEngine.Grid)
+SHAPECOPY PlataformasCaen  original=Center: (92.00, -0.50, 0.00), Extents: (24.00, 0.50, 0.00) copia=Center: (92.00, -0.50, 0.00), Extents: (24.00, 0.50, 0.00) shapes=14
+SHAPECOPY PuenteAnimado original=Center: (47.56, 0.22, 0.00), Extents: (6.00, 1.00, 0.00) copia=Center: (47.56, 0.22, 0.00), Extents: (6.00, 1.00, 0.00) shapes=7
+CLONE PuenteAnimado(Clone) cells=0 bounds=Center: (3.90, 0.61, 0.00), Extents: (0.00, 0.00, 0.00) shapes=0 layer=8 grid=GridQA (UnityEngine.Grid)
+RAY x=110,500000 y=0,500000 collider=JugadorQA
+RAY x=110,950000 y=0,500000 collider=JugadorQA
+RAY x=111,050000 y=0,500000 collider=JugadorQA
+RAY x=111,500000 y=0,500000 collider=JugadorQA
+RAY x=111,500000 y=0,500000 collider=JugadorQA
+RAY x=111,950000 y=0,000000 collider=PlataformasCaen _ShapesQA
+RAY x=112,050000 y=0,000000 collider=
+RAY x=112,500000 y=0,000000 collider=
+SIM rango=111..112 v=5 variante=0 fase=0 final=(112.000000, 0.969051) minY=0,969051 objetivo=111,9 PASS=True
+SIM rango=111..112 v=5 variante=4 fase=0 final=(112.000000, 0.969051) minY=0,969051 objetivo=111,9 PASS=True
+SIM rango=111..112 v=-5 variante=0 fase=0 final=(111.000000, 0.969051) minY=0,969051 objetivo=111,1 PASS=True
+SIM rango=111..112 v=-5 variante=4 fase=0 final=(111.000000, 0.969051) minY=0,969051 objetivo=111,1 PASS=True
+CLONE SueloTropical(Clone) cells=12 bounds=Center: (-4.58, 1.30, 0.00), Extents: (0.00, 0.00, 0.00) shapes=0 layer=8 grid=GridQA (UnityEngine.Grid)
+SHAPECOPY PlataformasCaen  original=Center: (92.00, -0.50, 0.00), Extents: (24.00, 0.50, 0.00) copia=Center: (92.00, -0.50, 0.00), Extents: (24.00, 0.50, 0.00) shapes=14
+SHAPECOPY PuenteAnimado original=Center: (47.56, 0.22, 0.00), Extents: (6.00, 1.00, 0.00) copia=Center: (47.56, 0.22, 0.00), Extents: (6.00, 1.00, 0.00) shapes=7
+CLONE PuenteAnimado(Clone) cells=0 bounds=Center: (3.90, 0.61, 0.00), Extents: (0.00, 0.00, 0.00) shapes=0 layer=8 grid=GridQA (UnityEngine.Grid)
+RAY x=113,500000 y=0,500000 collider=JugadorQA
+RAY x=113,950000 y=0,500000 collider=JugadorQA
+RAY x=114,050000 y=0,500000 collider=JugadorQA
+RAY x=114,500000 y=0,500000 collider=JugadorQA
+RAY x=114,500000 y=0,500000 collider=JugadorQA
+RAY x=114,950000 y=0,000000 collider=PlataformasCaen _ShapesQA
+RAY x=115,050000 y=0,000000 collider=PlataformasCaen _ShapesQA
+RAY x=115,500000 y=0,000000 collider=PlataformasCaen _ShapesQA
+SIM rango=114..115 v=5 variante=0 fase=0 final=(115.000000, 0.969051) minY=0,969051 objetivo=114,9 PASS=True
+SIM rango=114..115 v=5 variante=4 fase=0 final=(115.000000, 0.969051) minY=0,969051 objetivo=114,9 PASS=True
+SIM rango=114..115 v=-5 variante=0 fase=0 final=(114.000000, 0.969051) minY=0,969051 objetivo=114,1 PASS=True
+SIM rango=114..115 v=-5 variante=4 fase=0 final=(114.000000, 0.969051) minY=0,969051 objetivo=114,1 PASS=True
+CLONE SueloTropical(Clone) cells=12 bounds=Center: (-4.58, 1.30, 0.00), Extents: (0.00, 0.00, 0.00) shapes=0 layer=8 grid=GridQA (UnityEngine.Grid)
+SHAPECOPY PlataformasCaen  original=Center: (92.00, -0.50, 0.00), Extents: (24.00, 0.50, 0.00) copia=Center: (92.00, -0.50, 0.00), Extents: (24.00, 0.50, 0.00) shapes=14
+SHAPECOPY PuenteAnimado original=Center: (47.56, 0.22, 0.00), Extents: (6.00, 1.00, 0.00) copia=Center: (47.56, 0.22, 0.00), Extents: (6.00, 1.00, 0.00) shapes=7
+CLONE PuenteAnimado(Clone) cells=0 bounds=Center: (3.90, 0.61, 0.00), Extents: (0.00, 0.00, 0.00) shapes=0 layer=8 grid=GridQA (UnityEngine.Grid)
+RAY x=114,500000 y=0,500000 collider=JugadorQA
+RAY x=114,950000 y=0,500000 collider=JugadorQA
+RAY x=115,050000 y=0,500000 collider=JugadorQA
+RAY x=115,500000 y=0,500000 collider=JugadorQA
+RAY x=115,500000 y=0,500000 collider=JugadorQA
+RAY x=115,950000 y=0,000000 collider=PlataformasCaen _ShapesQA
+RAY x=116,050000 y=0,000000 collider=
+RAY x=116,500000 y=0,000000 collider=
+SIM rango=115..116 v=5 variante=0 fase=0 final=(116.000000, 0.969051) minY=0,969051 objetivo=115,9 PASS=True
+SIM rango=115..116 v=5 variante=4 fase=0 final=(116.000000, 0.969051) minY=0,969051 objetivo=115,9 PASS=True
+SIM rango=115..116 v=-5 variante=0 fase=0 final=(115.000000, 0.969051) minY=0,969051 objetivo=115,1 PASS=True
+SIM rango=115..116 v=-5 variante=4 fase=0 final=(115.000000, 0.969051) minY=0,969051 objetivo=115,1 PASS=True
+SIM rango=89,42..94,44 v=2 variante=4 fase=0,017 final=(95.948300, 3.267616) minY=3,264042 objetivo=95,94 PASS=True
+SIM rango=89,42..94,44 v=-2 variante=4 fase=0,017 final=(87.901340, 3.265866) minY=3,263966 objetivo=87,92 PASS=True
+SIM rango=89,42..94,44 v=5 variante=4 fase=0,017 final=(96.007170, 3.264057) minY=3,256876 objetivo=95,94 PASS=True
+SIM rango=89,42..94,44 v=-5 variante=4 fase=0,017 final=(87.829380, 3.264044) minY=3,264035 objetivo=87,92 PASS=True
+SIM rango=89,42..94,44 v=8 variante=4 fase=0,017 final=(96.097180, 3.264090) minY=3,264042 objetivo=95,94 PASS=True
+SIM rango=89,42..94,44 v=-8 variante=4 fase=0,017 final=(87.762820, 3.264041) minY=3,264035 objetivo=87,92 PASS=True
+SIM rango=89,42..94,44 v=2 variante=4 fase=0,041 final=(95.957610, 3.265496) minY=3,264042 objetivo=95,94 PASS=True
+SIM rango=89,42..94,44 v=-2 variante=4 fase=0,041 final=(87.907860, 3.267143) minY=3,253409 objetivo=87,92 PASS=True
+SIM rango=89,42..94,44 v=5 variante=4 fase=0,041 final=(95.956030, 3.264072) minY=3,258964 objetivo=95,94 PASS=True
+SIM rango=89,42..94,44 v=-5 variante=4 fase=0,041 final=(87.911540, 3.264044) minY=3,253152 objetivo=87,92 PASS=True
+SIM rango=89,42..94,44 v=8 variante=4 fase=0,041 final=(96.096770, 3.264075) minY=3,253716 objetivo=95,94 PASS=True
+SIM rango=89,42..94,44 v=-8 variante=4 fase=0,041 final=(87.898820, 3.264043) minY=3,264034 objetivo=87,92 PASS=True
+SIM rango=89,42..94,44 v=2 variante=4 fase=0,079 final=(95.951220, 3.264077) minY=3,255177 objetivo=95,94 PASS=True
+SIM rango=89,42..94,44 v=-2 variante=4 fase=0,079 final=(87.888040, 3.267977) minY=3,254137 objetivo=87,92 PASS=True
+SIM rango=89,42..94,44 v=5 variante=4 fase=0,079 final=(95.987700, 3.264072) minY=3,264042 objetivo=95,94 PASS=True
+SIM rango=89,42..94,44 v=-5 variante=4 fase=0,079 final=(87.862700, 3.268077) minY=3,264035 objetivo=87,92 PASS=True
+SIM rango=89,42..94,44 v=8 variante=4 fase=0,079 final=(95.999140, 3.264090) minY=3,264042 objetivo=95,94 PASS=True
+SIM rango=89,42..94,44 v=-8 variante=4 fase=0,079 final=(87.898220, 3.264043) minY=3,264034 objetivo=87,92 PASS=True
+SIM rango=89,42..94,44 v=2 variante=4 fase=0,113 final=(95.942460, 3.267743) minY=3,258778 objetivo=95,94 PASS=True
+SIM rango=89,42..94,44 v=-2 variante=4 fase=0,113 final=(87.906830, 3.264043) minY=3,258827 objetivo=87,92 PASS=True
+SIM rango=89,42..94,44 v=5 variante=4 fase=0,113 final=(96.028660, 3.264075) minY=3,253701 objetivo=95,94 PASS=True
+SIM rango=89,42..94,44 v=-5 variante=4 fase=0,113 final=(87.838810, 3.264044) minY=3,264035 objetivo=87,92 PASS=True
+SIM rango=89,42..94,44 v=8 variante=4 fase=0,113 final=(96.002900, 3.264061) minY=3,264043 objetivo=95,94 PASS=True
+SIM rango=89,42..94,44 v=-8 variante=4 fase=0,113 final=(87.826820, 3.264042) minY=3,264034 objetivo=87,92 PASS=True
+SIM rango=89,42..94,44 v=2 variante=0 fase=0 final=(88.680020, 3.264052) minY=3,264041 objetivo=95,94 PASS=False
+CONTACT SueloTropical(Clone)/JugadorQA normal=(-0.000010, 1.000000) point=(87.960010, 2.307493)
+CONTACT SueloTropical(Clone)/JugadorQA normal=(-0.000010, 1.000000) point=(89.400020, 2.307500)
+CONTACT ladrillo_10(Clone)/JugadorQA normal=(-1.000000, 0.000000) point=(89.410000, 2.315001)
+CONTACT ladrillo_10(Clone)/JugadorQA normal=(-1.000000, 0.000000) point=(89.410000, 2.320000)
+SIM rango=89,42..94,44 v=2 variante=1 fase=0 final=(88.680020, 3.264052) minY=3,264041 objetivo=95,94 PASS=False
+CONTACT SueloTropical(Clone)/JugadorQA normal=(-0.000010, 1.000000) point=(87.960010, 2.307493)
+CONTACT SueloTropical(Clone)/JugadorQA normal=(-0.000010, 1.000000) point=(89.400020, 2.307500)
+CONTACT ladrillo_10(Clone)/JugadorQA normal=(-1.000000, 0.000000) point=(89.410000, 2.315001)
+CONTACT ladrillo_10(Clone)/JugadorQA normal=(-1.000000, 0.000000) point=(89.410000, 2.320000)
+SIM rango=89,42..94,44 v=2 variante=2 fase=0 final=(95.957880, 3.268800) minY=3,264042 objetivo=95,94 PASS=True
+SIM rango=89,42..94,44 v=2 variante=3 fase=0 final=(95.966670, 3.268894) minY=3,247953 objetivo=95,94 PASS=True
+SIM rango=89,42..94,44 v=2 variante=4 fase=0 final=(95.957880, 3.268800) minY=3,264042 objetivo=95,94 PASS=True
+SIM rango=89,42..94,44 v=-2 variante=0 fase=0 final=(95.179990, 3.264036) minY=3,264036 objetivo=87,92 PASS=False
+CONTACT SueloTropical(Clone)/JugadorQA normal=(-0.000010, 1.000000) point=(94.459980, 2.307478)
+CONTACT SueloTropical(Clone)/JugadorQA normal=(-0.000010, 1.000000) point=(95.899990, 2.307485)
+CONTACT ladrillo_10 (6)(Clone)/JugadorQA normal=(1.000000, 0.000000) point=(94.449990, 2.314985)
+CONTACT ladrillo_10 (6)(Clone)/JugadorQA normal=(1.000000, 0.000000) point=(94.449990, 2.320000)
+SIM rango=89,42..94,44 v=-2 variante=1 fase=0 final=(95.179990, 3.264036) minY=3,264036 objetivo=87,92 PASS=False
+CONTACT SueloTropical(Clone)/JugadorQA normal=(-0.000010, 1.000000) point=(94.459980, 2.307478)
+CONTACT SueloTropical(Clone)/JugadorQA normal=(-0.000010, 1.000000) point=(95.899990, 2.307485)
+CONTACT ladrillo_10 (6)(Clone)/JugadorQA normal=(1.000000, 0.000000) point=(94.449990, 2.314985)
+CONTACT ladrillo_10 (6)(Clone)/JugadorQA normal=(1.000000, 0.000000) point=(94.449990, 2.320000)
+SIM rango=89,42..94,44 v=-2 variante=2 fase=0 final=(87.903300, 3.264123) minY=3,264035 objetivo=87,92 PASS=True
+SIM rango=89,42..94,44 v=-2 variante=3 fase=0 final=(90.157480, 3.264050) minY=3,247982 objetivo=87,92 PASS=False
+CONTACT ladrillo_10(Clone)/JugadorQA normal=(0.000000, 1.000000) point=(89.437480, 2.307500)
+CONTACT ladrillo_10(Clone)/JugadorQA normal=(0.000000, 1.000000) point=(90.134260, 2.307500)
+CONTACT ladrillo_10 (2)(Clone)/JugadorQA normal=(0.000000, 1.000000) point=(90.877480, 2.307500)
+CONTACT ladrillo_10 (2)(Clone)/JugadorQA normal=(0.000000, 1.000000) point=(90.848560, 2.307500)
+CONTACT ladrillo_10 (1)(Clone)/JugadorQA normal=(0.000000, 1.000000) point=(90.848560, 2.307500)
+CONTACT ladrillo_10 (1)(Clone)/JugadorQA normal=(0.000000, 1.000000) point=(90.134270, 2.307500)
+CONTACT SueloTropical(Clone)/JugadorQA normal=(1.000000, 0.000000) point=(89.428730, 2.314999)
+CONTACT SueloTropical(Clone)/JugadorQA normal=(1.000000, 0.000000) point=(89.428730, 2.320000)
+SIM rango=89,42..94,44 v=-2 variante=4 fase=0 final=(87.903300, 3.264123) minY=3,264035 objetivo=87,92 PASS=True
+CLONE SueloTropical(Clone) cells=12 bounds=Center: (-4.58, 1.30, 0.00), Extents: (0.00, 0.00, 0.00) shapes=0 layer=8 grid=GridQA (UnityEngine.Grid)
+SHAPECOPY PlataformasCaen  original=Center: (92.00, -0.50, 0.00), Extents: (24.00, 0.50, 0.00) copia=Center: (92.00, -0.50, 0.00), Extents: (24.00, 0.50, 0.00) shapes=14
+SHAPECOPY PuenteAnimado original=Center: (47.56, 0.22, 0.00), Extents: (6.00, 1.00, 0.00) copia=Center: (47.56, 0.22, 0.00), Extents: (6.00, 1.00, 0.00) shapes=7
+CLONE PuenteAnimado(Clone) cells=0 bounds=Center: (3.90, 0.61, 0.00), Extents: (0.00, 0.00, 0.00) shapes=0 layer=8 grid=GridQA (UnityEngine.Grid)
+RAY x=88,920000 y=2,299995 collider=SueloTropical(Clone)
+RAY x=89,370000 y=2,299999 collider=SueloTropical(Clone)
+RAY x=89,470000 y=2,300000 collider=ladrillo_10(Clone)
+RAY x=89,920000 y=2,300000 collider=ladrillo_10(Clone)
+RAY x=93,940000 y=2,300000 collider=ladrillo_10 (6)(Clone)
+RAY x=94,390000 y=2,300000 collider=ladrillo_10 (6)(Clone)
+RAY x=94,490010 y=2,299971 collider=SueloTropical(Clone)
+RAY x=94,940000 y=2,299976 collider=SueloTropical(Clone)
+SIM rango=89,42..94,44 v=5 variante=0 fase=0 final=(96.019870, 3.264086) minY=3,264041 objetivo=95,94 PASS=True
+SIM rango=89,42..94,44 v=5 variante=1 fase=0 final=(96.019870, 3.264086) minY=3,264041 objetivo=95,94 PASS=True
+SIM rango=89,42..94,44 v=5 variante=2 fase=0 final=(96.010960, 3.268380) minY=3,264042 objetivo=95,94 PASS=True
+SIM rango=89,42..94,44 v=5 variante=3 fase=0 final=(96.013050, 3.264071) minY=3,246369 objetivo=95,94 PASS=True
+SIM rango=89,42..94,44 v=5 variante=4 fase=0 final=(96.010960, 3.268380) minY=3,264042 objetivo=95,94 PASS=True
+SIM rango=89,42..94,44 v=-5 variante=0 fase=0 final=(87.840130, 3.264043) minY=3,264036 objetivo=87,92 PASS=True
+SIM rango=89,42..94,44 v=-5 variante=1 fase=0 final=(87.840130, 3.264043) minY=3,264036 objetivo=87,92 PASS=True
+SIM rango=89,42..94,44 v=-5 variante=2 fase=0 final=(87.856800, 3.264043) minY=3,262474 objetivo=87,92 PASS=True
+SIM rango=89,42..94,44 v=-5 variante=3 fase=0 final=(87.855520, 3.266286) minY=3,229531 objetivo=87,92 PASS=True
+SIM rango=89,42..94,44 v=-5 variante=4 fase=0 final=(87.856800, 3.264043) minY=3,262474 objetivo=87,92 PASS=True
+SIM rango=89,42..94,44 v=8 variante=0 fase=0 final=(93.680130, 3.264066) minY=3,264041 objetivo=95,94 PASS=False
+CONTACT ladrillo_10 (5)(Clone)/JugadorQA normal=(0.000000, 1.000000) point=(93.725710, 2.307508)
+CONTACT ladrillo_10 (5)(Clone)/JugadorQA normal=(0.000000, 1.000000) point=(92.971430, 2.307508)
+CONTACT ladrillo_10 (6)(Clone)/JugadorQA normal=(0.000000, 1.000000) point=(94.400130, 2.307508)
+CONTACT ladrillo_10 (6)(Clone)/JugadorQA normal=(0.000000, 1.000000) point=(93.685710, 2.307508)
+CONTACT ladrillo_10 (4)(Clone)/JugadorQA normal=(0.000000, 1.000000) point=(92.960130, 2.307508)
+CONTACT ladrillo_10 (4)(Clone)/JugadorQA normal=(0.000000, 1.000000) point=(93.011420, 2.307508)
+CONTACT SueloTropical(Clone)/JugadorQA normal=(-1.000000, -0.000031) point=(94.410060, 2.315015)
+CONTACT SueloTropical(Clone)/JugadorQA normal=(-1.000000, -0.000031) point=(94.410060, 2.319970)
+SIM rango=89,42..94,44 v=8 variante=1 fase=0 final=(93.680130, 3.264066) minY=3,264041 objetivo=95,94 PASS=False
+CONTACT ladrillo_10 (5)(Clone)/JugadorQA normal=(0.000000, 1.000000) point=(93.725710, 2.307508)
+CONTACT ladrillo_10 (5)(Clone)/JugadorQA normal=(0.000000, 1.000000) point=(92.971430, 2.307508)
+CONTACT ladrillo_10 (6)(Clone)/JugadorQA normal=(0.000000, 1.000000) point=(94.400130, 2.307508)
+CONTACT ladrillo_10 (6)(Clone)/JugadorQA normal=(0.000000, 1.000000) point=(93.685710, 2.307508)
+CONTACT ladrillo_10 (4)(Clone)/JugadorQA normal=(0.000000, 1.000000) point=(92.960130, 2.307508)
+CONTACT ladrillo_10 (4)(Clone)/JugadorQA normal=(0.000000, 1.000000) point=(93.011420, 2.307508)
+CONTACT SueloTropical(Clone)/JugadorQA normal=(-1.000000, -0.000031) point=(94.410060, 2.315015)
+CONTACT SueloTropical(Clone)/JugadorQA normal=(-1.000000, -0.000031) point=(94.410060, 2.319970)
+SIM rango=89,42..94,44 v=8 variante=2 fase=0 final=(96.076320, 3.264074) minY=3,243122 objetivo=95,94 PASS=True
+SIM rango=89,42..94,44 v=8 variante=3 fase=0 final=(93.680130, 3.264066) minY=3,264041 objetivo=95,94 PASS=False
+CONTACT ladrillo_10 (5)(Clone)/JugadorQA normal=(0.000000, 1.000000) point=(93.705710, 2.307508)
+CONTACT ladrillo_10 (5)(Clone)/JugadorQA normal=(0.000000, 1.000000) point=(92.991420, 2.307508)
+CONTACT ladrillo_10 (6)(Clone)/JugadorQA normal=(0.000000, 1.000000) point=(94.400130, 2.307508)
+CONTACT ladrillo_10 (6)(Clone)/JugadorQA normal=(0.000000, 1.000000) point=(93.705710, 2.307508)
+CONTACT ladrillo_10 (4)(Clone)/JugadorQA normal=(0.000000, 1.000000) point=(92.960130, 2.307508)
+CONTACT ladrillo_10 (4)(Clone)/JugadorQA normal=(0.000000, 1.000000) point=(92.991420, 2.307508)
+CONTACT SueloTropical(Clone)/JugadorQA normal=(-1.000000, -0.000031) point=(94.410060, 2.315015)
+CONTACT SueloTropical(Clone)/JugadorQA normal=(-1.000000, -0.000031) point=(94.410060, 2.319970)
+SIM rango=89,42..94,44 v=8 variante=4 fase=0 final=(96.076320, 3.264082) minY=3,264042 objetivo=95,94 PASS=True
+SIM rango=89,42..94,44 v=-8 variante=0 fase=0 final=(87.779820, 3.264042) minY=3,264035 objetivo=87,92 PASS=True
+SIM rango=89,42..94,44 v=-8 variante=1 fase=0 final=(87.779820, 3.264042) minY=3,264035 objetivo=87,92 PASS=True
+SIM rango=89,42..94,44 v=-8 variante=2 fase=0 final=(87.813620, 3.264042) minY=3,240900 objetivo=87,92 PASS=True
+SIM rango=89,42..94,44 v=-8 variante=3 fase=0 final=(87.779820, 3.264042) minY=3,264035 objetivo=87,92 PASS=True
+SIM rango=89,42..94,44 v=-8 variante=4 fase=0 final=(87.799350, 3.264043) minY=3,253918 objetivo=87,92 PASS=True
+SIM rango=68..78 v=2 variante=0 fase=0 final=(77.200200, 0.969051) minY=0,969051 objetivo=77,2 PASS=True
+SIM rango=68..78 v=2 variante=4 fase=0 final=(77.200200, 0.969051) minY=0,969051 objetivo=77,2 PASS=True
+SIM rango=68..78 v=-2 variante=0 fase=0 final=(68.799800, 0.969051) minY=0,969051 objetivo=68,8 PASS=True
+SIM rango=68..78 v=-2 variante=4 fase=0 final=(68.799800, 0.969051) minY=0,969051 objetivo=68,8 PASS=True
+CLONE SueloTropical(Clone) cells=12 bounds=Center: (-4.58, 1.30, 0.00), Extents: (0.00, 0.00, 0.00) shapes=0 layer=8 grid=GridQA (UnityEngine.Grid)
+SHAPECOPY PlataformasCaen  original=Center: (92.00, -0.50, 0.00), Extents: (24.00, 0.50, 0.00) copia=Center: (92.00, -0.50, 0.00), Extents: (24.00, 0.50, 0.00) shapes=14
+SHAPECOPY PuenteAnimado original=Center: (47.56, 0.22, 0.00), Extents: (6.00, 1.00, 0.00) copia=Center: (47.56, 0.22, 0.00), Extents: (6.00, 1.00, 0.00) shapes=7
+CLONE PuenteAnimado(Clone) cells=0 bounds=Center: (3.90, 0.61, 0.00), Extents: (0.00, 0.00, 0.00) shapes=0 layer=8 grid=GridQA (UnityEngine.Grid)
+RAY x=67,500000 y=0,000000 collider=
+RAY x=67,950000 y=0,000000 collider=
+RAY x=68,050000 y=0,000000 collider=PlataformasCaen _ShapesQA
+RAY x=68,500000 y=0,500000 collider=JugadorQA
+RAY x=77,500000 y=0,000000 collider=PlataformasCaen _ShapesQA
+RAY x=77,950000 y=0,000000 collider=PlataformasCaen _ShapesQA
+RAY x=78,050000 y=0,000000 collider=
+RAY x=78,500000 y=0,000000 collider=
+SIM rango=68..78 v=5 variante=0 fase=0 final=(77.299870, 0.969051) minY=0,969051 objetivo=77,2 PASS=True
+SIM rango=68..78 v=5 variante=4 fase=0 final=(77.299870, 0.969051) minY=0,969051 objetivo=77,2 PASS=True
+SIM rango=68..78 v=-5 variante=0 fase=0 final=(68.700130, 0.969051) minY=0,969051 objetivo=68,8 PASS=True
+SIM rango=68..78 v=-5 variante=4 fase=0 final=(68.700130, 0.969051) minY=0,969051 objetivo=68,8 PASS=True
+SIM rango=68..78 v=8 variante=0 fase=0 final=(77.280200, 0.969051) minY=0,969051 objetivo=77,2 PASS=True
+SIM rango=68..78 v=8 variante=4 fase=0 final=(77.280200, 0.969051) minY=0,969051 objetivo=77,2 PASS=True
+SIM rango=68..78 v=-8 variante=0 fase=0 final=(68.719800, 0.969051) minY=0,969051 objetivo=68,8 PASS=True
+SIM rango=68..78 v=-8 variante=4 fase=0 final=(68.719800, 0.969051) minY=0,969051 objetivo=68,8 PASS=True
+BoxCollider2D Player id=GlobalObjectId_V1-2-b9901f54395a4db44babae2396f3fa0f-1822872010-0 pos=(-29.980000, 2.280000, 0.000000) bounds=(-30.700000, 1.330949, 0.000000)..(-29.260000, 3.311753, 0.000000) material= rigidbody=Player (UnityEngine.Rigidbody2D)
+TilemapCollider2D SueloTropical id=GlobalObjectId_V1-2-b9901f54395a4db44babae2396f3fa0f-587538051-0 pos=(-4.580000, 1.300000, 0.000000) bounds=(-4.580000, 1.300000, 0.000000)..(-4.580000, 1.300000, 0.000000) material= rigidbody=SueloTropical (UnityEngine.Rigidbody2D)
+TILE (61, -7, 0) world=(56.920000, -5.200000, 0.000000) type=Grid sprite=TinyTropicalTiles24_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (62, -7, 0) world=(57.920000, -5.200000, 0.000000) type=Grid sprite=TinyTropicalTiles25_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (63, -7, 0) world=(58.920000, -5.200000, 0.000000) type=Grid sprite=TinyTropicalTiles26_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (64, -7, 0) world=(59.920000, -5.200000, 0.000000) type=Grid sprite=TinyTropicalTiles25_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (65, -7, 0) world=(60.920000, -5.200000, 0.000000) type=Grid sprite=TinyTropicalTiles24_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (66, -7, 0) world=(61.920000, -5.200000, 0.000000) type=Grid sprite=TinyTropicalTiles25_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (67, -7, 0) world=(62.920000, -5.200000, 0.000000) type=Grid sprite=TinyTropicalTiles26_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (84, -7, 0) world=(79.920000, -5.200000, 0.000000) type=Grid sprite=TinyTropicalTiles23_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (86, -7, 0) world=(81.920000, -5.200000, 0.000000) type=Grid sprite=TinyTropicalTiles23_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (88, -7, 0) world=(83.920000, -5.200000, 0.000000) type=Grid sprite=TinyTropicalTiles23_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (89, -7, 0) world=(84.920000, -5.200000, 0.000000) type=Grid sprite=TinyTropicalTiles24_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (90, -7, 0) world=(85.920000, -5.200000, 0.000000) type=Grid sprite=TinyTropicalTiles25_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (91, -7, 0) world=(86.920000, -5.200000, 0.000000) type=Grid sprite=TinyTropicalTiles25_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (92, -7, 0) world=(87.920000, -5.200000, 0.000000) type=Grid sprite=TinyTropicalTiles26_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (93, -7, 0) world=(88.920000, -5.200000, 0.000000) type=Grid sprite=TinyTropicalTiles26_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (61, -6, 0) world=(56.920000, -4.200000, 0.000000) type=Grid sprite=TinyTropicalTiles24_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (62, -6, 0) world=(57.920000, -4.200000, 0.000000) type=Grid sprite=TinyTropicalTiles25_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (63, -6, 0) world=(58.920000, -4.200000, 0.000000) type=Grid sprite=TinyTropicalTiles26_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (64, -6, 0) world=(59.920000, -4.200000, 0.000000) type=Grid sprite=TinyTropicalTiles25_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (65, -6, 0) world=(60.920000, -4.200000, 0.000000) type=Grid sprite=TinyTropicalTiles24_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (66, -6, 0) world=(61.920000, -4.200000, 0.000000) type=Grid sprite=TinyTropicalTiles25_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (67, -6, 0) world=(62.920000, -4.200000, 0.000000) type=Grid sprite=TinyTropicalTiles26_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (84, -6, 0) world=(79.920000, -4.200000, 0.000000) type=Grid sprite=TinyTropicalTiles23_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (86, -6, 0) world=(81.920000, -4.200000, 0.000000) type=Grid sprite=TinyTropicalTiles23_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (88, -6, 0) world=(83.920000, -4.200000, 0.000000) type=Grid sprite=TinyTropicalTiles23_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (89, -6, 0) world=(84.920000, -4.200000, 0.000000) type=Grid sprite=TinyTropicalTiles24_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (90, -6, 0) world=(85.920000, -4.200000, 0.000000) type=Grid sprite=TinyTropicalTiles25_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (91, -6, 0) world=(86.920000, -4.200000, 0.000000) type=Grid sprite=TinyTropicalTiles25_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (92, -6, 0) world=(87.920000, -4.200000, 0.000000) type=Grid sprite=TinyTropicalTiles26_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (93, -6, 0) world=(88.920000, -4.200000, 0.000000) type=Grid sprite=TinyTropicalTiles26_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (61, -5, 0) world=(56.920000, -3.200000, 0.000000) type=Grid sprite=TinyTropicalTiles24_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (62, -5, 0) world=(57.920000, -3.200000, 0.000000) type=Grid sprite=TinyTropicalTiles25_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (63, -5, 0) world=(58.920000, -3.200000, 0.000000) type=Grid sprite=TinyTropicalTiles26_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (64, -5, 0) world=(59.920000, -3.200000, 0.000000) type=Grid sprite=TinyTropicalTiles25_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (65, -5, 0) world=(60.920000, -3.200000, 0.000000) type=Grid sprite=TinyTropicalTiles24_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (66, -5, 0) world=(61.920000, -3.200000, 0.000000) type=Grid sprite=TinyTropicalTiles25_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (67, -5, 0) world=(62.920000, -3.200000, 0.000000) type=Grid sprite=TinyTropicalTiles26_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (84, -5, 0) world=(79.920000, -3.200000, 0.000000) type=Grid sprite=TinyTropicalTiles23_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (86, -5, 0) world=(81.920000, -3.200000, 0.000000) type=Grid sprite=TinyTropicalTiles23_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (88, -5, 0) world=(83.920000, -3.200000, 0.000000) type=Grid sprite=TinyTropicalTiles23_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (89, -5, 0) world=(84.920000, -3.200000, 0.000000) type=Grid sprite=TinyTropicalTiles24_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (90, -5, 0) world=(85.920000, -3.200000, 0.000000) type=Grid sprite=TinyTropicalTiles25_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (91, -5, 0) world=(86.920000, -3.200000, 0.000000) type=Grid sprite=TinyTropicalTiles25_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (92, -5, 0) world=(87.920000, -3.200000, 0.000000) type=Grid sprite=TinyTropicalTiles26_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (93, -5, 0) world=(88.920000, -3.200000, 0.000000) type=Grid sprite=TinyTropicalTiles26_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (61, -4, 0) world=(56.920000, -2.200000, 0.000000) type=Grid sprite=TinyTropicalTiles13_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (62, -4, 0) world=(57.920000, -2.200000, 0.000000) type=Grid sprite=TinyTropicalTiles14_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (63, -4, 0) world=(58.920000, -2.200000, 0.000000) type=Grid sprite=TinyTropicalTiles15_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (64, -4, 0) world=(59.920000, -2.200000, 0.000000) type=Grid sprite=TinyTropicalTiles25_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (65, -4, 0) world=(60.920000, -2.200000, 0.000000) type=Grid sprite=TinyTropicalTiles24_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (66, -4, 0) world=(61.920000, -2.200000, 0.000000) type=Grid sprite=TinyTropicalTiles25_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (67, -4, 0) world=(62.920000, -2.200000, 0.000000) type=Grid sprite=TinyTropicalTiles26_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (84, -4, 0) world=(79.920000, -2.200000, 0.000000) type=Grid sprite=TinyTropicalTiles23_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (86, -4, 0) world=(81.920000, -2.200000, 0.000000) type=Grid sprite=TinyTropicalTiles23_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (88, -4, 0) world=(83.920000, -2.200000, 0.000000) type=Grid sprite=TinyTropicalTiles23_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (89, -4, 0) world=(84.920000, -2.200000, 0.000000) type=Grid sprite=TinyTropicalTiles13_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (90, -4, 0) world=(85.920000, -2.200000, 0.000000) type=Grid sprite=TinyTropicalTiles14_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (91, -4, 0) world=(86.920000, -2.200000, 0.000000) type=Grid sprite=TinyTropicalTiles14_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (92, -4, 0) world=(87.920000, -2.200000, 0.000000) type=Grid sprite=TinyTropicalTiles15_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (93, -4, 0) world=(88.920000, -2.200000, 0.000000) type=Grid sprite=TinyTropicalTiles15_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (61, -3, 0) world=(56.920000, -1.200000, 0.000000) type=Grid sprite=TinyTropicalTiles26_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (62, -3, 0) world=(57.920000, -1.200000, 0.000000) type=Grid sprite=TinyTropicalTiles24_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (63, -3, 0) world=(58.920000, -1.200000, 0.000000) type=Grid sprite=TinyTropicalTiles25_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (64, -3, 0) world=(59.920000, -1.200000, 0.000000) type=Grid sprite=TinyTropicalTiles25_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (65, -3, 0) world=(60.920000, -1.200000, 0.000000) type=Grid sprite=TinyTropicalTiles24_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (66, -3, 0) world=(61.920000, -1.200000, 0.000000) type=Grid sprite=TinyTropicalTiles25_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (67, -3, 0) world=(62.920000, -1.200000, 0.000000) type=Grid sprite=TinyTropicalTiles26_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (84, -3, 0) world=(79.920000, -1.200000, 0.000000) type=Grid sprite=TinyTropicalTiles12_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (86, -3, 0) world=(81.920000, -1.200000, 0.000000) type=Grid sprite=TinyTropicalTiles23_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (88, -3, 0) world=(83.920000, -1.200000, 0.000000) type=Grid sprite=TinyTropicalTiles23_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (61, -2, 0) world=(56.920000, -0.200000, 0.000000) type=Grid sprite=TinyTropicalTiles15_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (62, -2, 0) world=(57.920000, -0.200000, 0.000000) type=Grid sprite=TinyTropicalTiles24_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (63, -2, 0) world=(58.920000, -0.200000, 0.000000) type=Grid sprite=TinyTropicalTiles25_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (64, -2, 0) world=(59.920000, -0.200000, 0.000000) type=Grid sprite=TinyTropicalTiles25_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (65, -2, 0) world=(60.920000, -0.200000, 0.000000) type=Grid sprite=TinyTropicalTiles13_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (66, -2, 0) world=(61.920000, -0.200000, 0.000000) type=Grid sprite=TinyTropicalTiles14_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (67, -2, 0) world=(62.920000, -0.200000, 0.000000) type=Grid sprite=TinyTropicalTiles15_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (86, -2, 0) world=(81.920000, -0.200000, 0.000000) type=Grid sprite=TinyTropicalTiles12_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (88, -2, 0) world=(83.920000, -0.200000, 0.000000) type=Grid sprite=TinyTropicalTiles23_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (62, -1, 0) world=(57.920000, 0.800000, 0.000000) type=Grid sprite=TinyTropicalTiles13_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (63, -1, 0) world=(58.920000, 0.800000, 0.000000) type=Grid sprite=TinyTropicalTiles14_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (64, -1, 0) world=(59.920000, 0.800000, 0.000000) type=Grid sprite=TinyTropicalTiles14_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (65, -1, 0) world=(60.920000, 0.800000, 0.000000) type=Grid sprite=TinyTropicalTiles15_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (88, -1, 0) world=(83.920000, 0.800000, 0.000000) type=Grid sprite=TinyTropicalTiles12_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (91, 0, 0) world=(86.920000, 1.800000, 0.000000) type=Grid sprite=TinyTropicalTiles13_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (92, 0, 0) world=(87.920000, 1.800000, 0.000000) type=Grid sprite=TinyTropicalTiles14_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (93, 0, 0) world=(88.920000, 1.800000, 0.000000) type=Grid sprite=TinyTropicalTiles15_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (99, 0, 0) world=(94.920000, 1.800000, 0.000000) type=Grid sprite=TinyTropicalTiles2_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+CompositeCollider2D SueloTropical id=GlobalObjectId_V1-2-b9901f54395a4db44babae2396f3fa0f-587538054-0 pos=(-4.580000, 1.300000, 0.000000) bounds=(-32.580000, -5.700000, 0.000000)..(187.420000, 4.300000, 0.000000) material=SinFriccion (UnityEngine.PhysicsMaterial2D) rigidbody=SueloTropical (UnityEngine.Rigidbody2D)
+TilemapCollider2D PlataformasCaen  id=GlobalObjectId_V1-2-b9901f54395a4db44babae2396f3fa0f-1788837669-0 pos=(0.000000, 0.000000, 0.000000) bounds=(68.000000, -1.000000, 0.000000)..(116.000000, 0.000000, 0.000000) material= rigidbody=
+TILE (68, -1, 0) world=(68.500000, -0.500000, 0.000000) type=Grid sprite=TinyTropicalTiles1_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (69, -1, 0) world=(69.500000, -0.500000, 0.000000) type=Grid sprite=TinyTropicalTiles1_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (70, -1, 0) world=(70.500000, -0.500000, 0.000000) type=Grid sprite=TinyTropicalTiles1_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (71, -1, 0) world=(71.500000, -0.500000, 0.000000) type=Grid sprite=TinyTropicalTiles1_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (72, -1, 0) world=(72.500000, -0.500000, 0.000000) type=Grid sprite=TinyTropicalTiles1_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (73, -1, 0) world=(73.500000, -0.500000, 0.000000) type=Grid sprite=TinyTropicalTiles1_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (74, -1, 0) world=(74.500000, -0.500000, 0.000000) type=Grid sprite=TinyTropicalTiles1_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (75, -1, 0) world=(75.500000, -0.500000, 0.000000) type=Grid sprite=TinyTropicalTiles1_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (76, -1, 0) world=(76.500000, -0.500000, 0.000000) type=Grid sprite=TinyTropicalTiles1_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (77, -1, 0) world=(77.500000, -0.500000, 0.000000) type=Grid sprite=TinyTropicalTiles1_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (110, -1, 0) world=(110.500000, -0.500000, 0.000000) type=Grid sprite=TinyTropicalTiles2_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (111, -1, 0) world=(111.500000, -0.500000, 0.000000) type=Grid sprite=TinyTropicalTiles4_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (114, -1, 0) world=(114.500000, -0.500000, 0.000000) type=Grid sprite=TinyTropicalTiles2_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (115, -1, 0) world=(115.500000, -0.500000, 0.000000) type=Grid sprite=TinyTropicalTiles4_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+BoxCollider2D PlataformaSalidaEscalera id=GlobalObjectId_V1-2-b9901f54395a4db44babae2396f3fa0f-1610926560-0 pos=(1.000000, 3.250000, 0.000000) bounds=(-0.500001, 3.150000, 0.000000)..(4.344584, 3.290180, 0.000000) material= rigidbody=
+BoxCollider2D PlataformaMovil_1 id=GlobalObjectId_V1-2-b9901f54395a4db44babae2396f3fa0f-1259702382-0 pos=(3.900000, 0.600000, 0.000000) bounds=(18.650640, 0.545751, 0.000000)..(21.678100, 1.436078, 0.000000) material= rigidbody=
+BoxCollider2D PlataformaMovil_2 id=GlobalObjectId_V1-2-b9901f54395a4db44babae2396f3fa0f-659566209-0 pos=(3.900000, 0.600000, 0.000000) bounds=(33.450390, 2.017440, 0.000000)..(34.484790, 2.995506, 0.000000) material= rigidbody=
+BoxCollider2D PlataformaMovil_3 id=GlobalObjectId_V1-2-b9901f54395a4db44babae2396f3fa0f-771172053-0 pos=(3.900000, 0.610000, 0.000000) bounds=(34.443500, 1.981210, 0.000000)..(35.506500, 2.991433, 0.000000) material= rigidbody=
+BoxCollider2D PlataformaMovil_4 id=GlobalObjectId_V1-2-b9901f54395a4db44babae2396f3fa0f-1092418444-0 pos=(3.900000, 0.610000, 0.000000) bounds=(65.040300, 0.043243, 0.000000)..(66.998490, 1.044828, 0.000000) material= rigidbody=
+BoxCollider2D PlataformaMovil_5 id=GlobalObjectId_V1-2-b9901f54395a4db44babae2396f3fa0f-1292717703-0 pos=(3.900000, 0.610000, 0.000000) bounds=(89.530910, -2.660792, 0.000000)..(91.489100, -1.726013, 0.000000) material= rigidbody=
+TilemapCollider2D PuenteAnimado id=GlobalObjectId_V1-2-b9901f54395a4db44babae2396f3fa0f-94006422-0 pos=(-0.440000, -1.780000, 0.000000) bounds=(41.560000, -0.780000, 0.000000)..(53.560000, 1.220000, 0.000000) material= rigidbody=
+TilemapCollider2D PuenteAnimado id=GlobalObjectId_V1-2-b9901f54395a4db44babae2396f3fa0f-1521903986-0 pos=(3.900000, 0.610000, 0.000000) bounds=(3.900000, 0.610000, 0.000000)..(3.900000, 0.610000, 0.000000) material= rigidbody=PuenteAnimado (UnityEngine.Rigidbody2D)
+CompositeCollider2D PuenteAnimado id=GlobalObjectId_V1-2-b9901f54395a4db44babae2396f3fa0f-1521903988-0 pos=(3.900000, 0.610000, 0.000000) bounds=(3.900000, 0.610000, 0.000000)..(3.900000, 0.610000, 0.000000) material= rigidbody=PuenteAnimado (UnityEngine.Rigidbody2D)
+BoxCollider2D ladrillo_10 id=GlobalObjectId_V1-2-b9901f54395a4db44babae2396f3fa0f-1140523910-0 pos=(89.776400, 2.167351, 0.000000) bounds=(89.419970, 2.036140, 0.000000)..(90.134260, 2.300000, 0.000000) material= rigidbody=ladrillo_10 (UnityEngine.Rigidbody2D)
+BoxCollider2D ladrillo_10 (1) id=GlobalObjectId_V1-2-b9901f54395a4db44babae2396f3fa0f-13660231-0 pos=(90.490690, 2.167351, 0.000000) bounds=(90.134260, 2.036140, 0.000000)..(90.848560, 2.300000, 0.000000) material= rigidbody=ladrillo_10 (1) (UnityEngine.Rigidbody2D)
+BoxCollider2D ladrillo_10 (2) id=GlobalObjectId_V1-2-b9901f54395a4db44babae2396f3fa0f-794788021-0 pos=(91.204980, 2.167351, 0.000000) bounds=(90.848560, 2.036140, 0.000000)..(91.562850, 2.300000, 0.000000) material= rigidbody=ladrillo_10 (2) (UnityEngine.Rigidbody2D)
+BoxCollider2D ladrillo_10 (3) id=GlobalObjectId_V1-2-b9901f54395a4db44babae2396f3fa0f-283405809-0 pos=(91.919270, 2.167351, 0.000000) bounds=(91.562840, 2.036140, 0.000000)..(92.277130, 2.300000, 0.000000) material= rigidbody=ladrillo_10 (3) (UnityEngine.Rigidbody2D)
+BoxCollider2D ladrillo_10 (4) id=GlobalObjectId_V1-2-b9901f54395a4db44babae2396f3fa0f-1900327813-0 pos=(92.633560, 2.167351, 0.000000) bounds=(92.277130, 2.036140, 0.000000)..(92.991420, 2.300000, 0.000000) material= rigidbody=ladrillo_10 (4) (UnityEngine.Rigidbody2D)
+BoxCollider2D ladrillo_10 (5) id=GlobalObjectId_V1-2-b9901f54395a4db44babae2396f3fa0f-2114598224-0 pos=(93.347850, 2.167351, 0.000000) bounds=(92.991420, 2.036140, 0.000000)..(93.705720, 2.300000, 0.000000) material= rigidbody=ladrillo_10 (5) (UnityEngine.Rigidbody2D)
+BoxCollider2D ladrillo_10 (6) id=GlobalObjectId_V1-2-b9901f54395a4db44babae2396f3fa0f-1444754223-0 pos=(94.062130, 2.167351, 0.000000) bounds=(93.705710, 2.036140, 0.000000)..(94.439990, 2.300000, 0.000000) material= rigidbody=ladrillo_10 (6) (UnityEngine.Rigidbody2D)
+ESCENA IslaPirata
+REGRESION suelo=True aire=True salto=True fuerza=9
+SHAPECOPY PlataformasCaen  original=Center: (72.06, -2.08, 0.00), Extents: (44.94, 1.92, 0.00) copia=Center: (72.06, -2.08, 0.00), Extents: (44.94, 1.92, 0.00) shapes=5
+CLONE Piso(Clone) cells=38 bounds=Center: (-11.54, 4.00, 0.00), Extents: (0.00, 0.00, 0.00) shapes=0 layer=8 grid=GridQA (UnityEngine.Grid)
+RAY x=115,500000 y=-2,500000 collider=JugadorQA
+RAY x=115,950000 y=-2,500000 collider=JugadorQA
+RAY x=116,050000 y=-2,500000 collider=JugadorQA
+RAY x=116,500000 y=-2,500000 collider=JugadorQA
+RAY x=116,500000 y=-2,500000 collider=JugadorQA
+RAY x=116,950000 y=-3,000000 collider=PlataformasCaen _ShapesQA
+RAY x=117,050000 y=0,000000 collider=
+RAY x=117,500000 y=0,000000 collider=
+SIM rango=116..117 v=5 variante=0 fase=0 final=(115.725000, -2.030949) minY=-2,030949 objetivo=116,9 PASS=False
+CONTACT PlataformasCaen _ShapesQA/JugadorQA normal=(0.000000, 1.000000) point=(116.445000, -2.990000)
+CONTACT PlataformasCaen _ShapesQA/JugadorQA normal=(0.000000, 1.000000) point=(115.980000, -2.990000)
+CONTACT Piso(Clone)/JugadorQA normal=(-1.000000, 0.000000) point=(116.452500, -2.980000)
+CONTACT Piso(Clone)/JugadorQA normal=(-1.000000, 0.000000) point=(116.452500, -0.999195)
+SIM rango=116..117 v=5 variante=4 fase=0 final=(115.725000, -2.035949) minY=-2,035949 objetivo=116,9 PASS=False
+CONTACT Piso(Clone)/JugadorQA normal=(-1.000000, 0.000000) point=(116.452500, -2.960000)
+CONTACT Piso(Clone)/JugadorQA normal=(-1.000000, 0.000000) point=(116.452500, -1.029195)
+CONTACT Piso(Clone)/JugadorQA normal=(0.000000, 1.000000) point=(115.460000, -2.992515)
+CONTACT Piso(Clone)/JugadorQA normal=(0.000030, 1.000000) point=(115.030000, -2.992508)
+CONTACT Piso(Clone)/JugadorQA normal=(0.000030, 1.000000) point=(115.460000, -2.992515)
+CONTACT PlataformasCaen _ShapesQA/JugadorQA normal=(0.000000, 1.000000) point=(116.420000, -2.992500)
+CONTACT PlataformasCaen _ShapesQA/JugadorQA normal=(0.000000, 1.000000) point=(116.000000, -2.992500)
+SIM rango=116..117 v=-5 variante=0 fase=0 final=(117.195000, -2.030949) minY=-2,030949 objetivo=116,1 PASS=False
+CONTACT PlataformasCaen _ShapesQA/JugadorQA normal=(0.000000, 1.000000) point=(116.475000, -2.990000)
+CONTACT PlataformasCaen _ShapesQA/JugadorQA normal=(0.000000, 1.000000) point=(117.020000, -2.990000)
+CONTACT Piso(Clone)/JugadorQA normal=(1.000000, 0.000000) point=(116.467500, -0.999195)
+CONTACT Piso(Clone)/JugadorQA normal=(1.000000, 0.000000) point=(116.467500, -2.980000)
+SIM rango=116..117 v=-5 variante=4 fase=0 final=(117.195000, -2.035949) minY=-2,035949 objetivo=116,1 PASS=False
+CONTACT Piso(Clone)/JugadorQA normal=(1.000000, 0.000000) point=(116.467500, -1.029195)
+CONTACT Piso(Clone)/JugadorQA normal=(1.000000, 0.000000) point=(116.467500, -2.960000)
+CONTACT PlataformasCaen _ShapesQA/JugadorQA normal=(0.000000, 1.000000) point=(116.500000, -2.992500)
+CONTACT PlataformasCaen _ShapesQA/JugadorQA normal=(0.000000, 1.000000) point=(117.000000, -2.992500)
+SHAPECOPY PlataformasCaen  original=Center: (72.06, -2.08, 0.00), Extents: (44.94, 1.92, 0.00) copia=Center: (72.06, -2.08, 0.00), Extents: (44.94, 1.92, 0.00) shapes=5
+CLONE Piso(Clone) cells=38 bounds=Center: (-11.54, 4.00, 0.00), Extents: (0.00, 0.00, 0.00) shapes=0 layer=8 grid=GridQA (UnityEngine.Grid)
+RAY x=26,625000 y=0,312500 collider=JugadorQA
+RAY x=27,075000 y=0,312500 collider=JugadorQA
+RAY x=27,175000 y=0,312500 collider=JugadorQA
+RAY x=27,625000 y=0,312500 collider=JugadorQA
+RAY x=27,375000 y=0,312500 collider=JugadorQA
+RAY x=27,825000 y=0,312500 collider=JugadorQA
+RAY x=27,925000 y=0,312500 collider=JugadorQA
+RAY x=28,375000 y=0,000000 collider=
+SIM rango=27,125..27,875 v=5 variante=0 fase=0 final=(27.825000, 0.776551) minY=0,776551 objetivo=27,775 PASS=True
+SIM rango=27,125..27,875 v=5 variante=4 fase=0 final=(27.825000, 0.776551) minY=0,776551 objetivo=27,775 PASS=True
+SIM rango=27,125..27,875 v=-5 variante=0 fase=0 final=(27.175000, 0.776551) minY=0,776551 objetivo=27,225 PASS=True
+SIM rango=27,125..27,875 v=-5 variante=4 fase=0 final=(27.175000, 0.776551) minY=0,776551 objetivo=27,225 PASS=True
+SHAPECOPY PlataformasCaen  original=Center: (72.06, -2.08, 0.00), Extents: (44.94, 1.92, 0.00) copia=Center: (72.06, -2.08, 0.00), Extents: (44.94, 1.92, 0.00) shapes=5
+CLONE Piso(Clone) cells=38 bounds=Center: (-11.54, 4.00, 0.00), Extents: (0.00, 0.00, 0.00) shapes=0 layer=8 grid=GridQA (UnityEngine.Grid)
+RAY x=29,625000 y=0,343750 collider=JugadorQA
+RAY x=30,075000 y=0,343750 collider=JugadorQA
+RAY x=30,175000 y=0,343750 collider=JugadorQA
+RAY x=30,625000 y=0,343750 collider=JugadorQA
+RAY x=30,375000 y=0,343750 collider=JugadorQA
+RAY x=30,825000 y=0,343750 collider=JugadorQA
+RAY x=30,925000 y=0,343750 collider=JugadorQA
+RAY x=31,375000 y=0,000000 collider=
+SIM rango=30,125..30,875 v=5 variante=0 fase=0 final=(30.825000, 0.807801) minY=0,807801 objetivo=30,775 PASS=True
+SIM rango=30,125..30,875 v=5 variante=4 fase=0 final=(30.825000, 0.807801) minY=0,807801 objetivo=30,775 PASS=True
+SIM rango=30,125..30,875 v=-5 variante=0 fase=0 final=(30.175000, 0.807801) minY=0,807801 objetivo=30,225 PASS=True
+SIM rango=30,125..30,875 v=-5 variante=4 fase=0 final=(30.175000, 0.807801) minY=0,807801 objetivo=30,225 PASS=True
+SHAPECOPY PlataformasCaen  original=Center: (72.06, -2.08, 0.00), Extents: (44.94, 1.92, 0.00) copia=Center: (72.06, -2.08, 0.00), Extents: (44.94, 1.92, 0.00) shapes=5
+CLONE Piso(Clone) cells=38 bounds=Center: (-11.54, 4.00, 0.00), Extents: (0.00, 0.00, 0.00) shapes=0 layer=8 grid=GridQA (UnityEngine.Grid)
+RAY x=32,625000 y=0,312500 collider=JugadorQA
+RAY x=33,075000 y=0,312500 collider=JugadorQA
+RAY x=33,175000 y=0,312500 collider=JugadorQA
+RAY x=33,625000 y=0,312500 collider=JugadorQA
+RAY x=33,375000 y=0,312500 collider=JugadorQA
+RAY x=33,825000 y=0,312500 collider=JugadorQA
+RAY x=33,925000 y=0,312500 collider=JugadorQA
+RAY x=34,375000 y=0,000000 collider=
+SIM rango=33,125..33,875 v=5 variante=0 fase=0 final=(33.824990, 0.776551) minY=0,776551 objetivo=33,775 PASS=True
+SIM rango=33,125..33,875 v=5 variante=4 fase=0 final=(33.824990, 0.776551) minY=0,776551 objetivo=33,775 PASS=True
+SIM rango=33,125..33,875 v=-5 variante=0 fase=0 final=(33.175010, 0.776551) minY=0,776551 objetivo=33,225 PASS=True
+SIM rango=33,125..33,875 v=-5 variante=4 fase=0 final=(33.175010, 0.776551) minY=0,776551 objetivo=33,225 PASS=True
+SHAPECOPY PlataformasCaen  original=Center: (72.06, -2.08, 0.00), Extents: (44.94, 1.92, 0.00) copia=Center: (72.06, -2.08, 0.00), Extents: (44.94, 1.92, 0.00) shapes=5
+CLONE Piso(Clone) cells=38 bounds=Center: (-11.54, 4.00, 0.00), Extents: (0.00, 0.00, 0.00) shapes=0 layer=8 grid=GridQA (UnityEngine.Grid)
+RAY x=35,625000 y=0,343750 collider=JugadorQA
+RAY x=36,075000 y=0,343750 collider=JugadorQA
+RAY x=36,175000 y=0,343750 collider=JugadorQA
+RAY x=36,625000 y=0,343750 collider=JugadorQA
+RAY x=36,375000 y=0,343750 collider=JugadorQA
+RAY x=36,825000 y=0,343750 collider=JugadorQA
+RAY x=36,925000 y=0,343750 collider=JugadorQA
+RAY x=37,375000 y=0,000000 collider=
+SIM rango=36,125..36,875 v=5 variante=0 fase=0 final=(36.824990, 0.807801) minY=0,807801 objetivo=36,775 PASS=True
+SIM rango=36,125..36,875 v=5 variante=4 fase=0 final=(36.824990, 0.807801) minY=0,807801 objetivo=36,775 PASS=True
+SIM rango=36,125..36,875 v=-5 variante=0 fase=0 final=(36.175010, 0.807801) minY=0,807801 objetivo=36,225 PASS=True
+SIM rango=36,125..36,875 v=-5 variante=4 fase=0 final=(36.175010, 0.807801) minY=0,807801 objetivo=36,225 PASS=True
+BoxCollider2D Player id=GlobalObjectId_V1-2-34fddff565d49f74497c2dc8853954b1-1822872010-0 pos=(-29.930000, 1.900000, 0.000000) bounds=(-30.650000, 0.950949, 0.000000)..(-29.210000, 2.931754, 0.000000) material= rigidbody=Player (UnityEngine.Rigidbody2D)
+TilemapCollider2D PlataformasCaen  id=GlobalObjectId_V1-2-34fddff565d49f74497c2dc8853954b1-1788837669-0 pos=(0.000000, 0.000000, 0.000000) bounds=(27.125000, -4.000000, 0.000000)..(117.000000, -0.156250, 0.000000) material= rigidbody=
+TILE (116, -4, 0) world=(116.500000, -3.500000, 0.000000) type=Sprite sprite=Terreno_14
+SHAPE (-0.500000, 0.500000);(-0.500000, -0.500000);(0.500000, -0.500000);(0.500000, 0.500000)
+TILE (27, -1, 0) world=(27.500000, -0.500000, 0.000000) type=Sprite sprite=Puesto_Mercado_2
+SHAPE (-0.250000, 0.312500);(-0.375000, 0.187500);(-0.375000, -0.250000);(-0.312500, -0.312500);(0.312500, -0.312500);(0.375000, -0.250000);(0.375000, 0.187500);(0.250000, 0.312500)
+TILE (30, -1, 0) world=(30.500000, -0.500000, 0.000000) type=Sprite sprite=Puesto_Mercado_0
+SHAPE (-0.375000, 0.343750);(-0.375000, -0.343750);(0.312500, -0.343750);(0.375000, -0.281250);(0.375000, 0.218750);(0.250000, 0.343750)
+TILE (33, -1, 0) world=(33.500000, -0.500000, 0.000000) type=Sprite sprite=Puesto_Mercado_2
+SHAPE (-0.250000, 0.312500);(-0.375000, 0.187500);(-0.375000, -0.250000);(-0.312500, -0.312500);(0.312500, -0.312500);(0.375000, -0.250000);(0.375000, 0.187500);(0.250000, 0.312500)
+TILE (36, -1, 0) world=(36.500000, -0.500000, 0.000000) type=Sprite sprite=Puesto_Mercado_0
+SHAPE (-0.375000, 0.343750);(-0.375000, -0.343750);(0.312500, -0.343750);(0.375000, -0.281250);(0.375000, 0.218750);(0.250000, 0.343750)
+TilemapCollider2D Piso id=GlobalObjectId_V1-2-34fddff565d49f74497c2dc8853954b1-948131598-0 pos=(-11.540000, 4.000000, 0.000000) bounds=(-11.540000, 4.000000, 0.000000)..(-11.540000, 4.000000, 0.000000) material= rigidbody=Piso (UnityEngine.Rigidbody2D)
+CompositeCollider2D Piso id=GlobalObjectId_V1-2-34fddff565d49f74497c2dc8853954b1-948131596-0 pos=(-11.540000, 4.000000, 0.000000) bounds=(-33.539990, -4.000000, 0.000000)..(180.460000, 2.000000, 0.000000) material= rigidbody=Piso (UnityEngine.Rigidbody2D)
+BoxCollider2D PlataformaMovil_1 id=GlobalObjectId_V1-2-34fddff565d49f74497c2dc8853954b1-1259702382-0 pos=(7.820000, 9.480000, 0.000000) bounds=(104.466000, -0.990965, 0.000000)..(107.406600, 0.003407, 0.000000) material= rigidbody=
+BoxCollider2D PlataformaMovil_4 id=GlobalObjectId_V1-2-34fddff565d49f74497c2dc8853954b1-1092418444-0 pos=(-81.600000, -1.100000, 0.000000) bounds=(-18.292540, -2.104084, 0.000000)..(-17.246790, -1.572372, 0.000000) material= rigidbody=
+BoxCollider2D PlataformaMovil_5 id=GlobalObjectId_V1-2-34fddff565d49f74497c2dc8853954b1-1292717703-0 pos=(-84.700000, 2.600000, 0.000000) bounds=(0.500061, 0.741326, 0.000000)..(2.389801, 1.577168, 0.000000) material= rigidbody=
+BoxCollider2D Estructuras piratas de muelle en píxeles_2 id=GlobalObjectId_V1-2-34fddff565d49f74497c2dc8853954b1-490076800-0 pos=(49.546900, 1.053900, 0.000000) bounds=(46.241730, -0.345771, 0.000000)..(53.396460, -0.000832, 0.000000) material= rigidbody=
+BoxCollider2D Plataformas_y_Escaleras_3 id=GlobalObjectId_V1-2-34fddff565d49f74497c2dc8853954b1-1749181062-0 pos=(13.049380, 1.296267, 0.000000) bounds=(10.083210, 1.096362, 0.000000)..(18.960570, 1.505741, 0.000000) material= rigidbody=
+BoxCollider2D plataformas_11 id=GlobalObjectId_V1-2-34fddff565d49f74497c2dc8853954b1-671368572-0 pos=(67.320000, -0.390000, 0.000000) bounds=(66.367390, -0.344393, 0.000000)..(68.112410, 0.035670, 0.000000) material= rigidbody=
+BoxCollider2D plataformas_21 id=GlobalObjectId_V1-2-34fddff565d49f74497c2dc8853954b1-387000800-0 pos=(68.650200, 0.440000, 0.000000) bounds=(67.778950, 0.685399, 0.000000)..(69.400090, 0.978710, 0.000000) material= rigidbody=
+BoxCollider2D plataformas_13 id=GlobalObjectId_V1-2-34fddff565d49f74497c2dc8853954b1-895608704-0 pos=(71.330000, -0.840000, 0.000000) bounds=(70.603060, -0.801012, 0.000000)..(72.096010, -0.332091, 0.000000) material= rigidbody=
+BoxCollider2D plataformas_19 id=GlobalObjectId_V1-2-34fddff565d49f74497c2dc8853954b1-1033249372-0 pos=(65.418100, -2.069500, 0.000000) bounds=(64.154240, -1.692512, 0.000000)..(66.910510, -1.136855, 0.000000) material= rigidbody=
+BoxCollider2D plataformas_19 (1) id=GlobalObjectId_V1-2-34fddff565d49f74497c2dc8853954b1-548725990-0 pos=(74.780000, -2.450000, 0.000000) bounds=(73.577900, -2.014369, 0.000000)..(76.179920, -1.489937, 0.000000) material= rigidbody=
+BoxCollider2D plataformas_2 id=GlobalObjectId_V1-2-34fddff565d49f74497c2dc8853954b1-1341355967-0 pos=(78.360000, -1.510000, 0.000000) bounds=(77.876910, -1.182063, 0.000000)..(78.803120, -0.825529, 0.000000) material= rigidbody=
+BoxCollider2D plataformas_2 (1) id=GlobalObjectId_V1-2-34fddff565d49f74497c2dc8853954b1-1281864103-0 pos=(80.660000, -0.740000, 0.000000) bounds=(80.176910, -0.412064, 0.000000)..(81.103120, -0.055529, 0.000000) material= rigidbody=
+BoxCollider2D puente_0 id=GlobalObjectId_V1-2-34fddff565d49f74497c2dc8853954b1-1724752545-0 pos=(87.870000, 1.340000, 0.000000) bounds=(83.932660, 0.625128, 0.000000)..(91.807350, 0.988534, 0.000000) material= rigidbody=
+BoxCollider2D plataformas_2 id=GlobalObjectId_V1-2-34fddff565d49f74497c2dc8853954b1-1828155184-0 pos=(119.703300, -0.170000, 0.000000) bounds=(119.404700, 0.069182, 0.000000)..(119.969900, 0.274136, 0.000000) material= rigidbody=
+BoxCollider2D plataformas_29 id=GlobalObjectId_V1-2-34fddff565d49f74497c2dc8853954b1-955348233-0 pos=(122.860000, -1.070000, 0.000000) bounds=(122.369700, -0.683422, 0.000000)..(123.381000, -0.423170, 0.000000) material= rigidbody=
+BoxCollider2D Plataforma_inclinada id=GlobalObjectId_V1-2-34fddff565d49f74497c2dc8853954b1-1443956468-0 pos=(126.566300, -1.462600, 0.000000) bounds=(125.939100, -1.496992, 0.000000)..(127.138200, -1.120339, 0.000000) material= rigidbody=Plataforma_inclinada (UnityEngine.Rigidbody2D)
+BoxCollider2D Plataforma_inclinada_2 id=GlobalObjectId_V1-2-34fddff565d49f74497c2dc8853954b1-25214875-0 pos=(129.660000, -1.810000, 0.000000) bounds=(129.032800, -1.844392, 0.000000)..(130.231900, -1.467739, 0.000000) material= rigidbody=Plataforma_inclinada_2 (UnityEngine.Rigidbody2D)
+ESCENA IslaTesoro
+REGRESION suelo=True aire=True salto=True fuerza=9
+CLONE SueloTropical(Clone) cells=35 bounds=Center: (-4.58, 1.30, 0.00), Extents: (0.00, 0.00, 0.00) shapes=0 layer=8 grid=GridQA (UnityEngine.Grid)
+SHAPECOPY PlataformasCaen  original=Center: (91.86, -1.61, 0.00), Extents: (57.44, 0.91, 0.00) copia=Center: (91.86, -1.61, 0.00), Extents: (57.44, 0.91, 0.00) shapes=5
+SHAPECOPY PuenteAnimado original=Center: (59.00, -1.20, 0.00), Extents: (55.44, 1.42, 0.00) copia=Center: (59.00, -1.20, 0.00), Extents: (55.44, 1.42, 0.00) shapes=14
+CLONE PuenteAnimado(Clone) cells=0 bounds=Center: (3.90, 0.61, 0.00), Extents: (0.00, 0.00, 0.00) shapes=0 layer=8 grid=GridQA (UnityEngine.Grid)
+RAY x=140,045000 y=-1,387500 collider=JugadorQA
+RAY x=140,495000 y=-1,387500 collider=JugadorQA
+RAY x=140,595000 y=-1,387500 collider=JugadorQA
+RAY x=141,045000 y=-1,387500 collider=JugadorQA
+RAY x=140,795000 y=-1,387500 collider=JugadorQA
+RAY x=141,245000 y=-1,387500 collider=JugadorQA
+RAY x=141,345000 y=-1,387500 collider=JugadorQA
+RAY x=141,795000 y=0,000000 collider=
+SIM rango=140,545..141,295 v=5 variante=0 fase=0 final=(141.245000, -0.923449) minY=-0,923449 objetivo=141,195 PASS=True
+SIM rango=140,545..141,295 v=5 variante=4 fase=0 final=(141.245000, -0.923449) minY=-0,923449 objetivo=141,195 PASS=True
+SIM rango=140,545..141,295 v=-5 variante=0 fase=0 final=(140.595000, -0.923449) minY=-0,923449 objetivo=140,645 PASS=True
+SIM rango=140,545..141,295 v=-5 variante=4 fase=0 final=(140.595000, -0.923449) minY=-0,923449 objetivo=140,645 PASS=True
+CLONE SueloTropical(Clone) cells=35 bounds=Center: (-4.58, 1.30, 0.00), Extents: (0.00, 0.00, 0.00) shapes=0 layer=8 grid=GridQA (UnityEngine.Grid)
+SHAPECOPY PlataformasCaen  original=Center: (91.86, -1.61, 0.00), Extents: (57.44, 0.91, 0.00) copia=Center: (91.86, -1.61, 0.00), Extents: (57.44, 0.91, 0.00) shapes=5
+SHAPECOPY PuenteAnimado original=Center: (59.00, -1.20, 0.00), Extents: (55.44, 1.42, 0.00) copia=Center: (59.00, -1.20, 0.00), Extents: (55.44, 1.42, 0.00) shapes=14
+CLONE PuenteAnimado(Clone) cells=0 bounds=Center: (3.90, 0.61, 0.00), Extents: (0.00, 0.00, 0.00) shapes=0 layer=8 grid=GridQA (UnityEngine.Grid)
+RAY x=144,045000 y=-1,387500 collider=JugadorQA
+RAY x=144,495000 y=-1,387500 collider=JugadorQA
+RAY x=144,595000 y=-1,387500 collider=JugadorQA
+RAY x=145,045000 y=-1,387500 collider=JugadorQA
+RAY x=144,795000 y=-1,387500 collider=JugadorQA
+RAY x=145,245000 y=-1,387500 collider=JugadorQA
+RAY x=145,345000 y=-1,387500 collider=JugadorQA
+RAY x=145,795000 y=0,000000 collider=
+SIM rango=144,545..145,295 v=5 variante=0 fase=0 final=(145.245000, -0.923449) minY=-0,923449 objetivo=145,195 PASS=True
+SIM rango=144,545..145,295 v=5 variante=4 fase=0 final=(145.245000, -0.923449) minY=-0,923449 objetivo=145,195 PASS=True
+SIM rango=144,545..145,295 v=-5 variante=0 fase=0 final=(144.595000, -0.923449) minY=-0,923449 objetivo=144,645 PASS=True
+SIM rango=144,545..145,295 v=-5 variante=4 fase=0 final=(144.595000, -0.923449) minY=-0,923449 objetivo=144,645 PASS=True
+CLONE SueloTropical(Clone) cells=35 bounds=Center: (-4.58, 1.30, 0.00), Extents: (0.00, 0.00, 0.00) shapes=0 layer=8 grid=GridQA (UnityEngine.Grid)
+SHAPECOPY PlataformasCaen  original=Center: (91.86, -1.61, 0.00), Extents: (57.44, 0.91, 0.00) copia=Center: (91.86, -1.61, 0.00), Extents: (57.44, 0.91, 0.00) shapes=5
+SHAPECOPY PuenteAnimado original=Center: (59.00, -1.20, 0.00), Extents: (55.44, 1.42, 0.00) copia=Center: (59.00, -1.20, 0.00), Extents: (55.44, 1.42, 0.00) shapes=14
+CLONE PuenteAnimado(Clone) cells=0 bounds=Center: (3.90, 0.61, 0.00), Extents: (0.00, 0.00, 0.00) shapes=0 layer=8 grid=GridQA (UnityEngine.Grid)
+RAY x=148,045000 y=-1,387500 collider=JugadorQA
+RAY x=148,495000 y=-1,387500 collider=JugadorQA
+RAY x=148,595000 y=-1,387500 collider=JugadorQA
+RAY x=149,045000 y=-1,387500 collider=JugadorQA
+RAY x=148,795000 y=-1,387500 collider=JugadorQA
+RAY x=149,245000 y=-1,387500 collider=JugadorQA
+RAY x=149,345000 y=-1,387500 collider=JugadorQA
+RAY x=149,795000 y=0,000000 collider=
+SIM rango=148,545..149,295 v=5 variante=0 fase=0 final=(149.245000, -0.923449) minY=-0,923449 objetivo=149,195 PASS=True
+SIM rango=148,545..149,295 v=5 variante=4 fase=0 final=(149.245000, -0.923449) minY=-0,923449 objetivo=149,195 PASS=True
+SIM rango=148,545..149,295 v=-5 variante=0 fase=0 final=(148.595000, -0.923449) minY=-0,923449 objetivo=148,645 PASS=True
+SIM rango=148,545..149,295 v=-5 variante=4 fase=0 final=(148.595000, -0.923449) minY=-0,923449 objetivo=148,645 PASS=True
+CLONE SueloTropical(Clone) cells=35 bounds=Center: (-4.58, 1.30, 0.00), Extents: (0.00, 0.00, 0.00) shapes=0 layer=8 grid=GridQA (UnityEngine.Grid)
+SHAPECOPY PlataformasCaen  original=Center: (91.86, -1.61, 0.00), Extents: (57.44, 0.91, 0.00) copia=Center: (91.86, -1.61, 0.00), Extents: (57.44, 0.91, 0.00) shapes=5
+SHAPECOPY PuenteAnimado original=Center: (59.00, -1.20, 0.00), Extents: (55.44, 1.42, 0.00) copia=Center: (59.00, -1.20, 0.00), Extents: (55.44, 1.42, 0.00) shapes=14
+CLONE PuenteAnimado(Clone) cells=0 bounds=Center: (3.90, 0.61, 0.00), Extents: (0.00, 0.00, 0.00) shapes=0 layer=8 grid=GridQA (UnityEngine.Grid)
+RAY x=33,920000 y=-0,200000 collider=JugadorQA
+RAY x=34,370000 y=-0,200000 collider=JugadorQA
+RAY x=34,470000 y=-0,200000 collider=JugadorQA
+RAY x=34,920000 y=-0,200000 collider=JugadorQA
+RAY x=34,920000 y=-0,200000 collider=JugadorQA
+RAY x=35,370000 y=-0,700000 collider=PlataformasCaen _ShapesQA
+RAY x=35,470000 y=0,000000 collider=
+RAY x=35,920000 y=0,000000 collider=
+SIM rango=34,42..35,42 v=5 variante=0 fase=0 final=(35.419980, 0.264051) minY=0,264051 objetivo=35,32 PASS=True
+SIM rango=34,42..35,42 v=5 variante=4 fase=0 final=(35.419980, 0.264051) minY=0,264051 objetivo=35,32 PASS=True
+SIM rango=34,42..35,42 v=-5 variante=0 fase=0 final=(34.420010, 0.264051) minY=0,264051 objetivo=34,52 PASS=True
+SIM rango=34,42..35,42 v=-5 variante=4 fase=0 final=(34.420010, 0.264051) minY=0,264051 objetivo=34,52 PASS=True
+CLONE SueloTropical(Clone) cells=35 bounds=Center: (-4.58, 1.30, 0.00), Extents: (0.00, 0.00, 0.00) shapes=0 layer=8 grid=GridQA (UnityEngine.Grid)
+SHAPECOPY PlataformasCaen  original=Center: (91.86, -1.61, 0.00), Extents: (57.44, 0.91, 0.00) copia=Center: (91.86, -1.61, 0.00), Extents: (57.44, 0.91, 0.00) shapes=5
+SHAPECOPY PuenteAnimado original=Center: (59.00, -1.20, 0.00), Extents: (55.44, 1.42, 0.00) copia=Center: (59.00, -1.20, 0.00), Extents: (55.44, 1.42, 0.00) shapes=14
+CLONE PuenteAnimado(Clone) cells=0 bounds=Center: (3.90, 0.61, 0.00), Extents: (0.00, 0.00, 0.00) shapes=0 layer=8 grid=GridQA (UnityEngine.Grid)
+RAY x=37,920000 y=-0,200000 collider=JugadorQA
+RAY x=38,370000 y=-0,200000 collider=JugadorQA
+RAY x=38,470000 y=-0,200000 collider=JugadorQA
+RAY x=38,920000 y=-0,200000 collider=JugadorQA
+RAY x=38,920000 y=-0,200000 collider=JugadorQA
+RAY x=39,370000 y=-0,700000 collider=PlataformasCaen _ShapesQA
+RAY x=39,470000 y=0,000000 collider=
+RAY x=39,920000 y=0,000000 collider=
+SIM rango=38,42..39,42 v=5 variante=0 fase=0 final=(39.419980, 0.264051) minY=0,264051 objetivo=39,32 PASS=True
+SIM rango=38,42..39,42 v=5 variante=4 fase=0 final=(39.419980, 0.264051) minY=0,264051 objetivo=39,32 PASS=True
+SIM rango=38,42..39,42 v=-5 variante=0 fase=0 final=(38.420010, 0.264051) minY=0,264051 objetivo=38,52 PASS=True
+SIM rango=38,42..39,42 v=-5 variante=4 fase=0 final=(38.420010, 0.264051) minY=0,264051 objetivo=38,52 PASS=True
+BoxCollider2D Player id=GlobalObjectId_V1-2-48729afe24d14444c813b6e38c0e95fe-1822872010-0 pos=(-30.380000, 1.288000, 0.000000) bounds=(-31.100000, 0.338949, 0.000000)..(-29.660000, 2.319754, 0.000000) material= rigidbody=Player (UnityEngine.Rigidbody2D)
+TilemapCollider2D SueloTropical id=GlobalObjectId_V1-2-48729afe24d14444c813b6e38c0e95fe-587538051-0 pos=(-4.580000, 1.300000, 0.000000) bounds=(-4.580000, 1.300000, 0.000000)..(-4.580000, 1.300000, 0.000000) material= rigidbody=SueloTropical (UnityEngine.Rigidbody2D)
+CompositeCollider2D SueloTropical id=GlobalObjectId_V1-2-48729afe24d14444c813b6e38c0e95fe-587538054-0 pos=(-4.580000, 1.300000, 0.000000) bounds=(-32.580000, -6.700000, 0.000000)..(187.420000, 4.300000, 0.000000) material=SinFriccion (UnityEngine.PhysicsMaterial2D) rigidbody=SueloTropical (UnityEngine.Rigidbody2D)
+TilemapCollider2D PlataformasCaen  id=GlobalObjectId_V1-2-48729afe24d14444c813b6e38c0e95fe-1788837669-0 pos=(-4.580000, 1.300000, 0.000000) bounds=(34.420000, -2.512500, 0.000000)..(149.295000, -0.700000, 0.000000) material= rigidbody=
+TILE (145, -4, 0) world=(140.920000, -2.200000, 0.000000) type=Sprite sprite=Puesto_Mercado_2
+SHAPE (-0.250000, 0.312500);(-0.375000, 0.187500);(-0.375000, -0.250000);(-0.312500, -0.312500);(0.312500, -0.312500);(0.375000, -0.250000);(0.375000, 0.187500);(0.250000, 0.312500)
+TILE (149, -4, 0) world=(144.920000, -2.200000, 0.000000) type=Sprite sprite=Puesto_Mercado_2
+SHAPE (-0.250000, 0.312500);(-0.375000, 0.187500);(-0.375000, -0.250000);(-0.312500, -0.312500);(0.312500, -0.312500);(0.375000, -0.250000);(0.375000, 0.187500);(0.250000, 0.312500)
+TILE (153, -4, 0) world=(148.920000, -2.200000, 0.000000) type=Sprite sprite=Puesto_Mercado_2
+SHAPE (-0.250000, 0.312500);(-0.375000, 0.187500);(-0.375000, -0.250000);(-0.312500, -0.312500);(0.312500, -0.312500);(0.375000, -0.250000);(0.375000, 0.187500);(0.250000, 0.312500)
+TILE (39, -3, 0) world=(34.920000, -1.200000, 0.000000) type=Grid sprite=TinyTropicalTiles1_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+TILE (43, -3, 0) world=(38.920000, -1.200000, 0.000000) type=Grid sprite=TinyTropicalTiles1_0
+SHAPE (-0.533333, 0.533333);(-0.533333, -0.533333);(0.533333, -0.533333);(0.533333, 0.533333)
+BoxCollider2D PlataformaMovil_0 id=GlobalObjectId_V1-2-48729afe24d14444c813b6e38c0e95fe-1259702382-0 pos=(-1.310000, -0.690000, 0.000000) bounds=(13.440640, -0.744249, 0.000000)..(16.468100, 0.240321, 0.000000) material= rigidbody=
+BoxCollider2D PlataformaMovil_2 id=GlobalObjectId_V1-2-48729afe24d14444c813b6e38c0e95fe-1460198024-0 pos=(47.220000, -2.590000, 0.000000) bounds=(61.970640, -2.644248, 0.000000)..(63.789180, -1.753922, 0.000000) material= rigidbody=
+BoxCollider2D PlataformaMovil_3 id=GlobalObjectId_V1-2-48729afe24d14444c813b6e38c0e95fe-1092418444-0 pos=(-14.810000, -1.670000, 0.000000) bounds=(46.330300, -2.236757, 0.000000)..(48.288490, -1.235172, 0.000000) material= rigidbody=
+BoxCollider2D PlataformaMovil_4 id=GlobalObjectId_V1-2-48729afe24d14444c813b6e38c0e95fe-1865488287-0 pos=(45.570000, -3.130000, 0.000000) bounds=(106.710300, -3.696757, 0.000000)..(108.668500, -2.695172, 0.000000) material= rigidbody=
+BoxCollider2D PlataformaMovil_1 id=GlobalObjectId_V1-2-48729afe24d14444c813b6e38c0e95fe-1292717703-0 pos=(-103.700000, 2.230000, 0.000000) bounds=(-18.069090, -1.040792, 0.000000)..(-16.110900, -0.106013, 0.000000) material= rigidbody=
+BoxCollider2D PlataformaMovil_1.0 id=GlobalObjectId_V1-2-48729afe24d14444c813b6e38c0e95fe-179116099-0 pos=(-95.600000, 2.320000, 0.000000) bounds=(-9.969093, -0.950793, 0.000000)..(-8.010902, -0.016013, 0.000000) material= rigidbody=
+TilemapCollider2D PuenteAnimado id=GlobalObjectId_V1-2-48729afe24d14444c813b6e38c0e95fe-94006422-0 pos=(-0.440000, -1.780000, 0.000000) bounds=(3.559998, -2.623750, 0.000000)..(114.435000, 0.220000, 0.000000) material= rigidbody=
+TilemapCollider2D PuenteAnimado id=GlobalObjectId_V1-2-48729afe24d14444c813b6e38c0e95fe-1521903986-0 pos=(3.900000, 0.610000, 0.000000) bounds=(3.900000, 0.610000, 0.000000)..(3.900000, 0.610000, 0.000000) material= rigidbody=PuenteAnimado (UnityEngine.Rigidbody2D)
+CompositeCollider2D PuenteAnimado id=GlobalObjectId_V1-2-48729afe24d14444c813b6e38c0e95fe-1521903988-0 pos=(3.900000, 0.610000, 0.000000) bounds=(3.900000, 0.610000, 0.000000)..(3.900000, 0.610000, 0.000000) material= rigidbody=PuenteAnimado (UnityEngine.Rigidbody2D)
+BoxCollider2D puente_0 id=GlobalObjectId_V1-2-48729afe24d14444c813b6e38c0e95fe-1927465592-0 pos=(77.980000, -1.360000, 0.000000) bounds=(74.281520, -2.074872, 0.000000)..(81.917390, -1.698736, 0.000000) material= rigidbody=
+BoxCollider2D plataformas_19 id=GlobalObjectId_V1-2-48729afe24d14444c813b6e38c0e95fe-1240925531-0 pos=(98.703490, -3.985900, 0.000000) bounds=(97.577430, -3.605432, 0.000000)..(99.956090, -3.166104, 0.000000) material= rigidbody=
+BoxCollider2D plataformas_19 (1) id=GlobalObjectId_V1-2-48729afe24d14444c813b6e38c0e95fe-1433425206-0 pos=(103.272300, -3.675900, 0.000000) bounds=(102.146200, -3.295432, 0.000000)..(104.524900, -2.856103, 0.000000) material= rigidbody=
+BoxCollider2D Plataformas_y_Escaleras_3 id=GlobalObjectId_V1-2-48729afe24d14444c813b6e38c0e95fe-1113637298-0 pos=(124.408000, -1.257004, 0.000000) bounds=(121.441800, -1.456908, 0.000000)..(130.319200, -1.047529, 0.000000) material= rigidbody=
+BoxCollider2D Estructuras piratas de muelle en píxeles_2 id=GlobalObjectId_V1-2-48729afe24d14444c813b6e38c0e95fe-480648282-0 pos=(92.620000, -0.670000, 0.000000) bounds=(89.266140, -2.069666, 0.000000)..(96.469540, -1.698881, 0.000000) material= rigidbody=

@@ -1,0 +1,275 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Text;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.Tilemaps;
+
+// Herramienta de lectura: abre escenas de previsualizacion sin guardar las escenas del usuario.
+[InitializeOnLoad]
+public static class AuditoriaPlataformas
+{
+    static AuditoriaPlataformas() { EditorApplication.update += Solicitud; }
+    static void Solicitud()
+    {
+        if (!File.Exists("Temp/auditar-plataformas.request") || EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling || EditorApplication.isUpdating) return;
+        File.Delete("Temp/auditar-plataformas.request");
+        Ejecutar();
+    }
+    [MenuItem("Tools/O'Malley/Auditar superficies de plataformas")]
+    public static void Ejecutar()
+    {
+        var log = new StringBuilder();
+        try
+        {
+            foreach (string nombre in new[] { "IslaTropical", "IslaPirata", "IslaTesoro" })
+            {
+                Scene escena = EditorSceneManager.OpenPreviewScene("Assets/ESCENAS/" + nombre + ".unity");
+                try
+                {
+                    Physics2D.SyncTransforms();
+                    var colliders = escena.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<Collider2D>(true)).ToArray();
+                    log.AppendLine("ESCENA " + nombre);
+                    ComprobarSueloYSalto(colliders.OfType<BoxCollider2D>().First(c=>c.CompareTag("Player")),log);
+                    foreach(var cae in colliders.OfType<TilemapCollider2D>().Where(c=>c.GetComponent<PlataformaTilemapCae>()))
+                    {
+                        var tm=cae.GetComponent<Tilemap>();
+                        foreach(var cell in tm.cellBounds.allPositionsWithin)
+                        {
+                            if(!tm.HasTile(cell))continue;
+                            var points=new System.Collections.Generic.List<Vector2>();
+                            if(tm.GetColliderType(cell)==Tile.ColliderType.Grid)
+                            {
+                                Vector3 a=tm.CellToWorld(cell), b=tm.CellToWorld(cell+Vector3Int.one);
+                                points.Add(a);points.Add(b);
+                            }
+                            else
+                            {
+                                var sprite=tm.GetSprite(cell);
+                                for(int n=0;n<sprite.GetPhysicsShapeCount();n++)
+                                {
+                                    var local=new System.Collections.Generic.List<Vector2>();sprite.GetPhysicsShape(n,local);
+                                    points.AddRange(local.Select(p=>(Vector2)tm.GetCellCenterWorld(cell)+(Vector2)tm.transform.TransformVector(tm.GetTransformMatrix(cell).MultiplyVector(p))));
+                                }
+                            }
+                            float min=points.Min(p=>p.x),max=points.Max(p=>p.x),top=points.Max(p=>p.y);
+                            foreach(int dir in new[]{1,-1})
+                            foreach(int variante in new[]{0,4})Simular(escena,colliders,min,max,top,5f*dir,variante,log,true,0.1f);
+                        }
+                    }
+                    if(nombre == "IslaTropical")
+                    {
+                        foreach(float fase in new[]{0.017f,0.041f,0.079f,0.113f})
+                        foreach(float velocidad in new[]{2f,5f,8f})
+                        foreach(int direccion in new[]{1,-1})
+                            Simular(escena,colliders,89.42f,94.44f,2.3f,velocidad*direccion,4,log,false,0.8f,fase);
+                        foreach(float velocidad in new[]{2f,5f,8f})
+                        foreach(int direccion in new[]{1,-1})
+                        foreach(int variante in new[]{0,1,2,3,4})
+                            Simular(escena,colliders,89.42f,94.44f,2.3f,velocidad*direccion,variante,log);
+                        foreach(float velocidad in new[]{2f,5f,8f})
+                        foreach(int direccion in new[]{1,-1})
+                        foreach(int variante in new[]{0,4})
+                            Simular(escena,colliders,68f,78f,0f,velocidad*direccion,variante,log,true);
+                    }
+                    foreach (var c in colliders.Where(c => c.enabled && !c.isTrigger && c.gameObject.activeInHierarchy))
+                    {
+                        bool plataforma = c.GetComponent<PlataformaCae>() || c.GetComponent<PlataformaTilemapCae>() || c.GetComponent<PuenteAnimado>() || c.GetComponent<PlataformaMovil>() || c.GetComponent<PlataformaInclinable>();
+                        if (!plataforma && c.gameObject.layer != 8 && !c.CompareTag("Player")) continue;
+                        log.AppendLine($"{c.GetType().Name} {c.name} id={GlobalObjectId.GetGlobalObjectIdSlow(c)} pos={c.transform.position.ToString("F6")} bounds={c.bounds.min.ToString("F6")}..{c.bounds.max.ToString("F6")} material={c.sharedMaterial} rigidbody={c.attachedRigidbody}");
+                        if (c is PolygonCollider2D poly)
+                            for (int n=0;n<poly.pathCount;n++) log.AppendLine("PATH " + string.Join(";",poly.GetPath(n).Select(p => c.transform.TransformPoint(p + poly.offset).ToString("F6"))));
+                        if (c is TilemapCollider2D)
+                        {
+                            var tm=c.GetComponent<Tilemap>();
+                            foreach (var cell in tm.cellBounds.allPositionsWithin)
+                                if (tm.HasTile(cell) && (plataforma || nombre=="IslaTropical" && cell.x>60 && cell.x<100))
+                                {
+                                    var sp=tm.GetSprite(cell);
+                                    log.AppendLine($"TILE {cell} world={tm.GetCellCenterWorld(cell).ToString("F6")} type={tm.GetColliderType(cell)} sprite={sp?.name}");
+                                    if(sp != null) for(int n=0;n<sp.GetPhysicsShapeCount();n++)
+                                    { var pts=new System.Collections.Generic.List<Vector2>(); sp.GetPhysicsShape(n,pts); log.AppendLine("SHAPE " + string.Join(";",pts.Select(p=>p.ToString("F6")))); }
+                                }
+                        }
+                    }
+                }
+                finally { EditorSceneManager.ClosePreviewScene(escena); }
+            }
+        }
+        catch(Exception e) { log.AppendLine(e.ToString()); }
+        Directory.CreateDirectory("Temp/PlataformasQA");
+        File.WriteAllText("Temp/PlataformasQA/geometria.txt",log.ToString());
+        Debug.Log("Auditoria de plataformas: Temp/PlataformasQA/geometria.txt");
+    }
+
+    static void Simular(Scene original, Collider2D[] colliders, float inicio, float fin, float altura, float velocidad, int variante, StringBuilder log, bool soloInterior=false,float margenInterior=0.8f,float fase=0f)
+    {
+        var prueba=EditorSceneManager.NewPreviewScene();
+        try
+        {
+            foreach(var fuente in colliders.Where(c=>c.enabled && !c.isTrigger && c.gameObject.activeInHierarchy &&
+                (c.gameObject.layer==8 || c is TilemapCollider2D || c is CompositeCollider2D || c.GetComponent<PlataformaCae>() || c.GetComponent<PlataformaTilemapCae>())).Select(c=>c.gameObject).Distinct())
+            {
+                var sourceTile=fuente.GetComponent<TilemapCollider2D>();
+                if(sourceTile && !fuente.GetComponent<CompositeCollider2D>())
+                {
+                    var grupo=new PhysicsShapeGroup2D(); sourceTile.GetShapes(grupo);
+                    var obj=new GameObject(fuente.name+"_ShapesQA"); SceneManager.MoveGameObjectToScene(obj,prueba);
+                    obj.layer=fuente.GetComponent<PlataformaTilemapCae>() ? 8 : fuente.layer;
+                    var custom=obj.AddComponent<CustomCollider2D>();
+                    custom.SetCustomShapes(grupo); custom.sharedMaterial=sourceTile.sharedMaterial;
+                    if(velocidad==5f && variante==0) log.AppendLine($"SHAPECOPY {fuente.name} original={sourceTile.bounds} copia={custom.bounds} shapes={grupo.shapeCount}");
+                    continue;
+                }
+                var copia=UnityEngine.Object.Instantiate(fuente);
+                copia.transform.SetParent(null);
+                copia.transform.SetPositionAndRotation(fuente.transform.position,fuente.transform.rotation);
+                copia.transform.localScale=fuente.transform.lossyScale;
+                SceneManager.MoveGameObjectToScene(copia,prueba);
+                foreach(var mb in copia.GetComponentsInChildren<MonoBehaviour>()) UnityEngine.Object.DestroyImmediate(mb);
+                foreach(var rb in copia.GetComponentsInChildren<Rigidbody2D>()) rb.bodyType=RigidbodyType2D.Static;
+                if(variante==3 && fuente.GetComponent<PlataformaCae>())
+                    foreach(var box in copia.GetComponents<BoxCollider2D>())
+                    {
+                        Vector3 scale=box.transform.lossyScale;
+                        Vector2 exterior=Vector2.Scale(box.size,new Vector2(Mathf.Abs(scale.x),Mathf.Abs(scale.y)))+Vector2.one*(box.edgeRadius*2f);
+                        box.edgeRadius=0.025f;
+                        // La cara superior llega hasta la union original; los arcos se solapan.
+                        box.size=new Vector2(exterior.x/Mathf.Abs(scale.x),(exterior.y-0.05f)/Mathf.Abs(scale.y));
+                    }
+                var mapa=copia.GetComponent<Tilemap>();
+                if(mapa != null)
+                {
+                    if(!copia.GetComponent<Rigidbody2D>()) copia.AddComponent<Rigidbody2D>().bodyType=RigidbodyType2D.Static;
+                    var gridFuente=fuente.GetComponent<Tilemap>().layoutGrid;
+                    var goGrid=new GameObject("GridQA"); SceneManager.MoveGameObjectToScene(goGrid,prueba);
+                    var grid=goGrid.AddComponent<Grid>();
+                    if(gridFuente != null)
+                    {
+                        goGrid.transform.SetPositionAndRotation(gridFuente.transform.position,gridFuente.transform.rotation);
+                        goGrid.transform.localScale=gridFuente.transform.lossyScale;
+                        grid.cellSize=gridFuente.cellSize; grid.cellGap=gridFuente.cellGap; grid.cellLayout=gridFuente.cellLayout; grid.cellSwizzle=gridFuente.cellSwizzle;
+                    }
+                    copia.transform.SetParent(goGrid.transform,true);
+                    var mapaFuente=fuente.GetComponent<Tilemap>();
+                    mapa.ClearAllTiles();
+                    mapa.SetTilesBlock(mapaFuente.cellBounds,mapaFuente.GetTilesBlock(mapaFuente.cellBounds));
+                    foreach(var cell in mapaFuente.cellBounds.allPositionsWithin)
+                        if(mapaFuente.HasTile(cell)) mapa.SetTransformMatrix(cell,mapaFuente.GetTransformMatrix(cell));
+                    mapa.RefreshAllTiles();
+                    var tilesCol=copia.GetComponent<TilemapCollider2D>(); if(tilesCol) tilesCol.ProcessTilemapChanges();
+                    var compuesto=copia.GetComponent<CompositeCollider2D>(); if(compuesto) compuesto.GenerateGeometry();
+                    if(velocidad==5f && variante==0)
+                        log.AppendLine($"CLONE {copia.name} cells={mapa.GetUsedTilesCount()} bounds={tilesCol.bounds} shapes={tilesCol.shapeCount} layer={copia.layer} grid={mapa.layoutGrid}");
+                }
+            }
+            var playerFuente=colliders.OfType<BoxCollider2D>().First(c=>c.CompareTag("Player"));
+            var player=new GameObject("JugadorQA"); SceneManager.MoveGameObjectToScene(player,prueba);
+            player.transform.localScale=playerFuente.transform.lossyScale;
+            var caja=player.AddComponent<BoxCollider2D>(); caja.size=playerFuente.size; caja.offset=playerFuente.offset;
+            caja.sharedMaterial=playerFuente.sharedMaterial;
+            if(variante==1) caja.sharedMaterial=new PhysicsMaterial2D { friction=0, bounciness=0 };
+            if(variante==2)
+            {
+                caja.edgeRadius=0.025f;
+                caja.size-=new Vector2(0.05f/Mathf.Abs(player.transform.lossyScale.x),0.05f/Mathf.Abs(player.transform.lossyScale.y));
+            }
+            var cuerpo=player.AddComponent<Rigidbody2D>(); cuerpo.gravityScale=playerFuente.attachedRigidbody.gravityScale;
+            cuerpo.constraints=RigidbodyConstraints2D.FreezeRotation;
+            cuerpo.collisionDetectionMode=playerFuente.attachedRigidbody.collisionDetectionMode;
+            PlayerController controlador=null;
+            if(variante==4)
+            {
+                var anim=player.AddComponent<Animator>();
+                anim.runtimeAnimatorController=playerFuente.GetComponent<Animator>().runtimeAnimatorController;
+                controlador=player.AddComponent<PlayerController>();
+                controlador.groundLayer=1<<8;
+                typeof(PlayerController).GetMethod("Awake",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance).Invoke(controlador,null);
+                controlador.enabled=false;
+                Physics2D.SyncTransforms();
+                Bounds Limites() { var b=caja.bounds; b.Expand(new Vector3(caja.edgeRadius*2f,caja.edgeRadius*2f,0)); return b; }
+                Vector3 tamano=Limites().size;
+                Bounds fisicos=caja.GetShapeBounds(new System.Collections.Generic.List<Bounds>(),true,true);
+                if(Vector3.Distance(fisicos.size,playerFuente.bounds.size)>0.00002f) throw new Exception("Cambio de la envolvente fisica real");
+                if(Vector3.Distance(tamano,playerFuente.bounds.size)>0.00002f)throw new Exception($"Cambio de dimensiones exteriores del jugador: {tamano.ToString("F8")} esperado={playerFuente.bounds.size.ToString("F8")} core={caja.size.ToString("F8")} radius={caja.edgeRadius}");
+                float pies=Limites().min.y;
+                typeof(PlayerController).GetMethod("Agacharse",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance).Invoke(controlador,null);
+                Physics2D.SyncTransforms();
+                if(Mathf.Abs(Limites().min.y-pies)>0.00002f || Mathf.Abs(Limites().size.y-controlador.crouchColliderHeight*Mathf.Abs(player.transform.lossyScale.y))>0.00002f)throw new Exception("Cambio de pies o altura al agacharse");
+                typeof(PlayerController).GetMethod("Levantarse",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance).Invoke(controlador,null);
+                Physics2D.SyncTransforms();
+                if(Vector3.Distance(tamano,Limites().size)>0.00002f || Mathf.Abs(controlador.ObtenerAlturaSalidaEscalera()-playerFuente.size.y/2f)>0.00002f)throw new Exception("Cambio de dimensiones al levantarse o de salida de escalera");
+            }
+            Physics2D.SyncTransforms();
+            float margen=soloInterior ? -margenInterior : 1.5f;
+            float start=velocidad>0?inicio-margen:fin+margen;
+            start+=fase*Mathf.Sign(velocidad);
+            float end=velocidad>0?fin+margen:inicio-margen;
+            cuerpo.position=new Vector2(start, altura-caja.offset.y+playerFuente.bounds.extents.y+0.02f);
+            var fisica=prueba.GetPhysicsScene2D();
+            if(fisica==Physics2D.defaultPhysicsScene) throw new InvalidOperationException("La prueba requiere un mundo fisico aislado.");
+            if(velocidad==5f && variante==0)
+                foreach(float x in new[]{inicio-0.5f,inicio-0.05f,inicio+0.05f,inicio+0.5f,fin-0.5f,fin-0.05f,fin+0.05f,fin+0.5f})
+                { var hit=fisica.Raycast(new Vector2(x,altura+0.5f),Vector2.down,2f); log.AppendLine($"RAY x={x:F6} y={hit.point.y:F6} collider={hit.collider?.name}"); }
+            for(int i=0;i<25;i++) fisica.Simulate(0.02f);
+            float minY=cuerpo.position.y;
+            for(int i=0;i<Mathf.CeilToInt((fin-inicio+5)/Mathf.Abs(velocidad)/0.02f);i++)
+            {
+                cuerpo.linearVelocity=new Vector2(velocidad,cuerpo.linearVelocity.y);
+                fisica.Simulate(0.02f);
+                minY=Mathf.Min(minY,cuerpo.position.y);
+                if((cuerpo.position.x-end)*Mathf.Sign(velocidad)>=0)break;
+            }
+            log.AppendLine($"SIM rango={inicio}..{fin} v={velocidad} variante={variante} fase={fase} final={cuerpo.position.ToString("F6")} minY={minY:F6} objetivo={end} PASS={(cuerpo.position.x-end)*Mathf.Sign(velocidad)>=0 && minY>altura+0.5f}");
+            if((cuerpo.position.x-end)*Mathf.Sign(velocidad)<0)
+            {
+                var contactos=new ContactPoint2D[16];int total=caja.GetContacts(contactos);
+                for(int i=0;i<total;i++)log.AppendLine($"CONTACT {contactos[i].collider.name}/{contactos[i].otherCollider.name} normal={contactos[i].normal.ToString("F6")} point={contactos[i].point.ToString("F6")}");
+            }
+            if(variante==1)UnityEngine.Object.DestroyImmediate(caja.sharedMaterial);
+            if(controlador) UnityEngine.Object.DestroyImmediate((UnityEngine.Object)typeof(PlayerController).GetField("materialSinFriccion",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).GetValue(controlador));
+        }
+        finally { EditorSceneManager.ClosePreviewScene(prueba); }
+    }
+
+    static void ComprobarSueloYSalto(BoxCollider2D fuente,StringBuilder log)
+    {
+        // DetectGround usa Physics2D.Raycast (mundo por defecto). No simular ese mundo:
+        // comprobar solamente consultas en una escena temporal, lejos del escenario.
+        Scene anterior=SceneManager.GetActiveScene();
+        Scene prueba=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Additive);
+        PhysicsMaterial2D material=null;
+        try
+        {
+            var terreno=new GameObject("SueloQA"); terreno.layer=8;
+            terreno.transform.position=new Vector3(10000,-0.5f,0);
+            terreno.AddComponent<BoxCollider2D>().size=new Vector2(10,1);
+            var go=new GameObject("JugadorSueloQA");go.transform.localScale=fuente.transform.lossyScale;
+            go.transform.position=new Vector3(10000,fuente.bounds.extents.y-fuente.offset.y+0.015f,0);
+            var caja=go.AddComponent<BoxCollider2D>();caja.size=fuente.size;caja.offset=fuente.offset;
+            var rb=go.AddComponent<Rigidbody2D>();rb.gravityScale=fuente.attachedRigidbody.gravityScale;
+            go.AddComponent<Animator>().runtimeAnimatorController=fuente.GetComponent<Animator>().runtimeAnimatorController;
+            var pc=go.AddComponent<PlayerController>();pc.groundLayer=1<<8;
+            var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+            typeof(PlayerController).GetMethod("Awake",flags).Invoke(pc,null);pc.enabled=false;
+            material=(PhysicsMaterial2D)typeof(PlayerController).GetField("materialSinFriccion",flags).GetValue(pc);
+            Physics2D.SyncTransforms();
+            bool apoyado=(bool)typeof(PlayerController).GetMethod("DetectGround",flags).Invoke(pc,null);
+            typeof(PlayerController).GetField("isGrounded",flags).SetValue(pc,apoyado);
+            typeof(PlayerController).GetMethod("IntentarSaltar",flags).Invoke(pc,null);
+            bool salto=Mathf.Abs(rb.linearVelocity.y-pc.jumpForce)<0.00001f;
+            go.transform.position+=Vector3.up;Physics2D.SyncTransforms();
+            bool aire=!(bool)typeof(PlayerController).GetMethod("DetectGround",flags).Invoke(pc,null);
+            log.AppendLine($"REGRESION suelo={apoyado} aire={aire} salto={salto} fuerza={pc.jumpForce}");
+            if(!apoyado || !aire || !salto)throw new Exception("Regresion de suelo/salto");
+        }
+        finally
+        {
+            if(material)UnityEngine.Object.DestroyImmediate(material);
+            SceneManager.SetActiveScene(anterior);EditorSceneManager.CloseScene(prueba,true);Physics2D.SyncTransforms();
+        }
+    }
+}

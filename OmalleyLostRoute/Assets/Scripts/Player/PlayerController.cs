@@ -35,6 +35,12 @@ public partial class PlayerController : MonoBehaviour
     public float runSpeed = 5f;
     public float jumpForce = 9f;
 
+    [Header("Audio de salto")]
+    [SerializeField] private AudioClip sonidoSalto;
+    [SerializeField, Range(0f, 1f), InspectorName("Volumen Salto")]
+    private float volumenSalto = 0.7f;
+    private AudioSource audioSalto;
+
     // =========================================================
     // SUELO
     // =========================================================
@@ -79,7 +85,7 @@ public partial class PlayerController : MonoBehaviour
                 foreach (Collider2D cuerpo in collidersLimite)
                     if (cuerpo != null && cuerpo.enabled && !cuerpo.isTrigger &&
                         cuerpo.gameObject.activeInHierarchy && cuerpo.attachedRigidbody == rb)
-                        borde = Mathf.Min(borde, cuerpo.bounds.min.x);
+                        borde = Mathf.Min(borde, (cuerpo == col ? LimitesExteriores(col) : cuerpo.bounds).min.x);
 
             return float.IsPositiveInfinity(borde) ? transform.position.x : borde;
         }
@@ -163,6 +169,9 @@ public partial class PlayerController : MonoBehaviour
     private int ultimoHashDiagnosticoAgachado = 0;
 
     private float normalColliderHeight;
+    private float normalColliderWidth;
+    private float radioCollider;
+    private const float RadioMinimoCollider = 0.025f;
     private Vector2 normalColliderOffset;
     private bool isCrouching = false;
     private float tiempoInicioAgachado = 0f;
@@ -427,6 +436,18 @@ public partial class PlayerController : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
 
+        // Fuente exclusiva: no modifica ni interrumpe otros efectos del jugador.
+        if (sonidoSalto != null)
+        {
+            audioSalto = gameObject.AddComponent<AudioSource>();
+            audioSalto.playOnAwake = false;
+            audioSalto.loop = false;
+            audioSalto.spatialBlend = 0f;
+            audioSalto.volume = 1f;
+            audioSalto.pitch = 1f;
+            audioSalto.dopplerLevel = 0f;
+        }
+
         col = GetComponent<BoxCollider2D>();
         collidersLimite = GetComponentsInChildren<Collider2D>(true);
 
@@ -437,7 +458,13 @@ public partial class PlayerController : MonoBehaviour
             anim = GetComponentInChildren<Animator>();
         }
 
-        normalColliderHeight = col.size.y;
+        // Las dimensiones logicas conservan el contorno exterior original.
+        // El radio fisico evita contactos laterales espurios en uniones de suelo.
+        Vector3 escalaCollider = transform.lossyScale;
+        normalColliderWidth = col.size.x + 2f * col.edgeRadius / Mathf.Abs(escalaCollider.x);
+        normalColliderHeight = col.size.y + 2f * col.edgeRadius / Mathf.Abs(escalaCollider.y);
+        radioCollider = Mathf.Max(col.edgeRadius, RadioMinimoCollider);
+        AplicarAlturaCollider(normalColliderHeight);
 
         normalColliderOffset = col.offset;
 
@@ -1060,6 +1087,12 @@ public partial class PlayerController : MonoBehaviour
                 rb.linearVelocity.x,
                 jumpForce
             );
+
+        // Solo al aplicar el salto valido, nunca al leer el boton o al aterrizar.
+        if (audioSalto != null && sonidoSalto != null)
+        {
+            audioSalto.PlayOneShot(sonidoSalto, volumenSalto);
+        }
 
         if (anim != null)
         {
@@ -2280,11 +2313,7 @@ public partial class PlayerController : MonoBehaviour
 
         ultimoHashDiagnosticoAgachado = 0;
 
-        col.size =
-            new Vector2(
-                col.size.x,
-                crouchColliderHeight
-            );
+        AplicarAlturaCollider(crouchColliderHeight);
 
         col.offset =
             new Vector2(
@@ -2302,6 +2331,27 @@ public partial class PlayerController : MonoBehaviour
         );
     }
 
+    // BoxCollider2D.size usa unidades locales; edgeRadius usa unidades fisicas.
+    // Compensar ambos ejes mantiene ancho, altura y pies, incluso al agacharse.
+    private void AplicarAlturaCollider(float altura)
+    {
+        Vector3 escala = transform.lossyScale;
+        col.edgeRadius = radioCollider;
+        col.size = new Vector2(
+            normalColliderWidth - 2f * radioCollider / Mathf.Abs(escala.x),
+            altura - 2f * radioCollider / Mathf.Abs(escala.y)
+        );
+    }
+
+    // Unity devuelve los bounds de la caja base sin su radio de borde.
+    // Mantener las consultas del jugador sobre el mismo contorno exterior.
+    private static Bounds LimitesExteriores(BoxCollider2D caja)
+    {
+        Bounds limites = caja.bounds;
+        limites.Expand(new Vector3(2f * caja.edgeRadius, 2f * caja.edgeRadius, 0f));
+        return limites;
+    }
+
     void Levantarse()
     {
         if (isDead)
@@ -2311,11 +2361,7 @@ public partial class PlayerController : MonoBehaviour
 
         isCrouching = false;
 
-        col.size =
-            new Vector2(
-                col.size.x,
-                normalColliderHeight
-            );
+        AplicarAlturaCollider(normalColliderHeight);
 
         col.offset =
             normalColliderOffset;
@@ -2347,7 +2393,7 @@ public partial class PlayerController : MonoBehaviour
             return false;
         }
 
-        Bounds limites = col.bounds;
+        Bounds limites = LimitesExteriores(col);
 
         float mitadAncho =
             limites.extents.x * 0.9f;
@@ -2938,11 +2984,7 @@ public partial class PlayerController : MonoBehaviour
 
         isCrouching = false;
 
-        col.size =
-            new Vector2(
-                col.size.x,
-                normalColliderHeight
-            );
+        AplicarAlturaCollider(normalColliderHeight);
 
         col.offset =
             normalColliderOffset;
@@ -3383,7 +3425,7 @@ public partial class PlayerController : MonoBehaviour
             Time.time - inicio < 3f
         )
         {
-            Bounds jugadorBounds = col.bounds;
+            Bounds jugadorBounds = LimitesExteriores(col);
             Bounds enemigoBounds = enemigoCol.bounds;
 
             bool encimaHorizontalmente =
@@ -3515,7 +3557,7 @@ public partial class PlayerController : MonoBehaviour
 
         if (colGizmo != null)
         {
-            Bounds limites = colGizmo.bounds;
+            Bounds limites = LimitesExteriores(colGizmo);
 
             float mitadAncho =
                 limites.extents.x * 0.9f;

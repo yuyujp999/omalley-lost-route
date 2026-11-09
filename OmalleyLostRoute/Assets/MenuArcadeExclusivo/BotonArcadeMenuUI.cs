@@ -50,8 +50,12 @@ public sealed class BotonArcadeMenuUI : MonoBehaviour, IPointerEnterHandler, IPo
 
     public void CambiarSprite(Sprite sprite)
     {
+        spriteFijo = true;
         spriteNormal = spriteVerde = sprite;
         if (imagen == null) return;
+        // Normal limpia overrideSprite en SpriteSwap y revela la imagen base (precio).
+        // La tienda conserva esa base solo como referencia geometrica.
+        boton.transition = Selectable.Transition.None;
         // SpriteBotonFijoUI necesita conservar el sprite base como referencia de area.
         if (!alinearBorde) imagen.sprite = sprite;
         imagen.overrideSprite = sprite;
@@ -69,6 +73,7 @@ public sealed class BotonArcadeMenuUI : MonoBehaviour, IPointerEnterHandler, IPo
     private SpriteState estadoSpritesOriginal;
     private bool seleccionNativaAjustada;
     private bool alinearBorde;
+    private bool spriteFijo;
     private Button.ButtonClickedEvent originales, puente;
     private Coroutine accionPendiente;
     private bool listo, encima, seleccionado, presionado, seleccionPorPuntero;
@@ -151,6 +156,7 @@ public sealed class BotonArcadeMenuUI : MonoBehaviour, IPointerEnterHandler, IPo
     private void OnEnable()
     {
         if (!listo) return;
+        if (spriteFijo) imagen.overrideSprite = spriteNormal;
         imagen.material = renderNativoSinPresion || soloCambioSprite || bordeSinHundimiento ? materialOriginal : profundidadMaterial;
         // El controlador anterior pintaba verde al seleccionar con teclado.
         // Conservarlo mediante SpriteSwap nativo, sin imponer override en LateUpdate.
@@ -204,7 +210,7 @@ public sealed class BotonArcadeMenuUI : MonoBehaviour, IPointerEnterHandler, IPo
         if (mostrar || !contornoUniforme) fase = Mathf.Repeat(fase + dt * velocidadRecorrido, 1f);
         Sprite elegido = activo ? spriteVerde : spriteNormal;
         if (!Disponible && boton.spriteState.disabledSprite != null) elegido = boton.spriteState.disabledSprite;
-        if (renderNativoSinPresion)
+        if (renderNativoSinPresion && !spriteFijo)
         {
             // No competir con SpriteSwap en LateUpdate. Usar el sprite que Unity
             // ya eligio para la Image; el borde debe seguir esa misma referencia.

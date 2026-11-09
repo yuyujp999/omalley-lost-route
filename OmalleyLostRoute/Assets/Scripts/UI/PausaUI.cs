@@ -289,6 +289,7 @@ public class PausaUI : MonoBehaviour
 
     public void Reiniciar()
     {
+        if (LevelManager.Instance != null) LevelManager.Instance.AbandonarIntento();
         Debug.Log(
             "PausaUI: Reiniciando escena..."
         );
@@ -312,6 +313,7 @@ public class PausaUI : MonoBehaviour
 
     public void IrAlMenu()
     {
+        if (LevelManager.Instance != null) LevelManager.Instance.AbandonarIntento();
         Debug.Log(
             "PausaUI: intentando cargar MainMenu..."
         );

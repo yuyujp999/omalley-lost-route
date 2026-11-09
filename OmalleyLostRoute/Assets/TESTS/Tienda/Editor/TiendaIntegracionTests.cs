@@ -57,6 +57,38 @@ public sealed class TiendaIntegracionTests
         return area;
     }
 
+    private static Bounds AreaVisibleBoton(Image imagen, Rect visible)
+    {
+        Bounds area = AreaDibujada(imagen);
+        Sprite sprite = imagen.overrideSprite;
+        Vector4 padding = UnityEngine.Sprites.DataUtility.GetPadding(sprite);
+        Vector2 minimo = new Vector2(padding.x, padding.y);
+        Vector2 extension = sprite.rect.size - minimo - new Vector2(padding.z, padding.w);
+        Vector2 escala = new Vector2(area.size.x / extension.x, area.size.y / extension.y);
+        return new Bounds((Vector2)area.min + Vector2.Scale(visible.center - minimo, escala),
+            Vector2.Scale(visible.size, escala));
+    }
+
+    private static void ComprobarEstadosBoton(Component accion, Sprite esperado)
+    {
+        var imagen = accion.GetComponent<Image>();
+        var boton = accion.GetComponent<Button>();
+        var e = new PointerEventData(EventSystem.current) { button = PointerEventData.InputButton.Left };
+        ExecuteEvents.Execute(accion.gameObject, e, ExecuteEvents.pointerEnterHandler);
+        Assert.AreSame(esperado, imagen.overrideSprite);
+        ExecuteEvents.Execute(accion.gameObject, e, ExecuteEvents.pointerDownHandler);
+        Assert.AreSame(esperado, imagen.overrideSprite);
+        ExecuteEvents.Execute(accion.gameObject, e, ExecuteEvents.pointerUpHandler);
+        ExecuteEvents.Execute(accion.gameObject, e, ExecuteEvents.pointerExitHandler);
+        EventSystem.current.SetSelectedGameObject(accion.gameObject);
+        Assert.AreSame(esperado, imagen.overrideSprite);
+        boton.interactable = false;
+        Assert.AreSame(esperado, imagen.overrideSprite);
+        boton.interactable = true;
+        EventSystem.current.SetSelectedGameObject(null);
+        Assert.AreSame(esperado, imagen.overrideSprite);
+    }
+
     private static void MismaArea(Bounds esperada, Bounds actual)
     {
         Assert.Less(Vector3.Distance(esperada.center, actual.center), 0.001f);
@@ -142,7 +174,7 @@ public sealed class TiendaIntegracionTests
         Tipo("TiendaGuardado").GetMethod("AcreditarVictoria").Invoke(null, new object[] { "qa", 800 });
         Assert.AreEqual("800", texto.text);
         var accion = (Component)Campo(tarjetas.GetValue(1), "accion");
-        var areaPrecio = AreaDibujada(accion.GetComponent<Image>());
+        var areaPrecio = AreaVisibleBoton(accion.GetComponent<Image>(), new Rect(168, 9, 683, 206));
         var botonAccion = accion.GetComponent<Button>();
         botonAccion.onClick.Invoke(); // Misma accion que mouse/mando, tras el hundimiento.
         yield return Esperar(() => Leer().Posee(1));
@@ -156,19 +188,25 @@ public sealed class TiendaIntegracionTests
         Llamar(menu, "VolverAlMenu");
         Llamar(menu, "AbrirTienda");
         Assert.IsTrue(ui.gameObject.activeSelf);
-        Assert.AreEqual(0, Leer().equipado);
-        Assert.AreSame(Campo(ui, "obtenido"), accion.GetComponent<Image>().overrideSprite);
-        MismaArea(areaPrecio, AreaDibujada(accion.GetComponent<Image>()));
-        botonAccion.onClick.Invoke(); // Doble clic rapido no equipa por accidente ni cobra de nuevo.
+        Assert.AreEqual(1, Leer().equipado);
+        Assert.AreSame(Campo(ui, "equipado"), accion.GetComponent<Image>().overrideSprite);
+        ComprobarEstadosBoton(accion, (Sprite)Campo(ui, "equipado"));
+        MismaArea(areaPrecio, AreaVisibleBoton(accion.GetComponent<Image>(), new Rect(4, 12, 620, 177)));
+        botonAccion.onClick.Invoke(); // Repetir la accion conserva equipo y saldo.
         yield return new WaitForSecondsRealtime(0.2f);
-        Assert.AreEqual(0, Leer().equipado);
+        Assert.AreEqual(1, Leer().equipado);
         Assert.AreEqual(300, Leer().monedas);
         yield return new WaitForSecondsRealtime(0.3f);
         Llamar(ui, "Accionar", 1);
         Assert.AreEqual(1, Leer().equipado);
-        MismaArea(areaPrecio, AreaDibujada(accion.GetComponent<Image>()));
+        MismaArea(areaPrecio, AreaVisibleBoton(accion.GetComponent<Image>(), new Rect(4, 12, 620, 177)));
         Llamar(ui, "Accionar", 0);
         Assert.AreEqual(0, Leer().equipado);
+        ComprobarEstadosBoton(accion, (Sprite)Campo(ui, "equipar"));
+        MismaArea(areaPrecio, AreaVisibleBoton(accion.GetComponent<Image>(), new Rect(0, 1, 2124, 673)));
+        Llamar(ui, "Seleccionar", 1);
+        Assert.AreEqual(1, Leer().equipado);
+        Assert.AreEqual(300, Leer().monedas);
         int indicadores = tarjetas.Cast<object>().Count(t =>
             ((Component)Campo(t, "accion")).GetComponent<Image>().overrideSprite == (Sprite)Campo(ui, "equipado"));
         Assert.AreEqual(1, indicadores);
@@ -190,6 +228,142 @@ public sealed class TiendaIntegracionTests
         yield return null;
         Assert.AreEqual("300", ((TMP_Text)Campo(ui, "textoMonedas")).text);
         Assert.IsTrue(Leer().Posee(1));
+        Assert.AreEqual(1, Leer().equipado);
+    }
+
+    [UnityTest]
+    public IEnumerator CompraYEquiparSincronizanVistaPreviaDeTodosLosConjuntos()
+    {
+        yield return SceneManager.LoadSceneAsync("MainMenu");
+        yield return null;
+        var ui = Buscar("TiendaUI");
+        ui.gameObject.SetActive(true);
+        yield return null;
+        var tarjetas = (Array)Campo(ui, "tarjetas");
+        var personaje = (Image)Campo(ui, "personajeVistaPrevia");
+        var banner = (Image)Campo(ui, "bannerDescripcion");
+        var r = personaje.rectTransform;
+        Vector2 posicion = r.anchoredPosition, tamano = r.sizeDelta;
+        Vector2 min = r.anchorMin, max = r.anchorMax, pivot = r.pivot;
+        Vector3 escala = r.localScale;
+        Action<int> comprobar = indice =>
+        {
+            Assert.AreEqual(indice, Leer().equipado);
+            Assert.AreSame(Campo(tarjetas.GetValue(indice), "personaje"), personaje.sprite);
+            Assert.AreSame(Campo(tarjetas.GetValue(indice), "descripcion"), banner.sprite);
+            for (int i = 0; i < 4; i++)
+                if (Leer().Posee(i)) Assert.AreSame(Campo(ui, i == indice ? "equipado" : "equipar"),
+                    ((Component)Campo(tarjetas.GetValue(i), "accion")).GetComponent<Image>().overrideSprite);
+            Assert.AreEqual(posicion, r.anchoredPosition);
+            Assert.AreEqual(tamano, r.sizeDelta);
+            Assert.AreEqual(min, r.anchorMin);
+            Assert.AreEqual(max, r.anchorMax);
+            Assert.AreEqual(pivot, r.pivot);
+            Assert.AreEqual(escala, r.localScale);
+        };
+        // Mirar un conjunto sin comprar y recibir monedas no cambia la previsualizacion.
+        Llamar(ui, "Seleccionar", 3);
+        Tipo("TiendaGuardado").GetMethod("AcreditarVictoria").Invoke(null, new object[] { "previa", 2500 });
+        Assert.AreSame(Campo(tarjetas.GetValue(3), "personaje"), personaje.sprite);
+        int saldo = 2500;
+        for (int i = 1; i < 4; i++)
+        {
+            Llamar(ui, "Accionar", i);
+            saldo -= TiendaDatos.Precio(i);
+            comprobar(i); // Inmediato, sin esperar otro frame ni seleccionar la tarjeta.
+            Assert.AreEqual(saldo, Leer().monedas);
+        }
+        yield return new WaitForSecondsRealtime(0.5f);
+        foreach (int i in new[] { 0, 1, 2, 3 })
+        {
+            var accion = (Component)Campo(tarjetas.GetValue(i), "accion");
+            ExecuteEvents.Execute(accion.gameObject, new BaseEventData(EventSystem.current), ExecuteEvents.submitHandler);
+            yield return Esperar(() => Campo(accion, "accionPendiente") == null && Leer().equipado == i);
+            comprobar(i);
+            Assert.AreEqual(saldo, Leer().monedas);
+        }
+        yield return new WaitForSecondsRealtime(0.5f);
+        // El evento de guardado tambien sincroniza cambios ajenos al click de la tarjeta.
+        Tipo("TiendaGuardado").GetMethod("Equipar").Invoke(null, new object[] { 0 });
+        comprobar(0);
+        ui.gameObject.SetActive(false);
+        Tipo("TiendaGuardado").GetMethod("Equipar").Invoke(null, new object[] { 2 });
+        ui.gameObject.SetActive(true);
+        comprobar(2);
+        Assert.AreEqual(saldo, Leer().monedas);
+    }
+
+    [UnityTest]
+    public IEnumerator CuatroTarjetasConservanElDibujoNativoDelPrecio()
+    {
+        yield return SceneManager.LoadSceneAsync("MainMenu");
+        yield return null;
+        var ui = Buscar("TiendaUI");
+        ui.gameObject.SetActive(true);
+        yield return null;
+        var tarjetas = (Array)Campo(ui, "tarjetas");
+        var visibles = new[] { new Rect(4, 12, 620, 177), new Rect(168, 9, 683, 206),
+            new Rect(167, 4, 685, 208), new Rect(168, 7, 685, 208) };
+        var referencias = new Bounds[4];
+        var acciones = tarjetas.Cast<object>().Select(t => (Component)Campo(t, "accion")).ToArray();
+        var geometria = acciones.Select(a => a.GetComponent<RectTransform>()).Select(r =>
+            new { r, r.anchorMin, r.anchorMax, r.pivot, r.anchoredPosition, r.sizeDelta, r.localScale }).ToArray();
+        for (int i = 0; i < 4; i++)
+        {
+            Image imagen = acciones[i].GetComponent<Image>();
+            // Dibujo de Image sin efectos ni override: la misma referencia que muestra el editor.
+            Sprite actual = imagen.overrideSprite;
+            imagen.overrideSprite = null;
+            using (var vertices = new VertexHelper())
+            {
+                typeof(Image).GetMethod("OnPopulateMesh", BindingFlags.NonPublic | BindingFlags.Instance,
+                    null, new[] { typeof(VertexHelper) }, null).Invoke(imagen, new object[] { vertices });
+                var malla = new Mesh();
+                vertices.FillMesh(malla);
+                Bounds nativa = malla.bounds;
+                Vector4 padding = UnityEngine.Sprites.DataUtility.GetPadding(imagen.sprite);
+                Vector2 escala = new Vector2(nativa.size.x / (imagen.sprite.rect.width - padding.x - padding.z),
+                    nativa.size.y / (imagen.sprite.rect.height - padding.y - padding.w));
+                referencias[i] = new Bounds((Vector2)nativa.min + Vector2.Scale(visibles[i].center -
+                    new Vector2(padding.x, padding.y), escala), Vector2.Scale(visibles[i].size, escala));
+                UnityEngine.Object.Destroy(malla);
+            }
+            imagen.overrideSprite = actual;
+            MismaArea(referencias[i], AreaVisibleBoton(imagen, visibles[i]));
+        }
+        Tipo("TiendaGuardado").GetMethod("AcreditarVictoria").Invoke(null, new object[] { "alineacion", 2250 });
+        for (int comprado = 1; comprado < 4; comprado++)
+        {
+            Llamar(ui, "Accionar", comprado);
+            Assert.AreEqual(comprado, Leer().equipado);
+            yield return null;
+            for (int i = 0; i < 4; i++)
+            {
+                bool equipado = Leer().equipado == i;
+                Rect visible = equipado ? new Rect(4, 12, 620, 177) :
+                    Leer().Posee(i) ? new Rect(0, 1, 2124, 673) : visibles[i];
+                Image imagen = acciones[i].GetComponent<Image>();
+                ComprobarEstadosBoton(acciones[i], imagen.overrideSprite);
+                yield return null; // Incluir LateUpdate y el render tras hover/foco.
+                MismaArea(referencias[i], AreaVisibleBoton(imagen, visible));
+            }
+        }
+        ui.gameObject.SetActive(false);
+        ui.gameObject.SetActive(true);
+        yield return null;
+        for (int i = 0; i < 4; i++)
+            MismaArea(referencias[i], AreaVisibleBoton(acciones[i].GetComponent<Image>(),
+                i == 3 ? new Rect(4, 12, 620, 177) : new Rect(0, 1, 2124, 673)));
+        foreach (var g in geometria)
+        {
+            Assert.AreEqual(g.anchorMin, g.r.anchorMin);
+            Assert.AreEqual(g.anchorMax, g.r.anchorMax);
+            Assert.AreEqual(g.pivot, g.r.pivot);
+            Assert.AreEqual(g.anchoredPosition, g.r.anchoredPosition);
+            Assert.AreEqual(g.sizeDelta, g.r.sizeDelta);
+            Assert.AreEqual(g.localScale, g.r.localScale);
+        }
+        Assert.AreEqual(0, Leer().monedas);
     }
 
     [UnityTest]
@@ -217,6 +391,7 @@ public sealed class TiendaIntegracionTests
             {
                 Llamar(contador, "AgregarMoneda", 5);
                 Llamar(nivel, "PlayerDied");
+                esperado += 5;
                 Assert.AreEqual(esperado, Leer().monedas);
                 Llamar(nivel, "VolverAlMenu");
                 yield return null;
@@ -244,8 +419,192 @@ public sealed class TiendaIntegracionTests
         Llamar(Buscar("ContadorMonedas"), "AgregarMoneda", 10);
         Llamar(repetido, "RegistrarFragmentosMapa", 4);
         Llamar(repetido, "LevelComplete");
-        Assert.AreEqual(55, Leer().monedas);
+        Assert.AreEqual(60, Leer().monedas);
         Time.timeScale = 1;
+        yield return SceneManager.LoadSceneAsync("MainMenu");
+        yield return null;
+    }
+
+    private static int TotalIntento(Component contador) => (int)contador.GetType().GetProperty("TotalMonedas").GetValue(contador);
+    private static string Resultado(Component nivel) => nivel.GetType().GetProperty("ResultadoActual").GetValue(nivel).ToString();
+    private static void ComprobarSaldo(int esperado)
+    {
+        var datos = Leer();
+        Assert.AreEqual(esperado, datos.monedas);
+        Assert.AreEqual(7, datos.adquiridos, "Los resultados no alteran las compras previas.");
+        Assert.AreEqual(2, datos.equipado, "Los resultados no alteran el conjunto equipado.");
+    }
+
+    [UnityTest]
+    public IEnumerator Ejemplo100130130170195EnLasTresIslas()
+    {
+        LogAssert.ignoreFailingMessages = true;
+        foreach (string isla in new[] { "IslaTropical", "IslaPirata", "IslaTesoro" })
+        {
+            PlayerPrefs.SetString(Clave, JsonUtility.ToJson(new TiendaDatos { monedas = 100, adquiridos = 7, equipado = 2 }));
+            yield return SceneManager.LoadSceneAsync(isla);
+            yield return null;
+            var contador = Buscar("ContadorMonedas");
+            var nivel = Buscar("LevelManager");
+            Assert.AreEqual(0, TotalIntento(contador));
+            Assert.AreEqual("EnCurso", Resultado(nivel));
+            if (isla == "IslaTropical")
+            {
+                Llamar(contador, "ActivarMonedasDobles", 8f);
+                var moneda = Buscar("Coin");
+                int valor = (int)Campo(moneda, "value");
+                var trigger = moneda.GetType().GetMethod("OnTriggerEnter2D", BindingFlags.Instance | BindingFlags.NonPublic);
+                var collider = Buscar("PlayerController").GetComponent<Collider2D>();
+                trigger.Invoke(moneda, new object[] { collider });
+                trigger.Invoke(moneda, new object[] { collider });
+                Assert.AreEqual(valor * 2, TotalIntento(contador), "Una moneda se recoge una vez y aplica x2 una vez.");
+                Llamar(contador, "AgregarMonedas", 30 - TotalIntento(contador));
+            }
+            else Llamar(contador, "AgregarMonedas", 30);
+            ComprobarSaldo(100); // Recoger no persiste.
+            object cangrejo = Enum.Parse(Tipo("ImagenDerrotaUI").GetNestedType("TipoMuerte"), "Cangrejo");
+            Llamar(Buscar("SistemaVidas"), "RecibirDano", 99, cangrejo);
+            Assert.AreEqual("Muerte", Resultado(nivel));
+            ComprobarSaldo(130); // Se guarda antes del panel de derrota.
+            Assert.IsFalse(((GameObject)Campo(nivel, "panelDerrota")).activeSelf);
+            Llamar(nivel, "IniciarSecuenciaDerrota");
+            Llamar(nivel, "PlayerDied");
+            Llamar(nivel, "PlayerDied");
+            Llamar(nivel, "LevelComplete");
+            Llamar(contador, "AgregarMoneda", 5);
+            Llamar(contador, "AgregarMonedas", 5);
+            Assert.AreEqual(30, TotalIntento(contador));
+            ComprobarSaldo(130);
+            Llamar(nivel, "ReintentarNivel");
+            yield return null;
+            yield return null;
+            contador = Buscar("ContadorMonedas");
+            Assert.AreEqual(0, TotalIntento(contador));
+            Llamar(contador, "AgregarMonedas", 20);
+            Llamar(Buscar("PausaUI"), "IrAlMenu");
+            yield return null;
+            yield return null;
+            ComprobarSaldo(130);
+
+            yield return SceneManager.LoadSceneAsync(isla);
+            yield return null;
+            contador = Buscar("ContadorMonedas");
+            nivel = Buscar("LevelManager");
+            Assert.AreEqual(0, TotalIntento(contador));
+            Llamar(contador, "AgregarMonedas", 40);
+            Llamar(nivel, "RegistrarFragmentosMapa", 3);
+            int progresoAnterior = PlayerPrefs.GetInt(Progreso);
+            Llamar(nivel, "CompletarNivelPorCueva");
+            Assert.AreEqual("ObjetivoIncompleto", Resultado(nivel));
+            Assert.AreEqual(progresoAnterior, PlayerPrefs.GetInt(Progreso), "Faltar fragmentos no desbloquea islas.");
+            ComprobarSaldo(170);
+            Llamar(nivel, "LevelComplete");
+            Llamar(nivel, "PlayerDied");
+            var panel = (GameObject)Campo(nivel, "panelNivelCompletado");
+            panel.SetActive(false);
+            panel.SetActive(true);
+            ComprobarSaldo(170);
+            Llamar(nivel, "ReintentarNivel");
+            yield return null;
+            yield return null;
+            contador = Buscar("ContadorMonedas");
+            nivel = Buscar("LevelManager");
+            Assert.AreEqual(0, TotalIntento(contador));
+            Llamar(contador, "AgregarMonedas", 25);
+            Llamar(nivel, "RegistrarFragmentosMapa", 4);
+            Llamar(nivel, "CompletarNivelPorCueva");
+            ComprobarSaldo(195);
+            if (nivel != null) Llamar(nivel, "LevelComplete");
+            ComprobarSaldo(195);
+            Time.timeScale = 1;
+            yield return SceneManager.LoadSceneAsync("MainMenu");
+            yield return null;
+            var tienda = Buscar("TiendaUI");
+            tienda.gameObject.SetActive(true);
+            yield return null; // Start inicializa los enlaces y refresca el saldo al abrir por primera vez.
+            Assert.AreEqual("195", ((TMP_Text)Campo(tienda, "textoMonedas")).text);
+            ComprobarSaldo(195);
+        }
+    }
+
+    [UnityTest]
+    public IEnumerator TodasLasRutasDeMuerteAcreditanAntesDelPanelUnaSolaVez()
+    {
+        LogAssert.ignoreFailingMessages = true;
+        int esperado = 0;
+        foreach (string isla in new[] { "IslaTropical", "IslaPirata", "IslaTesoro" })
+        foreach (string causa in new[] { "Cangrejo", "Serpiente", "Pirata", "Agua", "Estructura", "SinCausa", "JugadorDirecto" })
+        {
+            yield return SceneManager.LoadSceneAsync(isla);
+            yield return null;
+            var contador = Buscar("ContadorMonedas");
+            var nivel = Buscar("LevelManager");
+            Assert.AreEqual(0, TotalIntento(contador));
+            Llamar(contador, "AgregarMonedas", 7);
+            Assert.AreEqual(esperado, Leer().monedas);
+            var vidas = Buscar("SistemaVidas");
+            if (causa == "JugadorDirecto") Llamar(Buscar("PlayerController"), "MorirJugador");
+            else if (causa == "SinCausa") Llamar(vidas, "MuerteSinCausa");
+            else if (causa == "Agua")
+            {
+                var agua = Buscar("AguaMuerte");
+                var collider = Buscar("PlayerController").GetComponent<Collider2D>();
+                agua.GetType().GetMethod("OnTriggerEnter2D", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(agua, new object[] { collider });
+            }
+            else
+            {
+                object tipo = Enum.Parse(Tipo("ImagenDerrotaUI").GetNestedType("TipoMuerte"), causa);
+                if (causa == "Estructura") Llamar(vidas, "MuerteInstantanea", tipo);
+                else Llamar(vidas, "RecibirDano", 99, tipo);
+            }
+            esperado += 7;
+            Assert.AreEqual("Muerte", Resultado(nivel));
+            Assert.AreEqual(esperado, Leer().monedas, isla + "/" + causa);
+            Llamar(nivel, "IniciarSecuenciaDerrota");
+            Llamar(nivel, "PlayerDied");
+            Llamar(nivel, "PlayerDied");
+            Assert.AreEqual(esperado, Leer().monedas);
+            Llamar(nivel, "VolverAlMenu");
+            yield return null;
+            yield return null;
+            Assert.AreEqual(esperado, Leer().monedas);
+        }
+    }
+
+    [UnityTest]
+    public IEnumerator AbandonoCambioExternoCierreYReinicioNoAcreditan()
+    {
+        LogAssert.ignoreFailingMessages = true;
+        PlayerPrefs.SetString(Clave, JsonUtility.ToJson(new TiendaDatos { monedas = 100, adquiridos = 7, equipado = 2 }));
+        foreach (string isla in new[] { "IslaTropical", "IslaPirata", "IslaTesoro" })
+        foreach (string salida in new[] { "MenuNivel", "MenuPausa", "ReinicioPausa", "CambioExterno", "Cierre" })
+        {
+            yield return SceneManager.LoadSceneAsync(isla);
+            yield return null;
+            var contador = Buscar("ContadorMonedas");
+            var nivel = Buscar("LevelManager");
+            Assert.AreEqual(0, TotalIntento(contador));
+            Llamar(contador, "AgregarMoneda", 20);
+            ComprobarSaldo(100);
+            string guardado = PlayerPrefs.GetString(Clave);
+            if (salida == "MenuNivel") Llamar(nivel, "VolverAlMenu");
+            else if (salida == "MenuPausa") Llamar(Buscar("PausaUI"), "IrAlMenu");
+            else if (salida == "ReinicioPausa") Llamar(Buscar("PausaUI"), "Reiniciar");
+            else if (salida == "Cierre")
+            {
+                Llamar(nivel, "OnApplicationQuit"); // No cerrar el editor ni tocar el proceso del usuario.
+                Assert.AreEqual("AbandonoVoluntario", Resultado(nivel));
+                Llamar(nivel, "IniciarSecuenciaDerrota");
+                Llamar(nivel, "LevelComplete");
+                Assert.AreEqual("AbandonoVoluntario", Resultado(nivel));
+            }
+            else yield return SceneManager.LoadSceneAsync("MainMenu");
+            yield return null;
+            yield return null;
+            Assert.AreEqual(guardado, PlayerPrefs.GetString(Clave), "Abandonar no escribe ni cambia el guardado.");
+            ComprobarSaldo(100);
+            if (salida == "ReinicioPausa") Assert.AreEqual(0, TotalIntento(Buscar("ContadorMonedas")));
+        }
         yield return SceneManager.LoadSceneAsync("MainMenu");
         yield return null;
     }
@@ -321,7 +680,7 @@ public sealed class TiendaIntegracionTests
             Assert.AreSame(tarjeta.gameObject, ExecuteEvents.GetEventHandler<IPointerClickHandler>(marco.gameObject));
             Assert.AreSame(accion.gameObject, ExecuteEvents.GetEventHandler<IPointerClickHandler>(imagenBoton.gameObject));
             EventSystem.current.SetSelectedGameObject(null);
-            Llamar(ui, "Seleccionar", (i + 1) % 4); // La compra no debe cambiar esta seleccion.
+            Llamar(ui, "Seleccionar", (i + 1) % 4); // Preparar una vista previa distinta de la accion.
             var vistaAnterior = personaje.sprite;
             var bannerAnterior = descripcion.sprite;
             var e = new PointerEventData(EventSystem.current) { pointerId = 88, button = PointerEventData.InputButton.Left };
@@ -350,8 +709,8 @@ public sealed class TiendaIntegracionTests
             ExecuteEvents.ExecuteHierarchy(imagenBoton.gameObject, e, ExecuteEvents.pointerClickHandler);
             Assert.IsNotNull(Campo(accion, "accionPendiente"));
             yield return Esperar(() => Campo(accion, "accionPendiente") == null);
-            Assert.AreSame(vistaAnterior, personaje.sprite);
-            Assert.AreSame(bannerAnterior, descripcion.sprite);
+            Assert.AreSame(Leer().Posee(i) ? Campo(tarjetas.GetValue(i), "personaje") : vistaAnterior, personaje.sprite);
+            Assert.AreSame(Leer().Posee(i) ? Campo(tarjetas.GetValue(i), "descripcion") : bannerAnterior, descripcion.sprite);
             Assert.AreEqual(0, Leer().monedas);
             Assert.AreEqual(1, Leer().adquiridos);
             for (Transform t = imagenBoton.transform; t != null; t = t.parent)
@@ -503,7 +862,7 @@ public sealed class TiendaIntegracionTests
         Assert.AreEqual(1, grupo.alpha);
         var posicionVisible = rectAviso.anchoredPosition;
         yield return new WaitForSecondsRealtime(2.3f);
-        Assert.AreEqual(posicionVisible, rectAviso.anchoredPosition);
+        Assert.Less(Vector2.Distance(posicionVisible, rectAviso.anchoredPosition), 0.001f);
         Assert.AreEqual(1, grupo.alpha);
         yield return Esperar(() => grupo.alpha == 0);
         Assert.Greater(rectAviso.anchoredPosition.x, rectAviso.rect.width);

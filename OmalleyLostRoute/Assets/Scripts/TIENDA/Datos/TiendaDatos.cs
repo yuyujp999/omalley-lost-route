@@ -8,7 +8,7 @@ public sealed class TiendaDatos
     public int monedas;
     public int adquiridos = 1;
     public int equipado;
-    public string ultimaVictoria = "";
+    public string ultimaVictoria = ""; // Ultimo intento acreditado: conservar el nombre del JSON existente.
 
     public static int Precio(int conjunto)
     {
@@ -38,7 +38,8 @@ public sealed class TiendaDatos
         if (monedas < precio) return false;
         monedas -= precio;
         adquiridos |= 1 << conjunto;
-        return true; // Comprar nunca equipa.
+        equipado = conjunto;
+        return true;
     }
 
     public bool Equipar(int conjunto)
@@ -48,11 +49,13 @@ public sealed class TiendaDatos
         return true;
     }
 
-    public bool AcreditarVictoria(string intento, int cantidad)
+    public bool AcreditarIntento(string intento, int cantidad)
     {
         if (string.IsNullOrEmpty(intento) || intento == ultimaVictoria || cantidad < 0) return false;
         monedas = (int)Math.Min(int.MaxValue, (long)monedas + cantidad);
         ultimaVictoria = intento;
         return true;
     }
+
+    public bool AcreditarVictoria(string intento, int cantidad) => AcreditarIntento(intento, cantidad);
 }

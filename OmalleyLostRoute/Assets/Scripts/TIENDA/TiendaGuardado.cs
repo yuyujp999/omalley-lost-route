@@ -45,11 +45,14 @@ public static class TiendaGuardado
         return true;
     }
 
-    public static bool AcreditarVictoria(string intento, int cantidad)
+    public static bool AcreditarIntento(string intento, int cantidad)
     {
         var datos = Leer();
-        if (!datos.AcreditarVictoria(intento, cantidad)) return false;
+        if (!datos.AcreditarIntento(intento, cantidad)) return false;
         Guardar(datos);
         return true;
     }
+
+    // Compatibilidad con llamadas anteriores; usa la misma transaccion y clave.
+    public static bool AcreditarVictoria(string intento, int cantidad) => AcreditarIntento(intento, cantidad);
 }

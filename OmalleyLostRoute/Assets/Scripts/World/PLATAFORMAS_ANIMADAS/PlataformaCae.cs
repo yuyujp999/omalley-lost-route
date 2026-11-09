@@ -12,6 +12,9 @@ public class PlataformaCae : MonoBehaviour
     [Header("Caída")]
     public float velocidadRotacion = 80f;
 
+    [Tooltip("Al caer, evita impactos con el escenario y otros objetos; conserva el contacto con el jugador.")]
+    public bool aislarImpactosDuranteCaida = false;
+
     private Rigidbody2D rb;
 
     private Vector3 posicionInicial;
@@ -71,6 +74,23 @@ public class PlataformaCae : MonoBehaviour
         cayendo = true;
 
         transform.position = posicionInicial;
+
+        if (aislarImpactosDuranteCaida)
+        {
+            // Solo se activa en los ladrillos configurados, despues del despegue.
+            // No cambia las colisiones del puente mientras sostiene al jugador.
+            Collider2D[] propios = GetComponentsInChildren<Collider2D>();
+            foreach (Collider2D otro in FindObjectsByType<Collider2D>(FindObjectsSortMode.None))
+            {
+                if (otro.attachedRigidbody == rb ||
+                    otro.GetComponentInParent<PlayerController>() != null)
+                    continue;
+
+                foreach (Collider2D propio in propios)
+                    if (propio.attachedRigidbody == rb)
+                        Physics2D.IgnoreCollision(propio, otro);
+            }
+        }
 
         rb.bodyType = RigidbodyType2D.Dynamic;
 
