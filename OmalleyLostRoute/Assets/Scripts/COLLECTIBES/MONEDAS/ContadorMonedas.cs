@@ -63,6 +63,8 @@ public class ContadorMonedas : MonoBehaviour
 
     public void AgregarMoneda(int cantidad)
     {
+        if (LevelManager.Instance != null && !LevelManager.Instance.IntentoActivo)
+            return;
         int cantidadFinal = cantidad;
 
         // Si la Bolsa de Oro está activa, las monedas valen x2
@@ -89,6 +91,8 @@ public class ContadorMonedas : MonoBehaviour
 
     public void AgregarMonedas(int cantidad)
     {
+        if (LevelManager.Instance != null && !LevelManager.Instance.IntentoActivo)
+            return;
         monedas += cantidad;
 
         ActualizarTexto();

@@ -12,6 +12,13 @@ public sealed class SpriteBotonFijoUI : BaseMeshEffect
     [SerializeField] private Sprite spriteContenido;
     [SerializeField] private Rect contenidoNormal;
     [SerializeField] private Rect contenidoAlternativo;
+    [System.Serializable]
+    public struct EstadoContenido
+    {
+        public Sprite sprite;
+        public Rect visible;
+    }
+    [SerializeField] private EstadoContenido[] estadosContenido;
 
     public void CopiarAlineacion(SpriteBotonFijoUI origen)
     {
@@ -19,6 +26,7 @@ public sealed class SpriteBotonFijoUI : BaseMeshEffect
         spriteContenido = origen.spriteContenido;
         contenidoNormal = origen.contenidoNormal;
         contenidoAlternativo = origen.contenidoAlternativo;
+        estadosContenido = origen.estadosContenido;
         if (graphic != null) graphic.SetVerticesDirty();
     }
 
@@ -50,18 +58,22 @@ public sealed class SpriteBotonFijoUI : BaseMeshEffect
         // Igualar solo las cajas externas no compensa los margenes transparentes
         // distintos dentro de las imagenes. Esta opcion se habilita solo en Credits.
         Sprite actual = imagen.overrideSprite;
-        if (alinearContenido && actual == spriteContenido &&
+        Rect visible = actual == spriteContenido ? contenidoAlternativo : default;
+        if (estadosContenido != null)
+            foreach (var estado in estadosContenido)
+                if (actual == estado.sprite) { visible = estado.visible; break; }
+        if (alinearContenido &&
             contenidoNormal.width > 0f && contenidoNormal.height > 0f &&
-            contenidoAlternativo.width > 0f && contenidoAlternativo.height > 0f)
+            visible.width > 0f && visible.height > 0f)
         {
             Vector4 margen = DataUtility.GetPadding(actual);
             Vector2 escala = new Vector2(
-                contenidoNormal.width / contenidoAlternativo.width,
-                contenidoNormal.height / contenidoAlternativo.height);
+                contenidoNormal.width / visible.width,
+                contenidoNormal.height / visible.height);
             Vector2 desde = new Vector2(margen.x, margen.y);
             Vector2 hasta = actual.rect.size - new Vector2(margen.z, margen.w);
-            Vector2 normalDesde = contenidoNormal.min + Vector2.Scale(desde - contenidoAlternativo.min, escala);
-            Vector2 normalHasta = contenidoNormal.min + Vector2.Scale(hasta - contenidoAlternativo.min, escala);
+            Vector2 normalDesde = contenidoNormal.min + Vector2.Scale(desde - visible.min, escala);
+            Vector2 normalHasta = contenidoNormal.min + Vector2.Scale(hasta - visible.min, escala);
             Vector2 unidades = new Vector2(destino.width / normal.rect.width, destino.height / normal.rect.height);
             minimo = destino.min + Vector2.Scale(normalDesde, unidades);
             maximo = destino.min + Vector2.Scale(normalHasta, unidades);

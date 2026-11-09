@@ -1,0 +1,2877 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="18" result="Passed" total="18" passed="18" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-08 06:28:16Z" end-time="2026-11-08 06:30:48Z" duration="152,038724">
+  <test-suite type="TestSuite" id="1000" name="MonedasAisladas20261108" fullname="MonedasAisladas20261108" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-11-08 06:28:16Z" end-time="2026-11-08 06:30:48Z" duration="152.038724" total="18" passed="18" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1023" name="OMalley.Tienda.Tests.dll" fullname="C:/Users/yulei/Desktop/omalley-lost-route/.codex-backups/monedas-unity-qa/Library/ScriptAssemblies/OMalley.Tienda.Tests.dll" runstate="Runnable" testcasecount="18" result="Passed" start-time="2026-11-08 06:28:16Z" end-time="2026-11-08 06:30:48Z" duration="152.017615" total="18" passed="18" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="13068" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestFixture" id="1002" name="TiendaDatosTests" fullname="TiendaDatosTests" classname="TiendaDatosTests" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-11-08 06:28:16Z" end-time="2026-11-08 06:28:16Z" duration="0.084146" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="ParameterizedMethod" id="1008" name="CompraDescuentaUnaSolaVezSinEquipar" fullname="TiendaDatosTests.CompraDescuentaUnaSolaVezSinEquipar" classname="TiendaDatosTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-08 06:28:16Z" end-time="2026-11-08 06:28:16Z" duration="0.052557" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1005" name="CompraDescuentaUnaSolaVezSinEquipar(1,500)" fullname="TiendaDatosTests.CompraDescuentaUnaSolaVezSinEquipar(1,500)" methodname="CompraDescuentaUnaSolaVezSinEquipar" classname="TiendaDatosTests" runstate="Runnable" seed="1794889764" result="Passed" start-time="2026-11-08 06:28:16Z" end-time="2026-11-08 06:28:16Z" duration="0.030921" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1006" name="CompraDescuentaUnaSolaVezSinEquipar(2,750)" fullname="TiendaDatosTests.CompraDescuentaUnaSolaVezSinEquipar(2,750)" methodname="CompraDescuentaUnaSolaVezSinEquipar" classname="TiendaDatosTests" runstate="Runnable" seed="104669474" result="Passed" start-time="2026-11-08 06:28:16Z" end-time="2026-11-08 06:28:16Z" duration="0.000247" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+          <test-case id="1007" name="CompraDescuentaUnaSolaVezSinEquipar(3,1000)" fullname="TiendaDatosTests.CompraDescuentaUnaSolaVezSinEquipar(3,1000)" methodname="CompraDescuentaUnaSolaVezSinEquipar" classname="TiendaDatosTests" runstate="Runnable" seed="682165939" result="Passed" start-time="2026-11-08 06:28:16Z" end-time="2026-11-08 06:28:16Z" duration="0.000284" asserts="0">
+            <properties>
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+          </test-case>
+        </test-suite>
+        <test-case id="1010" name="EquiparEsExclusivoYClasicoSiempreDisponible" fullname="TiendaDatosTests.EquiparEsExclusivoYClasicoSiempreDisponible" methodname="EquiparEsExclusivoYClasicoSiempreDisponible" classname="TiendaDatosTests" runstate="Runnable" seed="1676064279" result="Passed" start-time="2026-11-08 06:28:16Z" end-time="2026-11-08 06:28:16Z" duration="0.000766" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1003" name="IntentoUsaElGuardadoAnteriorSinPerderSaldoComprasNiIdempotencia" fullname="TiendaDatosTests.IntentoUsaElGuardadoAnteriorSinPerderSaldoComprasNiIdempotencia" methodname="IntentoUsaElGuardadoAnteriorSinPerderSaldoComprasNiIdempotencia" classname="TiendaDatosTests" runstate="Runnable" seed="470170301" result="Passed" start-time="2026-11-08 06:28:16Z" end-time="2026-11-08 06:28:16Z" duration="0.001041" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1004" name="NuevaPartidaSoloPoseeClasicoEquipado" fullname="TiendaDatosTests.NuevaPartidaSoloPoseeClasicoEquipado" methodname="NuevaPartidaSoloPoseeClasicoEquipado" classname="TiendaDatosTests" runstate="Runnable" seed="1370867111" result="Passed" start-time="2026-11-08 06:28:16Z" end-time="2026-11-08 06:28:16Z" duration="0.000467" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1012" name="ReiniciarDatosDesdeJsonConservaSaldoComprasEquipoEIdempotencia" fullname="TiendaDatosTests.ReiniciarDatosDesdeJsonConservaSaldoComprasEquipoEIdempotencia" methodname="ReiniciarDatosDesdeJsonConservaSaldoComprasEquipoEIdempotencia" classname="TiendaDatosTests" runstate="Runnable" seed="1543012260" result="Passed" start-time="2026-11-08 06:28:16Z" end-time="2026-11-08 06:28:16Z" duration="0.000660" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1009" name="SaldoInsuficienteNoCambiaNada" fullname="TiendaDatosTests.SaldoInsuficienteNoCambiaNada" methodname="SaldoInsuficienteNoCambiaNada" classname="TiendaDatosTests" runstate="Runnable" seed="1069051149" result="Passed" start-time="2026-11-08 06:28:16Z" end-time="2026-11-08 06:28:16Z" duration="0.000397" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1013" name="SaldoNoEsNegativoNiDesborda" fullname="TiendaDatosTests.SaldoNoEsNegativoNiDesborda" methodname="SaldoNoEsNegativoNiDesborda" classname="TiendaDatosTests" runstate="Runnable" seed="844002597" result="Passed" start-time="2026-11-08 06:28:16Z" end-time="2026-11-08 06:28:16Z" duration="0.000702" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1011" name="VictoriaUnicaYRepeticionesDeLaMismaIslaAcumulan" fullname="TiendaDatosTests.VictoriaUnicaYRepeticionesDeLaMismaIslaAcumulan" methodname="VictoriaUnicaYRepeticionesDeLaMismaIslaAcumulan" classname="TiendaDatosTests" runstate="Runnable" seed="678209630" result="Passed" start-time="2026-11-08 06:28:16Z" end-time="2026-11-08 06:28:16Z" duration="0.000991" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1014" name="TiendaIntegracionTests" fullname="TiendaIntegracionTests" classname="TiendaIntegracionTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-11-08 06:28:16Z" end-time="2026-11-08 06:30:48Z" duration="151.927644" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1019" name="AbandonoCambioExternoCierreYReinicioNoAcreditan" fullname="TiendaIntegracionTests.AbandonoCambioExternoCierreYReinicioNoAcreditan" methodname="AbandonoCambioExternoCierreYReinicioNoAcreditan" classname="TiendaIntegracionTests" runstate="Runnable" seed="1581933259" result="Passed" start-time="2026-11-08 06:28:16Z" end-time="2026-11-08 06:29:03Z" duration="47.601969" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+PuenteAnimado: Ruta creada con 7 tiles.
+PuenteAnimado: Ruta creada con 7 tiles.
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Moneda recogida: +20 | Total: 20
+Moneda recogida: +20 | Total: 20
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+PuenteAnimado: Ruta creada con 7 tiles.
+PuenteAnimado: Ruta creada con 7 tiles.
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Moneda recogida: +20 | Total: 20
+Moneda recogida: +20 | Total: 20
+PausaUI: intentando cargar MainMenu...
+PausaUI: intentando cargar MainMenu...
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+PuenteAnimado: Ruta creada con 7 tiles.
+PuenteAnimado: Ruta creada con 7 tiles.
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Moneda recogida: +20 | Total: 20
+Moneda recogida: +20 | Total: 20
+PausaUI: Reiniciando escena...
+PausaUI: Reiniciando escena...
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+PuenteAnimado: Ruta creada con 7 tiles.
+PuenteAnimado: Ruta creada con 7 tiles.
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+PuenteAnimado: Ruta creada con 7 tiles.
+PuenteAnimado: Ruta creada con 7 tiles.
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Moneda recogida: +20 | Total: 20
+Moneda recogida: +20 | Total: 20
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+PuenteAnimado: Ruta creada con 7 tiles.
+PuenteAnimado: Ruta creada con 7 tiles.
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Moneda recogida: +20 | Total: 20
+Moneda recogida: +20 | Total: 20
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Moneda recogida: +20 | Total: 20
+Moneda recogida: +20 | Total: 20
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Moneda recogida: +20 | Total: 20
+Moneda recogida: +20 | Total: 20
+PausaUI: intentando cargar MainMenu...
+PausaUI: intentando cargar MainMenu...
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Moneda recogida: +20 | Total: 20
+Moneda recogida: +20 | Total: 20
+PausaUI: Reiniciando escena...
+PausaUI: Reiniciando escena...
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Moneda recogida: +20 | Total: 20
+Moneda recogida: +20 | Total: 20
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Moneda recogida: +20 | Total: 20
+Moneda recogida: +20 | Total: 20
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+PuenteAnimado: Ruta creada con 14 tiles.
+PuenteAnimado: Ruta creada con 14 tiles.
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Moneda recogida: +20 | Total: 20
+Moneda recogida: +20 | Total: 20
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+PuenteAnimado: Ruta creada con 14 tiles.
+PuenteAnimado: Ruta creada con 14 tiles.
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Moneda recogida: +20 | Total: 20
+Moneda recogida: +20 | Total: 20
+PausaUI: intentando cargar MainMenu...
+PausaUI: intentando cargar MainMenu...
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+PuenteAnimado: Ruta creada con 14 tiles.
+PuenteAnimado: Ruta creada con 14 tiles.
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Moneda recogida: +20 | Total: 20
+Moneda recogida: +20 | Total: 20
+PausaUI: Reiniciando escena...
+PausaUI: Reiniciando escena...
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+PuenteAnimado: Ruta creada con 14 tiles.
+PuenteAnimado: Ruta creada con 14 tiles.
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+PuenteAnimado: Ruta creada con 14 tiles.
+PuenteAnimado: Ruta creada con 14 tiles.
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Moneda recogida: +20 | Total: 20
+Moneda recogida: +20 | Total: 20
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+PuenteAnimado: Ruta creada con 14 tiles.
+PuenteAnimado: Ruta creada con 14 tiles.
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Moneda recogida: +20 | Total: 20
+Moneda recogida: +20 | Total: 20
+]]></output>
+        </test-case>
+        <test-case id="1022" name="AlineacionVisibleToastUnicoYContadorIntacto" fullname="TiendaIntegracionTests.AlineacionVisibleToastUnicoYContadorIntacto" methodname="AlineacionVisibleToastUnicoYContadorIntacto" classname="TiendaIntegracionTests" runstate="Runnable" seed="861937457" result="Passed" start-time="2026-11-08 06:29:03Z" end-time="2026-11-08 06:29:11Z" duration="7.868844" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+Alineacion referencia: (x:59.00, y:16.00, width:444.00, height:541.00) visible=(x:-109.37, y:-134.10, width:215.34, height:262.38)
+Alineacion referencia: (x:59.00, y:16.00, width:444.00, height:541.00) visible=(x:-109.37, y:-134.10, width:215.34, height:262.38)
+Alineacion 1: (x:27.00, y:23.00, width:460.00, height:541.00) sprite=(x:0.00, y:0.00, width:537.00, height:592.00) visible=(x:-113.25, y:-134.10, width:223.10, height:262.38)
+Alineacion 1: (x:27.00, y:23.00, width:460.00, height:541.00) sprite=(x:0.00, y:0.00, width:537.00, height:592.00) visible=(x:-113.25, y:-134.10, width:223.10, height:262.38)
+Alineacion 2: (x:56.00, y:11.00, width:436.00, height:550.00) sprite=(x:0.00, y:0.00, width:539.00, height:580.00) visible=(x:-105.70, y:-134.10, width:208.00, height:262.38)
+Alineacion 2: (x:56.00, y:11.00, width:436.00, height:550.00) sprite=(x:0.00, y:0.00, width:539.00, height:580.00) visible=(x:-105.70, y:-134.10, width:208.00, height:262.38)
+Alineacion 3: (x:33.00, y:21.00, width:460.00, height:550.00) sprite=(x:0.00, y:0.00, width:636.00, height:593.00) visible=(x:-111.42, y:-134.10, width:219.45, height:262.38)
+Alineacion 3: (x:33.00, y:21.00, width:460.00, height:550.00) sprite=(x:0.00, y:0.00, width:636.00, height:593.00) visible=(x:-111.42, y:-134.10, width:219.45, height:262.38)
+]]></output>
+        </test-case>
+        <test-case id="1017" name="Ejemplo100130130170195EnLasTresIslas" fullname="TiendaIntegracionTests.Ejemplo100130130170195EnLasTresIslas" methodname="Ejemplo100130130170195EnLasTresIslas" classname="TiendaIntegracionTests" runstate="Runnable" seed="1059188665" result="Passed" start-time="2026-11-08 06:29:11Z" end-time="2026-11-08 06:29:31Z" duration="19.746790" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+PuenteAnimado: Ruta creada con 7 tiles.
+PuenteAnimado: Ruta creada con 7 tiles.
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Moneda recogida: +2 | Total: 2
+Moneda recogida: +2 | Total: 2
+Causa de muerte registrada: Cangrejo
+Causa de muerte registrada: Cangrejo
+Causa de muerte registrada: Cangrejo
+Causa de muerte registrada: Cangrejo
+SISTEMA DE VIDAS: OMALLEY MURIÓ.
+SISTEMA DE VIDAS: OMALLEY MURIÓ.
+CAUSA DE MUERTE: Cangrejo
+CAUSA DE MUERTE: Cangrejo
+Causa de muerte registrada: Cangrejo
+Causa de muerte registrada: Cangrejo
+Imagen de derrota seleccionada: Cangrejo
+Imagen de derrota seleccionada: Cangrejo
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+Panel de derrota activado.
+Panel de derrota activado.
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+PuenteAnimado: Ruta creada con 7 tiles.
+PuenteAnimado: Ruta creada con 7 tiles.
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+PausaUI: intentando cargar MainMenu...
+PausaUI: intentando cargar MainMenu...
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+PuenteAnimado: Ruta creada con 7 tiles.
+PuenteAnimado: Ruta creada con 7 tiles.
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+ProgresoMapa: 3/4
+ProgresoMapa: 3/4
+Fragmentos recogidos: 3/4
+Fragmentos recogidos: 3/4
+Cueva alcanzada. Completando nivel...
+Cueva alcanzada. Completando nivel...
+ISLA COMPLETADA: 3/4 | Monedas: 40
+ISLA COMPLETADA: 3/4 | Monedas: 40
+ResultadoIslaUI: 3/4 fragmentos, 40 monedas.
+ResultadoIslaUI: 3/4 fragmentos, 40 monedas.
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+PuenteAnimado: Ruta creada con 7 tiles.
+PuenteAnimado: Ruta creada con 7 tiles.
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+ProgresoMapa: 4/4
+ProgresoMapa: 4/4
+Fragmentos recogidos: 4/4
+Fragmentos recogidos: 4/4
+Cueva alcanzada. Completando nivel...
+Cueva alcanzada. Completando nivel...
+ISLA COMPLETADA: 4/4 | Monedas: 25
+ISLA COMPLETADA: 4/4 | Monedas: 25
+ResultadoIslaUI: 4/4 fragmentos, 25 monedas.
+ResultadoIslaUI: 4/4 fragmentos, 25 monedas.
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Causa de muerte registrada: Cangrejo
+Causa de muerte registrada: Cangrejo
+Causa de muerte registrada: Cangrejo
+Causa de muerte registrada: Cangrejo
+SISTEMA DE VIDAS: OMALLEY MURIÓ.
+SISTEMA DE VIDAS: OMALLEY MURIÓ.
+CAUSA DE MUERTE: Cangrejo
+CAUSA DE MUERTE: Cangrejo
+Causa de muerte registrada: Cangrejo
+Causa de muerte registrada: Cangrejo
+Imagen de derrota seleccionada: Cangrejo
+Imagen de derrota seleccionada: Cangrejo
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+Panel de derrota activado.
+Panel de derrota activado.
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+PausaUI: intentando cargar MainMenu...
+PausaUI: intentando cargar MainMenu...
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+ProgresoMapa: 3/4
+ProgresoMapa: 3/4
+Fragmentos recogidos: 3/4
+Fragmentos recogidos: 3/4
+Cueva alcanzada. Completando nivel...
+Cueva alcanzada. Completando nivel...
+ISLA COMPLETADA: 3/4 | Monedas: 40
+ISLA COMPLETADA: 3/4 | Monedas: 40
+ResultadoIslaUI: 3/4 fragmentos, 40 monedas.
+ResultadoIslaUI: 3/4 fragmentos, 40 monedas.
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+ProgresoMapa: 4/4
+ProgresoMapa: 4/4
+Fragmentos recogidos: 4/4
+Fragmentos recogidos: 4/4
+Cueva alcanzada. Completando nivel...
+Cueva alcanzada. Completando nivel...
+ISLA COMPLETADA: 4/4 | Monedas: 25
+ISLA COMPLETADA: 4/4 | Monedas: 25
+ResultadoIslaUI: 4/4 fragmentos, 25 monedas.
+ResultadoIslaUI: 4/4 fragmentos, 25 monedas.
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+PuenteAnimado: Ruta creada con 14 tiles.
+PuenteAnimado: Ruta creada con 14 tiles.
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Causa de muerte registrada: Cangrejo
+Causa de muerte registrada: Cangrejo
+Causa de muerte registrada: Cangrejo
+Causa de muerte registrada: Cangrejo
+SISTEMA DE VIDAS: OMALLEY MURIÓ.
+SISTEMA DE VIDAS: OMALLEY MURIÓ.
+CAUSA DE MUERTE: Cangrejo
+CAUSA DE MUERTE: Cangrejo
+Causa de muerte registrada: Cangrejo
+Causa de muerte registrada: Cangrejo
+Imagen de derrota seleccionada: Cangrejo
+Imagen de derrota seleccionada: Cangrejo
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+Panel de derrota activado.
+Panel de derrota activado.
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+PuenteAnimado: Ruta creada con 14 tiles.
+PuenteAnimado: Ruta creada con 14 tiles.
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+PausaUI: intentando cargar MainMenu...
+PausaUI: intentando cargar MainMenu...
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+PuenteAnimado: Ruta creada con 14 tiles.
+PuenteAnimado: Ruta creada con 14 tiles.
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+ProgresoMapa: 3/4
+ProgresoMapa: 3/4
+Fragmentos recogidos: 3/4
+Fragmentos recogidos: 3/4
+Cueva alcanzada. Completando nivel...
+Cueva alcanzada. Completando nivel...
+ISLA COMPLETADA: 3/4 | Monedas: 40
+ISLA COMPLETADA: 3/4 | Monedas: 40
+ResultadoIslaUI: 3/4 fragmentos, 40 monedas.
+ResultadoIslaUI: 3/4 fragmentos, 40 monedas.
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+PuenteAnimado: Ruta creada con 14 tiles.
+PuenteAnimado: Ruta creada con 14 tiles.
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+ProgresoMapa: 4/4
+ProgresoMapa: 4/4
+Fragmentos recogidos: 4/4
+Fragmentos recogidos: 4/4
+Cueva alcanzada. Completando nivel...
+Cueva alcanzada. Completando nivel...
+]]></output>
+        </test-case>
+        <test-case id="1020" name="RopaSeAplicaEnTresIslasSinCambiarAnimator" fullname="TiendaIntegracionTests.RopaSeAplicaEnTresIslasSinCambiarAnimator" methodname="RopaSeAplicaEnTresIslasSinCambiarAnimator" classname="TiendaIntegracionTests" runstate="Runnable" seed="189027000" result="Passed" start-time="2026-11-08 06:29:31Z" end-time="2026-11-08 06:29:38Z" duration="7.048827" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+PuenteAnimado: Ruta creada con 7 tiles.
+PuenteAnimado: Ruta creada con 7 tiles.
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+PuenteAnimado: Ruta creada con 14 tiles.
+PuenteAnimado: Ruta creada con 14 tiles.
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+]]></output>
+        </test-case>
+        <test-case id="1015" name="SeleccionCompraEquipamientoYReaperturaEnEscenaReal" fullname="TiendaIntegracionTests.SeleccionCompraEquipamientoYReaperturaEnEscenaReal" methodname="SeleccionCompraEquipamientoYReaperturaEnEscenaReal" classname="TiendaIntegracionTests" runstate="Runnable" seed="2111776458" result="Passed" start-time="2026-11-08 06:29:38Z" end-time="2026-11-08 06:29:43Z" duration="5.067478" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+        </test-case>
+        <test-case id="1018" name="TodasLasRutasDeMuerteAcreditanAntesDelPanelUnaSolaVez" fullname="TiendaIntegracionTests.TodasLasRutasDeMuerteAcreditanAntesDelPanelUnaSolaVez" methodname="TodasLasRutasDeMuerteAcreditanAntesDelPanelUnaSolaVez" classname="TiendaIntegracionTests" runstate="Runnable" seed="1630445021" result="Passed" start-time="2026-11-08 06:29:43Z" end-time="2026-11-08 06:30:36Z" duration="52.992609" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+PuenteAnimado: Ruta creada con 7 tiles.
+PuenteAnimado: Ruta creada con 7 tiles.
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Causa de muerte registrada: Cangrejo
+Causa de muerte registrada: Cangrejo
+Causa de muerte registrada: Cangrejo
+Causa de muerte registrada: Cangrejo
+SISTEMA DE VIDAS: OMALLEY MURIÓ.
+SISTEMA DE VIDAS: OMALLEY MURIÓ.
+CAUSA DE MUERTE: Cangrejo
+CAUSA DE MUERTE: Cangrejo
+Causa de muerte registrada: Cangrejo
+Causa de muerte registrada: Cangrejo
+Imagen de derrota seleccionada: Cangrejo
+Imagen de derrota seleccionada: Cangrejo
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+Panel de derrota activado.
+Panel de derrota activado.
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+PuenteAnimado: Ruta creada con 7 tiles.
+PuenteAnimado: Ruta creada con 7 tiles.
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Causa de muerte registrada: Serpiente
+Causa de muerte registrada: Serpiente
+Causa de muerte registrada: Serpiente
+Causa de muerte registrada: Serpiente
+SISTEMA DE VIDAS: OMALLEY MURIÓ.
+SISTEMA DE VIDAS: OMALLEY MURIÓ.
+CAUSA DE MUERTE: Serpiente
+CAUSA DE MUERTE: Serpiente
+Causa de muerte registrada: Serpiente
+Causa de muerte registrada: Serpiente
+Imagen de derrota seleccionada: Serpiente
+Imagen de derrota seleccionada: Serpiente
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+Panel de derrota activado.
+Panel de derrota activado.
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+PuenteAnimado: Ruta creada con 7 tiles.
+PuenteAnimado: Ruta creada con 7 tiles.
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Causa de muerte registrada: Pirata
+Causa de muerte registrada: Pirata
+Causa de muerte registrada: Pirata
+Causa de muerte registrada: Pirata
+SISTEMA DE VIDAS: OMALLEY MURIÓ.
+SISTEMA DE VIDAS: OMALLEY MURIÓ.
+CAUSA DE MUERTE: Pirata
+CAUSA DE MUERTE: Pirata
+Causa de muerte registrada: Pirata
+Causa de muerte registrada: Pirata
+Imagen de derrota seleccionada: Pirata
+Imagen de derrota seleccionada: Pirata
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+Panel de derrota activado.
+Panel de derrota activado.
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+PuenteAnimado: Ruta creada con 7 tiles.
+PuenteAnimado: Ruta creada con 7 tiles.
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+💀 PLAYER CAYÓ AL AGUA
+💀 PLAYER CAYÓ AL AGUA
+Causa de muerte registrada: Agua
+Causa de muerte registrada: Agua
+Causa de muerte registrada: Agua
+Causa de muerte registrada: Agua
+SISTEMA DE VIDAS: OMALLEY MURIÓ.
+SISTEMA DE VIDAS: OMALLEY MURIÓ.
+CAUSA DE MUERTE: Agua
+CAUSA DE MUERTE: Agua
+Causa de muerte registrada: Agua
+Causa de muerte registrada: Agua
+Causa de muerte registrada: Agua
+Causa de muerte registrada: Agua
+Imagen de derrota seleccionada: Agua
+Imagen de derrota seleccionada: Agua
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+Panel de derrota activado.
+Panel de derrota activado.
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+PuenteAnimado: Ruta creada con 7 tiles.
+PuenteAnimado: Ruta creada con 7 tiles.
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Causa de muerte registrada: Estructura
+Causa de muerte registrada: Estructura
+Causa de muerte registrada: Estructura
+Causa de muerte registrada: Estructura
+SISTEMA DE VIDAS: OMALLEY MURIÓ.
+SISTEMA DE VIDAS: OMALLEY MURIÓ.
+CAUSA DE MUERTE: Estructura
+CAUSA DE MUERTE: Estructura
+Causa de muerte registrada: Estructura
+Causa de muerte registrada: Estructura
+Imagen de derrota seleccionada: Estructura
+Imagen de derrota seleccionada: Estructura
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+Panel de derrota activado.
+Panel de derrota activado.
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+PuenteAnimado: Ruta creada con 7 tiles.
+PuenteAnimado: Ruta creada con 7 tiles.
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Muerte directa sin causa. Se usara la imagen de respaldo.
+Muerte directa sin causa. Se usara la imagen de respaldo.
+SISTEMA DE VIDAS: OMALLEY MURIÓ.
+SISTEMA DE VIDAS: OMALLEY MURIÓ.
+CAUSA DE MUERTE: Estructura
+CAUSA DE MUERTE: Estructura
+Derrota sin causa conocida: usando respaldo explicito.
+Derrota sin causa conocida: usando respaldo explicito.
+Imagen de derrota seleccionada: Estructura
+Imagen de derrota seleccionada: Estructura
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+Panel de derrota activado.
+Panel de derrota activado.
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+PuenteAnimado: Ruta creada con 7 tiles.
+PuenteAnimado: Ruta creada con 7 tiles.
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Muerte directa sin causa. Se usara la imagen de respaldo.
+Muerte directa sin causa. Se usara la imagen de respaldo.
+SISTEMA DE VIDAS: OMALLEY MURIÓ.
+SISTEMA DE VIDAS: OMALLEY MURIÓ.
+CAUSA DE MUERTE: Estructura
+CAUSA DE MUERTE: Estructura
+Derrota sin causa conocida: usando respaldo explicito.
+Derrota sin causa conocida: usando respaldo explicito.
+Imagen de derrota seleccionada: Estructura
+Imagen de derrota seleccionada: Estructura
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+Panel de derrota activado.
+Panel de derrota activado.
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Causa de muerte registrada: Cangrejo
+Causa de muerte registrada: Cangrejo
+Causa de muerte registrada: Cangrejo
+Causa de muerte registrada: Cangrejo
+SISTEMA DE VIDAS: OMALLEY MURIÓ.
+SISTEMA DE VIDAS: OMALLEY MURIÓ.
+CAUSA DE MUERTE: Cangrejo
+CAUSA DE MUERTE: Cangrejo
+Causa de muerte registrada: Cangrejo
+Causa de muerte registrada: Cangrejo
+Imagen de derrota seleccionada: Cangrejo
+Imagen de derrota seleccionada: Cangrejo
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+Panel de derrota activado.
+Panel de derrota activado.
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Causa de muerte registrada: Serpiente
+Causa de muerte registrada: Serpiente
+Causa de muerte registrada: Serpiente
+Causa de muerte registrada: Serpiente
+SISTEMA DE VIDAS: OMALLEY MURIÓ.
+SISTEMA DE VIDAS: OMALLEY MURIÓ.
+CAUSA DE MUERTE: Serpiente
+CAUSA DE MUERTE: Serpiente
+Causa de muerte registrada: Serpiente
+Causa de muerte registrada: Serpiente
+Imagen de derrota seleccionada: Serpiente
+Imagen de derrota seleccionada: Serpiente
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+Panel de derrota activado.
+Panel de derrota activado.
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Causa de muerte registrada: Pirata
+Causa de muerte registrada: Pirata
+Causa de muerte registrada: Pirata
+Causa de muerte registrada: Pirata
+SISTEMA DE VIDAS: OMALLEY MURIÓ.
+SISTEMA DE VIDAS: OMALLEY MURIÓ.
+CAUSA DE MUERTE: Pirata
+CAUSA DE MUERTE: Pirata
+Causa de muerte registrada: Pirata
+Causa de muerte registrada: Pirata
+Imagen de derrota seleccionada: Pirata
+Imagen de derrota seleccionada: Pirata
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+Panel de derrota activado.
+Panel de derrota activado.
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+💀 PLAYER CAYÓ AL AGUA
+💀 PLAYER CAYÓ AL AGUA
+Causa de muerte registrada: Agua
+Causa de muerte registrada: Agua
+Causa de muerte registrada: Agua
+Causa de muerte registrada: Agua
+SISTEMA DE VIDAS: OMALLEY MURIÓ.
+SISTEMA DE VIDAS: OMALLEY MURIÓ.
+CAUSA DE MUERTE: Agua
+CAUSA DE MUERTE: Agua
+Causa de muerte registrada: Agua
+Causa de muerte registrada: Agua
+Causa de muerte registrada: Agua
+Causa de muerte registrada: Agua
+Imagen de derrota seleccionada: Agua
+Imagen de derrota seleccionada: Agua
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+Panel de derrota activado.
+Panel de derrota activado.
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Causa de muerte registrada: Estructura
+Causa de muerte registrada: Estructura
+Causa de muerte registrada: Estructura
+Causa de muerte registrada: Estructura
+SISTEMA DE VIDAS: OMALLEY MURIÓ.
+SISTEMA DE VIDAS: OMALLEY MURIÓ.
+CAUSA DE MUERTE: Estructura
+CAUSA DE MUERTE: Estructura
+Causa de muerte registrada: Estructura
+Causa de muerte registrada: Estructura
+Imagen de derrota seleccionada: Estructura
+Imagen de derrota seleccionada: Estructura
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+Panel de derrota activado.
+Panel de derrota activado.
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Muerte directa sin causa. Se usara la imagen de respaldo.
+Muerte directa sin causa. Se usara la imagen de respaldo.
+SISTEMA DE VIDAS: OMALLEY MURIÓ.
+SISTEMA DE VIDAS: OMALLEY MURIÓ.
+CAUSA DE MUERTE: Estructura
+CAUSA DE MUERTE: Estructura
+Derrota sin causa conocida: usando respaldo explicito.
+Derrota sin causa conocida: usando respaldo explicito.
+Imagen de derrota seleccionada: Estructura
+Imagen de derrota seleccionada: Estructura
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+Panel de derrota activado.
+Panel de derrota activado.
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Muerte directa sin causa. Se usara la imagen de respaldo.
+Muerte directa sin causa. Se usara la imagen de respaldo.
+SISTEMA DE VIDAS: OMALLEY MURIÓ.
+SISTEMA DE VIDAS: OMALLEY MURIÓ.
+CAUSA DE MUERTE: Estructura
+CAUSA DE MUERTE: Estructura
+Derrota sin causa conocida: usando respaldo explicito.
+Derrota sin causa conocida: usando respaldo explicito.
+Imagen de derrota seleccionada: Estructura
+Imagen de derrota seleccionada: Estructura
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+Panel de derrota activado.
+Panel de derrota activado.
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+PuenteAnimado: Ruta creada con 14 tiles.
+PuenteAnimado: Ruta creada con 14 tiles.
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Causa de muerte registrada: Cangrejo
+Causa de muerte registrada: Cangrejo
+Causa de muerte registrada: Cangrejo
+Causa de muerte registrada: Cangrejo
+SISTEMA DE VIDAS: OMALLEY MURIÓ.
+SISTEMA DE VIDAS: OMALLEY MURIÓ.
+CAUSA DE MUERTE: Cangrejo
+CAUSA DE MUERTE: Cangrejo
+Causa de muerte registrada: Cangrejo
+Causa de muerte registrada: Cangrejo
+Imagen de derrota seleccionada: Cangrejo
+Imagen de derrota seleccionada: Cangrejo
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+Panel de derrota activado.
+Panel de derrota activado.
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+PuenteAnimado: Ruta creada con 14 tiles.
+PuenteAnimado: Ruta creada con 14 tiles.
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Causa de muerte registrada: Serpiente
+Causa de muerte registrada: Serpiente
+Causa de muerte registrada: Serpiente
+Causa de muerte registrada: Serpiente
+SISTEMA DE VIDAS: OMALLEY MURIÓ.
+SISTEMA DE VIDAS: OMALLEY MURIÓ.
+CAUSA DE MUERTE: Serpiente
+CAUSA DE MUERTE: Serpiente
+Causa de muerte registrada: Serpiente
+Causa de muerte registrada: Serpiente
+Imagen de derrota seleccionada: Serpiente
+Imagen de derrota seleccionada: Serpiente
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+Panel de derrota activado.
+Panel de derrota activado.
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+PuenteAnimado: Ruta creada con 14 tiles.
+PuenteAnimado: Ruta creada con 14 tiles.
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Causa de muerte registrada: Pirata
+Causa de muerte registrada: Pirata
+Causa de muerte registrada: Pirata
+Causa de muerte registrada: Pirata
+SISTEMA DE VIDAS: OMALLEY MURIÓ.
+SISTEMA DE VIDAS: OMALLEY MURIÓ.
+CAUSA DE MUERTE: Pirata
+CAUSA DE MUERTE: Pirata
+Causa de muerte registrada: Pirata
+Causa de muerte registrada: Pirata
+Imagen de derrota seleccionada: Pirata
+Imagen de derrota seleccionada: Pirata
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+Panel de derrota activado.
+Panel de derrota activado.
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+PuenteAnimado: Ruta creada con 14 tiles.
+PuenteAnimado: Ruta creada con 14 tiles.
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+💀 PLAYER CAYÓ AL AGUA
+💀 PLAYER CAYÓ AL AGUA
+Causa de muerte registrada: Agua
+Causa de muerte registrada: Agua
+Causa de muerte registrada: Agua
+Causa de muerte registrada: Agua
+SISTEMA DE VIDAS: OMALLEY MURIÓ.
+SISTEMA DE VIDAS: OMALLEY MURIÓ.
+CAUSA DE MUERTE: Agua
+CAUSA DE MUERTE: Agua
+Causa de muerte registrada: Agua
+Causa de muerte registrada: Agua
+Causa de muerte registrada: Agua
+Causa de muerte registrada: Agua
+Imagen de derrota seleccionada: Agua
+Imagen de derrota seleccionada: Agua
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+Panel de derrota activado.
+Panel de derrota activado.
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+PuenteAnimado: Ruta creada con 14 tiles.
+PuenteAnimado: Ruta creada con 14 tiles.
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Causa de muerte registrada: Estructura
+Causa de muerte registrada: Estructura
+Causa de muerte registrada: Estructura
+Causa de muerte registrada: Estructura
+SISTEMA DE VIDAS: OMALLEY MURIÓ.
+SISTEMA DE VIDAS: OMALLEY MURIÓ.
+CAUSA DE MUERTE: Estructura
+CAUSA DE MUERTE: Estructura
+Causa de muerte registrada: Estructura
+Causa de muerte registrada: Estructura
+Imagen de derrota seleccionada: Estructura
+Imagen de derrota seleccionada: Estructura
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+Panel de derrota activado.
+Panel de derrota activado.
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+PuenteAnimado: Ruta creada con 14 tiles.
+PuenteAnimado: Ruta creada con 14 tiles.
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Muerte directa sin causa. Se usara la imagen de respaldo.
+Muerte directa sin causa. Se usara la imagen de respaldo.
+SISTEMA DE VIDAS: OMALLEY MURIÓ.
+SISTEMA DE VIDAS: OMALLEY MURIÓ.
+CAUSA DE MUERTE: Estructura
+CAUSA DE MUERTE: Estructura
+Derrota sin causa conocida: usando respaldo explicito.
+Derrota sin causa conocida: usando respaldo explicito.
+Imagen de derrota seleccionada: Estructura
+Imagen de derrota seleccionada: Estructura
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+Panel de derrota activado.
+Panel de derrota activado.
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+PuenteAnimado: Ruta creada con 14 tiles.
+PuenteAnimado: Ruta creada con 14 tiles.
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Muerte directa sin causa. Se usara la imagen de respaldo.
+Muerte directa sin causa. Se usara la imagen de respaldo.
+SISTEMA DE VIDAS: OMALLEY MURIÓ.
+SISTEMA DE VIDAS: OMALLEY MURIÓ.
+CAUSA DE MUERTE: Estructura
+CAUSA DE MUERTE: Estructura
+Derrota sin causa conocida: usando respaldo explicito.
+Derrota sin causa conocida: usando respaldo explicito.
+Imagen de derrota seleccionada: Estructura
+Imagen de derrota seleccionada: Estructura
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+Panel de derrota activado.
+Panel de derrota activado.
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+]]></output>
+        </test-case>
+        <test-case id="1016" name="TresIslasIntentosTemporalesVictoriasYConjuntos" fullname="TiendaIntegracionTests.TresIslasIntentosTemporalesVictoriasYConjuntos" methodname="TresIslasIntentosTemporalesVictoriasYConjuntos" classname="TiendaIntegracionTests" runstate="Runnable" seed="369799642" result="Passed" start-time="2026-11-08 06:30:36Z" end-time="2026-11-08 06:30:46Z" duration="9.542320" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+PuenteAnimado: Ruta creada con 7 tiles.
+PuenteAnimado: Ruta creada con 7 tiles.
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Moneda recogida: +10 | Total: 10
+Moneda recogida: +10 | Total: 10
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+PuenteAnimado: Ruta creada con 7 tiles.
+PuenteAnimado: Ruta creada con 7 tiles.
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Moneda recogida: +5 | Total: 5
+Moneda recogida: +5 | Total: 5
+Derrota sin causa conocida: usando respaldo explicito.
+Derrota sin causa conocida: usando respaldo explicito.
+Imagen de derrota seleccionada: Estructura
+Imagen de derrota seleccionada: Estructura
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+Panel de derrota activado.
+Panel de derrota activado.
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+PuenteAnimado: Ruta creada con 7 tiles.
+PuenteAnimado: Ruta creada con 7 tiles.
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Moneda recogida: +15 | Total: 15
+Moneda recogida: +15 | Total: 15
+ProgresoMapa: 4/4
+ProgresoMapa: 4/4
+Fragmentos recogidos: 4/4
+Fragmentos recogidos: 4/4
+ISLA COMPLETADA: 4/4 | Monedas: 15
+ISLA COMPLETADA: 4/4 | Monedas: 15
+ResultadoIslaUI: 4/4 fragmentos, 15 monedas.
+ResultadoIslaUI: 4/4 fragmentos, 15 monedas.
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Moneda recogida: +10 | Total: 10
+Moneda recogida: +10 | Total: 10
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Moneda recogida: +15 | Total: 15
+Moneda recogida: +15 | Total: 15
+ProgresoMapa: 4/4
+ProgresoMapa: 4/4
+Fragmentos recogidos: 4/4
+Fragmentos recogidos: 4/4
+ISLA COMPLETADA: 4/4 | Monedas: 15
+ISLA COMPLETADA: 4/4 | Monedas: 15
+ResultadoIslaUI: 4/4 fragmentos, 15 monedas.
+ResultadoIslaUI: 4/4 fragmentos, 15 monedas.
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+PuenteAnimado: Ruta creada con 14 tiles.
+PuenteAnimado: Ruta creada con 14 tiles.
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Moneda recogida: +10 | Total: 10
+Moneda recogida: +10 | Total: 10
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+PuenteAnimado: Ruta creada con 14 tiles.
+PuenteAnimado: Ruta creada con 14 tiles.
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Moneda recogida: +15 | Total: 15
+Moneda recogida: +15 | Total: 15
+ProgresoMapa: 4/4
+ProgresoMapa: 4/4
+Fragmentos recogidos: 4/4
+Fragmentos recogidos: 4/4
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No se encontró CangrejoMovimiento.
+CANGREJO: No tiene Collider2D.
+CANGREJO: No tiene Collider2D.
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+AnimacionPanelDerrota controla la entrada; se suspende Animator en GrupoMarcoPrincipal
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+[PLATAFORMAS] 'PlataformasCaen ' pasó a la capa 'Ground' para poder saltar sobre ella.
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Bool de escalera encontrado: SubiendoEscalera
+🟢 Animator encontrado: Player
+🟢 Animator encontrado: Player
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+🐍 Serpiente perseguidora encontró al Player.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró PlayerController.
+SistemaVidas encontró Animator: Player
+SistemaVidas encontró Animator: Player
+PuenteAnimado: Ruta creada con 7 tiles.
+PuenteAnimado: Ruta creada con 7 tiles.
+ProgresoMapa: 0/4
+ProgresoMapa: 0/4
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Cannot change the sibling position of GameObject 'TituloIslaFallida' while activating or deactivating the parent GameObject PanelDerrota
+Moneda recogida: +10 | Total: 10
+Moneda recogida: +10 | Total: 10
+ProgresoMapa: 4/4
+ProgresoMapa: 4/4
+Fragmentos recogidos: 4/4
+Fragmentos recogidos: 4/4
+ISLA COMPLETADA: 4/4 | Monedas: 10
+ISLA COMPLETADA: 4/4 | Monedas: 10
+ResultadoIslaUI: 4/4 fragmentos, 10 monedas.
+ResultadoIslaUI: 4/4 fragmentos, 10 monedas.
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+Cannot change the sibling position of GameObject 'TituloIslaCompletada' while activating or deactivating the parent GameObject PanelCompletado
+]]></output>
+        </test-case>
+        <test-case id="1021" name="ZonasArcadeSeparadasTipografiaYCuatroVistasPrevias" fullname="TiendaIntegracionTests.ZonasArcadeSeparadasTipografiaYCuatroVistasPrevias" methodname="ZonasArcadeSeparadasTipografiaYCuatroVistasPrevias" classname="TiendaIntegracionTests" runstate="Runnable" seed="2022686213" result="Passed" start-time="2026-11-08 06:30:46Z" end-time="2026-11-08 06:30:48Z" duration="2.018851" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+Saving results to: C:/Users/yulei/AppData/LocalLow/OMalleyQA/MonedasAisladas20261108\TestResults.xml
+Saving results to: C:/Users/yulei/AppData/LocalLow/OMalleyQA/MonedasAisladas20261108\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

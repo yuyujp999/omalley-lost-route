@@ -1,0 +1,53 @@
+// Herramienta exclusiva de la copia de prueba. No se instala en el juego.
+using System;
+using System.IO;
+using UnityEditor;
+using UnityEngine;
+
+public static class MonedasPersistenciaQA
+{
+    [Serializable] private sealed class Respaldo { public bool existe; public string valor; }
+    private const string Archivo = "QA/MonedasPersistencia-original.json";
+    private const string Id = "cierre-y-reapertura-qa";
+    private static void ComprobarAplicacion()
+    {
+        if (PlayerSettings.companyName != "OMalleyQA" || PlayerSettings.productName != "MonedasAisladas20261108")
+            throw new Exception("Esta prueba solo puede usar el espacio de guardado aislado de QA.");
+    }
+    public static void Escribir()
+    {
+        ComprobarAplicacion();
+        Directory.CreateDirectory("QA");
+        if (File.Exists(Archivo)) throw new Exception("Hay un respaldo de QA pendiente de restaurar.");
+        File.WriteAllText(Archivo, JsonUtility.ToJson(new Respaldo {
+            existe = PlayerPrefs.HasKey(TiendaGuardado.Clave), valor = PlayerPrefs.GetString(TiendaGuardado.Clave, "")
+        }));
+        PlayerPrefs.SetString(TiendaGuardado.Clave, JsonUtility.ToJson(new TiendaDatos { monedas = 1000 }));
+        if (!TiendaGuardado.AcreditarIntento(Id, 37) || !TiendaGuardado.Comprar(1) || !TiendaGuardado.Equipar(1))
+            throw new Exception("No se pudo preparar el guardado de QA.");
+        Debug.Log("Persistencia QA: guardado escrito; cerrar este proceso y verificar desde otro.");
+    }
+    public static void Verificar()
+    {
+        ComprobarAplicacion();
+        var respaldo = JsonUtility.FromJson<Respaldo>(File.ReadAllText(Archivo));
+        try
+        {
+            var datos = TiendaGuardado.Leer();
+            if (datos.monedas != 537 || datos.adquiridos != 3 || datos.equipado != 1 || datos.ultimaVictoria != Id)
+                throw new Exception("El saldo, compras, equipo o identificador no sobrevivieron al cierre del proceso.");
+            if (TiendaGuardado.AcreditarIntento(Id, 37) || TiendaGuardado.Leer().monedas != 537)
+                throw new Exception("El intento se acredito otra vez despues de reabrir.");
+            File.WriteAllText("QA/MonedasPersistencia-resultado.json",
+                "{\"procesosIndependientes\":true,\"saldo\":537,\"adquiridos\":3,\"equipado\":1,\"duplicacionBloqueada\":true}");
+            Debug.Log("Persistencia QA: saldo, compras, equipo e idempotencia verificados en otro proceso.");
+        }
+        finally
+        {
+            if (respaldo.existe) PlayerPrefs.SetString(TiendaGuardado.Clave, respaldo.valor);
+            else PlayerPrefs.DeleteKey(TiendaGuardado.Clave);
+            PlayerPrefs.Save();
+            File.Delete(Archivo);
+        }
+    }
+}

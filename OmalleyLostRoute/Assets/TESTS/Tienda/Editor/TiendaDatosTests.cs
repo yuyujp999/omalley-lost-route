@@ -4,6 +4,21 @@ using UnityEngine;
 public sealed class TiendaDatosTests
 {
     [Test]
+    public void IntentoUsaElGuardadoAnteriorSinPerderSaldoComprasNiIdempotencia()
+    {
+        const string anterior = "{\"version\":1,\"monedas\":100,\"adquiridos\":7,\"equipado\":2,\"ultimaVictoria\":\"viejo\"}";
+        var datos = JsonUtility.FromJson<TiendaDatos>(anterior);
+        Assert.IsFalse(datos.AcreditarIntento("viejo", 20));
+        Assert.IsTrue(datos.AcreditarIntento("muerte", 30));
+        Assert.IsFalse(datos.AcreditarVictoria("muerte", 30));
+        var recargado = JsonUtility.FromJson<TiendaDatos>(JsonUtility.ToJson(datos));
+        Assert.IsFalse(recargado.AcreditarIntento("muerte", 30));
+        Assert.AreEqual(130, recargado.monedas);
+        Assert.AreEqual(7, recargado.adquiridos);
+        Assert.AreEqual(2, recargado.equipado);
+    }
+
+    [Test]
     public void NuevaPartidaSoloPoseeClasicoEquipado()
     {
         var datos = new TiendaDatos();
@@ -16,13 +31,13 @@ public sealed class TiendaDatosTests
     [TestCase(1, 500)]
     [TestCase(2, 750)]
     [TestCase(3, 1000)]
-    public void CompraDescuentaUnaSolaVezSinEquipar(int conjunto, int precio)
+    public void CompraDescuentaUnaSolaVezYEquipa(int conjunto, int precio)
     {
         var datos = new TiendaDatos { monedas = precio + 300 };
         Assert.IsTrue(datos.Comprar(conjunto));
         Assert.AreEqual(300, datos.monedas);
         Assert.IsTrue(datos.Posee(conjunto));
-        Assert.AreEqual(0, datos.equipado);
+        Assert.AreEqual(conjunto, datos.equipado);
         Assert.IsFalse(datos.Comprar(conjunto));
         Assert.AreEqual(300, datos.monedas);
     }
@@ -44,7 +59,7 @@ public sealed class TiendaDatosTests
         for (int i = 1; i < 4; i++)
         {
             Assert.IsTrue(datos.Comprar(i));
-            Assert.IsTrue(datos.Equipar(i));
+            Assert.IsFalse(datos.Equipar(i)); // La compra ya lo equipo.
             Assert.AreEqual(i, datos.equipado);
         }
         Assert.IsTrue(datos.Equipar(0));

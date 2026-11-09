@@ -1,0 +1,234 @@
+--- MANAGERS/LevelManager.cs antes
++++ MANAGERS/LevelManager.cs despues
+@@ -55,6 +55,31 @@
+     private bool nivelCompletado;
+     // Nuevo identificador por intento; no se guarda progreso a mitad de la isla.
+     private readonly string intentoTienda = System.Guid.NewGuid().ToString("N");
++    public enum ResultadoIntento
++    {
++        EnCurso,
++        Muerte,
++        IslaCompletada,
++        ObjetivoIncompleto,
++        AbandonoVoluntario
++    }
++
++    public ResultadoIntento ResultadoActual { get; private set; } = ResultadoIntento.EnCurso;
++    public bool IntentoActivo => ResultadoActual == ResultadoIntento.EnCurso;
++
++    // El resultado se reserva antes de guardar o notificar a la tienda.
++    // Paneles, callbacks repetidos y cambios de escena no pueden cobrarlo de nuevo.
++    private void TerminarIntento(ResultadoIntento resultado)
++    {
++        if (!IntentoActivo || resultado == ResultadoIntento.EnCurso) return;
++        ResultadoActual = resultado;
++        if (resultado != ResultadoIntento.AbandonoVoluntario &&
++            System.Array.IndexOf(ProgresoIslas.Escenas, gameObject.scene.name) >= 0)
++            TiendaGuardado.AcreditarIntento(intentoTienda, ObtenerMonedasTotales());
++    }
++
++    public void AbandonarIntento() => TerminarIntento(ResultadoIntento.AbandonoVoluntario);
++
+     private Coroutine goldRushRoutine;
+ 
+     // =====================================================
+@@ -201,7 +226,8 @@
+ 
+     private int ObtenerMonedasTotales()
+     {
+-        if (ContadorMonedas.instancia != null)
++        if (ContadorMonedas.instancia != null &&
++            ContadorMonedas.instancia.gameObject.scene == gameObject.scene)
+         {
+             return ContadorMonedas.instancia.TotalMonedas;
+         }
+@@ -215,7 +241,7 @@
+ 
+     public void AddCoins(int amount)
+     {
+-        if (jugadorMuerto || nivelCompletado || secuenciaDerrotaIniciada)
++        if (!IntentoActivo || jugadorMuerto || nivelCompletado || secuenciaDerrotaIniciada)
+             return;
+ 
+         totalCoins += amount;
+@@ -229,7 +255,7 @@
+ 
+     public void AddFragment()
+     {
+-        if (jugadorMuerto || nivelCompletado || secuenciaDerrotaIniciada)
++        if (!IntentoActivo || jugadorMuerto || nivelCompletado || secuenciaDerrotaIniciada)
+             return;
+ 
+         RegistrarFragmentosMapa(currentFragments + 1);
+@@ -237,7 +263,7 @@
+ 
+     public void RegistrarFragmentosMapa(int cantidad)
+     {
+-        if (jugadorMuerto || nivelCompletado || secuenciaDerrotaIniciada)
++        if (!IntentoActivo || jugadorMuerto || nivelCompletado || secuenciaDerrotaIniciada)
+             return;
+ 
+         currentFragments = Mathf.Clamp(
+@@ -271,7 +297,7 @@
+ 
+     public void LevelComplete()
+     {
+-        if (jugadorMuerto || nivelCompletado || secuenciaDerrotaIniciada)
++        if (!IntentoActivo || jugadorMuerto || nivelCompletado || secuenciaDerrotaIniciada)
+             return;
+ 
+         BuscarPaneles();
+@@ -302,11 +328,10 @@
+         if (!esIslaTesoro || puedeTerminarCampana)
+             ProgresoIslas.RegistrarCompletada(escenaActual, currentFragments);
+ 
+-        // Solo una victoria valida acredita el HUD temporal. Antes de cargar el final.
+-        // nivelCompletado y el identificador impiden transferir dos veces este intento.
+-        if (mapaActualCompleto && System.Array.IndexOf(ProgresoIslas.Escenas, escenaActual) >= 0 &&
+-            (!esIslaTesoro || puedeTerminarCampana))
+-            TiendaGuardado.AcreditarVictoria(intentoTienda, ObtenerMonedasTotales());
++        // Llegar al final cierra el intento incluso si faltan fragmentos.
++        // El progreso de las islas conserva sus requisitos originales.
++        TerminarIntento(mapaActualCompleto
++            ? ResultadoIntento.IslaCompletada : ResultadoIntento.ObjetivoIncompleto);
+ 
+         UpdateFragmentsUI();
+ 
+@@ -412,10 +437,11 @@
+ 
+     public void IniciarSecuenciaDerrota()
+     {
+-        if (jugadorMuerto || nivelCompletado || secuenciaDerrotaIniciada)
++        if (!IntentoActivo || jugadorMuerto || nivelCompletado || secuenciaDerrotaIniciada)
+             return;
+         monedasAlMorir = ObtenerMonedasTotales();
+         secuenciaDerrotaIniciada = true;
++        TerminarIntento(ResultadoIntento.Muerte);
+     }
+ 
+     // =====================================================
+@@ -424,7 +450,7 @@
+ 
+     public void PlayerDied()
+     {
+-        if (nivelCompletado || jugadorMuerto)
++        if (ResultadoActual == ResultadoIntento.AbandonoVoluntario || nivelCompletado || jugadorMuerto)
+             return;
+ 
+         IniciarSecuenciaDerrota();
+@@ -575,6 +601,7 @@
+ 
+     public void ReintentarNivel()
+     {
++        AbandonarIntento(); // Si ya hubo resultado, no cambia ni vuelve a acreditar nada.
+         Time.timeScale = 1f;
+ 
+         SceneManager.LoadScene(
+@@ -607,7 +634,7 @@
+ 
+     public void VolverAlMenu()
+     {
+-        // La meta ya guarda las victorias validas. Salir no registra progreso adicional.
++        AbandonarIntento();
+         Time.timeScale = 1f;
+ 
+         SceneManager.LoadScene("MainMenu");
+@@ -621,7 +648,10 @@
+     {
+         if (Instance == this)
+         {
++            AbandonarIntento(); // Incluye cambios de escena externos, sin guardar el intento activo.
+             Instance = null;
+         }
+     }
++
++    private void OnApplicationQuit() => AbandonarIntento();
+ }
+--- COLLECTIBES/MONEDAS/ContadorMonedas.cs antes
++++ COLLECTIBES/MONEDAS/ContadorMonedas.cs despues
+@@ -63,6 +63,8 @@
+ 
+     public void AgregarMoneda(int cantidad)
+     {
++        if (LevelManager.Instance != null && !LevelManager.Instance.IntentoActivo)
++            return;
+         int cantidadFinal = cantidad;
+ 
+         // Si la Bolsa de Oro está activa, las monedas valen x2
+@@ -89,6 +91,8 @@
+ 
+     public void AgregarMonedas(int cantidad)
+     {
++        if (LevelManager.Instance != null && !LevelManager.Instance.IntentoActivo)
++            return;
+         monedas += cantidad;
+ 
+         ActualizarTexto();
+@@ -139,4 +143,4 @@
+                 monedas.ToString("D3");
+         }
+     }
+-}+}
+--- TIENDA/TiendaGuardado.cs antes
++++ TIENDA/TiendaGuardado.cs despues
+@@ -45,11 +45,14 @@
+         return true;
+     }
+ 
+-    public static bool AcreditarVictoria(string intento, int cantidad)
++    public static bool AcreditarIntento(string intento, int cantidad)
+     {
+         var datos = Leer();
+-        if (!datos.AcreditarVictoria(intento, cantidad)) return false;
++        if (!datos.AcreditarIntento(intento, cantidad)) return false;
+         Guardar(datos);
+         return true;
+     }
++
++    // Compatibilidad con llamadas anteriores; usa la misma transaccion y clave.
++    public static bool AcreditarVictoria(string intento, int cantidad) => AcreditarIntento(intento, cantidad);
+ }
+--- TIENDA/Datos/TiendaDatos.cs antes
++++ TIENDA/Datos/TiendaDatos.cs despues
+@@ -8,7 +8,7 @@
+     public int monedas;
+     public int adquiridos = 1;
+     public int equipado;
+-    public string ultimaVictoria = "";
++    public string ultimaVictoria = ""; // Ultimo intento acreditado: conservar el nombre del JSON existente.
+ 
+     public static int Precio(int conjunto)
+     {
+@@ -48,11 +48,13 @@
+         return true;
+     }
+ 
+-    public bool AcreditarVictoria(string intento, int cantidad)
++    public bool AcreditarIntento(string intento, int cantidad)
+     {
+         if (string.IsNullOrEmpty(intento) || intento == ultimaVictoria || cantidad < 0) return false;
+         monedas = (int)Math.Min(int.MaxValue, (long)monedas + cantidad);
+         ultimaVictoria = intento;
+         return true;
+     }
++
++    public bool AcreditarVictoria(string intento, int cantidad) => AcreditarIntento(intento, cantidad);
+ }
+--- UI/PausaUI.cs antes
++++ UI/PausaUI.cs despues
+@@ -289,6 +289,7 @@
+ 
+     public void Reiniciar()
+     {
++        if (LevelManager.Instance != null) LevelManager.Instance.AbandonarIntento();
+         Debug.Log(
+             "PausaUI: Reiniciando escena..."
+         );
+@@ -312,6 +313,7 @@
+ 
+     public void IrAlMenu()
+     {
++        if (LevelManager.Instance != null) LevelManager.Instance.AbandonarIntento();
+         Debug.Log(
+             "PausaUI: intentando cargar MainMenu..."
+         );
