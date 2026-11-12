@@ -3,55 +3,66 @@ name: Build O'Malley Lost Route
 on:
   push:
     branches:
-      - main
       - develop
       - multimedia
 
   workflow_dispatch:
+    inputs:
+      upload_build:
+        description: Subir ejecutable (solo cuando haya cuota disponible)
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
     name: Build Windows
-    runs-on: ubuntu-latest
+    if: ${{ github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/multimedia' }}
+    # Los MP4 H.264 requieren el importador nativo de Windows, no Linux/Docker.
+    runs-on: windows-2022
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: pwsh
 
     steps:
-      - name: Liberar espacio en disco
-        uses: jlumbroso/free-disk-space@v2
-        with:
-          tool-cache: true
-          android: false
-          dotnet: true
-          haskell: true
-          large-packages: true
-          docker-images: true
-          swap-storage: false
-
       - name: Descargar repositorio
         uses: actions/checkout@v4
         with:
           lfs: true
 
-      - name: Construir juego
-        uses: game-ci/unity-builder@v4
+      - name: Instalar Unity y compilar Windows con videos MP4
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
-          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
-          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
-        with:
-          projectPath: OmalleyLostRoute
-          targetPlatform: StandaloneWindows64
-          versioning: None
+        run: ./.github/scripts/build-windows.ps1
 
-      - name: Guardar ejecutable
+      # Los pushes validan el juego sin consumir almacenamiento de artefactos.
+      - name: Guardar ejecutable (publicacion manual)
+        if: ${{ success() && github.event_name == 'workflow_dispatch' && inputs.upload_build }}
         uses: actions/upload-artifact@v4
         with:
-          name: OMalley-Lost-Route-Windows
+          name: OMalley-Lost-Route-Windows-${{ github.run_number }}
           path: build/StandaloneWindows64
+          if-no-files-found: error
+          retention-days: 3
+          compression-level: 6
+
+      - name: Resumen de almacenamiento
+        if: ${{ success() && !(github.event_name == 'workflow_dispatch' && inputs.upload_build) }}
+        run: |
+          "Compilacion validada sin subir artefactos. Para descargar el ejecutable, libera cuota y ejecuta Run workflow con upload_build activado. Retencion: 3 dias." >> $env:GITHUB_STEP_SUMMARY
 
   notify:
     name: Notificar resultado en Discord
     needs: build
-    if: always()
+    if: ${{ always() && needs.build.result != 'skipped' }}
     runs-on: ubuntu-latest
 
     steps:
