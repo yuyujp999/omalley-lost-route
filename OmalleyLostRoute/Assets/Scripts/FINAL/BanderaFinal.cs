@@ -30,6 +30,10 @@ public class BanderaFinal : MonoBehaviour
     [Header("Tiempo dentro de la cueva antes de desaparecer")]
     public float esperaDentroDeCueva = 0.2f;
 
+    [Header("Audio de llegada")]
+    [SerializeField] private AudioClip sonidoLlegada;
+    [SerializeField, Range(0f, 1f)] private float volumenLlegada = 0.3f;
+
     private bool activada = false;
 
     private void Start()
@@ -78,6 +82,7 @@ public class BanderaFinal : MonoBehaviour
             return;
 
         activada = true;
+        AudioLlegadaMeta.Reproducir(sonidoLlegada, volumenLlegada, gameObject.scene);
 
         Debug.Log("🏴 ¡META ALCANZADA! BANDERA ACTIVADA");
 

@@ -2,6 +2,46 @@ using UnityEngine;
 
 public class EnemyBase : MonoBehaviour
 {
+    [Header("Audio de impacto y muerte")]
+    [SerializeField] private AudioClip sonidoImpacto;
+    [SerializeField, Range(0f, 1f)] private float volumenImpacto = 0.38f;
+    [SerializeField] private AudioClip sonidoMuerte;
+    [SerializeField, Range(0f, 1f)] private float volumenMuerte = 0.18f;
+    private bool sonidoMuerteReproducido;
+
+    public void ReproducirSonidoImpacto()
+    {
+        if (!sonidoMuerteReproducido)
+            ReproducirEfectoEnemigo(sonidoImpacto, volumenImpacto, gameObject.scene);
+    }
+
+    protected void ReproducirSonidoMuerte()
+    {
+        if (sonidoMuerteReproducido) return;
+        sonidoMuerteReproducido = true;
+        ReproducirEfectoEnemigo(sonidoMuerte, volumenMuerte, gameObject.scene);
+    }
+
+    internal static void ReproducirEfectoEnemigo(AudioClip clip, float volumen, UnityEngine.SceneManagement.Scene escena)
+    {
+        if (clip == null || volumen <= 0f) return;
+
+        // Igual que el escudo: fuente temporal 2D independiente del enemigo.
+        // Sin padre, termina el clip aunque el enemigo se destruya de inmediato.
+        GameObject objetoSonido = new GameObject("AudioEnemigo_" + clip.name);
+        UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(objetoSonido, escena);
+        AudioSource fuente = objetoSonido.AddComponent<AudioSource>();
+        fuente.playOnAwake = false;
+        fuente.clip = clip;
+        fuente.volume = volumen;
+        fuente.pitch = 1f;
+        fuente.loop = false;
+        fuente.spatialBlend = 0f;
+        fuente.dopplerLevel = 0f;
+        fuente.Play();
+        Destroy(objetoSonido, clip.length + 0.1f);
+    }
+
     // =========================================================
     // VIDA DEL ENEMIGO
     // =========================================================
@@ -83,6 +123,7 @@ public class EnemyBase : MonoBehaviour
         }
 
         muerto = true;
+        ReproducirSonidoMuerte();
 
         Debug.Log(
             "💀 " + gameObject.name +

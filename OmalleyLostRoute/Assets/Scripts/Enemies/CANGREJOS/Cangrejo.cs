@@ -167,6 +167,7 @@ public class Cangrejo : EnemyBase
             return;
 
         estaMuerto = true;
+        ReproducirSonidoMuerte();
 
         Debug.Log("CANGREJO: Murió.");
 

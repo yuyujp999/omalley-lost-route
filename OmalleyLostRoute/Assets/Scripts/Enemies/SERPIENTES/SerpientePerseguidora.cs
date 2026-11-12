@@ -487,6 +487,7 @@ public class SerpientePerseguidora : EnemyBase
     private IEnumerator RutinaReaccion()
     {
         reaccionando = true;
+        ReproducirSonidoImpacto();
 
         // Cancelar cualquier cosa que estuviera haciendo
         preparandoAtaque = false;

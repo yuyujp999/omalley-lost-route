@@ -9,6 +9,10 @@ public class MatarPez : MonoBehaviour
     [Header("Rebote del jugador")]
     public float fuerzaRebote = 6f;
 
+    [Header("Audio de impacto")]
+    [SerializeField] private AudioClip sonidoImpacto;
+    [SerializeField, Range(0f, 1f)] private float volumenImpacto = 0.38f;
+
     private bool muerto = false;
 
     private Collider2D colliderPez;
@@ -38,6 +42,7 @@ public class MatarPez : MonoBehaviour
     void Matar(GameObject jugador)
     {
         muerto = true;
+        EnemyBase.ReproducirEfectoEnemigo(sonidoImpacto, volumenImpacto, gameObject.scene);
 
         // Quitar el collider del pez
         if (colliderPez != null)

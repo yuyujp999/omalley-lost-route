@@ -4,8 +4,8 @@ using UnityEngine;
 public class SonidoEscudo : MonoBehaviour
 {
     [Header("VOLUMEN DEL SONIDO")]
-    [Range(0f, 2f)]
-    public float volumen = 2f;
+    [Range(0f, 1f)]
+    public float volumen = 0.3f;
 
     private AudioSource audioSource;
 
