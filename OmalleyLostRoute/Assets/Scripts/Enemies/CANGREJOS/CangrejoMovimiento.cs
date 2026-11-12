@@ -304,6 +304,7 @@ public class CangrejoMovimiento : MonoBehaviour
     private IEnumerator ReaccionVolteado()
     {
         estaVolteado = true;
+        GetComponent<Cangrejo>()?.ReproducirSonidoImpacto();
 
         // Impedir que el jugador camine encima.
         DesactivarColliders();

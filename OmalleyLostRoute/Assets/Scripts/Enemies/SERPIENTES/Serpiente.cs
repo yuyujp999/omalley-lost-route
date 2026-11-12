@@ -161,6 +161,7 @@ public class Serpiente : EnemyBase
     private IEnumerator RutinaReaccion()
     {
         reaccionando = true;
+        ReproducirSonidoImpacto();
 
         Debug.Log(
             "🐍💫 ¡SERPIENTE PISADA! Se queda aturdida."

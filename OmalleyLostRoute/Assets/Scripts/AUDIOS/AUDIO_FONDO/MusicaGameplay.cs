@@ -4,6 +4,7 @@ using UnityEngine;
 public class MusicaGameplay : MonoBehaviour
 {
     public AudioSource musicaFondo;
+    private float factorSalidaMeta = 1f;
 
     private void Start()
     {
@@ -16,7 +17,7 @@ public class MusicaGameplay : MonoBehaviour
         {
             musicaFondo.loop = true;
             AplicarVolumen();
-            musicaFondo.Play();
+            if (factorSalidaMeta > 0f) musicaFondo.Play();
         }
         else
         {
@@ -33,10 +34,17 @@ public class MusicaGameplay : MonoBehaviour
 
     private void AplicarVolumen()
     {
-        if (musicaFondo != null) musicaFondo.volume = 0.3f * ConfiguracionAudio.Musica;
+        if (musicaFondo != null) musicaFondo.volume = 0.14f * ConfiguracionAudio.Musica * factorSalidaMeta;
     }
 
     private void OnDisable() { ConfiguracionAudio.Cambio -= AplicarVolumen; }
+
+    // Solo la llegada modifica este factor; los ajustes de musica siguen funcionando.
+    public void AplicarSalidaMeta(float factor)
+    {
+        factorSalidaMeta = Mathf.Clamp01(factor);
+        AplicarVolumen();
+    }
 
     public void DetenerMusica()
     {
