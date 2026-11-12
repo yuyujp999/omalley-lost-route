@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 40a5647f28ae4934fb80090ff45c31cb
+guid: ddc29212f7a60d6408f285583df742cc
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -2350117354396294707
-    second: fondo_isla_pirata_0
+      213: 6929577579981063356
+    second: fondo_tesoro_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: fondo_isla_pirata_0
+      name: fondo_tesoro_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 2080
-        height: 756
+        width: 2172
+        height: 724
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: dc16ab6b7b4b26fd0800000000000000
-      internalID: -2350117354396294707
+      spriteID: cb44842381eca2060800000000000000
+      internalID: 6929577579981063356
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      fondo_isla_pirata_0: -2350117354396294707
+      fondo_tesoro_0: 6929577579981063356
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
