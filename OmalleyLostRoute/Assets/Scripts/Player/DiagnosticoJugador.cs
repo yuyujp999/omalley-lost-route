@@ -1,3 +1,4 @@
+using Input = EntradaTeclado;
 using UnityEngine;
 
 // Pónselo al objeto Player (Add Component > DiagnosticoJugador).

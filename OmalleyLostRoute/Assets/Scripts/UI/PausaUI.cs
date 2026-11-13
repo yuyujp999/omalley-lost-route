@@ -1,3 +1,4 @@
+using Input = EntradaTeclado;
 using System.Collections;
 using System.Text;
 using UnityEngine;

@@ -1,3 +1,4 @@
+using Input = EntradaTeclado;
 using UnityEngine;
 using System.Collections;
 
@@ -911,6 +912,7 @@ public partial class PlayerController : MonoBehaviour
 
         float movimientoControl =
             EntradaMando.Horizontal;
+        if (movimientoControl == 0f) movimientoControl = ControlesTactiles.Horizontal;
 
         float movimiento =
             movimientoTeclado != 0f
@@ -987,7 +989,7 @@ public partial class PlayerController : MonoBehaviour
 
         if (
             Input.GetKeyDown(KeyCode.W) ||
-            Input.GetKeyDown(KeyCode.Space) || EntradaMando.Confirmar
+            Input.GetKeyDown(KeyCode.Space) || EntradaMando.Confirmar || ControlesTactiles.Saltar
         )
         {
             IntentarSaltar();
@@ -999,7 +1001,7 @@ public partial class PlayerController : MonoBehaviour
 
         bool crouchInput =
             Input.GetKey(KeyCode.S) ||
-            EntradaMando.Agacharse;
+            EntradaMando.Agacharse || ControlesTactiles.Agacharse;
 
         if (
             crouchInput &&
@@ -1027,7 +1029,7 @@ public partial class PlayerController : MonoBehaviour
         if (
             (
                 Input.GetKeyDown(KeyCode.Q) ||
-                EntradaMando.Atacar
+                EntradaMando.Atacar || ControlesTactiles.Atacar
             )
             &&
             Time.time >= nextAttackTime

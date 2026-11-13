@@ -1,3 +1,4 @@
+using Input = EntradaTeclado;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
