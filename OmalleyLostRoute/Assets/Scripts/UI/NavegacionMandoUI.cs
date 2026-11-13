@@ -1,3 +1,4 @@
+using Input = EntradaTeclado;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -33,6 +34,18 @@ public sealed class NavegacionMandoUI : MonoBehaviour
         foreach (EventSystem eventos in FindObjectsByType<EventSystem>())
         {
             if (eventos.GetComponent<NavegacionMandoUI>() != null) continue;
+#if UNITY_ANDROID
+            foreach (BaseInputModule otro in eventos.GetComponents<BaseInputModule>()) otro.enabled = false;
+            var tactil = eventos.GetComponent<UnityEngine.InputSystem.UI.InputSystemUIInputModule>();
+            if (tactil == null) tactil = eventos.gameObject.AddComponent<UnityEngine.InputSystem.UI.InputSystemUIInputModule>();
+            tactil.AssignDefaultActions();
+            tactil.pointerBehavior = UnityEngine.InputSystem.UI.UIPointerBehavior.AllPointersAsIs;
+            tactil.enabled = true;
+            var navegadorAndroid = eventos.gameObject.AddComponent<NavegacionMandoUI>();
+            navegadorAndroid.sistema = eventos;
+            eventos.firstSelectedGameObject = null;
+            continue;
+#else
             // MainMenu usaba InputSystemUIInputModule y las islas StandaloneInputModule.
             // Conservar exactamente un procesador activo en ambos casos.
             StandaloneInputModule modulo = eventos.GetComponent<StandaloneInputModule>();
@@ -50,6 +63,7 @@ public sealed class NavegacionMandoUI : MonoBehaviour
             modulo.submitButton = "Submit";
             modulo.cancelButton = "Cancel";
             modulo.enabled = true;
+#endif
         }
     }
 

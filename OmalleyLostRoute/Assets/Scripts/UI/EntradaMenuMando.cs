@@ -1,3 +1,4 @@
+using Input = EntradaTeclado;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -5,12 +6,21 @@ using UnityEngine.EventSystems;
 public sealed class EntradaMenuMando : BaseInput
 {
     public NavegacionMandoUI navegacion;
+    // El modulo conserva la navegacion existente en escritorio sin consultar Input Legacy.
+    public override bool mousePresent => UnityEngine.InputSystem.Mouse.current != null;
+    public override Vector2 mousePosition => UnityEngine.InputSystem.Mouse.current?.position.ReadValue() ?? Vector2.zero;
+    public override Vector2 mouseScrollDelta => (UnityEngine.InputSystem.Mouse.current?.scroll.ReadValue() ?? Vector2.zero) / 120f;
+    public override bool GetMouseButton(int button) => Input.BotonRaton(button)?.isPressed ?? false;
+    public override bool GetMouseButtonDown(int button) => Input.GetMouseButtonDown(button);
+    public override bool GetMouseButtonUp(int button) => Input.GetMouseButtonUp(button);
+    public override bool touchSupported => false; // Android utiliza InputSystemUIInputModule.
+    public override int touchCount => 0;
 
     public override float GetAxisRaw(string axisName)
     {
         if (navegacion == null || !navegacion.TienePanel) return 0f;
         bool horizontal = axisName == "Horizontal";
-        if (!horizontal && axisName != "Vertical") return base.GetAxisRaw(axisName);
+        if (!horizontal && axisName != "Vertical") return 0f;
         float teclado = horizontal
             ? (Input.GetKey(KeyCode.RightArrow) || Input.GetKey(KeyCode.D) ? 1 :
                 Input.GetKey(KeyCode.LeftArrow) || Input.GetKey(KeyCode.A) ? -1 : 0)
@@ -36,6 +46,6 @@ public sealed class EntradaMenuMando : BaseInput
         if (buttonName == "Vertical")
             return Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.DownArrow) ||
                 Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.S);
-        return base.GetButtonDown(buttonName);
+        return false;
     }
 }
