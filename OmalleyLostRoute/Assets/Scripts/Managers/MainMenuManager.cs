@@ -17,6 +17,15 @@ public class MainMenuManager : MonoBehaviour
     public GameObject menuPrincipalPanel;
     public GameObject creditosPanel;
     [SerializeField] private UnityEngine.Video.VideoPlayer videoCreditos;
+    [Header("Música de créditos")]
+    [SerializeField] private AudioClip musicaCreditos;
+    [SerializeField, Range(0, 1)] private float volumenMusicaCreditos = 0.07f;
+    [SerializeField, Min(0.01f)] private float fundidoMusicaCreditos = 0.35f;
+    private AudioSource fuenteMusicaCreditos;
+    private Coroutine fundidoCreditos;
+    private float factorMusicaCreditos;
+    // El MP3 conserva ~958 ms de silencio antes del primer ataque musical.
+    internal const float InicioAudibleMusicaCreditos = 0.955f;
 
     [Header("Selector de islas (recursos existentes)")]
     public RectTransform botonCreditos;
@@ -34,6 +43,40 @@ public class MainMenuManager : MonoBehaviour
 
     private bool entradaDirectaACreditos;
     private static bool abrirCreditosAlIniciar;
+    private FondoReferenciaPantalla fondoPantalla;
+
+    private void OnEnable()
+    {
+        Canvas.preWillRenderCanvases += AjustarFondoPantalla;
+        ConfiguracionAudio.Cambio += AplicarVolumenCreditos;
+    }
+
+    private void OnDisable()
+    {
+        Canvas.preWillRenderCanvases -= AjustarFondoPantalla;
+        ConfiguracionAudio.Cambio -= AplicarVolumenCreditos;
+    }
+
+    private void InicializarFondoPantalla()
+    {
+        if (menuPrincipalPanel == null) return;
+        Canvas canvas = menuPrincipalPanel.GetComponentInParent<Canvas>();
+        if (canvas == null) return;
+        foreach (var imagen in canvas.rootCanvas.GetComponentsInChildren<UnityEngine.UI.RawImage>(true))
+        {
+            if (imagen.name != "FondoVideo" || imagen.texture == null) continue;
+            VideoFondoMenuPersistente.Vincular(imagen);
+            fondoPantalla = new FondoReferenciaPantalla(imagen.rectTransform,
+                (float)imagen.texture.width / imagen.texture.height, 0);
+            break;
+        }
+        AjustarFondoPantalla();
+    }
+
+    private void AjustarFondoPantalla()
+    {
+        fondoPantalla?.Aplicar();
+    }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ReiniciarSolicitudCreditos()
@@ -56,12 +99,19 @@ public class MainMenuManager : MonoBehaviour
 
     private void Awake()
     {
+        if (TiendaEntreEscenas.PreparandoPlantilla)
+        {
+            TiendaEntreEscenas.Registrar(this);
+            return;
+        }
         // Consumir antes de inicializar la UI, incluso si no se llega a Start.
         entradaDirectaACreditos = abrirCreditosAlIniciar;
         abrirCreditosAlIniciar = false;
+        if (entradaDirectaACreditos) VideoFondoMenuPersistente.SilenciarAudioPorCreditos(true);
         Time.timeScale = 1f;
         // La tienda puede quedar visible al editar su composicion. En Play empieza cerrada.
         TogglePanel(tiendaPanel, false);
+        TiendaEntreEscenas.Registrar(this);
         if (entradaDirectaACreditos) TogglePanel(menuPrincipalPanel, false);
         InicializarCreditos();
         InicializarAjustes();
@@ -113,7 +163,7 @@ public class MainMenuManager : MonoBehaviour
     /// </summary>
     public void AbrirTienda()
     {
-        TogglePanel(tiendaPanel, true);
+        TiendaEntreEscenas.Abrir(menuPrincipalPanel);
     }
 
     /// <summary>
@@ -181,12 +231,13 @@ public class MainMenuManager : MonoBehaviour
         if (presentacionAjustes == null) return;
         var video = fondo != null && fondo.gameObject.activeSelf
             ? fondo.GetComponent<UnityEngine.Video.VideoPlayer>() : null;
-        presentacionAjustes.PrepararPresentacion(ajustesPanel, video);
+        presentacionAjustes.PrepararPresentacion(ajustesPanel, video, false);
     }
 
     private void InicializarCreditos()
     {
         if (creditosPanel == null) return;
+        PrepararMusicaCreditos();
         grupoCreditos = creditosPanel.GetComponent<CanvasGroup>();
         if (grupoCreditos == null) grupoCreditos = creditosPanel.AddComponent<CanvasGroup>();
         OcultarGrupoCreditos();
@@ -206,9 +257,21 @@ public class MainMenuManager : MonoBehaviour
 
     private void Start()
     {
+        InicializarFondoPantalla();
         // Awake/OnEnable of current UI components have finished before preparation.
         if (carruselCreditos != null) carruselCreditos.Distribuir();
+        StartCoroutine(PrepararFondosSecundarios());
+    }
+
+    private System.Collections.IEnumerator PrepararFondosSecundarios()
+    {
+        // Priorizar un frame nuevo del fondo principal. No ocultar el menu ni
+        // agregar un temporizador: los botones pueden solicitar sus videos antes.
+        while (VideoFondoMenuPersistente.EsperandoFotograma) yield return null;
         PrepararVideoCreditos();
+        // Serializar la precarga oculta para no iniciar dos decodificadores a la vez.
+        while (preparandoCreditos) yield return null;
+        if (presentacionAjustes != null) presentacionAjustes.Precalentar();
     }
 
     private void PrepararVideoCreditos()
@@ -252,6 +315,7 @@ public class MainMenuManager : MonoBehaviour
         if (!solicitarCreditos || grupoCreditos == null) return;
         using (mostrarCreditosMarker.Auto())
         {
+            IniciarMusicaCreditos();
             if (carruselCreditos != null) carruselCreditos.enabled = true;
             if (videoCreditos != null && primerFotogramaListo) videoCreditos.Play();
             grupoCreditos.alpha = 1;
@@ -275,6 +339,11 @@ public class MainMenuManager : MonoBehaviour
 
     private void CerrarCreditos()
     {
+        if (fuenteMusicaCreditos != null)
+        {
+            if (fundidoCreditos != null) StopCoroutine(fundidoCreditos);
+            fundidoCreditos = StartCoroutine(FundirCreditos(false));
+        }
         if (entradaDirectaACreditos) FinCinematicaFinal.RetirarCubierta();
         entradaDirectaACreditos = false;
         solicitarCreditos = false;
@@ -308,6 +377,12 @@ public class MainMenuManager : MonoBehaviour
 
     private void OnDestroy()
     {
+        if (fuenteMusicaCreditos != null)
+        {
+            fuenteMusicaCreditos.Stop();
+            FinCinematicaFinal.LiberarMusicaCreditos(fuenteMusicaCreditos);
+        }
+        VideoFondoMenuPersistente.SilenciarAudioPorCreditos(false);
         if (entradaDirectaACreditos) FinCinematicaFinal.RetirarCubierta();
         if (videoCreditos == null) return;
         videoCreditos.prepareCompleted -= VideoCreditosPreparado;
@@ -315,6 +390,78 @@ public class MainMenuManager : MonoBehaviour
         videoCreditos.errorReceived -= ErrorVideoCreditos;
         videoCreditos.sendFrameReadyEvents = false;
         videoCreditos.Stop();
+    }
+
+    private void IniciarMusicaCreditos()
+    {
+        if (musicaCreditos == null) return;
+        PrepararMusicaCreditos();
+        VideoFondoMenuPersistente.SilenciarAudioPorCreditos(true);
+        // MostrarCreditos se llama otra vez cuando llega el primer frame: no reiniciar audio.
+        if (fuenteMusicaCreditos != null && fuenteMusicaCreditos.isPlaying && factorMusicaCreditos >= 1) return;
+        if (fundidoCreditos != null) StopCoroutine(fundidoCreditos);
+        fundidoCreditos = null;
+        AudioSource continua = FinCinematicaFinal.ObtenerMusicaCreditos(musicaCreditos);
+        if (continua != null)
+        {
+            fuenteMusicaCreditos = continua;
+            factorMusicaCreditos = 1;
+            AplicarVolumenCreditos();
+            return;
+        }
+        factorMusicaCreditos = 1;
+        AplicarVolumenCreditos();
+        if (!fuenteMusicaCreditos.isPlaying)
+        {
+            fuenteMusicaCreditos.timeSamples = Mathf.Min(musicaCreditos.samples - 1,
+                Mathf.RoundToInt(InicioAudibleMusicaCreditos * musicaCreditos.frequency));
+            fuenteMusicaCreditos.Play();
+        }
+    }
+
+    private void PrepararMusicaCreditos()
+    {
+        if (musicaCreditos == null) return;
+        musicaCreditos.LoadAudioData();
+        if (fuenteMusicaCreditos != null) return;
+        fuenteMusicaCreditos = FinCinematicaFinal.ObtenerMusicaCreditos(musicaCreditos);
+        if (fuenteMusicaCreditos != null) return;
+        fuenteMusicaCreditos = gameObject.AddComponent<AudioSource>();
+        fuenteMusicaCreditos.playOnAwake = false;
+        fuenteMusicaCreditos.spatialBlend = 0;
+        fuenteMusicaCreditos.loop = true;
+        fuenteMusicaCreditos.clip = musicaCreditos;
+        fuenteMusicaCreditos.volume = 0;
+    }
+
+    private void AplicarVolumenCreditos()
+    {
+        if (fuenteMusicaCreditos != null)
+            fuenteMusicaCreditos.volume = volumenMusicaCreditos * factorMusicaCreditos * ConfiguracionAudio.Musica;
+    }
+
+    private System.Collections.IEnumerator FundirCreditos(bool entrada)
+    {
+        float inicio = factorMusicaCreditos;
+        float destino = entrada ? 1 : 0;
+        for (float tiempo = 0; tiempo < fundidoMusicaCreditos; tiempo += Time.unscaledDeltaTime)
+        {
+            factorMusicaCreditos = Mathf.Lerp(inicio, destino, Mathf.SmoothStep(0, 1, tiempo / fundidoMusicaCreditos));
+            AplicarVolumenCreditos();
+            yield return null;
+        }
+        factorMusicaCreditos = destino;
+        AplicarVolumenCreditos();
+        if (!entrada)
+        {
+            if (fuenteMusicaCreditos != null)
+            {
+                fuenteMusicaCreditos.Stop();
+                FinCinematicaFinal.LiberarMusicaCreditos(fuenteMusicaCreditos);
+            }
+            VideoFondoMenuPersistente.SilenciarAudioPorCreditos(false);
+        }
+        fundidoCreditos = null;
     }
 
     private void TogglePanel(GameObject panel, bool activo)

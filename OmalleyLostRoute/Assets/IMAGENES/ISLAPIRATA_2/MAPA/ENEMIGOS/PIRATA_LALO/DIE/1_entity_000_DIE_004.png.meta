@@ -118,8 +118,8 @@ TextureImporter:
       name: 1_entity_000_DIE_004_0
       rect:
         serializedVersion: 2
-        x: 361
-        y: 77
+        x: 2
+        y: 2
         width: 1109
         height: 973
       alignment: 0

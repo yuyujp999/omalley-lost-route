@@ -74,6 +74,120 @@ public class PirataPatrulla : MonoBehaviour
     public SpriteRenderer sprite;
     public Transform jugador;
 
+    [Header("Sonidos de Lalo")]
+    [SerializeField] private AudioClip sonidoEspada;
+    [SerializeField] private AudioClip sonidoPasos;
+    [SerializeField] private AudioClip sonidoMuerte;
+    [SerializeField, Range(0f, 1f)] private float volumenEspada = 0.18f;
+    [SerializeField, Range(0f, 1f)] private float volumenPasos = 0.15f;
+    [SerializeField, Range(0f, 1f)] private float volumenMuerte = 0.32f;
+    private AudioSource audioPasos, audioEfectos;
+    private float posicionAudioAnterior, siguientePasoAudio;
+    private bool muerteSonoraIniciada;
+    private int frameUltimaEspada = -1;
+
+    private void Awake()
+    {
+        posicionAudioAnterior = transform.position.x;
+        if (sonidoPasos != null)
+        {
+            sonidoPasos.LoadAudioData();
+            audioPasos = CrearFuenteAudio("Pasos Lalo");
+            // La camara/AudioListener esta a Z = -10 del plano jugable.
+            // Evitar atenuar los pasos cercanos solo por esa profundidad.
+            audioPasos.minDistance = 10f;
+            audioPasos.clip = sonidoPasos;
+            audioPasos.volume = volumenPasos;
+        }
+        if (sonidoEspada != null || sonidoMuerte != null)
+        {
+            if (sonidoEspada != null) sonidoEspada.LoadAudioData();
+            if (sonidoMuerte != null) sonidoMuerte.LoadAudioData();
+            audioEfectos = CrearFuenteAudio("Efectos Lalo");
+        }
+    }
+
+    private AudioSource CrearFuenteAudio(string nombre)
+    {
+        var objeto = new GameObject(nombre);
+        objeto.transform.SetParent(transform, false);
+        AudioSource fuente = objeto.AddComponent<AudioSource>();
+        fuente.playOnAwake = false;
+        fuente.loop = false;
+        fuente.spatialBlend = 1f;
+        fuente.dopplerLevel = 0f;
+        fuente.rolloffMode = AudioRolloffMode.Linear;
+        fuente.minDistance = 5f;
+        fuente.maxDistance = 20f;
+        return fuente;
+    }
+
+    private void LateUpdate()
+    {
+        float desplazamiento = Mathf.Abs(transform.position.x - posicionAudioAnterior);
+        posicionAudioAnterior = transform.position.x;
+        if (audioPasos == null) return;
+        bool moviendose = Time.timeScale > 0f && jugador != null &&
+            (vida == null || !vida.EstaMuerto) && !atacando && !Aturdido && !Reaccionando &&
+            (caminando || persiguiendo || regresando) && desplazamiento > 0.0001f;
+        if (!moviendose)
+        {
+            audioPasos.Stop();
+            siguientePasoAudio = 0f;
+            return;
+        }
+        siguientePasoAudio -= Time.deltaTime;
+        if (siguientePasoAudio <= 0f && !audioPasos.isPlaying)
+        {
+            audioPasos.Play();
+            float rapidez = desplazamiento / Mathf.Max(Time.deltaTime, 0.0001f);
+            float proporcion = Mathf.Clamp(rapidez / Mathf.Max(velocidad, 0.01f), 0.4f, 1.75f);
+            siguientePasoAudio = Mathf.Max(sonidoPasos.length, 0.4f / proporcion);
+        }
+    }
+
+    // Animation Event en ATTACK_005 (0.625 s): seguir el golpe visible,
+    // independientemente del temporizador de dano y de las transiciones.
+    private void ReproducirEspada()
+    {
+        if (!isActiveAndEnabled || Time.timeScale == 0f || muerteSonoraIniciada ||
+            (vida != null && vida.EstaMuerto) || !atacando || Aturdido ||
+            frameUltimaEspada == Time.frameCount) return;
+        frameUltimaEspada = Time.frameCount;
+        if (audioPasos != null) audioPasos.Stop();
+        if (audioEfectos == null || sonidoEspada == null) return;
+        audioEfectos.clip = sonidoEspada;
+        audioEfectos.volume = volumenEspada;
+        // Play reinicia una sola voz; los golpes no se acumulan.
+        audioEfectos.Play();
+    }
+
+    public void ReproducirSonidoMuerte()
+    {
+        if (muerteSonoraIniciada) return;
+        muerteSonoraIniciada = true;
+        if (audioPasos != null) audioPasos.Stop();
+        if (audioEfectos == null) return;
+        audioEfectos.Stop();
+        if (sonidoMuerte == null) return;
+        AudioSource fuente = audioEfectos;
+        audioEfectos = null;
+        // Conservar la fuente existente hasta terminar, aunque Lalo se oculte.
+        fuente.transform.SetParent(null, true);
+        fuente.clip = sonidoMuerte;
+        fuente.volume = volumenMuerte;
+        fuente.Play();
+        Destroy(fuente.gameObject, sonidoMuerte.length + 0.1f);
+    }
+
+    private void OnDisable()
+    {
+        if (audioPasos != null) audioPasos.Stop();
+        if (audioEfectos != null) audioEfectos.Stop();
+        siguientePasoAudio = 0f;
+        posicionAudioAnterior = transform.position.x;
+    }
+
     private Vector3 puntoInicial;
     private float limiteIzquierdo;
     private float limiteDerecho;

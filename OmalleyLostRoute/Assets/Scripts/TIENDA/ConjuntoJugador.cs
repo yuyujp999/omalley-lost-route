@@ -7,6 +7,8 @@ using UnityEngine.SceneManagement;
 public sealed class ConjuntoJugador : MonoBehaviour
 {
     private SpriteRenderer superficie;
+    private ConjuntosSprites catalogo;
+    private int conjuntoAplicado = -1;
     private readonly Dictionary<Sprite, Sprite> equivalencias = new Dictionary<Sprite, Sprite>();
     private readonly Dictionary<Sprite, Sprite> originales = new Dictionary<Sprite, Sprite>();
 
@@ -31,14 +33,32 @@ public sealed class ConjuntoJugador : MonoBehaviour
         Animator animador = GetComponent<Animator>();
         if (animador == null) animador = GetComponentInChildren<Animator>(true);
         superficie = animador != null ? animador.GetComponent<SpriteRenderer>() : GetComponent<SpriteRenderer>();
-        var catalogo = Resources.Load<ConjuntosSprites>("ConjuntosSprites");
-        int conjunto = TiendaGuardado.Leer().equipado;
+        catalogo = Resources.Load<ConjuntosSprites>("ConjuntosSprites");
         if (superficie == null || catalogo == null)
         {
             Debug.LogError("ConjuntoJugador: falta SpriteRenderer o catalogo de conjuntos.", this);
             enabled = false;
             return;
         }
+    }
+
+    private void OnEnable()
+    {
+        if (superficie == null || catalogo == null) return;
+        TiendaGuardado.Cambio += ActualizarConjunto;
+        ActualizarConjunto();
+        LateUpdate();
+    }
+
+    private void ActualizarConjunto()
+    {
+        int conjunto = TiendaGuardado.Leer().equipado;
+        if (conjunto == conjuntoAplicado) return;
+        // Recuperar el frame original antes de reemplazar el mapa, incluso con
+        // Animator detenido por la pausa. No se reinicia ninguna animacion.
+        RestaurarOriginal();
+        equivalencias.Clear();
+        originales.Clear();
         foreach (var frame in catalogo.fotogramas)
         {
             Sprite destino = frame.Para(conjunto);
@@ -46,6 +66,8 @@ public sealed class ConjuntoJugador : MonoBehaviour
             equivalencias[frame.original] = destino;
             originales[destino] = frame.original;
         }
+        conjuntoAplicado = conjunto;
+        LateUpdate();
     }
 
     private void LateUpdate()
@@ -60,6 +82,12 @@ public sealed class ConjuntoJugador : MonoBehaviour
     }
 
     private void OnDisable()
+    {
+        TiendaGuardado.Cambio -= ActualizarConjunto;
+        RestaurarOriginal();
+    }
+
+    private void RestaurarOriginal()
     {
         if (superficie != null && superficie.sprite != null &&
             originales.TryGetValue(superficie.sprite, out Sprite original))

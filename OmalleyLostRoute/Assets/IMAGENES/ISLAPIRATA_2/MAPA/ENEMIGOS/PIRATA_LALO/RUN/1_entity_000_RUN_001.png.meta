@@ -118,8 +118,8 @@ TextureImporter:
       name: 1_entity_000_RUN_001_0
       rect:
         serializedVersion: 2
-        x: 277
-        y: 131
+        x: 2
+        y: 2
         width: 819
         height: 862
       alignment: 0

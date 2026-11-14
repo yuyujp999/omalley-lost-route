@@ -118,8 +118,8 @@ TextureImporter:
       name: 1_entity_000_HURT_006_0
       rect:
         serializedVersion: 2
-        x: 150
-        y: 106
+        x: 2
+        y: 2
         width: 927
         height: 893
       alignment: 0

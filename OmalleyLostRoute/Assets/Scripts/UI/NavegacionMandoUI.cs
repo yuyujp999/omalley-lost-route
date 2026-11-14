@@ -11,8 +11,20 @@ public sealed class NavegacionMandoUI : MonoBehaviour
 {
     private EventSystem sistema;
     private Transform panel;
+    private TiendaUI tiendaActiva;
+    private GameObject ultimaSeleccionObservada;
+    private bool omitirSonidoApertura;
     private readonly List<Selectable> opciones = new List<Selectable>();
     private readonly Dictionary<Transform, GameObject> seleccionAnterior = new Dictionary<Transform, GameObject>();
+    private Selectable[] selectables = new Selectable[32];
+    private readonly List<Selectable> disponibles = new List<Selectable>(32);
+    private readonly List<Transform> panelesDisponibles = new List<Transform>(32);
+    private readonly List<CanvasGroup> grupos = new List<CanvasGroup>(8);
+    private readonly List<int> rutaA = new List<int>(16), rutaB = new List<int>(16);
+    private readonly List<Selectable> opcionesAnteriores = new List<Selectable>(32);
+    private readonly List<Vector2> centrosAnteriores = new List<Vector2>(32);
+    private readonly List<Navigation> enlacesAnteriores = new List<Navigation>(32);
+    private int selectablesAnteriores;
     private int cambioPanel;
     private bool mandoConectadoAnterior;
     public bool TienePanel => panel != null;
@@ -67,10 +79,11 @@ public sealed class NavegacionMandoUI : MonoBehaviour
         }
     }
 
-    private static bool Disponible(Selectable opcion)
+    private bool Disponible(Selectable opcion)
     {
         if (opcion == null || !opcion.IsActive() || !opcion.IsInteractable()) return false;
-        foreach (CanvasGroup grupo in opcion.GetComponentsInParent<CanvasGroup>())
+        opcion.GetComponentsInParent(false, grupos);
+        foreach (CanvasGroup grupo in grupos)
         {
             if (!grupo.interactable || grupo.alpha <= 0.01f) return false;
             if (grupo.ignoreParentGroups) break;
@@ -87,11 +100,11 @@ public sealed class NavegacionMandoUI : MonoBehaviour
     }
 
     // Orden de dibujo de hermanos, sin tocar la jerarquia.
-    private static int Comparar(Transform a, Transform b)
+    private int Comparar(Transform a, Transform b)
     {
         if (a == b) return 0;
-        var rutaA = new List<int>();
-        var rutaB = new List<int>();
+        rutaA.Clear();
+        rutaB.Clear();
         for (Transform t = a; t != null; t = t.parent) rutaA.Insert(0, t.GetSiblingIndex());
         for (Transform t = b; t != null; t = t.parent) rutaB.Insert(0, t.GetSiblingIndex());
         for (int i = 0; i < Mathf.Min(rutaA.Count, rutaB.Count); i++)
@@ -108,19 +121,39 @@ public sealed class NavegacionMandoUI : MonoBehaviour
         mandoConectadoAnterior = mandoConectado;
         Transform siguiente = null;
         opciones.Clear();
-        foreach (Selectable opcion in Selectable.allSelectablesArray)
+        disponibles.Clear();
+        panelesDisponibles.Clear();
+        int total = Selectable.allSelectableCount;
+        if (selectables.Length < total) System.Array.Resize(ref selectables, Mathf.NextPowerOfTwo(total));
+        int cantidad = Selectable.AllSelectablesNoAlloc(selectables);
+        // No retener botones destruidos en el tramo que ya no se utiliza.
+        if (cantidad < selectablesAnteriores)
+            System.Array.Clear(selectables, cantidad, selectablesAnteriores - cantidad);
+        selectablesAnteriores = cantidad;
+        for (int i = 0; i < cantidad; i++)
         {
+            Selectable opcion = selectables[i];
+            if (TiendaEntreEscenas.Abierta && (TiendaEntreEscenas.PanelActivo == null ||
+                opcion == null || !opcion.transform.IsChildOf(TiendaEntreEscenas.PanelActivo))) continue;
             if (!Disponible(opcion)) continue;
             Transform candidato = PanelDe(opcion.transform);
+            disponibles.Add(opcion);
+            panelesDisponibles.Add(candidato);
             if (candidato != null && (siguiente == null ||
                 (siguiente.name == "PanelMenuPrincipal" && candidato.name != "PanelMenuPrincipal") ||
                 (candidato.name != "PanelMenuPrincipal" && Comparar(candidato, siguiente) > 0)))
                 siguiente = candidato;
         }
+        omitirSonidoApertura = siguiente != panel;
         if (siguiente != panel)
         {
+            ultimaSeleccionObservada = null;
+            opcionesAnteriores.Clear();
+            centrosAnteriores.Clear();
+            enlacesAnteriores.Clear();
             if (panel != null) seleccionAnterior[panel] = sistema.currentSelectedGameObject;
             panel = siguiente;
+            tiendaActiva = panel != null ? panel.GetComponent<TiendaUI>() : null;
             cambioPanel = Time.frameCount;
             sistema.SetSelectedGameObject(null);
         }
@@ -131,22 +164,14 @@ public sealed class NavegacionMandoUI : MonoBehaviour
             sistema.SetSelectedGameObject(null);
             return;
         }
-        foreach (Selectable opcion in Selectable.allSelectablesArray)
-            if (Disponible(opcion) && PanelDe(opcion.transform) == panel) opciones.Add(opcion);
+        for (int i = 0; i < disponibles.Count; i++)
+            if (panelesDisponibles[i] == panel &&
+                (tiendaActiva == null || !tiendaActiva.EsAccionSoloRaton(disponibles[i])))
+                opciones.Add(disponibles[i]);
 
-        // Solo enlaces de navegacion: no cambiar transiciones, sprites ni animaciones.
-        foreach (Selectable opcion in opciones)
-        {
-            // El selector conserva su fila explicita y omite las islas bloqueadas.
-            if (panel.name == "PanelSeleccionIslas") continue;
-            Navigation nav = opcion.navigation;
-            nav.mode = Navigation.Mode.Explicit;
-            nav.selectOnUp = BuscarVecino(opcion, Vector2.up);
-            nav.selectOnDown = BuscarVecino(opcion, Vector2.down);
-            nav.selectOnLeft = BuscarVecino(opcion, Vector2.left);
-            nav.selectOnRight = BuscarVecino(opcion, Vector2.right);
-            opcion.navigation = nav;
-        }
+        // Seguir detectando visibilidad y movimiento cada frame, pero calcular
+        // los vecinos solo cuando cambien opciones, geometria o enlaces externos.
+        ActualizarEnlaces();
         var seleccion = sistema.currentSelectedGameObject == null ? null :
             sistema.currentSelectedGameObject.GetComponent<Selectable>();
         bool navegarConTeclado = Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.DownArrow) ||
@@ -158,11 +183,93 @@ public sealed class NavegacionMandoUI : MonoBehaviour
         {
             GameObject anterior;
             seleccionAnterior.TryGetValue(panel, out anterior);
-            Selectable preferida = anterior != null ? anterior.GetComponent<Selectable>() : null;
+            // Antes de que EventSystem procese Move, partir del outfit visible.
+            // Asi la primera direccion avanza, incluso despues de usar el raton.
+            Selectable preferida = tiendaActiva != null ? tiendaActiva.OpcionNavegacionActual :
+                anterior != null ? anterior.GetComponent<Selectable>() : null;
             if (!opciones.Contains(preferida)) preferida = PrimeraOpcion();
             sistema.SetSelectedGameObject(preferida != null ? preferida.gameObject : null);
+            if (ultimaSeleccionObservada == null)
+                ultimaSeleccionObservada = sistema.currentSelectedGameObject;
         }
         if (EntradaMando.Cancelar || Input.GetKeyDown(KeyCode.Escape)) Volver();
+    }
+
+    private void LateUpdate()
+    {
+        // Comparar con el resultado del frame anterior: EventSystem puede procesar
+        // Move antes de nuestro Update (su orden de ejecucion es -1000).
+        if (sistema == null || !sistema.isActiveAndEnabled) return;
+        GameObject anterior = ultimaSeleccionObservada;
+        GameObject actual = sistema.currentSelectedGameObject;
+        ultimaSeleccionObservada = actual;
+        if (omitirSonidoApertura || tiendaActiva != null || anterior == null ||
+            actual == null || actual == anterior || panel == null ||
+            PanelDe(actual.transform) != panel) return;
+        if (Input.GetMouseButtonDown(0) || Input.GetMouseButtonUp(0) ||
+            Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter) ||
+            Input.GetKeyDown(KeyCode.Space) || EntradaMando.Confirmar || EntradaMando.Cancelar) return;
+        bool direccion = Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.DownArrow) ||
+            Input.GetKey(KeyCode.LeftArrow) || Input.GetKey(KeyCode.RightArrow) ||
+            Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.S) ||
+            Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.D) || EntradaMando.Direccion.sqrMagnitude >= 0.25f;
+        if (direccion && actual.GetComponent<Button>() != null) AudioBotones.ReproducirNavegacion();
+    }
+
+    private void ActualizarEnlaces()
+    {
+        // La tienda ya enlaza sus cuatro tarjetas; no reintroducir sus acciones.
+        if (tiendaActiva != null || panel.name == "PanelSeleccionIslas") return;
+        bool cambio = opciones.Count != opcionesAnteriores.Count;
+        for (int i = 0; i < opciones.Count; i++)
+        {
+            Selectable opcion = opciones[i];
+            Canvas canvas = opcion.GetComponentInParent<Canvas>();
+            Camera camara = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+            var rect = (RectTransform)opcion.transform;
+            Vector2 centro = RectTransformUtility.WorldToScreenPoint(camara, rect.TransformPoint(rect.rect.center));
+            Navigation actual = opcion.navigation;
+            if (i >= opcionesAnteriores.Count || opcionesAnteriores[i] != opcion ||
+                !centrosAnteriores[i].Equals(centro) || !MismosEnlaces(actual, enlacesAnteriores[i]))
+                cambio = true;
+            if (i >= opcionesAnteriores.Count)
+            {
+                opcionesAnteriores.Add(opcion);
+                centrosAnteriores.Add(centro);
+                enlacesAnteriores.Add(actual);
+            }
+            else
+            {
+                opcionesAnteriores[i] = opcion;
+                centrosAnteriores[i] = centro;
+            }
+        }
+        if (opcionesAnteriores.Count > opciones.Count)
+        {
+            int quitar = opcionesAnteriores.Count - opciones.Count;
+            opcionesAnteriores.RemoveRange(opciones.Count, quitar);
+            centrosAnteriores.RemoveRange(opciones.Count, quitar);
+            enlacesAnteriores.RemoveRange(opciones.Count, quitar);
+        }
+        if (!cambio) return;
+        for (int i = 0; i < opciones.Count; i++)
+        {
+            Selectable opcion = opciones[i];
+            Navigation nav = opcion.navigation;
+            nav.mode = Navigation.Mode.Explicit;
+            nav.selectOnUp = BuscarVecino(opcion, Vector2.up);
+            nav.selectOnDown = BuscarVecino(opcion, Vector2.down);
+            nav.selectOnLeft = BuscarVecino(opcion, Vector2.left);
+            nav.selectOnRight = BuscarVecino(opcion, Vector2.right);
+            opcion.navigation = nav;
+            enlacesAnteriores[i] = nav;
+        }
+    }
+
+    private static bool MismosEnlaces(Navigation a, Navigation b)
+    {
+        return a.mode == b.mode && a.selectOnUp == b.selectOnUp && a.selectOnDown == b.selectOnDown &&
+            a.selectOnLeft == b.selectOnLeft && a.selectOnRight == b.selectOnRight;
     }
 
     private Selectable PrimeraOpcion()

@@ -118,8 +118,8 @@ TextureImporter:
       name: 1_entity_000_ATTACK_001_0
       rect:
         serializedVersion: 2
-        x: 152
-        y: 111
+        x: 2
+        y: 2
         width: 892
         height: 905
       alignment: 0

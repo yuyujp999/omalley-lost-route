@@ -12,6 +12,12 @@ public class BotonAnimadoUI : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     [Header("SUPERFICIE (vacio = crear capas en Play Mode)")]
     public RectTransform superficieBoton;
     public Image imagenSuperficie;
+    [Tooltip("Para imagenes que otro script cambia durante el juego; conserva la ilustracion actual en la superficie arcade.")]
+    public bool seguirImagenRaiz;
+    [Tooltip("Resalta solamente el contorno exterior redondeado de las ilustraciones de tienda.")]
+    public bool bordeExteriorRedondeado;
+    [Tooltip("Margen visual hasta el marco dorado; no cambia la imagen ni la zona de clic.")]
+    public Vector2 margenBordeExterior = new Vector2(12f, 10f);
     [Header("PRESION FISICA")]
     [Tooltip("Compatibilidad: controla la intensidad del relieve, nunca un desplazamiento.")]
     [Min(0)] public float profundidadClick = 6f;
@@ -149,6 +155,12 @@ public class BotonAnimadoUI : MonoBehaviour, IPointerEnterHandler, IPointerExitH
             return;
         }
         borde = CopiarImagen("BrilloBorde", superficieBoton, imagenSuperficie);
+        if (bordeExteriorRedondeado)
+        {
+            borde.preserveAspect = false;
+            borde.rectTransform.offsetMin = -margenBordeExterior;
+            borde.rectTransform.offsetMax = margenBordeExterior;
+        }
         borde.type = Image.Type.Simple; borde.useSpriteMesh = false;
         borde.color = Color.white;
         borde.enabled = false;
@@ -224,6 +236,12 @@ public class BotonAnimadoUI : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     private void Update()
     {
         if (!preparado) return;
+        if (seguirImagenRaiz && propio && imagenRaiz != null)
+        {
+            Sprite actual = imagenRaiz.overrideSprite;
+            if (imagenSuperficie.overrideSprite != actual) imagenSuperficie.overrideSprite = actual;
+            imagenSuperficie.enabled = imagenRaiz.enabled;
+        }
         if (!Disponible) { pulsado = false; dentro = false; puntero = int.MinValue; }
         float dt = Time.unscaledDeltaTime;
         bool hundido = Disponible && (pulsado || clickPendiente != null);
@@ -252,6 +270,7 @@ public class BotonAnimadoUI : MonoBehaviour, IPointerEnterHandler, IPointerExitH
         materialBorde.SetVector("_Size", new Vector4(Mathf.Max(1, tamano.x), Mathf.Max(1, tamano.y), 0, 0));
         materialBorde.SetColor("_GlowColor", colorBrillo);
         materialBorde.SetVector("_Effect", new Vector4(anchoBorde, radioResplandor, fase, luz));
+        materialBorde.SetFloat("_RoundedOutline", bordeExteriorRedondeado ? 1f : 0f);
         // Stencil materials son copias: propagar tambien a la instancia de mascara.
         Material render = borde.materialForRendering;
         if (render != materialBorde)
@@ -260,6 +279,7 @@ public class BotonAnimadoUI : MonoBehaviour, IPointerEnterHandler, IPointerExitH
             render.SetVector("_Size", materialBorde.GetVector("_Size"));
             render.SetColor("_GlowColor", colorBrillo);
             render.SetVector("_Effect", materialBorde.GetVector("_Effect"));
+            render.SetFloat("_RoundedOutline", bordeExteriorRedondeado ? 1f : 0f);
         }
     }
 

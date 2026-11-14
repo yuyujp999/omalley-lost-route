@@ -25,6 +25,11 @@ public class SelectorIslasUI : MonoBehaviour
     private TMP_FontAsset fuente;
     private Sprite normal;
     private Sprite seleccionado;
+#if UNITY_ANDROID
+    private Image pergaminoAndroid;
+    private RectTransform composicionAndroid;
+    private float anchoVisibleReferencia;
+#endif
 
     private void OnEnable()
     {
@@ -105,7 +110,70 @@ public class SelectorIslasUI : MonoBehaviour
         // MainMenu ya guarda Cerrar en este boton; el fallback generado aun necesita conexion.
         if (eventosRegreso.GetPersistentEventCount() == 0) eventosRegreso.AddListener(Cerrar);
         ActualizarEstadoIslas();
+#if UNITY_ANDROID
+        PrepararComposicionAndroid((RectTransform)papel);
+#endif
     }
+
+#if UNITY_ANDROID
+    private void PrepararComposicionAndroid(RectTransform papel)
+    {
+        pergaminoAndroid = papel.GetComponent<Image>();
+        if (pergaminoAndroid == null || !pergaminoAndroid.preserveAspect ||
+            pergaminoAndroid.sprite == null) return;
+
+        // El Canvas de MainMenu tiene referencia 1080x1920; el diseno de
+        // escritorio es su orientacion horizontal (1920x1080).
+        CanvasScaler scaler = papel.GetComponentInParent<CanvasScaler>();
+        if (scaler == null || scaler.uiScaleMode != CanvasScaler.ScaleMode.ScaleWithScreenSize) return;
+        Vector2 referencia = scaler.referenceResolution;
+        Vector2 panelReferencia = new Vector2(Mathf.Max(referencia.x, referencia.y),
+            Mathf.Min(referencia.x, referencia.y));
+        Vector2 tamano = Vector2.Scale(papel.anchorMax - papel.anchorMin, panelReferencia) + papel.sizeDelta;
+        if (tamano.x <= 0f || tamano.y <= 0f) return;
+        float aspecto = pergaminoAndroid.sprite.rect.width / pergaminoAndroid.sprite.rect.height;
+        anchoVisibleReferencia = Mathf.Min(tamano.x, tamano.y * aspecto);
+
+        var objeto = new GameObject("ComposicionIslasAndroid", typeof(RectTransform));
+        composicionAndroid = (RectTransform)objeto.transform;
+        composicionAndroid.SetParent(papel, false);
+        composicionAndroid.anchorMin = composicionAndroid.anchorMax = papel.pivot;
+        composicionAndroid.pivot = papel.pivot;
+        composicionAndroid.sizeDelta = tamano;
+        composicionAndroid.anchoredPosition = Vector2.zero;
+        // Los enlaces de los botones ya estan conectados. Conservar cada
+        // RectTransform serializado, incluidos los estados bloqueados e indicadores.
+        for (int i = 0; i < papel.childCount;)
+        {
+            var hijo = papel.GetChild(i) as RectTransform;
+            if (hijo == null || hijo == composicionAndroid) { i++; continue; }
+            AdaptacionInterfazAndroid.CambiarPadreConDiseno(hijo, composicionAndroid);
+        }
+        Canvas.preWillRenderCanvases += AjustarComposicionAndroid;
+        AjustarComposicionAndroid();
+    }
+
+    private void AjustarComposicionAndroid()
+    {
+        if (composicionAndroid == null || pergaminoAndroid == null ||
+            pergaminoAndroid.sprite == null || anchoVisibleReferencia <= 0f) return;
+        Rect area = pergaminoAndroid.GetPixelAdjustedRect();
+        if (area.width <= 0f || area.height <= 0f) return;
+        float aspecto = pergaminoAndroid.sprite.rect.width / pergaminoAndroid.sprite.rect.height;
+        float anchoVisible = Mathf.Min(area.width, area.height * aspecto);
+        // Una sola escala para toda la composicion: nunca reajustar cada logo.
+        composicionAndroid.localScale = Vector3.one * (anchoVisible / anchoVisibleReferencia);
+        // GetPixelAdjustedRect puede desplazar el pivote menos de un pixel.
+        composicionAndroid.anchoredPosition = new Vector2(
+            area.x + area.width * composicionAndroid.pivot.x,
+            area.y + area.height * composicionAndroid.pivot.y);
+    }
+
+    private void OnDestroy()
+    {
+        Canvas.preWillRenderCanvases -= AjustarComposicionAndroid;
+    }
+#endif
 
     // Compartir la construccion conserva exactamente los mismos RectTransform y recursos.
     // No consulta progreso, no conecta navegacion ni modifica otros paneles.

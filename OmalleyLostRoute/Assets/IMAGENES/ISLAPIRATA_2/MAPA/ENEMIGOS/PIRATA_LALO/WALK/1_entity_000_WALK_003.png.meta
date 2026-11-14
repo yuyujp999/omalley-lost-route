@@ -118,8 +118,8 @@ TextureImporter:
       name: 1_entity_000_WALK_003_0
       rect:
         serializedVersion: 2
-        x: 261
-        y: 128
+        x: 2
+        y: 2
         width: 785
         height: 861
       alignment: 0

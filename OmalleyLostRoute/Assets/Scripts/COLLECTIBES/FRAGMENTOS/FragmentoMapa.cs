@@ -10,10 +10,18 @@ public class FragmentoMapa : MonoBehaviour
     [SerializeField]
     private BannerFragmentosCompletados bannerCompletado;
 
+    [Header("SONIDO DE RECOLECCION")]
+    [SerializeField] private AudioClip sonidoRecoleccion;
+    [SerializeField] private AudioSource fuenteSonido;
+    [SerializeField, Range(0f, 1f)] private float volumenRecoleccion = 1f;
+
     private bool recogido = false;
 
     private void Start()
     {
+        if (sonidoRecoleccion != null)
+            sonidoRecoleccion.LoadAudioData();
+
         if (progresoMapa == null)
         {
             progresoMapa =
@@ -72,6 +80,11 @@ public class FragmentoMapa : MonoBehaviour
         }
 
         recogido = true;
+
+        // La fuente compartida sobrevive a la destruccion del fragmento.
+        // PlayOneShot conserva los efectos que ya esten sonando.
+        if (fuenteSonido != null && sonidoRecoleccion != null)
+            fuenteSonido.PlayOneShot(sonidoRecoleccion, volumenRecoleccion);
 
         // Registrar el fragmento una sola vez.
         progresoMapa.AgregarFragmento();
