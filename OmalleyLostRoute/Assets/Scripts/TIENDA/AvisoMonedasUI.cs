@@ -7,6 +7,11 @@ public sealed class AvisoMonedasUI : MonoBehaviour
     [Min(0.01f)] public float duracionEntrada = 0.35f;
     [Min(0.01f)] public float duracionVisible = 2.5f;
     [Min(0.01f)] public float duracionSalida = 0.3f;
+    [Header("Sonidos del banner")]
+    [SerializeField] private AudioClip sonidoAparece;
+    [SerializeField] private AudioClip sonidoDesaparece;
+    [SerializeField, Range(0f, 1f)] private float volumen = 0.18f;
+    private AudioSource fuente;
     private CanvasGroup grupo;
     private RectTransform rect;
     private Vector2 posicionBase;
@@ -24,16 +29,32 @@ public sealed class AvisoMonedasUI : MonoBehaviour
         rect = (RectTransform)transform;
         posicionBase = rect.anchoredPosition;
         grupo.interactable = grupo.blocksRaycasts = false;
+        if (sonidoAparece != null || sonidoDesaparece != null)
+        {
+            fuente = GetComponent<AudioSource>();
+            if (fuente == null) fuente = gameObject.AddComponent<AudioSource>();
+            fuente.playOnAwake = false;
+            fuente.loop = false;
+            fuente.spatialBlend = 0f;
+            fuente.ignoreListenerPause = true;
+            fuente.volume = volumen;
+            if (sonidoAparece != null) sonidoAparece.LoadAudioData();
+            if (sonidoDesaparece != null) sonidoDesaparece.LoadAudioData();
+        }
         Ocultar();
     }
 
     public void Mostrar()
     {
+        Fase anterior = fase;
         // Renovar la espera sin saltos. Durante la salida, regresar desde la posicion actual.
         inicioX = rect.anchoredPosition.x;
         tiempo = 0;
         fase = Mathf.Approximately(inicioX, posicionBase.x) ? Fase.Visible : Fase.Entrada;
         grupo.alpha = 1;
+        // Renovar el aviso no vuelve a disparar el sonido de una entrada en curso.
+        if (fase == Fase.Entrada && anterior != Fase.Entrada)
+            Reproducir(sonidoAparece);
     }
 
     private void Update()
@@ -42,7 +63,12 @@ public sealed class AvisoMonedasUI : MonoBehaviour
         tiempo += Time.unscaledDeltaTime;
         if (fase == Fase.Visible)
         {
-            if (tiempo >= duracionVisible) { fase = Fase.Salida; tiempo = 0; }
+            if (tiempo >= duracionVisible)
+            {
+                fase = Fase.Salida;
+                tiempo = 0;
+                Reproducir(sonidoDesaparece);
+            }
             return;
         }
         bool entrando = fase == Fase.Entrada;
@@ -64,5 +90,19 @@ public sealed class AvisoMonedasUI : MonoBehaviour
         if (rect != null) rect.anchoredPosition = new Vector2(XFuera, posicionBase.y);
     }
 
-    private void OnDisable() => Ocultar();
+    private void OnDisable()
+    {
+        if (fuente != null) fuente.Stop();
+        Ocultar();
+    }
+
+    private void Reproducir(AudioClip clip)
+    {
+        if (fuente == null || clip == null) return;
+        // Fuente propia: no interrumpe botones ni acumula voces con clics repetidos.
+        fuente.Stop();
+        fuente.clip = clip;
+        fuente.volume = volumen;
+        fuente.Play();
+    }
 }

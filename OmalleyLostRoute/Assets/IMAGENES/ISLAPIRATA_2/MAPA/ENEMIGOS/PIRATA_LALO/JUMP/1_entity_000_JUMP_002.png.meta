@@ -118,8 +118,8 @@ TextureImporter:
       name: 1_entity_000_JUMP_002_0
       rect:
         serializedVersion: 2
-        x: 176
-        y: 209
+        x: 2
+        y: 2
         width: 806
         height: 998
       alignment: 0

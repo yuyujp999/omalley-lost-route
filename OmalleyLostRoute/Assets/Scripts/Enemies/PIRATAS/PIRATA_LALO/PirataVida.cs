@@ -182,7 +182,10 @@ public class PirataVida : MonoBehaviour
 
         // Detener patrulla y persecución.
         if (patrulla != null)
+        {
+            patrulla.ReproducirSonidoMuerte();
             patrulla.enabled = false;
+        }
 
         // Desactivar colisiones para que no empuje al jugador.
         foreach (Collider2D col in colisiones)

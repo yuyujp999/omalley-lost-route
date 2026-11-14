@@ -118,8 +118,8 @@ TextureImporter:
       name: 1_entity_000_IDLE_000_0
       rect:
         serializedVersion: 2
-        x: 187
-        y: 116
+        x: 2
+        y: 2
         width: 741
         height: 876
       alignment: 0

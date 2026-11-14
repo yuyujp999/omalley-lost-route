@@ -46,7 +46,7 @@ public sealed class AjustesAudioUI : MonoBehaviour
         controles.localScale = new Vector3(escala, escala, 1);
     }
     // Initialize the current panel once. No legacy child is activated or rebuilt.
-    public void PrepararPresentacion(GameObject panel, UnityEngine.Video.VideoPlayer video)
+    public void PrepararPresentacion(GameObject panel, UnityEngine.Video.VideoPlayer video, bool precalentar = true)
     {
         if (presentacion != null) return;
         presentacion = panel.GetComponent<CanvasGroup>();
@@ -62,8 +62,10 @@ public sealed class AjustesAudioUI : MonoBehaviour
             videoFondo.errorReceived += ErrorPreparacion;
         }
         panel.SetActive(true);
-        IniciarPreparacion();
+        if (precalentar) IniciarPreparacion();
     }
+
+    public void Precalentar() { IniciarPreparacion(); }
 
     void IniciarPreparacion()
     {

@@ -86,7 +86,8 @@ public sealed class BotonArcadeMenuUI : MonoBehaviour, IPointerEnterHandler, IPo
 
     private void Awake()
     {
-        if (gameObject.scene.name != "MainMenu" && gameObject.scene.name != "CinematicaFinal")
+        if (gameObject.scene.name != "MainMenu" && gameObject.scene.name != "CinematicaFinal" &&
+            GetComponentInParent<TiendaUI>(true) == null)
         {
             Debug.LogWarning("BotonArcadeMenuUI solo funciona en MainMenu y CinematicaFinal.", this);
             enabled = false;

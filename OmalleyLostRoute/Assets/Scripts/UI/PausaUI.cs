@@ -41,6 +41,9 @@ public class PausaUI : MonoBehaviour
     private bool estaPausado = false;
 
     private Coroutine animacionActual;
+    private static AsyncOperation cargaMenu;
+    private bool saliendoAlMenu;
+    private bool CargandoMenu => saliendoAlMenu || (cargaMenu != null && !cargaMenu.isDone);
 
 
     // =========================================================
@@ -57,6 +60,7 @@ public class PausaUI : MonoBehaviour
 
     private void Update()
     {
+        if (CargandoMenu || TiendaEntreEscenas.Abierta) return;
         if ((permitirTeclaEscape && Input.GetKeyDown(KeyCode.Escape)) || EntradaMando.Pausa)
         {
             if (estaPausado)
@@ -210,6 +214,7 @@ public class PausaUI : MonoBehaviour
 
     public void AbrirPausa()
     {
+        if (CargandoMenu) return;
         Inicializar();
 
         // No abrir pausa sobre una victoria, derrota u otro panel modal.
@@ -264,6 +269,7 @@ public class PausaUI : MonoBehaviour
 
     public void CerrarPausa()
     {
+        if (CargandoMenu) return;
         if (!estaPausado)
             return;
 
@@ -290,6 +296,7 @@ public class PausaUI : MonoBehaviour
 
     public void Reiniciar()
     {
+        if (CargandoMenu) return;
         if (LevelManager.Instance != null) LevelManager.Instance.AbandonarIntento();
         Debug.Log(
             "PausaUI: Reiniciando escena..."
@@ -314,19 +321,45 @@ public class PausaUI : MonoBehaviour
 
     public void IrAlMenu()
     {
+        if (CargandoMenu) return;
+        if (!Application.CanStreamedLevelBeLoaded("MainMenu"))
+        {
+            Debug.LogError("PausaUI: MainMenu no esta habilitada para cargar.", this);
+            return;
+        }
+
+        // La operacion pertenece a Unity: no depende de una coroutine ni de
+        // callbacks sobre este objeto, que se destruye al activar MainMenu.
+        try
+        {
+            cargaMenu = SceneManager.LoadSceneAsync("MainMenu", LoadSceneMode.Single);
+        }
+        catch (System.Exception error)
+        {
+            Debug.LogException(error, this);
+            return;
+        }
+        if (cargaMenu == null) return;
+        saliendoAlMenu = true;
+
         if (LevelManager.Instance != null) LevelManager.Instance.AbandonarIntento();
         Debug.Log(
             "PausaUI: intentando cargar MainMenu..."
         );
 
-        // Restauramos el tiempo
-        Time.timeScale = 1f;
-
-        // Nombre REAL de tu escena:
-        // 00_Scenes/MainMenu
-        SceneManager.LoadScene(
-            "MainMenu"
-        );
+        if (animacionActual != null) StopCoroutine(animacionActual);
+        animacionActual = null;
+        if (animacionPanelPausa != null) animacionPanelPausa.Restaurar();
+        if (panelPausa != null) panelPausa.anchoredPosition = posicionFinal;
+        if (grupo != null)
+        {
+            grupo.alpha = 1f;
+            grupo.interactable = false;
+            grupo.blocksRaycasts = true;
+        }
+        // Mantener el nivel pausado durante la preparacion. LoadSceneAsync no
+        // usa tiempo escalado; OnDestroy restaura 1 al sustituirse la escena.
+        Time.timeScale = 0f;
     }
 
 

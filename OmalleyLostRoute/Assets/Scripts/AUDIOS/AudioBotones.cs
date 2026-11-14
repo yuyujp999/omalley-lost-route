@@ -11,13 +11,41 @@ public sealed class AudioBotones : MonoBehaviour
     [SerializeField, Range(0f, 1f)] private float volumen = 0.18f;
     private static AudioBotones instancia;
     private AudioSource fuente;
+    [SerializeField] private AudioClip sonidoNavegacion;
+    [SerializeField, Range(0f, 1f)] private float volumenNavegacion = 0.18f;
+    private AudioSource fuenteNavegacion;
+    private int ultimoFrameClick = -1;
+    private int ultimoFrameNavegacion = -1;
+
+    public static void ReproducirNavegacion()
+    {
+        if (instancia == null || instancia.fuenteNavegacion == null ||
+            instancia.ultimoFrameClick == Time.frameCount || instancia.ultimoFrameNavegacion == Time.frameCount) return;
+        instancia.ultimoFrameNavegacion = Time.frameCount;
+        instancia.fuenteNavegacion.Play();
+    }
+    private static readonly HashSet<Button> sinClick = new HashSet<Button>();
+
+    // Los controles de previsualizacion tienen su propio sonido de navegacion.
+    public static void ExcluirClick(Button boton)
+    {
+        if (boton == null) return;
+        sinClick.Add(boton);
+        if (instancia != null && instancia.enlaces.TryGetValue(boton, out var evento))
+        {
+            evento.RemoveListener(Reproducir);
+            instancia.enlaces.Remove(boton);
+        }
+    }
+
+    public static void RestaurarClick(Button boton) { sinClick.Remove(boton); }
     private Selectable[] seleccionables = new Selectable[64];
     private readonly Dictionary<Button, Button.ButtonClickedEvent> enlaces =
         new Dictionary<Button, Button.ButtonClickedEvent>();
     private readonly List<Button> retirar = new List<Button>();
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void ReiniciarEstado() { instancia = null; }
+    private static void ReiniciarEstado() { instancia = null; sinClick.Clear(); }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Inicializar()
@@ -44,6 +72,18 @@ public sealed class AudioBotones : MonoBehaviour
         fuente.dopplerLevel = 0f;
         fuente.ignoreListenerPause = true;
         fuente.volume = volumen;
+        if (sonidoNavegacion != null)
+        {
+            sonidoNavegacion.LoadAudioData();
+            fuenteNavegacion = gameObject.AddComponent<AudioSource>();
+            fuenteNavegacion.playOnAwake = false;
+            fuenteNavegacion.loop = false;
+            fuenteNavegacion.spatialBlend = 0f;
+            fuenteNavegacion.dopplerLevel = 0f;
+            fuenteNavegacion.ignoreListenerPause = true;
+            fuenteNavegacion.clip = sonidoNavegacion;
+            fuenteNavegacion.volume = volumenNavegacion;
+        }
     }
 
     private void OnEnable()
@@ -64,7 +104,7 @@ public sealed class AudioBotones : MonoBehaviour
         {
             // Los botones arcade sustituyen/restauran onClick al abrir/cerrar paneles.
             // Retirar solo nuestro listener del evento anterior evita dobles sonidos.
-            if (par.Key == null || !par.Key.IsActive() || par.Key.onClick != par.Value)
+            if (par.Key == null || sinClick.Contains(par.Key) || !par.Key.IsActive() || par.Key.onClick != par.Value)
             {
                 par.Value.RemoveListener(Reproducir);
                 retirar.Add(par.Key);
@@ -78,7 +118,7 @@ public sealed class AudioBotones : MonoBehaviour
         for (int i = 0; i < cantidad; i++)
         {
             var boton = seleccionables[i] as Button;
-            if (boton == null || !boton.IsActive() || enlaces.ContainsKey(boton)) continue;
+            if (boton == null || !boton.IsActive() || sinClick.Contains(boton) || enlaces.ContainsKey(boton)) continue;
             enlaces.Add(boton, boton.onClick);
             boton.onClick.AddListener(Reproducir);
         }
@@ -91,7 +131,11 @@ public sealed class AudioBotones : MonoBehaviour
         // Listener estatico: sigue siendo valido si una accion anterior cierra el
         // panel o carga otra escena dentro del mismo onClick. Button valida la entrada.
         if (instancia != null && instancia.fuente != null && instancia.sonido != null)
+        {
+            instancia.ultimoFrameClick = Time.frameCount;
+            if (instancia.fuenteNavegacion != null) instancia.fuenteNavegacion.Stop();
             instancia.fuente.PlayOneShot(instancia.sonido);
+        }
     }
 
     private void OnDisable()

@@ -1,6 +1,7 @@
 
 using UnityEngine;
 
+[DisallowMultipleComponent]
 public class CanonDisparador : MonoBehaviour
 {
     public enum DireccionDisparo
@@ -20,7 +21,29 @@ public class CanonDisparador : MonoBehaviour
     [Header("Direccion del disparo")]
     public DireccionDisparo direccionDisparo = DireccionDisparo.Derecha;
 
+    [Header("Sonido de disparo")]
+    [SerializeField] private AudioClip sonidoDisparo;
+    [SerializeField, Range(0f, 1f)] private float volumenDisparo = 0.55f;
+    private AudioSource fuenteDisparo;
+
     private float temporizador;
+
+    void Awake()
+    {
+        if (sonidoDisparo == null) return;
+        // Precargar antes del primer disparo, sin cambiar el temporizador.
+        sonidoDisparo.LoadAudioData();
+        fuenteDisparo = GetComponent<AudioSource>();
+        if (fuenteDisparo == null) fuenteDisparo = gameObject.AddComponent<AudioSource>();
+        fuenteDisparo.playOnAwake = false;
+        fuenteDisparo.loop = false;
+        fuenteDisparo.volume = 1f;
+        fuenteDisparo.spatialBlend = 1f;
+        fuenteDisparo.dopplerLevel = 0f;
+        fuenteDisparo.rolloffMode = AudioRolloffMode.Linear;
+        fuenteDisparo.minDistance = 5f;
+        fuenteDisparo.maxDistance = 25f;
+    }
 
     void Update()
     {
@@ -43,6 +66,11 @@ public class CanonDisparador : MonoBehaviour
             puntoDisparo.position,
             Quaternion.identity
         );
+
+        // Una sola solicitud en el mismo frame en que aparece el proyectil.
+        // PlayOneShot permite que la cola del disparo anterior termine.
+        if (fuenteDisparo != null && sonidoDisparo != null)
+            fuenteDisparo.PlayOneShot(sonidoDisparo, volumenDisparo);
 
         Rigidbody2D rb = bola.GetComponent<Rigidbody2D>();
 

@@ -42,11 +42,17 @@ public partial class PlayerController : MonoBehaviour
     private float volumenSalto = 0.75f;
     private AudioSource audioSalto;
 
+    [Header("Audio de espada")]
+    [SerializeField] private AudioClip sonidoEspada;
+    [SerializeField, Range(0f, 1f)] private float volumenEspada = 0.18f;
+    private AudioSource audioEspada;
+
     [Header("Audio de pasos")]
     [SerializeField] private AudioClip sonidoPasos;
-    [SerializeField, Range(0f, 1f)] private float volumenPasos = 0.8f;
+    [SerializeField, Range(0f, 1f)] private float volumenPasos = 0.95f;
     private AudioSource audioPasos;
     private Vector2 posicionAnteriorPasos;
+    private Vector2 posicionAnteriorEscaleraPasos;
     private float ultimoTiempoFisicoPasos = -1f;
     private bool desplazandosePasos;
     private float siguientePaso;
@@ -58,6 +64,10 @@ public partial class PlayerController : MonoBehaviour
     void ActualizarAudioPasos()
     {
         Vector2 posicion = rb.position;
+        // La escalera mueve el Transform en Update, incluso sin tick fisico.
+        Vector2 posicionEscalera = transform.position;
+        Vector2 desplazamientoEscalera = posicionEscalera - posicionAnteriorEscaleraPasos;
+        posicionAnteriorEscaleraPasos = posicionEscalera;
         // Mantener la muestra entre ticks fisicos: renderizar a mas FPS no
         // debe cortar el audio en frames sin un nuevo paso de fisica.
         if (ultimoTiempoFisicoPasos != Time.fixedTime)
@@ -70,19 +80,21 @@ public partial class PlayerController : MonoBehaviour
 
         bool bloqueado = Time.timeScale == 0f || NavegacionMandoUI.BloqueaJuego ||
             Time.frameCount <= NavegacionMandoUI.UltimoFrameUI + 1 || isDead ||
-            subiendoEscalera || terminandoEscalera || frameSaltoAudio == Time.frameCount;
+            terminandoEscalera || frameSaltoAudio == Time.frameCount;
         float velocidadVerticalSuelo = SobreCircular ? soporteCircular.VelocidadSoporteCircular.y : 0f;
-        bool caminando = !bloqueado && movimientoSolicitadoPasos && isGrounded &&
+        bool escalando = !bloqueado && subiendoEscalera &&
+            desplazamientoEscalera.sqrMagnitude > 0.00000001f;
+        bool caminando = !bloqueado && !subiendoEscalera && movimientoSolicitadoPasos && isGrounded &&
             Mathf.Abs(rb.linearVelocity.y - velocidadVerticalSuelo) < 0.5f &&
             Mathf.Abs(velocidadHorizontalRelativa) > 0.1f &&
             desplazandosePasos &&
             !(shieldActive && shieldAttacking) && !(isCrouching && !moverseAgachado);
 
-        if (!caminando)
+        if (!caminando && !escalando)
         {
             siguientePaso = 0f;
-            // Fuera del suelo se silencia inmediatamente; al parar, cola de 25 ms.
-            audioPasos.volume = bloqueado || !isGrounded ||
+            // En escalera detenida o fuera del suelo, silenciar inmediatamente.
+            audioPasos.volume = bloqueado || subiendoEscalera || !isGrounded ||
                 Mathf.Abs(rb.linearVelocity.y - velocidadVerticalSuelo) >= 0.5f
                 ? 0f : Mathf.MoveTowards(audioPasos.volume, 0f, Time.unscaledDeltaTime * volumenPasos / 0.025f);
             if (audioPasos.volume <= 0f) audioPasos.Stop();
@@ -95,7 +107,10 @@ public partial class PlayerController : MonoBehaviour
         if (siguientePaso <= 0f && !audioPasos.isPlaying)
         {
             audioPasos.Play();
-            float proporcionVelocidad = Mathf.Clamp(Mathf.Abs(velocidadHorizontalRelativa) /
+            float velocidadPasos = escalando
+                ? desplazamientoEscalera.magnitude / Mathf.Max(Time.deltaTime, 0.0001f)
+                : Mathf.Abs(velocidadHorizontalRelativa);
+            float proporcionVelocidad = Mathf.Clamp(velocidadPasos /
                 Mathf.Max(0.01f, runSpeed), 0.4f, 1f);
             siguientePaso = Mathf.Max(sonidoPasos.length, 0.34f / proporcionVelocidad);
         }
@@ -511,9 +526,23 @@ public partial class PlayerController : MonoBehaviour
             audioSalto.dopplerLevel = 0f;
         }
 
+        if (sonidoEspada != null)
+        {
+            sonidoEspada.LoadAudioData();
+            audioEspada = gameObject.AddComponent<AudioSource>();
+            audioEspada.playOnAwake = false;
+            audioEspada.loop = false;
+            audioEspada.spatialBlend = 0f;
+            audioEspada.dopplerLevel = 0f;
+            audioEspada.volume = volumenEspada;
+            audioEspada.clip = sonidoEspada;
+        }
+
         posicionAnteriorPasos = rb.position;
+        posicionAnteriorEscaleraPasos = transform.position;
         if (sonidoPasos != null)
         {
+            sonidoPasos.LoadAudioData();
             audioPasos = gameObject.AddComponent<AudioSource>();
             audioPasos.playOnAwake = false;
             audioPasos.loop = false;
@@ -2584,6 +2613,13 @@ public partial class PlayerController : MonoBehaviour
     // ATAQUE
     // =========================================================
 
+    private void ReproducirSonidoEspada()
+    {
+        // Play reinicia la unica voz de espada si el golpe anterior no termino.
+        // No detener ni reutilizar las fuentes de salto o pasos.
+        if (audioEspada != null) audioEspada.Play();
+    }
+
     void Attack()
     {
         if (isDead)
@@ -2628,6 +2664,7 @@ public partial class PlayerController : MonoBehaviour
                     );
 
                     EvaluarAnimatorDiagnosticado(0f);
+                    ReproducirSonidoEspada();
                 }
                 else
                 {
@@ -2660,6 +2697,7 @@ public partial class PlayerController : MonoBehaviour
                     anim.SetTrigger(
                         "Attack"
                     );
+                    ReproducirSonidoEspada();
                 }
 
                 Debug.Log(

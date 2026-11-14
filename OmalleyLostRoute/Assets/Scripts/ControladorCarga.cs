@@ -21,6 +21,25 @@ public class ControladorCarga : MonoBehaviour
     private string destino;
     private AsyncOperation operacion;
     private double inicioPresentacion;
+    private FondoReferenciaPantalla fondoReferencia, fondoReferencia2;
+
+    private void OnEnable() { Canvas.preWillRenderCanvases += AjustarFondos; }
+    private void OnDisable() { Canvas.preWillRenderCanvases -= AjustarFondos; }
+
+    private void AjustarFondos()
+    {
+        fondoReferencia?.Aplicar();
+        fondoReferencia2?.Aplicar();
+    }
+
+    private static FondoReferenciaPantalla PrepararFondo(GameObject fondo, int orden)
+    {
+        if (fondo == null) return null;
+        Image imagen = fondo.GetComponent<Image>();
+        if (imagen == null || imagen.sprite == null) return null;
+        Rect area = imagen.sprite.rect;
+        return new FondoReferenciaPantalla(imagen.rectTransform, area.width / area.height, orden);
+    }
 
     // Tambien reiniciar el destino cuando se juega sin Domain Reload.
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -93,6 +112,11 @@ public class ControladorCarga : MonoBehaviour
     private IEnumerator Start()
     {
         if (!enabled) yield break;
+        // sceneLoaded ya termino: separar solo los fondos del contenedor
+        // Android, conservando frases, barra, colores y tiempos originales.
+        fondoReferencia = PrepararFondo(fondoCarga, 0);
+        fondoReferencia2 = PrepararFondo(fondoCarga2, 1);
+        AjustarFondos();
         string ruta = BuscarEscenaHabilitada(destino);
         if (ruta == null || ruta == EscenaCarga)
         {
@@ -151,5 +175,52 @@ public class ControladorCarga : MonoBehaviour
         // No dejar bloqueada la cola de cargas si otro sistema cierra esta escena.
         if (operacion != null && !operacion.isDone)
             operacion.allowSceneActivation = true;
+    }
+}
+
+// Ajuste compartido por los dos fondos de carga y el video de MainMenu.
+// No es un componente y no cambia los valores guardados en las escenas.
+internal sealed class FondoReferenciaPantalla
+{
+    private readonly RectTransform fondo, lienzo;
+    private readonly Vector2 tamanoOriginal, amplitudAnchors, anchorPivote;
+    private readonly float aspecto;
+
+    internal FondoReferenciaPantalla(RectTransform referencia, float proporcion, int orden)
+    {
+        fondo = referencia;
+        Canvas canvas = fondo.GetComponentInParent<Canvas>();
+        if (canvas == null || proporcion <= 0f) return;
+        lienzo = canvas.rootCanvas.transform as RectTransform;
+        aspecto = proporcion;
+        tamanoOriginal = fondo.sizeDelta;
+        amplitudAnchors = fondo.anchorMax - fondo.anchorMin;
+        anchorPivote = fondo.anchorMin + Vector2.Scale(amplitudAnchors, fondo.pivot);
+#if UNITY_ANDROID
+        // Invertir el traslado del adaptador sin perder el encuadre anclado.
+        AdaptacionInterfazAndroid.CambiarPadreConDiseno(fondo, lienzo);
+#else
+        fondo.SetParent(lienzo, false);
+#endif
+        fondo.SetSiblingIndex(orden);
+    }
+
+    internal void Aplicar()
+    {
+        if (fondo == null || lienzo == null || aspecto <= 0f) return;
+        Rect pantalla = lienzo.rect;
+        Vector2 escala = new Vector2(fondo.localScale.x, fondo.localScale.y);
+        if (pantalla.width <= 0f || pantalla.height <= 0f || escala.x <= 0f || escala.y <= 0f) return;
+        Vector2 pivote = pantalla.min + Vector2.Scale(pantalla.size, anchorPivote) + fondo.anchoredPosition;
+        Vector2 baseDiseno = Vector2.Scale(pantalla.size, amplitudAnchors) + tamanoOriginal;
+        // Crecer alrededor del pivote original, sin recentrar la composicion.
+        float ancho = Mathf.Max(baseDiseno.x * escala.x, baseDiseno.y * escala.y * aspecto);
+        Vector2 p = fondo.pivot;
+        if (p.x > 0f) ancho = Mathf.Max(ancho, (pivote.x - pantalla.xMin) / p.x);
+        if (p.x < 1f) ancho = Mathf.Max(ancho, (pantalla.xMax - pivote.x) / (1f - p.x));
+        if (p.y > 0f) ancho = Mathf.Max(ancho, (pivote.y - pantalla.yMin) / p.y * aspecto);
+        if (p.y < 1f) ancho = Mathf.Max(ancho, (pantalla.yMax - pivote.y) / (1f - p.y) * aspecto);
+        fondo.sizeDelta = new Vector2(ancho / escala.x, ancho / aspecto / escala.y)
+            - Vector2.Scale(pantalla.size, amplitudAnchors);
     }
 }
