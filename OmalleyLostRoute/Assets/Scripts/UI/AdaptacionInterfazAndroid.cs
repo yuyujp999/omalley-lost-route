@@ -20,6 +20,16 @@ public sealed class AdaptacionInterfazAndroid : MonoBehaviour
     private float ultimoFactorCanvas;
     private bool medidasAplicadas;
     private bool hud;
+    private RectTransform panelCreditos, videoCreditos, botonRegresoCreditos;
+    private Vector3 escalaBotonCreditos;
+    private Rect zonaCreditosAplicada;
+    private int anchoCreditosAplicado, altoCreditosAplicado;
+    private float factorCreditosAplicado;
+    private Vector2 tamanoPadreCreditosAplicado;
+    private bool creditosAjustados;
+    private Vector3 escalaCreditos, posicionCreditos;
+    private readonly Vector3[] esquinasCreditos = new Vector3[4];
+    private readonly List<RectTransform> fondosResultados = new List<RectTransform>();
     private readonly List<RawImage> fondosPantalla = new List<RawImage>();
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -64,6 +74,34 @@ public sealed class AdaptacionInterfazAndroid : MonoBehaviour
             if (imagen.name == "VideoAjustes" || imagen.name == "VideoTienda" ||
                 imagen.name == "FondoVideoIslas") fondosPantalla.Add(imagen);
         }
+        foreach (RawImage imagen in origen.GetComponentsInChildren<RawImage>(true))
+        {
+            if (imagen.name != "VideoCreditos") continue;
+            // Excluir el borde inferior susceptible a relleno del decodificador.
+            // Medio texel adicional evita que el filtrado vuelva a muestrearlo.
+            if (imagen.texture != null && imagen.texture.height > 0)
+            {
+                float borde = Mathf.Min(8.5f / imagen.texture.height, 0.01f);
+                imagen.uvRect = new Rect(0f, borde, 1f, 1f - borde);
+            }
+            videoCreditos = imagen.rectTransform;
+            panelCreditos = videoCreditos.parent as RectTransform;
+            if (panelCreditos != null)
+            {
+                escalaCreditos = panelCreditos.localScale;
+                posicionCreditos = panelCreditos.anchoredPosition3D;
+                botonRegresoCreditos = panelCreditos.Find("BotonRegresar") as RectTransform;
+                if (botonRegresoCreditos != null) escalaBotonCreditos = botonRegresoCreditos.localScale;
+            }
+            break;
+        }
+        if (System.Array.IndexOf(ProgresoIslas.Escenas, origen.gameObject.scene.name) >= 0)
+        {
+            foreach (Image imagen in origen.GetComponentsInChildren<Image>(true))
+                if ((imagen.name == "PanelDerrota" || imagen.name == "PanelCompletado") &&
+                    imagen.color.a > 0f && imagen.sprite == null)
+                    fondosResultados.Add(imagen.rectTransform);
+        }
         var hijos = new List<RectTransform>();
         foreach (Transform hijo in transform)
             if (hijo is RectTransform rect) hijos.Add(rect);
@@ -102,6 +140,8 @@ public sealed class AdaptacionInterfazAndroid : MonoBehaviour
     private void ActualizarPresentacion()
     {
         Aplicar();
+        AjustarCreditos();
+        foreach (RectTransform fondo in fondosResultados) AjustarFondoResultado(fondo);
         foreach (RawImage imagen in fondosPantalla)
         {
             if (imagen == null || imagen.texture == null || imagen.canvas == null ||
@@ -127,6 +167,60 @@ public sealed class AdaptacionInterfazAndroid : MonoBehaviour
             float alto = Mathf.Min(1f, origen / destino);
             imagen.uvRect = new Rect((1f - ancho) * 0.5f, (1f - alto) * 0.5f, ancho, alto);
         }
+    }
+
+    private void AjustarCreditos()
+    {
+        if (panelCreditos == null || videoCreditos == null || !panelCreditos.gameObject.activeInHierarchy) return;
+        var padre = panelCreditos.parent as RectTransform;
+        if (padre == null) return;
+        if (creditosAjustados && anchoCreditosAplicado == Screen.width && altoCreditosAplicado == Screen.height &&
+            zonaCreditosAplicada == Screen.safeArea && factorCreditosAplicado == canvas.scaleFactor &&
+            tamanoPadreCreditosAplicado == padre.rect.size) return;
+        Camera camara = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+        if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(padre, Vector2.zero, camara, out Vector2 minimo) ||
+            !RectTransformUtility.ScreenPointToLocalPointInRectangle(padre, new Vector2(Screen.width, Screen.height), camara, out Vector2 maximo)) return;
+        panelCreditos.localScale = escalaCreditos;
+        panelCreditos.anchoredPosition3D = posicionCreditos;
+        videoCreditos.GetWorldCorners(esquinasCreditos);
+        Vector3 inferior = padre.InverseTransformPoint(esquinasCreditos[0]);
+        Vector3 superior = padre.InverseTransformPoint(esquinasCreditos[2]);
+        float ancho = superior.x - inferior.x, alto = superior.y - inferior.y;
+        if (ancho <= 0f || alto <= 0f) return;
+        float sx = (maximo.x - minimo.x) / ancho, sy = (maximo.y - minimo.y) / alto;
+        panelCreditos.localScale = new Vector3(escalaCreditos.x * sx, escalaCreditos.y * sy, escalaCreditos.z);
+        videoCreditos.GetWorldCorners(esquinasCreditos);
+        inferior = padre.InverseTransformPoint(esquinasCreditos[0]);
+        superior = padre.InverseTransformPoint(esquinasCreditos[2]);
+        Vector2 desplazamiento = (minimo + maximo - new Vector2(inferior.x + superior.x, inferior.y + superior.y)) * 0.5f;
+        panelCreditos.anchoredPosition3D += new Vector3(desplazamiento.x, desplazamiento.y, 0f);
+        // Compensar el escalado heredado sin alterar la imagen con Preserve Aspect,
+        // su centro, sus eventos ni el RectTransform usado por el raycast.
+        if (botonRegresoCreditos != null && sx > 0f)
+            botonRegresoCreditos.localScale = new Vector3(escalaBotonCreditos.x * sy / sx,
+                escalaBotonCreditos.y, escalaBotonCreditos.z);
+        anchoCreditosAplicado = Screen.width;
+        altoCreditosAplicado = Screen.height;
+        zonaCreditosAplicada = Screen.safeArea;
+        factorCreditosAplicado = canvas.scaleFactor;
+        tamanoPadreCreditosAplicado = padre.rect.size;
+        creditosAjustados = true;
+    }
+
+    private void AjustarFondoResultado(RectTransform fondo)
+    {
+        if (fondo == null || !fondo.gameObject.activeInHierarchy) return;
+        var padre = fondo.parent as RectTransform;
+        if (padre == null) return;
+        Camera camara = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+        if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(padre, Vector2.zero, camara, out Vector2 minimo) ||
+            !RectTransformUtility.ScreenPointToLocalPointInRectangle(padre, new Vector2(Screen.width, Screen.height), camara, out Vector2 maximo)) return;
+        Vector3 escala = fondo.localScale;
+        if (Mathf.Abs(escala.x) < 0.0001f || Mathf.Abs(escala.y) < 0.0001f) return;
+        fondo.anchorMin = fondo.anchorMax = new Vector2(0.5f, 0.5f);
+        fondo.pivot = new Vector2(0.5f, 0.5f);
+        fondo.anchoredPosition = (minimo + maximo) * 0.5f - padre.rect.center;
+        fondo.sizeDelta = new Vector2((maximo.x - minimo.x) / Mathf.Abs(escala.x), (maximo.y - minimo.y) / Mathf.Abs(escala.y));
     }
 
     private void Aplicar()
