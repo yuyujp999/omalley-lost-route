@@ -64,11 +64,11 @@ public sealed class ControlesTactiles : MonoBehaviour
         var zona = new GameObject("ZonaSegura", typeof(RectTransform));
         zona.transform.SetParent(go.transform, false);
         zona.AddComponent<ZonaSeguraAndroid>();
-        instancia.CrearBoton(zona.transform, 0, sprites[0], false, new Vector2(122, 126));
-        instancia.CrearBoton(zona.transform, 1, sprites[1], false, new Vector2(326, 126));
-        instancia.CrearBoton(zona.transform, 2, sprites[2], true, new Vector2(-126, 330));
-        instancia.CrearBoton(zona.transform, 3, sprites[3], true, new Vector2(-126, 126));
-        instancia.CrearBoton(zona.transform, 4, sprites[4], true, new Vector2(-330, 126));
+        instancia.CrearBoton(zona.transform, 0, sprites[0], false, new Vector2(145, 145));
+        instancia.CrearBoton(zona.transform, 1, sprites[1], false, new Vector2(381, 145));
+        instancia.CrearBoton(zona.transform, 2, sprites[2], true, new Vector2(-145, 381));
+        instancia.CrearBoton(zona.transform, 3, sprites[3], true, new Vector2(-145, 145));
+        instancia.CrearBoton(zona.transform, 4, sprites[4], true, new Vector2(-381, 145));
         instancia.Limpiar();
         instancia.grupo.alpha = 0f;
         instancia.grupo.blocksRaycasts = false;
@@ -81,7 +81,7 @@ public sealed class ControlesTactiles : MonoBehaviour
         go.transform.SetParent(padre, false);
         var rt = (RectTransform)go.transform;
         rt.anchorMin = rt.anchorMax = new Vector2(derecha ? 1f : 0f, 0f);
-        rt.sizeDelta = new Vector2(190, 190); // Area de toque ligeramente mayor que la madera.
+        rt.sizeDelta = new Vector2(220, 220); // Area de toque ligeramente mayor que la madera.
         rt.anchoredPosition = posicion;
         go.GetComponent<Image>().color = Color.clear;
         botones[indice] = go.GetComponent<BotonTactil>();
@@ -89,7 +89,7 @@ public sealed class ControlesTactiles : MonoBehaviour
         madera.transform.SetParent(go.transform, false);
         var rect = (RectTransform)madera.transform;
         rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
-        rect.sizeDelta = new Vector2(176, 176);
+        rect.sizeDelta = new Vector2(204, 204);
         var imagen = madera.GetComponent<Image>();
         imagen.sprite = sprite;
         imagen.preserveAspect = true;
