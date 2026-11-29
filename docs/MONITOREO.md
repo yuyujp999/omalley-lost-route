@@ -2,7 +2,7 @@
 
 ## Alcance y estado de integración
 
-La implementación de monitoreo se encuentra en el [PR #4](https://github.com/yuyujp999/omalley-lost-route/pull/4), **pendiente de integración en `develop`**. Este documento describe las evidencias de la versión instrumentada; no supone que el código del PR ya esté disponible en esta rama. La corrección del agrupador de trazas se validó en el editor después de generar el ejecutable utilizado en la partida.
+La implementación de monitoreo del [PR #4](https://github.com/yuyujp999/omalley-lost-route/pull/4) se integró en `develop` mediante el commit `56f129c5`. Este documento describe las evidencias de la versión instrumentada. La corrección del agrupador de trazas se validó en el editor después de generar el ejecutable utilizado en la partida.
 
 La última partida manual se realizó el 29 de noviembre de 2026 con `Windows64-20261129-085500`, versión 1.0, Unity 6000.6.2f1 y Direct3D 11, en un equipo Intel Core i3-1215U de 8 núcleos lógicos e Intel UHD Graphics. La sesión fue `03c7476864f042848db95c473c95c274`, PID 51952. Se recorrieron menú, tienda, IslaTropical, pausa y misión completada. El estado observado fue `closed_cleanly`; esto acredita el cierre normal de esta sesión, no una tasa de confiabilidad por versión.
 

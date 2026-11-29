@@ -1,6 +1,6 @@
 # Niveles de servicio y presupuesto de errores
 
-Los objetivos siguientes son referencias académicas de la rúbrica. La implementación que produce las métricas está en el [PR #4](https://github.com/yuyujp999/omalley-lost-route/pull/4), pendiente de integración en `develop`. Los resultados proceden de la partida manual de la sesión `03c7476864f042848db95c473c95c274`, versión 1.0; su alcance y limitaciones se detallan en [MONITOREO.md](MONITOREO.md).
+Los objetivos siguientes son referencias académicas de la rúbrica. La implementación que produce las métricas está en el [PR #4](https://github.com/yuyujp999/omalley-lost-route/pull/4), integrado en `develop` mediante el commit `56f129c5`. Los resultados proceden de la partida manual de la sesión `03c7476864f042848db95c473c95c274`, versión 1.0; su alcance y limitaciones se detallan en [MONITOREO.md](MONITOREO.md).
 
 | Dimensión | SLI | SLO | SLA | Presupuesto de errores | Resultado real medido | Estado de cumplimiento |
 |---|---|---|---|---|---|---|

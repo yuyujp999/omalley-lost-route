@@ -1,6 +1,6 @@
 # Plan de mejora continua
 
-Este plan propone trabajo futuro; no implica que se hayan corregido mecánicas, animaciones, cangrejos o shaders. La implementación de monitoreo está en el [PR #4](https://github.com/yuyujp999/omalley-lost-route/pull/4), pendiente de integración en `develop`. Las cifras de la partida final y su alcance se documentan en [MONITOREO.md](MONITOREO.md).
+Este plan propone trabajo futuro; no implica que se hayan corregido mecánicas, animaciones, cangrejos o shaders. La implementación de monitoreo está en el [PR #4](https://github.com/yuyujp999/omalley-lost-route/pull/4), integrado en `develop` mediante el commit `56f129c5`. Las cifras de la partida final y su alcance se documentan en [MONITOREO.md](MONITOREO.md).
 
 | Problema | Evidencia | Impacto | Acción propuesta | Responsable por rol | Prioridad | Indicador de éxito |
 |---|---|---|---|---|---|---|
