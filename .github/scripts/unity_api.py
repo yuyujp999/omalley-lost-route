@@ -1,43 +1,106 @@
-﻿#!/usr/bin/env python3
-import hashlib
+﻿import base64
 import json
 import os
-import pathlib
-import sys
-import zipfile
-from unity_api import PATH, request, download_artifact
+import urllib.error
+import urllib.parse
+import urllib.request
 
-state = pathlib.Path(os.environ['RUNNER_TEMP']) / 'unity-build-result.json'
-info = json.loads(state.read_text(encoding='utf-8'))
+BASE = 'https://build-automation.services.api.unity.com/v2'
+ORG = '4674257145154'
+PROJECT = 'a55627ec-09d8-4b7a-97d4-cb272794dadf'
+TARGET = 'omalley-windows-develop'
+PATH = f'/orgs/{ORG}/projects/{PROJECT}/buildtargets/{TARGET}'
 
-build = request(PATH + f"/builds/{info['build']}")
 
-if str(build.get('lastBuiltRevision', '')).lower() != info['sha']:
-    sys.exit('Artifact commit mismatch')
+class SafeRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        destination = urllib.parse.urlparse(newurl)
 
-links = build.get('links') or {}
-primary = links.get('download_primary') or {}
-href = primary.get('href')
+        if destination.scheme != 'https':
+            raise ValueError('Unsafe redirect blocked')
 
-if not isinstance(href, str) or not href:
-    sys.exit('Primary artifact download endpoint missing')
+        new = super().redirect_request(
+            req, fp, code, msg, headers, newurl
+        )
 
-content = download_artifact(href)
+        if new and destination.netloc != urllib.parse.urlparse(req.full_url).netloc:
+            new.remove_header('Authorization')
+            new.unredirected_hdrs.pop('Authorization', None)
 
-output = pathlib.Path(os.environ['RUNNER_TEMP']) / 'omalley-diagnostic.zip'
-output.write_bytes(content)
+        return new
 
-with zipfile.ZipFile(output) as archive:
-    names = set(archive.namelist())
 
-    if not any(n.lower().endswith('.exe') and '/' not in n for n in names):
-        sys.exit('Windows executable missing')
+def request(path, payload=None, binary=False):
+    key = os.environ['UNITY_SERVICE_ACCOUNT_KEY_ID']
+    secret = os.environ['UNITY_SERVICE_ACCOUNT_SECRET_KEY']
 
-    if 'UnityPlayer.dll' not in names or not any('_Data/globalgamemanagers' in n for n in names):
-        sys.exit('Required Unity files missing')
+    url = urllib.parse.urljoin(BASE + '/', path.lstrip('/'))
+    parsed = urllib.parse.urlparse(url)
 
-    if archive.testzip() is not None:
-        sys.exit('ZIP integrity check failed')
+    if parsed.scheme != 'https' or parsed.netloc != 'build-automation.services.api.unity.com':
+        raise ValueError('Refusing to send credentials to another host')
 
-print('Artifact SHA-256: ' + hashlib.sha256(content).hexdigest())
-print('Artifact verified in runner temporary storage; publication disabled.')
+    token = base64.b64encode(
+        (key + ':' + secret).encode()
+    ).decode()
+
+    data = None if payload is None else json.dumps(payload).encode()
+
+    req = urllib.request.Request(
+        url,
+        data=data,
+        headers={
+            'Authorization': 'Basic ' + token,
+            'Content-Type': 'application/json'
+        }
+    )
+
+    try:
+        with urllib.request.build_opener(SafeRedirect()).open(
+            req, timeout=90
+        ) as response:
+            result = response.read()
+
+    except urllib.error.HTTPError as exc:
+        raise RuntimeError(
+            f'Unity API returned HTTP {exc.code}'
+        ) from None
+
+    except urllib.error.URLError:
+        raise RuntimeError(
+            'Unity API network error; request outcome may be unknown'
+        ) from None
+
+    return result if binary else json.loads(result)
+
+
+def download_artifact(href):
+    url = urllib.parse.urljoin(BASE + '/', href)
+    parsed = urllib.parse.urlparse(url)
+
+    if parsed.scheme != 'https' or not parsed.hostname:
+        raise ValueError('Invalid artifact download URL')
+
+    if parsed.username or parsed.password:
+        raise ValueError('Unexpected credentials in download URL')
+
+    if parsed.netloc == 'build-automation.services.api.unity.com':
+        return request(url, binary=True)
+
+    req = urllib.request.Request(url, method='GET')
+
+    try:
+        with urllib.request.build_opener(SafeRedirect()).open(
+            req, timeout=180
+        ) as response:
+            return response.read()
+
+    except urllib.error.HTTPError as exc:
+        raise RuntimeError(
+            f'Artifact download returned HTTP {exc.code}'
+        ) from None
+
+    except urllib.error.URLError:
+        raise RuntimeError(
+            'Artifact download network error'
+        ) from None
