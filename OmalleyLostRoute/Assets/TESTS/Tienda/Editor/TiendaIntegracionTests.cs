@@ -94,11 +94,11 @@ public sealed class TiendaIntegracionTests
         Assert.Less(Vector3.Distance(esperada.center, actual.center), 0.001f);
         Assert.Less(Vector3.Distance(esperada.size, actual.size), 0.001f);
     }
-    private static IEnumerator Esperar(Func<bool> condicion)
+    private static IEnumerator Esperar(Func<bool> condicion, [System.Runtime.CompilerServices.CallerLineNumber] int linea = 0)
     {
         float limite = Time.realtimeSinceStartup + 3f;
         while (!condicion() && Time.realtimeSinceStartup < limite) yield return null;
-        Assert.IsTrue(condicion(), "La accion arcade no termino en tres segundos.");
+        Assert.IsTrue(condicion(), "La accion arcade no termino en tres segundos. Linea: " + linea);
     }
 
     [UnitySetUp]
@@ -650,8 +650,8 @@ public sealed class TiendaIntegracionTests
         yield return SceneManager.LoadSceneAsync("MainMenu");
         yield return null;
         var ui = Buscar("TiendaUI");
-        ui.gameObject.SetActive(true);
-        yield return null;
+        Llamar(Buscar("MainMenuManager"), "AbrirTienda");
+        yield return Esperar(() => ui.gameObject.activeSelf);
         var tarjetas = (Array)Campo(ui, "tarjetas");
         var texto = (TMP_Text)Campo(ui, "textoMonedas");
         var personaje = (Image)Campo(ui, "personajeVistaPrevia");
@@ -719,7 +719,7 @@ public sealed class TiendaIntegracionTests
             // Submit de teclado/mando selecciona la tarjeta, sin comprar/equipar.
             EventSystem.current.SetSelectedGameObject(tarjeta.gameObject);
             ExecuteEvents.Execute(tarjeta.gameObject, new BaseEventData(EventSystem.current), ExecuteEvents.submitHandler);
-            yield return Esperar(() => personaje.sprite == (Sprite)Campo(tarjetas.GetValue(i), "personaje"));
+            yield return Esperar(() => personaje.sprite == (Sprite)Campo(tarjetas.GetValue(i), "personaje") && Campo(tarjeta, "accionPendiente") == null);
             Assert.AreSame(Campo(tarjetas.GetValue(i), "descripcion"), descripcion.sprite);
             Assert.AreEqual(0, Leer().equipado);
             EventSystem.current.SetSelectedGameObject(null);
@@ -740,8 +740,27 @@ public sealed class TiendaIntegracionTests
         var navegador = Buscar("NavegacionMandoUI");
         yield return null;
         yield return null;
-        Assert.IsTrue(ui.GetComponentsInChildren<Button>().All(b => b.navigation.mode == Navigation.Mode.Explicit));
+        for (int i = 0; i < tarjetas.Length; i++)
+        {
+            var seleccion = ((Component)Campo(tarjetas.GetValue(i), "seleccion")).GetComponent<Button>();
+            var accion = ((Component)Campo(tarjetas.GetValue(i), "accion")).GetComponent<Button>();
+            var anterior = i > 0 ? ((Component)Campo(tarjetas.GetValue(i - 1), "seleccion")).GetComponent<Button>() : null;
+            var siguiente = i + 1 < tarjetas.Length ? ((Component)Campo(tarjetas.GetValue(i + 1), "seleccion")).GetComponent<Button>() : null;
+            Assert.AreEqual(Navigation.Mode.Explicit, seleccion.navigation.mode);
+            Assert.AreSame(anterior, seleccion.navigation.selectOnLeft);
+            Assert.AreSame(anterior, seleccion.navigation.selectOnUp);
+            Assert.AreSame(siguiente, seleccion.navigation.selectOnRight);
+            Assert.AreSame(siguiente, seleccion.navigation.selectOnDown);
+            Assert.AreEqual(Navigation.Mode.None, accion.navigation.mode);
+            Assert.IsTrue((bool)ui.GetType().GetMethod("EsAccionSoloRaton").Invoke(ui, new object[] { accion }));
+        }
         var regresar = ui.GetComponentsInChildren<Button>().Single(b => b.name == "BotonRegresar");
+        Assert.Contains(regresar, (IList)Campo(navegador, "opciones"));
+        Llamar(navegador, "Volver");
+        yield return Esperar(() => !ui.gameObject.activeSelf);
+        Assert.IsTrue(((GameObject)Campo(menu, "menuPrincipalPanel")).activeSelf);
+        Llamar(menu, "AbrirTienda");
+        yield return Esperar(() => ui.gameObject.activeSelf);
         regresar.onClick.Invoke();
         yield return Esperar(() => !ui.gameObject.activeSelf);
         Assert.IsTrue(((GameObject)Campo(menu, "menuPrincipalPanel")).activeSelf);
@@ -751,6 +770,7 @@ public sealed class TiendaIntegracionTests
         var ajustes = (GameObject)Campo(menu, "ajustesPanel");
         Assert.IsTrue(ajustes.activeSelf);
         yield return Esperar(() => ajustes.GetComponent<CanvasGroup>().blocksRaycasts);
+        yield return Esperar(() => Campo(navegador, "panel") == ajustes.transform);
         Llamar(navegador, "Volver"); // Misma ruta utilizada por Escape/Cancelar del mando.
         yield return Esperar(() => !ajustes.GetComponent<CanvasGroup>().blocksRaycasts);
         var selector = Buscar("SelectorIslasUI");
