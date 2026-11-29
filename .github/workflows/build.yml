@@ -1,90 +1,70 @@
 name: Build O'Malley Lost Route
-
 on:
   push:
-    branches:
-      - develop
-      - multimedia
-
+    branches: [develop]
+    paths-ignore:
+      - '**.md'
   workflow_dispatch:
-    inputs:
-      upload_build:
-        description: Subir ejecutable (solo cuando haya cuota disponible)
-        type: boolean
-        required: false
-        default: false
-
 permissions:
   contents: read
-
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
+  group: unity-build-develop
+  cancel-in-progress: false
 jobs:
-  build:
-    name: Build Windows
-    if: ${{ github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/multimedia' }}
-    # Los MP4 H.264 requieren el importador nativo de Windows, no Linux/Docker.
-    runs-on: windows-2022
-    timeout-minutes: 120
-    defaults:
-      run:
-        shell: pwsh
-
+  diagnose:
+    name: Diagnostico Unity API (solo lectura)
+    if: ${{ github.ref == 'refs/heads/develop' && github.event_name == 'push' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      UNITY_SERVICE_ACCOUNT_KEY_ID: ${{ secrets.UNITY_SERVICE_ACCOUNT_KEY_ID }}
+      UNITY_SERVICE_ACCOUNT_SECRET_KEY: ${{ secrets.UNITY_SERVICE_ACCOUNT_SECRET_KEY }}
     steps:
-      - name: Descargar repositorio
+      - name: Descargar scripts
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Consultar destino y compilacion 3
+        run: python .github/scripts/diagnose-unity-api.py
+  build:
+    name: Unity Build Automation
+    if: ${{ false }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 135
+    env:
+      UNITY_SERVICE_ACCOUNT_KEY_ID: ${{ secrets.UNITY_SERVICE_ACCOUNT_KEY_ID }}
+      UNITY_SERVICE_ACCOUNT_SECRET_KEY: ${{ secrets.UNITY_SERVICE_ACCOUNT_SECRET_KEY }}
+    steps:
+      - name: Checkout develop and Git LFS
         uses: actions/checkout@v4
         with:
           lfs: true
-
-      - name: Instalar Unity y compilar Windows con videos MP4
-        env:
-          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
-        run: ./.github/scripts/build-windows.ps1
-
-      # Los pushes validan el juego sin consumir almacenamiento de artefactos.
-      - name: Guardar ejecutable (publicacion manual)
-        if: ${{ success() && github.event_name == 'workflow_dispatch' && inputs.upload_build }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: OMalley-Lost-Route-Windows-${{ github.run_number }}
-          path: build/StandaloneWindows64
-          if-no-files-found: error
-          retention-days: 3
-          compression-level: 6
-
-      - name: Resumen de almacenamiento
-        if: ${{ success() && !(github.event_name == 'workflow_dispatch' && inputs.upload_build) }}
-        run: |
-          "Compilacion validada sin subir artefactos. Para descargar el ejecutable, libera cuota y ejecuta Run workflow con upload_build activado. Retencion: 3 dias." >> $env:GITHUB_STEP_SUMMARY
-
+          persist-credentials: false
+      - name: Prepare environment
+        run: python .github/scripts/prepare-unity-build.py
+      - name: Run build and validate remote tests
+        run: python .github/scripts/run-unity-tests.py
+      - name: Validate packaged Windows artifact
+        run: python .github/scripts/package-unity-build.py
   notify:
     name: Notificar resultado en Discord
     needs: build
     if: ${{ always() && needs.build.result != 'skipped' }}
     runs-on: ubuntu-latest
-
     steps:
-      - name: Enviar notificación
+      - name: Enviar notificacion
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           BUILD_STATUS: ${{ needs.build.result }}
           BRANCH_NAME: ${{ github.ref_name }}
           COMMIT_SHA: ${{ github.sha }}
-          ACTOR: ${{ github.actor }}
           REPOSITORY: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
         run: |
-          MESSAGE="Proyecto: O'Malley Lost Route
-          Estado de compilación: ${BUILD_STATUS}
+          PAYLOAD=$(jq -n --arg content "Proyecto: O'Malley Lost Route
+          Estado: ${BUILD_STATUS}
           Rama: ${BRANCH_NAME}
           Commit: ${COMMIT_SHA}
-          Autor: ${ACTOR}
-          Repositorio: ${REPOSITORY}"
-
-          PAYLOAD=$(jq -n --arg content "$MESSAGE" '{content: $content}')
-
-          curl --fail-with-body -sS \
-            -H "Content-Type: application/json" \
-            -d "$PAYLOAD" \
-            "$DISCORD_WEBHOOK_URL"
+          https://github.com/${REPOSITORY}/actions/runs/${RUN_ID}" '{content: $content}')
+          curl --fail-with-body -sS -H 'Content-Type: application/json' -d "$PAYLOAD" "$DISCORD_WEBHOOK_URL"
