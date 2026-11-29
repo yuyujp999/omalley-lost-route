@@ -168,7 +168,7 @@ public sealed class TiendaEntreEscenas : MonoBehaviour
             yield break;
         }
         PreparandoPlantilla = true;
-        AsyncOperation carga = SceneManager.LoadSceneAsync("MainMenu", LoadSceneMode.Additive);
+        AsyncOperation carga = OMalley.Monitoring.RuntimeMonitor.LoadSceneAsync("MainMenu", LoadSceneMode.Additive);
         if (carga != null) yield return carga;
         Scene auxiliar = SceneManager.GetSceneByName("MainMenu");
         if (auxiliar.IsValid() && auxiliar.isLoaded)

@@ -34,6 +34,7 @@ public static class TiendaGuardado
         var datos = Leer();
         if (!datos.Comprar(conjunto)) return false;
         Guardar(datos);
+        OMalley.Monitoring.RuntimeMonitor.Record("store_purchase", "conjunto=" + conjunto, "TiendaGuardado");
         return true;
     }
 

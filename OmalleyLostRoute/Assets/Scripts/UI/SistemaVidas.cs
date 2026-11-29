@@ -227,6 +227,7 @@ public class SistemaVidas : MonoBehaviour
         }
 
         vidasActuales = Mathf.Max(0, vidasActuales - dano);
+        OMalley.Monitoring.RuntimeMonitor.Record("player_damage", "dano=" + dano + "; vidas=" + vidasActuales, "SistemaVidas");
         ActualizarVidas();
         ActualizarLevelManager();
 
@@ -301,6 +302,7 @@ public class SistemaVidas : MonoBehaviour
             return;
 
         estaMuerto = true;
+        OMalley.Monitoring.RuntimeMonitor.Record("player_death", "causa=" + (causaConocida ? causaMuerte.ToString() : "desconocida"), "SistemaVidas");
 
         Debug.Log(
             "SISTEMA DE VIDAS: OMALLEY MURIÓ.");
