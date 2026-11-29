@@ -309,7 +309,7 @@ public class PausaUI : MonoBehaviour
         Scene escenaActual =
             SceneManager.GetActiveScene();
 
-        SceneManager.LoadScene(
+        OMalley.Monitoring.RuntimeMonitor.LoadScene(
             escenaActual.buildIndex
         );
     }
@@ -332,7 +332,7 @@ public class PausaUI : MonoBehaviour
         // callbacks sobre este objeto, que se destruye al activar MainMenu.
         try
         {
-            cargaMenu = SceneManager.LoadSceneAsync("MainMenu", LoadSceneMode.Single);
+            cargaMenu = OMalley.Monitoring.RuntimeMonitor.LoadSceneAsync("MainMenu", LoadSceneMode.Single);
         }
         catch (System.Exception error)
         {

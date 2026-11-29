@@ -94,7 +94,7 @@ public class MainMenuManager : MonoBehaviour
         }
 
         abrirCreditosAlIniciar = true;
-        SceneManager.LoadScene(escena, LoadSceneMode.Single);
+        OMalley.Monitoring.RuntimeMonitor.LoadScene(escena, LoadSceneMode.Single);
     }
 
     private void Awake()

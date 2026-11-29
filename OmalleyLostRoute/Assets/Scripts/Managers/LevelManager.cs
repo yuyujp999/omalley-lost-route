@@ -320,13 +320,17 @@ public class LevelManager : MonoBehaviour
         string escenaActual = gameObject.scene.name;
         bool esIslaTesoro = escenaActual == "IslaTesoro";
         bool mapaActualCompleto = currentFragments == ProgresoIslas.FragmentosPorIsla;
+        OMalley.Monitoring.RuntimeMonitor.Record("level_finished", "escena=" + escenaActual + "; objetivo_completo=" + mapaActualCompleto, "LevelManager");
         // Los ocho fragmentos anteriores y los cuatro actuales deben estar presentes
         // antes de registrar el final. Repetir Tesoro tambien exige recoger sus 4/4.
         bool puedeTerminarCampana = esIslaTesoro && mapaActualCompleto &&
             ProgresoIslas.EstaDesbloqueada(escenaActual);
 
         if (!esIslaTesoro || puedeTerminarCampana)
+        {
             ProgresoIslas.RegistrarCompletada(escenaActual, currentFragments);
+            if (mapaActualCompleto) OMalley.Monitoring.RuntimeMonitor.Record("mission_completed", "escena=" + escenaActual + "; fragmentos=" + currentFragments, "LevelManager");
+        }
 
         // Llegar al final cierra el intento incluso si faltan fragmentos.
         // El progreso de las islas conserva sus requisitos originales.
@@ -346,7 +350,7 @@ public class LevelManager : MonoBehaviour
                 return;
             }
             Time.timeScale = 1f;
-            SceneManager.LoadScene(final, LoadSceneMode.Single);
+            OMalley.Monitoring.RuntimeMonitor.LoadScene(final, LoadSceneMode.Single);
             return;
         }
 
@@ -604,7 +608,7 @@ public class LevelManager : MonoBehaviour
         AbandonarIntento(); // Si ya hubo resultado, no cambia ni vuelve a acreditar nada.
         Time.timeScale = 1f;
 
-        SceneManager.LoadScene(
+        OMalley.Monitoring.RuntimeMonitor.LoadScene(
             gameObject.scene.path, LoadSceneMode.Single);
     }
 
@@ -625,7 +629,7 @@ public class LevelManager : MonoBehaviour
             return;
         }
         Time.timeScale = 1f;
-        SceneManager.LoadScene(destino, LoadSceneMode.Single);
+        OMalley.Monitoring.RuntimeMonitor.LoadScene(destino, LoadSceneMode.Single);
     }
 
     // =====================================================
@@ -637,7 +641,7 @@ public class LevelManager : MonoBehaviour
         AbandonarIntento();
         Time.timeScale = 1f;
 
-        SceneManager.LoadScene("MainMenu");
+        OMalley.Monitoring.RuntimeMonitor.LoadScene("MainMenu");
     }
 
     // =====================================================

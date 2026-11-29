@@ -74,6 +74,7 @@ public class ContadorMonedas : MonoBehaviour
         }
 
         monedas += cantidadFinal;
+        OMalley.Monitoring.RuntimeMonitor.Record("coin_collected", "cantidad=" + cantidadFinal + "; total=" + monedas, "ContadorMonedas");
 
         ActualizarTexto();
 
@@ -94,6 +95,7 @@ public class ContadorMonedas : MonoBehaviour
         if (LevelManager.Instance != null && !LevelManager.Instance.IntentoActivo)
             return;
         monedas += cantidad;
+        OMalley.Monitoring.RuntimeMonitor.Record("coins_added", "cantidad=" + cantidad + "; total=" + monedas, "ContadorMonedas");
 
         ActualizarTexto();
     }

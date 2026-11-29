@@ -64,7 +64,7 @@ public class ControladorCarga : MonoBehaviour
 
         destinoPendiente = ruta;
         Time.timeScale = 1f;
-        SceneManager.LoadScene(EscenaCarga, LoadSceneMode.Single);
+        OMalley.Monitoring.RuntimeMonitor.LoadScene(EscenaCarga, LoadSceneMode.Single);
         return true;
     }
 
@@ -126,7 +126,7 @@ public class ControladorCarga : MonoBehaviour
 
         // Dar al Canvas su primer frame; el tiempo minimo ya cuenta desde Awake.
         yield return null;
-        operacion = SceneManager.LoadSceneAsync(ruta, LoadSceneMode.Single);
+        operacion = OMalley.Monitoring.RuntimeMonitor.LoadSceneAsync(ruta, LoadSceneMode.Single);
         if (operacion == null)
         {
             Debug.LogError("Unity no pudo iniciar la carga de " + ruta, this);
