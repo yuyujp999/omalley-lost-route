@@ -1,123 +1,112 @@
-name: Build O'Malley Lost Route
-
+﻿name: Build O'Malley Lost Route
 on:
   push:
     branches: [develop]
-    paths-ignore:
-      - "**.md"
+    tags: ['v*']
+  pull_request:
+    branches: [develop]
   workflow_dispatch:
-
 permissions:
   contents: read
-
 concurrency:
-  group: unity-build-develop
+  group: unity-build-omalley
   cancel-in-progress: false
-
 jobs:
-  diagnose:
-    name: Diagnostico Unity API (solo lectura)
-    if: ${{ github.ref == 'refs/heads/develop' && github.event_name == 'push' }}
+  validate:
+    name: Validar infraestructura
     runs-on: ubuntu-latest
-
-    permissions:
-      contents: read
-
-    env:
-      UNITY_SERVICE_ACCOUNT_KEY_ID: ${{ secrets.UNITY_SERVICE_ACCOUNT_KEY_ID }}
-      UNITY_SERVICE_ACCOUNT_SECRET_KEY: ${{ secrets.UNITY_SERVICE_ACCOUNT_SECRET_KEY }}
-
     steps:
-      - name: Descargar scripts
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           persist-credentials: false
-
-      - name: Consultar destino y compilacion 3
-        run: python .github/scripts/diagnose-unity-api.py
-
-      - name: Recuperar compilacion 4 existente
-        if: ${{ vars.UNITY_BUILDS_ENABLED == 'false' }}
+      - name: Comprobar sintaxis Python
         run: |
           python - <<'PY'
-          import sys
-          import os
-          import json
-          import pathlib
-
-          sys.path.insert(0, '.github/scripts')
-          from unity_api import PATH, request
-
-          build = request(PATH + '/builds/4')
-
-          if build.get('buildStatus', '').lower() != 'success':
-              sys.exit('Build 4 is not successful')
-
-          sha = build.get('lastBuiltRevision', '').lower()
-
-          if len(sha) != 40 or not sha.startswith('144d274'):
-              sys.exit('Unexpected build revision')
-
-          state = pathlib.Path(os.environ['RUNNER_TEMP']) / 'unity-build-result.json'
-          state.write_text(
-              json.dumps({'build': 4, 'sha': sha}),
-              encoding='utf-8'
-          )
-
-          print('Existing build #4 recovered successfully')
-          print('Built revision: ' + sha)
-          print('No new build requested')
+          import ast, pathlib
+          for file in pathlib.Path('.github/scripts').glob('*.py'):
+              ast.parse(file.read_text(encoding='utf-8-sig'), filename=str(file))
+          print('Python syntax OK')
           PY
-
-      - name: Validar descarga de compilacion 4
-        if: ${{ vars.UNITY_BUILDS_ENABLED == 'false' }}
-        run: python .github/scripts/package-unity-build.py
-
   build:
-    name: Unity Build Automation
-    if: ${{ github.ref == 'refs/heads/develop' && vars.UNITY_BUILDS_ENABLED == 'true' }}
+    name: Compilar y validar en Unity
+    needs: validate
+    if: ${{ github.event_name != 'pull_request' && vars.UNITY_BUILDS_ENABLED == 'true' && (github.ref == 'refs/heads/develop' || startsWith(github.ref, 'refs/tags/v')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 135
-
+    outputs:
+      build_number: ${{ steps.unity.outputs.build_number }}
+      revision: ${{ steps.revision.outputs.sha }}
     env:
       UNITY_SERVICE_ACCOUNT_KEY_ID: ${{ secrets.UNITY_SERVICE_ACCOUNT_KEY_ID }}
       UNITY_SERVICE_ACCOUNT_SECRET_KEY: ${{ secrets.UNITY_SERVICE_ACCOUNT_SECRET_KEY }}
-
     steps:
-      - name: Checkout develop and Git LFS
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           lfs: true
+          fetch-depth: 0
           persist-credentials: false
-
-      - name: Prepare environment
+      - name: Validar revision y etiqueta
+        id: revision
+        shell: bash
+        run: |
+          sha=$(git rev-parse HEAD)
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            tag="${GITHUB_REF#refs/tags/}"
+            [[ "$tag" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-beta\.(0|[1-9][0-9]*))?$ ]] || { echo 'Etiqueta no admitida'; exit 1; }
+            git merge-base --is-ancestor "$sha" refs/remotes/origin/develop || { echo 'El commit no pertenece a develop'; exit 1; }
+          fi
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+      - name: Preparar entorno
+        env:
+          BUILD_COMMIT: ${{ steps.revision.outputs.sha }}
         run: python .github/scripts/prepare-unity-build.py
-
-      - name: Run build and validate remote tests
+      - name: Ejecutar o recuperar compilacion y validar pruebas
+        id: unity
+        env:
+          BUILD_COMMIT: ${{ steps.revision.outputs.sha }}
         run: python .github/scripts/run-unity-tests.py
-
-      - name: Validate packaged Windows artifact
+      - name: Validar ZIP y SHA-256
         run: python .github/scripts/package-unity-build.py
-
+  release:
+    name: Publicar version autorizada
+    needs: build
+    # Bloqueo deliberado: retirar solo con autorizacion expresa.
+    if: ${{ false }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      UNITY_SERVICE_ACCOUNT_KEY_ID: ${{ secrets.UNITY_SERVICE_ACCOUNT_KEY_ID }}
+      UNITY_SERVICE_ACCOUNT_SECRET_KEY: ${{ secrets.UNITY_SERVICE_ACCOUNT_SECRET_KEY }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      ENABLE_RELEASE_PUBLICATION: 'true'
+      VERIFIED_BUILD_NUMBER: ${{ needs.build.outputs.build_number }}
+      VERIFIED_BUILD_SHA: ${{ needs.build.outputs.revision }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Revalidar y publicar
+        run: python .github/scripts/package-unity-build.py --publish
   notify:
     name: Notificar resultado en Discord
-    needs: build
+    needs: [build, release]
     if: ${{ always() && needs.build.result != 'skipped' }}
     runs-on: ubuntu-latest
-
+    env:
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+      BUILD_STATUS: ${{ needs.build.result }}
+      RELEASE_STATUS: ${{ needs.release.result }}
+      BRANCH_NAME: ${{ github.ref_name }}
+      COMMIT_SHA: ${{ github.sha }}
+      REPOSITORY: ${{ github.repository }}
+      RUN_ID: ${{ github.run_id }}
     steps:
       - name: Enviar notificacion
-        env:
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-          BUILD_STATUS: ${{ needs.build.result }}
-          BRANCH_NAME: ${{ github.ref_name }}
-          COMMIT_SHA: ${{ github.sha }}
-          REPOSITORY: ${{ github.repository }}
-          RUN_ID: ${{ github.run_id }}
         run: |
           PAYLOAD=$(jq -n --arg content "Proyecto: O'Malley Lost Route
-          Estado: ${BUILD_STATUS}
-          Rama: ${BRANCH_NAME}
-          Commit: ${COMMIT_SHA}
+          Compilacion: ${BUILD_STATUS}; liberacion: ${RELEASE_STATUS}
+          Referencia: ${BRANCH_NAME}; commit: ${COMMIT_SHA}
           https://github.com/${REPOSITORY}/actions/runs/${RUN_ID}" '{content: $content}')
           curl --fail-with-body -sS -H 'Content-Type: application/json' -d "$PAYLOAD" "$DISCORD_WEBHOOK_URL"
