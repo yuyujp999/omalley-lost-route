@@ -128,3 +128,34 @@ InitTestScene*.unity*
 
 # Unity generated files
 sysinfo.txt
+
+CodeCoverage/
+TestCoverageResults_*.xml
+TestCoverageResults_*.xml.meta
+
+# Respaldos locales y resultados de revisiones (no forman parte del juego)
+/BACKUP_OMALLEY*/
+/.codex-backups/
+/.tmp-circular/
+/Backups/
+/artifacts/
+/docs/TIENDA*
+/docs/OMALLEY-REVISION-20261113.md
+/docs/OMALLEY-REVERSION-20261113.md
+/docs/OMALLEY-correcciones-20261113.patch
+
+/.optimization-backups/
+
+/OmalleyLostRoute/Data/
+
+/tools/
+
+/docs/
+
+*.md
+
+*.md.meta
+
+/OmalleyLostRoute/Assets/Editor/PanelesOriginalesVistaPrevia.cs
+
+/OmalleyLostRoute/Assets/Editor/PanelesOriginalesVistaPrevia.cs.meta

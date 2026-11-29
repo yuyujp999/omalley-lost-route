@@ -1,0 +1,1718 @@
+fileFormatVersion: 2
+guid: 9226dbb83c51bae4b851ab7535c981bb
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4237788904645999831
+    second: islas_no_completadas_0
+  - first:
+      213: 1538380389525458049
+    second: islas_no_completadas_1
+  - first:
+      213: -4408499363610914279
+    second: islas_no_completadas_2
+  - first:
+      213: 3880066054997685340
+    second: islas_no_completadas_3
+  - first:
+      213: 3748323689780934724
+    second: islas_no_completadas_4
+  - first:
+      213: -1705176745139025161
+    second: islas_no_completadas_5
+  - first:
+      213: 764387318564855364
+    second: islas_no_completadas_6
+  - first:
+      213: 6854679537260101869
+    second: islas_no_completadas_7
+  - first:
+      213: 7410499441097132853
+    second: islas_no_completadas_8
+  - first:
+      213: -8018644813356972359
+    second: islas_no_completadas_9
+  - first:
+      213: -3982648250795286925
+    second: islas_no_completadas_10
+  - first:
+      213: -5721482325737383929
+    second: islas_no_completadas_11
+  - first:
+      213: -1173269039359228000
+    second: islas_no_completadas_12
+  - first:
+      213: 8090520813798833846
+    second: islas_no_completadas_13
+  - first:
+      213: 361608177307998586
+    second: islas_no_completadas_14
+  - first:
+      213: 5650349736545867931
+    second: islas_no_completadas_15
+  - first:
+      213: -5028396794133880838
+    second: islas_no_completadas_16
+  - first:
+      213: 5320020562253494575
+    second: islas_no_completadas_17
+  - first:
+      213: 7500248237839785957
+    second: islas_no_completadas_18
+  - first:
+      213: -8938160924334635997
+    second: islas_no_completadas_19
+  - first:
+      213: 6340880992813881653
+    second: islas_no_completadas_20
+  - first:
+      213: -5873013167776356584
+    second: islas_no_completadas_21
+  - first:
+      213: 7587824261167314941
+    second: islas_no_completadas_22
+  - first:
+      213: -4015796387617405347
+    second: islas_no_completadas_23
+  - first:
+      213: 1308871911614418318
+    second: islas_no_completadas_24
+  - first:
+      213: -1207383114443584068
+    second: islas_no_completadas_25
+  - first:
+      213: 444421887464636159
+    second: islas_no_completadas_26
+  - first:
+      213: -7781869552022242827
+    second: islas_no_completadas_27
+  - first:
+      213: 8216406391344666074
+    second: islas_no_completadas_28
+  - first:
+      213: 7516343033899338011
+    second: islas_no_completadas_29
+  - first:
+      213: 3922356395479920039
+    second: islas_no_completadas_30
+  - first:
+      213: -7921178117300574419
+    second: islas_no_completadas_31
+  - first:
+      213: -4957043700417128820
+    second: islas_no_completadas_32
+  - first:
+      213: -1270484792088515632
+    second: islas_no_completadas_33
+  - first:
+      213: -4831801120267904595
+    second: islas_no_completadas_34
+  - first:
+      213: -5247774294533488728
+    second: islas_no_completadas_35
+  - first:
+      213: -5090960195392166014
+    second: islas_no_completadas_36
+  - first:
+      213: -7576481012312584547
+    second: islas_no_completadas_37
+  - first:
+      213: -4786664542112638908
+    second: islas_no_completadas_38
+  - first:
+      213: -5183457717171372542
+    second: islas_no_completadas_39
+  - first:
+      213: 7041466739674200777
+    second: islas_no_completadas_40
+  - first:
+      213: -4147121298286387110
+    second: islas_no_completadas_41
+  - first:
+      213: -1024246259360485064
+    second: islas_no_completadas_42
+  - first:
+      213: 8291068058123069245
+    second: islas_no_completadas_43
+  - first:
+      213: 2042346526666619363
+    second: islas_no_completadas_44
+  - first:
+      213: -1447748341134558310
+    second: islas_no_completadas_45
+  - first:
+      213: 2526978392731199407
+    second: islas_no_completadas_46
+  - first:
+      213: -4562616647148779111
+    second: islas_no_completadas_47
+  - first:
+      213: -5885705944602891802
+    second: islas_no_completadas_48
+  - first:
+      213: -4501374747284369453
+    second: islas_no_completadas_49
+  - first:
+      213: -4099192153211667575
+    second: islas_no_completadas_50
+  - first:
+      213: -5143624178791006301
+    second: islas_no_completadas_51
+  - first:
+      213: -2098253071755611897
+    second: islas_no_completadas_52
+  - first:
+      213: -8624688008429026127
+    second: islas_no_completadas_53
+  - first:
+      213: -8535984384319799533
+    second: islas_no_completadas_54
+  - first:
+      213: -6782367008778103027
+    second: islas_no_completadas_55
+  - first:
+      213: -3277070060715204962
+    second: islas_no_completadas_56
+  - first:
+      213: -7788523284066059924
+    second: islas_no_completadas_57
+  - first:
+      213: -6607778403719020303
+    second: islas_no_completadas_58
+  - first:
+      213: -2772347472478820256
+    second: islas_no_completadas_59
+  - first:
+      213: -7385458380675866896
+    second: islas_no_completadas_60
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: islas_no_completadas_0
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 570
+        width: 133
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7dc34865e86afca30800000000000000
+      internalID: 4237788904645999831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_1
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 602
+        width: 47
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18c871740dc695510800000000000000
+      internalID: 1538380389525458049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_2
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 584
+        width: 35
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9129f6f9f2dd1d2c0800000000000000
+      internalID: -4408499363610914279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_3
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 586
+        width: 28
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5430310583c8d530800000000000000
+      internalID: 3880066054997685340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_4
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 610
+        width: 77
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 448f2905988b40430800000000000000
+      internalID: 3748323689780934724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_5
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 580
+        width: 53
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fa4bb2e8cef558e0800000000000000
+      internalID: -1705176745139025161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_6
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 500
+        width: 176
+        height: 174
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44e1fd16736ab9a00800000000000000
+      internalID: 764387318564855364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_7
+      rect:
+        serializedVersion: 2
+        x: 607
+        y: 538
+        width: 32
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de00783b8b6b02f50800000000000000
+      internalID: 6854679537260101869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_8
+      rect:
+        serializedVersion: 2
+        x: 649
+        y: 580
+        width: 30
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53b43daaaf167d660800000000000000
+      internalID: 7410499441097132853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_9
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 537
+        width: 83
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b644dfd60d08b090800000000000000
+      internalID: -8018644813356972359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_10
+      rect:
+        serializedVersion: 2
+        x: 722
+        y: 610
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37e1402548acab8c0800000000000000
+      internalID: -3982648250795286925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_11
+      rect:
+        serializedVersion: 2
+        x: 746
+        y: 626
+        width: 41
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7085fb173263990b0800000000000000
+      internalID: -5721482325737383929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_12
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 584
+        width: 28
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a787036606b7bfe0800000000000000
+      internalID: -1173269039359228000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_13
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 514
+        width: 220
+        height: 156
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6be326290dd474070800000000000000
+      internalID: 8090520813798833846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_14
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 582
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a79d15ca8b0b40500800000000000000
+      internalID: 361608177307998586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_15
+      rect:
+        serializedVersion: 2
+        x: 625
+        y: 596
+        width: 18
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b98d98706231a6e40800000000000000
+      internalID: 5650349736545867931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_16
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 594
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: affdfefd1cb873ab0800000000000000
+      internalID: -5028396794133880838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_17
+      rect:
+        serializedVersion: 2
+        x: 764
+        y: 576
+        width: 27
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f29b4e2c38284d940800000000000000
+      internalID: 5320020562253494575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_18
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 550
+        width: 27
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ef90b7c80c361860800000000000000
+      internalID: 7500248237839785957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_19
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 560
+        width: 15
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 324c1c7eef545f380800000000000000
+      internalID: -8938160924334635997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_20
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 552
+        width: 20
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53992b3eaa55ff750800000000000000
+      internalID: 6340880992813881653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_21
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 568
+        width: 21
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 817af75f3adde7ea0800000000000000
+      internalID: -5873013167776356584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_22
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 519
+        width: 35
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df7f7f8a6fd5d4960800000000000000
+      internalID: 7587824261167314941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_23
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 546
+        width: 30
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5684c946760548c0800000000000000
+      internalID: -4015796387617405347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_24
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 570
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8d8344a11c0a2210800000000000000
+      internalID: 1308871911614418318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_25
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 500
+        width: 43
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbd09c354738e3fe0800000000000000
+      internalID: -1207383114443584068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_26
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 552
+        width: 12
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffefcbc1a57ea2600800000000000000
+      internalID: 444421887464636159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_27
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 562
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f9394f5fde310490800000000000000
+      internalID: -7781869552022242827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_28
+      rect:
+        serializedVersion: 2
+        x: 778
+        y: 530
+        width: 36
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad5195e941a860270800000000000000
+      internalID: 8216406391344666074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_29
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 567
+        width: 16
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b194d818a2a6f4860800000000000000
+      internalID: 7516343033899338011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_30
+      rect:
+        serializedVersion: 2
+        x: 824
+        y: 562
+        width: 24
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7adef033c520f6630800000000000000
+      internalID: 3922356395479920039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_31
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 538
+        width: 36
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d27a3b37872521290800000000000000
+      internalID: -7921178117300574419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_32
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 554
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c869c8c940b053bb0800000000000000
+      internalID: -4957043700417128820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_33
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 553
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0db270b10d45e5ee0800000000000000
+      internalID: -1270484792088515632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_34
+      rect:
+        serializedVersion: 2
+        x: 655
+        y: 516
+        width: 34
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da9d8192b7ef1fcb0800000000000000
+      internalID: -4831801120267904595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_35
+      rect:
+        serializedVersion: 2
+        x: 754
+        y: 522
+        width: 23
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8afb7e045192c27b0800000000000000
+      internalID: -5247774294533488728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_36
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 560
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2872ff3eca64959b0800000000000000
+      internalID: -5090960195392166014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_37
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 532
+        width: 28
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9ecd9549aeead690800000000000000
+      internalID: -7576481012312584547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_38
+      rect:
+        serializedVersion: 2
+        x: 181
+        y: 528
+        width: 13
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4481b64b5f9529db0800000000000000
+      internalID: -4786664542112638908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_39
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 534
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20e3ebb5ba8a018b0800000000000000
+      internalID: -5183457717171372542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_40
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 543
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ca320441b058b160800000000000000
+      internalID: 7041466739674200777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_41
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 538
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a50ee2fc6277276c0800000000000000
+      internalID: -4147121298286387110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_42
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 543
+        width: 24
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 831bb4c247529c1f0800000000000000
+      internalID: -1024246259360485064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_43
+      rect:
+        serializedVersion: 2
+        x: 847
+        y: 538
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d37630d887acf0370800000000000000
+      internalID: 8291068058123069245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_44
+      rect:
+        serializedVersion: 2
+        x: 857
+        y: 529
+        width: 11
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e9773e585fd75c10800000000000000
+      internalID: 2042346526666619363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_45
+      rect:
+        serializedVersion: 2
+        x: 189
+        y: 530
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9b7382ed8098ebe0800000000000000
+      internalID: -1447748341134558310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_46
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 527
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa7a4dda571a11320800000000000000
+      internalID: 2526978392731199407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_47
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 516
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 999c96c45545ea0c0800000000000000
+      internalID: -4562616647148779111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_48
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 516
+        width: 16
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e92a8f80a5c15ea0800000000000000
+      internalID: -5885705944602891802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_49
+      rect:
+        serializedVersion: 2
+        x: 814
+        y: 504
+        width: 16
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3df83334487e781c0800000000000000
+      internalID: -4501374747284369453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_50
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 516
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98bffb1847ebc17c0800000000000000
+      internalID: -4099192153211667575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_51
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 517
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3af3d0dbf0d2e98b0800000000000000
+      internalID: -5143624178791006301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_52
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 514
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7017221c2f181e2e0800000000000000
+      internalID: -2098253071755611897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_53
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 131
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b4440fa3f3fe4880800000000000000
+      internalID: -8624688008429026127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_54
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 47
+        width: 1071
+        height: 438
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31f36549d671a8980800000000000000
+      internalID: -8535984384319799533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_55
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 101
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d07d379d32130e1a0800000000000000
+      internalID: -6782367008778103027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_56
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 101
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9e900774228582d0800000000000000
+      internalID: -3277070060715204962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_57
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 184
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c693268a65b99e390800000000000000
+      internalID: -7788523284066059924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_58
+      rect:
+        serializedVersion: 2
+        x: 629
+        y: 116
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f084d32d847c44a0800000000000000
+      internalID: -6607778403719020303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_59
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 101
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 068a2fc89a4a689d0800000000000000
+      internalID: -2772347472478820256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: islas_no_completadas_60
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 101
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fe126c8bb4918990800000000000000
+      internalID: -7385458380675866896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      islas_no_completadas_0: 4237788904645999831
+      islas_no_completadas_1: 1538380389525458049
+      islas_no_completadas_10: -3982648250795286925
+      islas_no_completadas_11: -5721482325737383929
+      islas_no_completadas_12: -1173269039359228000
+      islas_no_completadas_13: 8090520813798833846
+      islas_no_completadas_14: 361608177307998586
+      islas_no_completadas_15: 5650349736545867931
+      islas_no_completadas_16: -5028396794133880838
+      islas_no_completadas_17: 5320020562253494575
+      islas_no_completadas_18: 7500248237839785957
+      islas_no_completadas_19: -8938160924334635997
+      islas_no_completadas_2: -4408499363610914279
+      islas_no_completadas_20: 6340880992813881653
+      islas_no_completadas_21: -5873013167776356584
+      islas_no_completadas_22: 7587824261167314941
+      islas_no_completadas_23: -4015796387617405347
+      islas_no_completadas_24: 1308871911614418318
+      islas_no_completadas_25: -1207383114443584068
+      islas_no_completadas_26: 444421887464636159
+      islas_no_completadas_27: -7781869552022242827
+      islas_no_completadas_28: 8216406391344666074
+      islas_no_completadas_29: 7516343033899338011
+      islas_no_completadas_3: 3880066054997685340
+      islas_no_completadas_30: 3922356395479920039
+      islas_no_completadas_31: -7921178117300574419
+      islas_no_completadas_32: -4957043700417128820
+      islas_no_completadas_33: -1270484792088515632
+      islas_no_completadas_34: -4831801120267904595
+      islas_no_completadas_35: -5247774294533488728
+      islas_no_completadas_36: -5090960195392166014
+      islas_no_completadas_37: -7576481012312584547
+      islas_no_completadas_38: -4786664542112638908
+      islas_no_completadas_39: -5183457717171372542
+      islas_no_completadas_4: 3748323689780934724
+      islas_no_completadas_40: 7041466739674200777
+      islas_no_completadas_41: -4147121298286387110
+      islas_no_completadas_42: -1024246259360485064
+      islas_no_completadas_43: 8291068058123069245
+      islas_no_completadas_44: 2042346526666619363
+      islas_no_completadas_45: -1447748341134558310
+      islas_no_completadas_46: 2526978392731199407
+      islas_no_completadas_47: -4562616647148779111
+      islas_no_completadas_48: -5885705944602891802
+      islas_no_completadas_49: -4501374747284369453
+      islas_no_completadas_5: -1705176745139025161
+      islas_no_completadas_50: -4099192153211667575
+      islas_no_completadas_51: -5143624178791006301
+      islas_no_completadas_52: -2098253071755611897
+      islas_no_completadas_53: -8624688008429026127
+      islas_no_completadas_54: -8535984384319799533
+      islas_no_completadas_55: -6782367008778103027
+      islas_no_completadas_56: -3277070060715204962
+      islas_no_completadas_57: -7788523284066059924
+      islas_no_completadas_58: -6607778403719020303
+      islas_no_completadas_59: -2772347472478820256
+      islas_no_completadas_6: 764387318564855364
+      islas_no_completadas_60: -7385458380675866896
+      islas_no_completadas_7: 6854679537260101869
+      islas_no_completadas_8: 7410499441097132853
+      islas_no_completadas_9: -8018644813356972359
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

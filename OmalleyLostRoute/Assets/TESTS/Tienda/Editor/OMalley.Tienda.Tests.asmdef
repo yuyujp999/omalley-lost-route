@@ -1,0 +1,6 @@
+{
+    "name": "OMalley.Tienda.Tests",
+    "references": ["OMalley.Tienda.Datos", "Unity.ugui", "Unity.TextMeshPro"],
+    "includePlatforms": ["Editor"],
+    "optionalUnityReferences": ["TestAssemblies"]
+}

@@ -1,0 +1,834 @@
+fileFormatVersion: 2
+guid: b5c24573c6f1bcd458be80dda7114810
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3019985028412158030
+    second: cuadro_0
+  - first:
+      213: 3595823233841488511
+    second: cuadro_1
+  - first:
+      213: 8622973835887689238
+    second: cuadro_2
+  - first:
+      213: -5956072737967492262
+    second: cuadro_3
+  - first:
+      213: -2896053495385782163
+    second: cuadro_4
+  - first:
+      213: -93344850911833725
+    second: cuadro_5
+  - first:
+      213: 26151335410274220
+    second: cuadro_6
+  - first:
+      213: -1852307326811677516
+    second: cuadro_7
+  - first:
+      213: 9082195115019428435
+    second: cuadro_8
+  - first:
+      213: -1239430467661855212
+    second: cuadro_9
+  - first:
+      213: -6754785904746822891
+    second: cuadro_10
+  - first:
+      213: -3268738994435469158
+    second: cuadro_11
+  - first:
+      213: -4442995421497570735
+    second: cuadro_12
+  - first:
+      213: 7510688236151704536
+    second: cuadro_13
+  - first:
+      213: -4502024065059022776
+    second: cuadro_14
+  - first:
+      213: -1377201689576533213
+    second: cuadro_15
+  - first:
+      213: -8397800622230217297
+    second: cuadro_16
+  - first:
+      213: 1584384056006491326
+    second: cuadro_17
+  - first:
+      213: 8827826231776292536
+    second: cuadro_18
+  - first:
+      213: 3299809530870892879
+    second: cuadro_19
+  - first:
+      213: -8136640670205945223
+    second: cuadro_20
+  - first:
+      213: 5876084980517027755
+    second: cuadro_21
+  - first:
+      213: 995493381938962561
+    second: cuadro_22
+  - first:
+      213: -3479107707568655385
+    second: cuadro_23
+  - first:
+      213: -2808964919434028257
+    second: cuadro_24
+  - first:
+      213: -1929492165811496631
+    second: cuadro_25
+  - first:
+      213: 7231822112913429762
+    second: cuadro_26
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1000
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: cuadro_0
+      rect:
+        serializedVersion: 2
+        x: 377
+        y: 1101
+        width: 153
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bfce720e9bd616d0800000000000000
+      internalID: -3019985028412158030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuadro_1
+      rect:
+        serializedVersion: 2
+        x: 535
+        y: 1141
+        width: 75
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f72e7300e2ee6e130800000000000000
+      internalID: 3595823233841488511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuadro_2
+      rect:
+        serializedVersion: 2
+        x: 669
+        y: 1121
+        width: 44
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61eb29b6405faa770800000000000000
+      internalID: 8622973835887689238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuadro_3
+      rect:
+        serializedVersion: 2
+        x: 673
+        y: 1166
+        width: 30
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a533f05c667c75da0800000000000000
+      internalID: -5956072737967492262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuadro_4
+      rect:
+        serializedVersion: 2
+        x: 712
+        y: 1091
+        width: 43
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d68800d90b62fc7d0800000000000000
+      internalID: -2896053495385782163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuadro_5
+      rect:
+        serializedVersion: 2
+        x: 758
+        y: 1099
+        width: 97
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 381d9c74a5f54bef0800000000000000
+      internalID: -93344850911833725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuadro_6
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 1135
+        width: 43
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: caf08814088ec5000800000000000000
+      internalID: 26151335410274220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuadro_7
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 1139
+        width: 35
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bc598adc484b46e0800000000000000
+      internalID: -1852307326811677516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuadro_8
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 1099
+        width: 51
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 352658b66507a0e70800000000000000
+      internalID: 9082195115019428435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuadro_9
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 1121
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41608337e88accee0800000000000000
+      internalID: -1239430467661855212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuadro_10
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 1117
+        width: 55
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51300cd020e2242a0800000000000000
+      internalID: -6754785904746822891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuadro_11
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 1123
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a90d43df33b13a2d0800000000000000
+      internalID: -3268738994435469158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuadro_12
+      rect:
+        serializedVersion: 2
+        x: 772
+        y: 1135
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15a43f2443f4752c0800000000000000
+      internalID: -4442995421497570735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuadro_13
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 1131
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8db078e48235b3860800000000000000
+      internalID: 7510688236151704536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuadro_14
+      rect:
+        serializedVersion: 2
+        x: 882
+        y: 1091
+        width: 27
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84895ef27f89581c0800000000000000
+      internalID: -4502024065059022776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuadro_15
+      rect:
+        serializedVersion: 2
+        x: 986
+        y: 1107
+        width: 23
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32319bc2c5233ece0800000000000000
+      internalID: -1377201689576533213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuadro_16
+      rect:
+        serializedVersion: 2
+        x: 994
+        y: 1123
+        width: 47
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fadd969d3d4057b80800000000000000
+      internalID: -8397800622230217297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuadro_17
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 1101
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebc3f0e87ecdcf510800000000000000
+      internalID: 1584384056006491326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuadro_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 56
+        width: 1248
+        height: 993
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bea6eb9f2db28a70800000000000000
+      internalID: 8827826231776292536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuadro_19
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 764
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f49020209474bcd20800000000000000
+      internalID: 3299809530870892879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuadro_20
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 718
+        width: 20
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97ad0639b68d41f80800000000000000
+      internalID: -8136640670205945223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuadro_21
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 734
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bafb9bd282c0c8150800000000000000
+      internalID: 5876084980517027755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuadro_22
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 566
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18069bed4f3b0dd00800000000000000
+      internalID: 995493381938962561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuadro_23
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 471
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e3fb0b19f9b7bfc0800000000000000
+      internalID: -3479107707568655385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuadro_24
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 403
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1bd99ec94d8409d0800000000000000
+      internalID: -2808964919434028257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuadro_25
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 355
+        width: 26
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94918eb19111935e0800000000000000
+      internalID: -1929492165811496631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuadro_26
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 242
+        width: 23
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 205150755e79c5460800000000000000
+      internalID: 7231822112913429762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      cuadro_0: -3019985028412158030
+      cuadro_1: 3595823233841488511
+      cuadro_10: -6754785904746822891
+      cuadro_11: -3268738994435469158
+      cuadro_12: -4442995421497570735
+      cuadro_13: 7510688236151704536
+      cuadro_14: -4502024065059022776
+      cuadro_15: -1377201689576533213
+      cuadro_16: -8397800622230217297
+      cuadro_17: 1584384056006491326
+      cuadro_18: 8827826231776292536
+      cuadro_19: 3299809530870892879
+      cuadro_2: 8622973835887689238
+      cuadro_20: -8136640670205945223
+      cuadro_21: 5876084980517027755
+      cuadro_22: 995493381938962561
+      cuadro_23: -3479107707568655385
+      cuadro_24: -2808964919434028257
+      cuadro_25: -1929492165811496631
+      cuadro_26: 7231822112913429762
+      cuadro_3: -5956072737967492262
+      cuadro_4: -2896053495385782163
+      cuadro_5: -93344850911833725
+      cuadro_6: 26151335410274220
+      cuadro_7: -1852307326811677516
+      cuadro_8: 9082195115019428435
+      cuadro_9: -1239430467661855212
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

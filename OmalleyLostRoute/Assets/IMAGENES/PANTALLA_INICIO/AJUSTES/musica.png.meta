@@ -1,0 +1,1536 @@
+fileFormatVersion: 2
+guid: cf8de5804d85e4b49832bf5df8850e16
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1938746175346547901
+    second: musica_0
+  - first:
+      213: -8405706448809980990
+    second: musica_1
+  - first:
+      213: 6366958828450496170
+    second: musica_2
+  - first:
+      213: 4125546942715250240
+    second: musica_3
+  - first:
+      213: 5874791183149584738
+    second: musica_4
+  - first:
+      213: 8569065026200564135
+    second: musica_5
+  - first:
+      213: 5637904186464208032
+    second: musica_6
+  - first:
+      213: 7563228872184628013
+    second: musica_7
+  - first:
+      213: -7877106740362707584
+    second: musica_8
+  - first:
+      213: -6903065396926281158
+    second: musica_9
+  - first:
+      213: 3116808353428503703
+    second: musica_10
+  - first:
+      213: -4469638317991898938
+    second: musica_11
+  - first:
+      213: 1584551469359189551
+    second: musica_12
+  - first:
+      213: 2877940546192597524
+    second: musica_13
+  - first:
+      213: -7021964383788593735
+    second: musica_14
+  - first:
+      213: -4924693100401177187
+    second: musica_15
+  - first:
+      213: -3720023647949822305
+    second: musica_16
+  - first:
+      213: -241250233759899334
+    second: musica_17
+  - first:
+      213: 4899990473731745662
+    second: musica_18
+  - first:
+      213: 6698108808446726927
+    second: musica_19
+  - first:
+      213: -2623509345162692997
+    second: musica_20
+  - first:
+      213: 1917226734201290551
+    second: musica_21
+  - first:
+      213: -5576201542691989585
+    second: musica_22
+  - first:
+      213: -3530212751804425579
+    second: musica_23
+  - first:
+      213: -6131240952478706545
+    second: musica_24
+  - first:
+      213: -9044649964519745271
+    second: musica_25
+  - first:
+      213: -1429859632068077101
+    second: musica_26
+  - first:
+      213: 7207987580118639994
+    second: musica_27
+  - first:
+      213: 6154989838245578360
+    second: musica_28
+  - first:
+      213: 6499754712767683829
+    second: musica_29
+  - first:
+      213: -4216265997315395781
+    second: musica_30
+  - first:
+      213: -5924678731447800614
+    second: musica_31
+  - first:
+      213: 860073313900490053
+    second: musica_32
+  - first:
+      213: 1458246514931066588
+    second: musica_33
+  - first:
+      213: -3270850924961264870
+    second: musica_34
+  - first:
+      213: -6578278736101781126
+    second: musica_35
+  - first:
+      213: -1775254804805775820
+    second: musica_36
+  - first:
+      213: -1199017667249672713
+    second: musica_37
+  - first:
+      213: 1786892509575708020
+    second: musica_38
+  - first:
+      213: -3503827690189365838
+    second: musica_39
+  - first:
+      213: -9128442020286709025
+    second: musica_40
+  - first:
+      213: 7071539386404380572
+    second: musica_41
+  - first:
+      213: -4790879395219293229
+    second: musica_42
+  - first:
+      213: -4684696695354033105
+    second: musica_43
+  - first:
+      213: -3586157114743292741
+    second: musica_44
+  - first:
+      213: -5992331951859241512
+    second: musica_45
+  - first:
+      213: 8795921017168038687
+    second: musica_46
+  - first:
+      213: 1228509687474533584
+    second: musica_47
+  - first:
+      213: -2094649286875391060
+    second: musica_48
+  - first:
+      213: -739807616784912810
+    second: musica_49
+  - first:
+      213: 3080127320331994672
+    second: musica_50
+  - first:
+      213: 3071488841285301545
+    second: musica_51
+  - first:
+      213: 1412529135773432650
+    second: musica_52
+  - first:
+      213: -5355846420910559844
+    second: musica_53
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: musica_0
+      rect:
+        serializedVersion: 2
+        x: 505
+        y: 597
+        width: 111
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34362dc10a03815e0800000000000000
+      internalID: -1938746175346547901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: musica_1
+      rect:
+        serializedVersion: 2
+        x: 607
+        y: 691
+        width: 19
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cb8878258ee85b80800000000000000
+      internalID: -8405706448809980990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: musica_2
+      rect:
+        serializedVersion: 2
+        x: 625
+        y: 657
+        width: 40
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aae3455225bfb5850800000000000000
+      internalID: 6366958828450496170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: musica_3
+      rect:
+        serializedVersion: 2
+        x: 658
+        y: 691
+        width: 35
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 046cdb81613e04930800000000000000
+      internalID: 4125546942715250240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: musica_4
+      rect:
+        serializedVersion: 2
+        x: 674
+        y: 618
+        width: 57
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2615a318473778150800000000000000
+      internalID: 5874791183149584738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: musica_5
+      rect:
+        serializedVersion: 2
+        x: 690
+        y: 671
+        width: 97
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a178ef8d3f6be670800000000000000
+      internalID: 8569065026200564135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: musica_6
+      rect:
+        serializedVersion: 2
+        x: 730
+        y: 661
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a403e79cfbdd3e40800000000000000
+      internalID: 5637904186464208032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: musica_7
+      rect:
+        serializedVersion: 2
+        x: 748
+        y: 653
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d230b89669cf5f860800000000000000
+      internalID: 7563228872184628013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: musica_8
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 642
+        width: 94
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08d78d28725eea290800000000000000
+      internalID: -7877106740362707584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: musica_9
+      rect:
+        serializedVersion: 2
+        x: 895
+        y: 622
+        width: 212
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3a0be278926330a0800000000000000
+      internalID: -6903065396926281158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: musica_10
+      rect:
+        serializedVersion: 2
+        x: 1134
+        y: 626
+        width: 192
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79c73131fa0214b20800000000000000
+      internalID: 3116808353428503703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: musica_11
+      rect:
+        serializedVersion: 2
+        x: 1416
+        y: 642
+        width: 118
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c05e9581a7a8f1c0800000000000000
+      internalID: -4469638317991898938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: musica_12
+      rect:
+        serializedVersion: 2
+        x: 601
+        y: 617
+        width: 40
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2e4a738a257df510800000000000000
+      internalID: 1584551469359189551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: musica_13
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 624
+        width: 26
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 412e084cdaf70f720800000000000000
+      internalID: 2877940546192597524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: musica_14
+      rect:
+        serializedVersion: 2
+        x: 873
+        y: 618
+        width: 11
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bd06dec898fc8e90800000000000000
+      internalID: -7021964383788593735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: musica_15
+      rect:
+        serializedVersion: 2
+        x: 883
+        y: 614
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9d45c2a7b9f7abb0800000000000000
+      internalID: -4924693100401177187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: musica_16
+      rect:
+        serializedVersion: 2
+        x: 1542
+        y: 618
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f96e5e3a332df5cc0800000000000000
+      internalID: -3720023647949822305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: musica_17
+      rect:
+        serializedVersion: 2
+        x: 593
+        y: 608
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a31e2cac038e6acf0800000000000000
+      internalID: -241250233759899334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: musica_18
+      rect:
+        serializedVersion: 2
+        x: 824
+        y: 37
+        width: 1196
+        height: 585
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e772495ef53400440800000000000000
+      internalID: 4899990473731745662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: musica_19
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 53
+        width: 545
+        height: 546
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f03d162297674fc50800000000000000
+      internalID: 6698108808446726927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: musica_20
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 433
+        width: 63
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b76f8a8862c679bd0800000000000000
+      internalID: -2623509345162692997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: musica_21
+      rect:
+        serializedVersion: 2
+        x: 1752
+        y: 444
+        width: 9
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73f33fd8e8b5b9a10800000000000000
+      internalID: 1917226734201290551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: musica_22
+      rect:
+        serializedVersion: 2
+        x: 1834
+        y: 307
+        width: 98
+        height: 164
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa7dbdbad3a5d92b0800000000000000
+      internalID: -5576201542691989585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: musica_23
+      rect:
+        serializedVersion: 2
+        x: 1888
+        y: 455
+        width: 78
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59a9423c43a220fc0800000000000000
+      internalID: -3530212751804425579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: musica_24
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 313
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f84dd23a6d479eaa0800000000000000
+      internalID: -6131240952478706545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: musica_25
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 315
+        width: 6
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9091d0327c2fa7280800000000000000
+      internalID: -9044649964519745271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: musica_26
+      rect:
+        serializedVersion: 2
+        x: 1888
+        y: 321
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d959e78d3e182ce0800000000000000
+      internalID: -1429859632068077101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: musica_27
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 256
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a75266ab38ae70460800000000000000
+      internalID: 7207987580118639994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: musica_28
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 264
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87644c8b5aaea6550800000000000000
+      internalID: 6154989838245578360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: musica_29
+      rect:
+        serializedVersion: 2
+        x: 1888
+        y: 244
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fc50bd5974c33a50800000000000000
+      internalID: 6499754712767683829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: musica_30
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 194
+        width: 27
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3f25770a60dc75c0800000000000000
+      internalID: -4216265997315395781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: musica_31
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 181
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adcedb3851057cda0800000000000000
+      internalID: -5924678731447800614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: musica_32
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 132
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54de4d34f189feb00800000000000000
+      internalID: 860073313900490053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: musica_33
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 118
+        width: 20
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd6ea6daa7bbc3410800000000000000
+      internalID: 1458246514931066588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: musica_34
+      rect:
+        serializedVersion: 2
+        x: 585
+        y: 79
+        width: 50
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1b0d68d96a9b92d0800000000000000
+      internalID: -3270850924961264870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: musica_35
+      rect:
+        serializedVersion: 2
+        x: 634
+        y: 98
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a71d52db75245b4a0800000000000000
+      internalID: -6578278736101781126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: musica_36
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 91
+        width: 17
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43e0fb529270d57e0800000000000000
+      internalID: -1775254804805775820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: musica_37
+      rect:
+        serializedVersion: 2
+        x: 714
+        y: 95
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fd6a28c8cb3c5fe0800000000000000
+      internalID: -1199017667249672713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: musica_38
+      rect:
+        serializedVersion: 2
+        x: 1011
+        y: 93
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47df01525415cc810800000000000000
+      internalID: 1786892509575708020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: musica_39
+      rect:
+        serializedVersion: 2
+        x: 1014
+        y: 87
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bdd514a747ef5fc0800000000000000
+      internalID: -3503827690189365838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: musica_40
+      rect:
+        serializedVersion: 2
+        x: 682
+        y: 67
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd2cf0cd852415180800000000000000
+      internalID: -9128442020286709025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: musica_41
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 81
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9f11d5fa97232260800000000000000
+      internalID: 7071539386404380572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: musica_42
+      rect:
+        serializedVersion: 2
+        x: 1003
+        y: 74
+        width: 12
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3db373eb290638db0800000000000000
+      internalID: -4790879395219293229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: musica_43
+      rect:
+        serializedVersion: 2
+        x: 539
+        y: 64
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2cf9f81d2d9cfeb0800000000000000
+      internalID: -4684696695354033105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: musica_44
+      rect:
+        serializedVersion: 2
+        x: 764
+        y: 63
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbc7cfaba196b3ec0800000000000000
+      internalID: -3586157114743292741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: musica_45
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 59
+        width: 18
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dde439a6d5f6dca0800000000000000
+      internalID: -5992331951859241512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: musica_46
+      rect:
+        serializedVersion: 2
+        x: 819
+        y: 68
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1b81b4ff83611a70800000000000000
+      internalID: 8795921017168038687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: musica_47
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 32
+        width: 46
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d4bb054d0b8c0110800000000000000
+      internalID: 1228509687474533584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: musica_48
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 47
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cab54ce429f4ee2e0800000000000000
+      internalID: -2094649286875391060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: musica_49
+      rect:
+        serializedVersion: 2
+        x: 529
+        y: 47
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65e286764ecabb5f0800000000000000
+      internalID: -739807616784912810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: musica_50
+      rect:
+        serializedVersion: 2
+        x: 786
+        y: 51
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0364d578a7fceba20800000000000000
+      internalID: 3080127320331994672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: musica_51
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 49
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 925f264e3de10aa20800000000000000
+      internalID: 3071488841285301545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: musica_52
+      rect:
+        serializedVersion: 2
+        x: 485
+        y: 31
+        width: 26
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4b3aacd3cf4a9310800000000000000
+      internalID: 1412529135773432650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: musica_53
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 24
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9d24128e063ca5b0800000000000000
+      internalID: -5355846420910559844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      musica_0: -1938746175346547901
+      musica_1: -8405706448809980990
+      musica_10: 3116808353428503703
+      musica_11: -4469638317991898938
+      musica_12: 1584551469359189551
+      musica_13: 2877940546192597524
+      musica_14: -7021964383788593735
+      musica_15: -4924693100401177187
+      musica_16: -3720023647949822305
+      musica_17: -241250233759899334
+      musica_18: 4899990473731745662
+      musica_19: 6698108808446726927
+      musica_2: 6366958828450496170
+      musica_20: -2623509345162692997
+      musica_21: 1917226734201290551
+      musica_22: -5576201542691989585
+      musica_23: -3530212751804425579
+      musica_24: -6131240952478706545
+      musica_25: -9044649964519745271
+      musica_26: -1429859632068077101
+      musica_27: 7207987580118639994
+      musica_28: 6154989838245578360
+      musica_29: 6499754712767683829
+      musica_3: 4125546942715250240
+      musica_30: -4216265997315395781
+      musica_31: -5924678731447800614
+      musica_32: 860073313900490053
+      musica_33: 1458246514931066588
+      musica_34: -3270850924961264870
+      musica_35: -6578278736101781126
+      musica_36: -1775254804805775820
+      musica_37: -1199017667249672713
+      musica_38: 1786892509575708020
+      musica_39: -3503827690189365838
+      musica_4: 5874791183149584738
+      musica_40: -9128442020286709025
+      musica_41: 7071539386404380572
+      musica_42: -4790879395219293229
+      musica_43: -4684696695354033105
+      musica_44: -3586157114743292741
+      musica_45: -5992331951859241512
+      musica_46: 8795921017168038687
+      musica_47: 1228509687474533584
+      musica_48: -2094649286875391060
+      musica_49: -739807616784912810
+      musica_5: 8569065026200564135
+      musica_50: 3080127320331994672
+      musica_51: 3071488841285301545
+      musica_52: 1412529135773432650
+      musica_53: -5355846420910559844
+      musica_6: 5637904186464208032
+      musica_7: 7563228872184628013
+      musica_8: -7877106740362707584
+      musica_9: -6903065396926281158
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,747 @@
+fileFormatVersion: 2
+guid: 8cf87e88a717a8748be69c4c6c1b58c9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -873570738717374910
+    second: Edificios_Exterior_0
+  - first:
+      213: 1261207411923004086
+    second: Edificios_Exterior_1
+  - first:
+      213: -3322567057239569883
+    second: Edificios_Exterior_2
+  - first:
+      213: 3586479432033748238
+    second: Edificios_Exterior_3
+  - first:
+      213: -7938546965154896140
+    second: Edificios_Exterior_4
+  - first:
+      213: -2113267828540231636
+    second: Edificios_Exterior_5
+  - first:
+      213: -5426343935599977137
+    second: Edificios_Exterior_6
+  - first:
+      213: -7434510215998548412
+    second: Edificios_Exterior_7
+  - first:
+      213: 3182700344116175559
+    second: Edificios_Exterior_8
+  - first:
+      213: 8056368101060112164
+    second: Edificios_Exterior_9
+  - first:
+      213: -7337396852446162088
+    second: Edificios_Exterior_10
+  - first:
+      213: 4382413281592058430
+    second: Edificios_Exterior_11
+  - first:
+      213: -7707541525384375152
+    second: Edificios_Exterior_12
+  - first:
+      213: 3753994610768127779
+    second: Edificios_Exterior_13
+  - first:
+      213: 3070503213403347772
+    second: Edificios_Exterior_14
+  - first:
+      213: -2566909895729664945
+    second: Edificios_Exterior_15
+  - first:
+      213: 6763950653974237092
+    second: Edificios_Exterior_16
+  - first:
+      213: -395191381746666551
+    second: Edificios_Exterior_17
+  - first:
+      213: -6020910895143290303
+    second: Edificios_Exterior_18
+  - first:
+      213: -1402453870109913757
+    second: Edificios_Exterior_19
+  - first:
+      213: 2753843324966009590
+    second: Edificios_Exterior_20
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Edificios_Exterior_0
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 347
+        width: 146
+        height: 77
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2464390aa0470e3f0800000000000000
+      internalID: -873570738717374910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Edificios_Exterior_1
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 383
+        width: 29
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6baa2cf7575b08110800000000000000
+      internalID: 1261207411923004086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Edificios_Exterior_2
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 420
+        width: 34
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52a02da7dded3e1d0800000000000000
+      internalID: -3322567057239569883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Edificios_Exterior_3
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 383
+        width: 27
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e05cd9c9a0cb5c130800000000000000
+      internalID: 3586479432033748238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Edificios_Exterior_4
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 347
+        width: 146
+        height: 77
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f6ef2d689d94d190800000000000000
+      internalID: -7938546965154896140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Edificios_Exterior_5
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 316
+        width: 46
+        height: 36
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2039944b1a2ca2e0800000000000000
+      internalID: -2113267828540231636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Edificios_Exterior_6
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 316
+        width: 46
+        height: 36
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4dd779c0f0c1b4b0800000000000000
+      internalID: -5426343935599977137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Edificios_Exterior_7
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 319
+        width: 34
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 446d468295053d890800000000000000
+      internalID: -7434510215998548412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Edificios_Exterior_8
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 316
+        width: 46
+        height: 36
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c2ee8da9193b2c20800000000000000
+      internalID: 3182700344116175559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Edificios_Exterior_9
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 316
+        width: 46
+        height: 36
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42fe97b7a18fdcf60800000000000000
+      internalID: 8056368101060112164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Edificios_Exterior_10
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 255
+        width: 98
+        height: 49
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85390e910745c2a90800000000000000
+      internalID: -7337396852446162088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Edificios_Exterior_11
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 271
+        width: 34
+        height: 34
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e32af3c19a571dc30800000000000000
+      internalID: 4382413281592058430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Edificios_Exterior_12
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 255
+        width: 98
+        height: 49
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09454e7a1df490590800000000000000
+      internalID: -7707541525384375152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Edificios_Exterior_13
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 159
+        width: 290
+        height: 98
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 327a09f753ed81430800000000000000
+      internalID: 3753994610768127779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Edificios_Exterior_14
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 47
+        width: 98
+        height: 98
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3b1a94876e9c9a20800000000000000
+      internalID: 3070503213403347772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Edificios_Exterior_15
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 134
+        width: 34
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4c2996cc01806cd0800000000000000
+      internalID: -2566909895729664945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Edificios_Exterior_16
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 47
+        width: 98
+        height: 98
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4afc76868416edd50800000000000000
+      internalID: 6763950653974237092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Edificios_Exterior_17
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 102
+        width: 34
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c3b1b8388ff38af0800000000000000
+      internalID: -395191381746666551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Edificios_Exterior_18
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 64
+        width: 26
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14a74b6e07d617ca0800000000000000
+      internalID: -6020910895143290303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Edificios_Exterior_19
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 48
+        width: 26
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36d0a3ab2ab798ce0800000000000000
+      internalID: -1402453870109913757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Edificios_Exterior_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 352
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fafdafd9ed973620800000000000000
+      internalID: 2753843324966009590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Edificios_Exterior_21
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 90
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ddda1d7f7a9e3746ba073332f2dc6a1
+      internalID: 613121403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Edificios_Exterior_22
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 90
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 51ad3b02b14849b4898b4ae0680b09aa
+      internalID: -1534387628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Edificios_Exterior_23
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 90
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97c1cd7ceeea52f41b686db744dbc8a7
+      internalID: -1881140830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 8b092dae1c9048e4aa8318dfa5723b16
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Edificios_Exterior_0: -873570738717374910
+      Edificios_Exterior_1: 1261207411923004086
+      Edificios_Exterior_10: -7337396852446162088
+      Edificios_Exterior_11: 4382413281592058430
+      Edificios_Exterior_12: -7707541525384375152
+      Edificios_Exterior_13: 3753994610768127779
+      Edificios_Exterior_14: 3070503213403347772
+      Edificios_Exterior_15: -2566909895729664945
+      Edificios_Exterior_16: 6763950653974237092
+      Edificios_Exterior_17: -395191381746666551
+      Edificios_Exterior_18: -6020910895143290303
+      Edificios_Exterior_19: -1402453870109913757
+      Edificios_Exterior_2: -3322567057239569883
+      Edificios_Exterior_20: 2753843324966009590
+      Edificios_Exterior_21: 613121403
+      Edificios_Exterior_22: -1534387628
+      Edificios_Exterior_23: -1881140830
+      Edificios_Exterior_3: 3586479432033748238
+      Edificios_Exterior_4: -7938546965154896140
+      Edificios_Exterior_5: -2113267828540231636
+      Edificios_Exterior_6: -5426343935599977137
+      Edificios_Exterior_7: -7434510215998548412
+      Edificios_Exterior_8: 3182700344116175559
+      Edificios_Exterior_9: 8056368101060112164
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

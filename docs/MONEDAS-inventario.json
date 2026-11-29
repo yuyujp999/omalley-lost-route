@@ -1,0 +1,141 @@
+{
+  "IslaTropical": [
+    {
+      "script": "ContadorMonedas",
+      "objeto": "TextoMonedas",
+      "enabled": 1,
+      "activoLocal": 1,
+      "componente": "753017002"
+    },
+    {
+      "script": "SistemaVidas",
+      "objeto": "HUD",
+      "enabled": 1,
+      "activoLocal": 1,
+      "componente": "1478402476"
+    },
+    {
+      "script": "PausaUI",
+      "objeto": "PanelPausa",
+      "enabled": 1,
+      "activoLocal": 1,
+      "componente": "1497462870"
+    },
+    {
+      "script": "LevelManager",
+      "objeto": "LevelManager",
+      "enabled": 1,
+      "activoLocal": 1,
+      "componente": "1557512044"
+    },
+    {
+      "script": "BanderaFinal",
+      "objeto": "DetectorMeta",
+      "enabled": 1,
+      "activoLocal": 1,
+      "componente": "1700987288"
+    },
+    {
+      "script": "AguaMuerte",
+      "objeto": "DetectorAguaMuerte",
+      "enabled": 1,
+      "activoLocal": 1,
+      "componente": "1981177628"
+    }
+  ],
+  "IslaPirata": [
+    {
+      "script": "BanderaFinal",
+      "objeto": "DetectorMeta",
+      "enabled": 1,
+      "activoLocal": 1,
+      "componente": "297901380"
+    },
+    {
+      "script": "ContadorMonedas",
+      "objeto": "TextoMonedas",
+      "enabled": 1,
+      "activoLocal": 1,
+      "componente": "753017002"
+    },
+    {
+      "script": "PausaUI",
+      "objeto": "PanelPausa",
+      "enabled": 1,
+      "activoLocal": 1,
+      "componente": "796158999"
+    },
+    {
+      "script": "SistemaVidas",
+      "objeto": "HUD",
+      "enabled": 1,
+      "activoLocal": 1,
+      "componente": "1478402476"
+    },
+    {
+      "script": "LevelManager",
+      "objeto": "LevelManager",
+      "enabled": 1,
+      "activoLocal": 1,
+      "componente": "1557512044"
+    },
+    {
+      "script": "PausaUI",
+      "objeto": "BotonPausa",
+      "enabled": 0,
+      "activoLocal": 1,
+      "componente": "1780481140"
+    },
+    {
+      "script": "AguaMuerte",
+      "objeto": "DetectorAguaMuerte",
+      "enabled": 1,
+      "activoLocal": 1,
+      "componente": "1981177628"
+    }
+  ],
+  "IslaTesoro": [
+    {
+      "script": "ContadorMonedas",
+      "objeto": "TextoMonedas",
+      "enabled": 1,
+      "activoLocal": 1,
+      "componente": "753017002"
+    },
+    {
+      "script": "PausaUI",
+      "objeto": "PanelPausa",
+      "enabled": 1,
+      "activoLocal": 1,
+      "componente": "970573964"
+    },
+    {
+      "script": "SistemaVidas",
+      "objeto": "HUD",
+      "enabled": 1,
+      "activoLocal": 1,
+      "componente": "1478402476"
+    },
+    {
+      "script": "LevelManager",
+      "objeto": "LevelManager",
+      "enabled": 1,
+      "activoLocal": 1,
+      "componente": "1557512044"
+    },
+    {
+      "script": "BanderaFinal",
+      "objeto": "DetectorMeta",
+      "enabled": 1,
+      "activoLocal": 1,
+      "componente": "1700987288"
+    },
+    {
+      "script": "AguaMuerte",
+      "objeto": "DetectorAguaMuerte",
+      "enabled": 1,
+      "activoLocal": 1,
+      "componente": "1981177628"
+    }
+  ]
+}

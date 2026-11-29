@@ -1,0 +1,2316 @@
+fileFormatVersion: 2
+guid: 731aafe54f8ff2f4291cfd77ed500aa4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8710521836184815412
+    second: barra_dorada_0
+  - first:
+      213: 1848121892239712048
+    second: barra_dorada_1
+  - first:
+      213: 3152246893889683111
+    second: barra_dorada_2
+  - first:
+      213: 4829766813851496325
+    second: barra_dorada_3
+  - first:
+      213: -1279779460384366595
+    second: barra_dorada_4
+  - first:
+      213: -4474735747871089608
+    second: barra_dorada_5
+  - first:
+      213: -6067283416530557696
+    second: barra_dorada_6
+  - first:
+      213: -3234852264026673024
+    second: barra_dorada_7
+  - first:
+      213: -3142144707641222956
+    second: barra_dorada_8
+  - first:
+      213: -7608282349117305172
+    second: barra_dorada_9
+  - first:
+      213: 5065328097367772299
+    second: barra_dorada_10
+  - first:
+      213: -8294639526294010933
+    second: barra_dorada_11
+  - first:
+      213: -4878346036653162982
+    second: barra_dorada_12
+  - first:
+      213: -2089765238789073303
+    second: barra_dorada_13
+  - first:
+      213: -1358204411563451216
+    second: barra_dorada_14
+  - first:
+      213: -7330390079569164422
+    second: barra_dorada_15
+  - first:
+      213: -8682442134138922421
+    second: barra_dorada_16
+  - first:
+      213: 5685724217571985253
+    second: barra_dorada_17
+  - first:
+      213: -3973420561978491830
+    second: barra_dorada_18
+  - first:
+      213: 83646225776618894
+    second: barra_dorada_19
+  - first:
+      213: 5908532787862301972
+    second: barra_dorada_20
+  - first:
+      213: 8764645886130322306
+    second: barra_dorada_21
+  - first:
+      213: 5597346475684185220
+    second: barra_dorada_22
+  - first:
+      213: -71977151641275915
+    second: barra_dorada_23
+  - first:
+      213: 7150456796620759451
+    second: barra_dorada_24
+  - first:
+      213: -1537470568768178665
+    second: barra_dorada_25
+  - first:
+      213: 4042262489697325670
+    second: barra_dorada_26
+  - first:
+      213: 8965345401250028019
+    second: barra_dorada_27
+  - first:
+      213: 2920085629849705584
+    second: barra_dorada_28
+  - first:
+      213: 7888084073714987574
+    second: barra_dorada_29
+  - first:
+      213: -5454545501226142972
+    second: barra_dorada_30
+  - first:
+      213: -4512541210210258379
+    second: barra_dorada_31
+  - first:
+      213: 4363726098054283356
+    second: barra_dorada_32
+  - first:
+      213: 7041899922846822519
+    second: barra_dorada_33
+  - first:
+      213: 1724028518384414769
+    second: barra_dorada_34
+  - first:
+      213: 4320960640359959752
+    second: barra_dorada_35
+  - first:
+      213: -7881014657632767188
+    second: barra_dorada_36
+  - first:
+      213: 785396856490405102
+    second: barra_dorada_37
+  - first:
+      213: 4344380904127885556
+    second: barra_dorada_38
+  - first:
+      213: -9061712930912872132
+    second: barra_dorada_39
+  - first:
+      213: 8219716800663791579
+    second: barra_dorada_40
+  - first:
+      213: -3906048120188430517
+    second: barra_dorada_41
+  - first:
+      213: -5426371887181890164
+    second: barra_dorada_42
+  - first:
+      213: -4863401683211663547
+    second: barra_dorada_43
+  - first:
+      213: 4468156356357670569
+    second: barra_dorada_44
+  - first:
+      213: -3008574221449411524
+    second: barra_dorada_45
+  - first:
+      213: -8911846702713379221
+    second: barra_dorada_46
+  - first:
+      213: 1797736932035590534
+    second: barra_dorada_47
+  - first:
+      213: -7848256920954305955
+    second: barra_dorada_48
+  - first:
+      213: -295613356992734166
+    second: barra_dorada_49
+  - first:
+      213: 5359553998101696584
+    second: barra_dorada_50
+  - first:
+      213: -4274781628470657504
+    second: barra_dorada_51
+  - first:
+      213: 4213217487628932794
+    second: barra_dorada_52
+  - first:
+      213: -1287466726989466692
+    second: barra_dorada_53
+  - first:
+      213: 2466514722423651378
+    second: barra_dorada_54
+  - first:
+      213: 5225458091745660388
+    second: barra_dorada_55
+  - first:
+      213: -8973483032314582852
+    second: barra_dorada_56
+  - first:
+      213: 3148921177218533106
+    second: barra_dorada_57
+  - first:
+      213: -7915383406787911909
+    second: barra_dorada_58
+  - first:
+      213: -7140683083948244
+    second: barra_dorada_59
+  - first:
+      213: -4064392266618183327
+    second: barra_dorada_60
+  - first:
+      213: -2396893027391260096
+    second: barra_dorada_61
+  - first:
+      213: 309406021029293750
+    second: barra_dorada_62
+  - first:
+      213: -4556091043354391581
+    second: barra_dorada_63
+  - first:
+      213: -6743562268000910662
+    second: barra_dorada_64
+  - first:
+      213: 6590740683055414761
+    second: barra_dorada_65
+  - first:
+      213: 1424717705865057053
+    second: barra_dorada_66
+  - first:
+      213: -8303241916414982957
+    second: barra_dorada_67
+  - first:
+      213: 4708203062836977865
+    second: barra_dorada_68
+  - first:
+      213: 7173253652159166934
+    second: barra_dorada_69
+  - first:
+      213: -4657715428282687232
+    second: barra_dorada_70
+  - first:
+      213: 1414478048010073797
+    second: barra_dorada_71
+  - first:
+      213: 6282756031107046445
+    second: barra_dorada_72
+  - first:
+      213: -7023792073594987900
+    second: barra_dorada_73
+  - first:
+      213: 3894848813530300394
+    second: barra_dorada_74
+  - first:
+      213: -2106873894573573419
+    second: barra_dorada_75
+  - first:
+      213: -2129144382583943596
+    second: barra_dorada_76
+  - first:
+      213: -2923183546735324284
+    second: barra_dorada_77
+  - first:
+      213: -4051650878016231304
+    second: barra_dorada_78
+  - first:
+      213: 8670303962431394921
+    second: barra_dorada_79
+  - first:
+      213: -3627784952965509583
+    second: barra_dorada_80
+  - first:
+      213: 9089316148946237423
+    second: barra_dorada_81
+  - first:
+      213: -2231099854560324306
+    second: barra_dorada_82
+  - first:
+      213: -9130259502019300055
+    second: barra_dorada_83
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: barra_dorada_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 545
+        width: 208
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 437441ea57df1e870800000000000000
+      internalID: 8710521836184815412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_1
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 55
+        width: 2117
+        height: 516
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03f1298b119d5a910800000000000000
+      internalID: 1848121892239712048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_2
+      rect:
+        serializedVersion: 2
+        x: 219
+        y: 532
+        width: 40
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ae7f9249d70fbb20800000000000000
+      internalID: 3152246893889683111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_3
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 562
+        width: 45
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58fa697f357c60340800000000000000
+      internalID: 4829766813851496325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_4
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 561
+        width: 36
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dffd2f08c5f4d3ee0800000000000000
+      internalID: -1279779460384366595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_5
+      rect:
+        serializedVersion: 2
+        x: 652
+        y: 560
+        width: 55
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83cd664ab8b86e1c0800000000000000
+      internalID: -4474735747871089608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_6
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 540
+        width: 35
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 005e316e0edaccba0800000000000000
+      internalID: -6067283416530557696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_7
+      rect:
+        serializedVersion: 2
+        x: 738
+        y: 560
+        width: 52
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08072dd310f7b13d0800000000000000
+      internalID: -3234852264026673024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_8
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 562
+        width: 53
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d8db24490cd464d0800000000000000
+      internalID: -3142144707641222956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_9
+      rect:
+        serializedVersion: 2
+        x: 907
+        y: 562
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cae0dfd8383f96690800000000000000
+      internalID: -7608282349117305172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_10
+      rect:
+        serializedVersion: 2
+        x: 972
+        y: 566
+        width: 43
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8c496a3119ab4640800000000000000
+      internalID: 5065328097367772299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_11
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 520
+        width: 70
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc3c4573c4583ec80800000000000000
+      internalID: -8294639526294010933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_12
+      rect:
+        serializedVersion: 2
+        x: 1143
+        y: 564
+        width: 41
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1e7ad15022ac4cb0800000000000000
+      internalID: -4878346036653162982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_13
+      rect:
+        serializedVersion: 2
+        x: 1251
+        y: 546
+        width: 16
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 966940e5699aff2e0800000000000000
+      internalID: -2089765238789073303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_14
+      rect:
+        serializedVersion: 2
+        x: 1261
+        y: 567
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bc5464a840b62de0800000000000000
+      internalID: -1358204411563451216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_15
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 565
+        width: 25
+        height: 135
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a778b3a8f09354a90800000000000000
+      internalID: -7330390079569164422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_16
+      rect:
+        serializedVersion: 2
+        x: 1397
+        y: 514
+        width: 52
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4ad3cb61e4c18780800000000000000
+      internalID: -8682442134138922421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_17
+      rect:
+        serializedVersion: 2
+        x: 1459
+        y: 550
+        width: 47
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 567c6373d00c7ee40800000000000000
+      internalID: 5685724217571985253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_18
+      rect:
+        serializedVersion: 2
+        x: 1521
+        y: 562
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4cf90c0d039bd8c0800000000000000
+      internalID: -3973420561978491830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_19
+      rect:
+        serializedVersion: 2
+        x: 1543
+        y: 540
+        width: 34
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8da7369ccb292100800000000000000
+      internalID: 83646225776618894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_20
+      rect:
+        serializedVersion: 2
+        x: 1633
+        y: 544
+        width: 32
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41de74c04435ff150800000000000000
+      internalID: 5908532787862301972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_21
+      rect:
+        serializedVersion: 2
+        x: 1747
+        y: 543
+        width: 35
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28bf2e01ff642a970800000000000000
+      internalID: 8764645886130322306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_22
+      rect:
+        serializedVersion: 2
+        x: 1817
+        y: 536
+        width: 35
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 484c0ffa6f4cdad40800000000000000
+      internalID: 5597346475684185220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_23
+      rect:
+        serializedVersion: 2
+        x: 1859
+        y: 546
+        width: 136
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f13a747929400ff0800000000000000
+      internalID: -71977151641275915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_24
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 546
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b91ab5062968b3360800000000000000
+      internalID: 7150456796620759451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_25
+      rect:
+        serializedVersion: 2
+        x: 722
+        y: 514
+        width: 18
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71674ffd9aec9aae0800000000000000
+      internalID: -1537470568768178665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_26
+      rect:
+        serializedVersion: 2
+        x: 738
+        y: 554
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6629b4b4150091830800000000000000
+      internalID: 4042262489697325670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_27
+      rect:
+        serializedVersion: 2
+        x: 907
+        y: 538
+        width: 16
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f9903a542e4b6c70800000000000000
+      internalID: 8965345401250028019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_28
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 551
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07c1ae8b86a368820800000000000000
+      internalID: 2920085629849705584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_29
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 544
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 632b2341caa187d60800000000000000
+      internalID: 7888084073714987574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_30
+      rect:
+        serializedVersion: 2
+        x: 1014
+        y: 538
+        width: 18
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 403f53c14cf8d44b0800000000000000
+      internalID: -5454545501226142972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_31
+      rect:
+        serializedVersion: 2
+        x: 1131
+        y: 537
+        width: 11
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5323b138dab3061c0800000000000000
+      internalID: -4512541210210258379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_32
+      rect:
+        serializedVersion: 2
+        x: 1173
+        y: 518
+        width: 27
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5080a324c11f8c30800000000000000
+      internalID: 4363726098054283356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_33
+      rect:
+        serializedVersion: 2
+        x: 1326
+        y: 546
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 770b2259baad9b160800000000000000
+      internalID: 7041899922846822519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_34
+      rect:
+        serializedVersion: 2
+        x: 1374
+        y: 546
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13032fc9dcafce710800000000000000
+      internalID: 1724028518384414769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_35
+      rect:
+        serializedVersion: 2
+        x: 1662
+        y: 546
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cc89191fc227fb30800000000000000
+      internalID: 4320960640359959752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_36
+      rect:
+        serializedVersion: 2
+        x: 1690
+        y: 544
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c23f62e9ce201a290800000000000000
+      internalID: -7881014657632767188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_37
+      rect:
+        serializedVersion: 2
+        x: 1795
+        y: 550
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eeca1de974a46ea00800000000000000
+      internalID: 785396856490405102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_38
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 530
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f0788f2a675a4c30800000000000000
+      internalID: 4344380904127885556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_39
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 530
+        width: 21
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c39df50b9145e3280800000000000000
+      internalID: -9061712930912872132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_40
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 534
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd720e951ec421270800000000000000
+      internalID: 8219716800663791579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_41
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 528
+        width: 12
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4716980eedeac9c0800000000000000
+      internalID: -3906048120188430517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_42
+      rect:
+        serializedVersion: 2
+        x: 509
+        y: 539
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8d7b5dc487a1b4b0800000000000000
+      internalID: -5426371887181890164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_43
+      rect:
+        serializedVersion: 2
+        x: 513
+        y: 516
+        width: 17
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 547c120cfe9b18cb0800000000000000
+      internalID: -4863401683211663547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_44
+      rect:
+        serializedVersion: 2
+        x: 571
+        y: 539
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a64a956884120e30800000000000000
+      internalID: 4468156356357670569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_45
+      rect:
+        serializedVersion: 2
+        x: 754
+        y: 536
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c344c1a8fa56f36d0800000000000000
+      internalID: -3008574221449411524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_46
+      rect:
+        serializedVersion: 2
+        x: 761
+        y: 536
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b66680014a2c25480800000000000000
+      internalID: -8911846702713379221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_47
+      rect:
+        serializedVersion: 2
+        x: 823
+        y: 518
+        width: 21
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 689f4910738d2f810800000000000000
+      internalID: 1797736932035590534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_48
+      rect:
+        serializedVersion: 2
+        x: 893
+        y: 532
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d52848889e3651390800000000000000
+      internalID: -7848256920954305955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_49
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 530
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2c5691d735c5ebf0800000000000000
+      internalID: -295613356992734166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_50
+      rect:
+        serializedVersion: 2
+        x: 996
+        y: 537
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 840506317f5f06a40800000000000000
+      internalID: 5359553998101696584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_51
+      rect:
+        serializedVersion: 2
+        x: 1165
+        y: 529
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02ef3a6f1cceca4c0800000000000000
+      internalID: -4274781628470657504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_52
+      rect:
+        serializedVersion: 2
+        x: 1272
+        y: 530
+        width: 41
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab6169f7bfa587a30800000000000000
+      internalID: 4213217487628932794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_53
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 516
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb378a545dff12ee0800000000000000
+      internalID: -1287466726989466692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_54
+      rect:
+        serializedVersion: 2
+        x: 1467
+        y: 531
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23c35576212da3220800000000000000
+      internalID: 2466514722423651378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_55
+      rect:
+        serializedVersion: 2
+        x: 1499
+        y: 524
+        width: 13
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4edc033e27e848840800000000000000
+      internalID: 5225458091745660388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_56
+      rect:
+        serializedVersion: 2
+        x: 1698
+        y: 538
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb8e4e4c9b8c77380800000000000000
+      internalID: -8973483032314582852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_57
+      rect:
+        serializedVersion: 2
+        x: 1730
+        y: 538
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f6c0d1802733bb20800000000000000
+      internalID: 3148921177218533106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_58
+      rect:
+        serializedVersion: 2
+        x: 1736
+        y: 538
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1f9261aab8e62290800000000000000
+      internalID: -7915383406787911909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_59
+      rect:
+        serializedVersion: 2
+        x: 1835
+        y: 509
+        width: 23
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2fd3592691a6eff0800000000000000
+      internalID: -7140683083948244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_60
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 513
+        width: 31
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 161e06084c06897c0800000000000000
+      internalID: -4064392266618183327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_61
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 516
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04abbb9ad768cbed0800000000000000
+      internalID: -2396893027391260096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_62
+      rect:
+        serializedVersion: 2
+        x: 738
+        y: 514
+        width: 22
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6be61d6032b3b4400800000000000000
+      internalID: 309406021029293750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_63
+      rect:
+        serializedVersion: 2
+        x: 1237
+        y: 514
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ebc584d55385c0c0800000000000000
+      internalID: -4556091043354391581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_64
+      rect:
+        serializedVersion: 2
+        x: 1458
+        y: 532
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab2041f98dd0a62a0800000000000000
+      internalID: -6743562268000910662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_65
+      rect:
+        serializedVersion: 2
+        x: 1793
+        y: 516
+        width: 9
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9edbb346bb3077b50800000000000000
+      internalID: 6590740683055414761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_66
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 512
+        width: 12
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d13db4b743d95c310800000000000000
+      internalID: 1424717705865057053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_67
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 514
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d483ff2875f4cc80800000000000000
+      internalID: -8303241916414982957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_68
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 514
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c0edc29db5e65140800000000000000
+      internalID: 4708203062836977865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_69
+      rect:
+        serializedVersion: 2
+        x: 877
+        y: 522
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d978bce0348c8360800000000000000
+      internalID: 7173253652159166934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_70
+      rect:
+        serializedVersion: 2
+        x: 962
+        y: 516
+        width: 15
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 001aa50ee787c5fb0800000000000000
+      internalID: -4657715428282687232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_71
+      rect:
+        serializedVersion: 2
+        x: 1109
+        y: 516
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c67a3a5a4c31a310800000000000000
+      internalID: 1414478048010073797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_72
+      rect:
+        serializedVersion: 2
+        x: 1119
+        y: 516
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2c1494a255d03750800000000000000
+      internalID: 6282756031107046445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_73
+      rect:
+        serializedVersion: 2
+        x: 1585
+        y: 514
+        width: 8
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48a9a2d925a768e90800000000000000
+      internalID: -7023792073594987900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_74
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 514
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aef33503c584d0630800000000000000
+      internalID: 3894848813530300394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_75
+      rect:
+        serializedVersion: 2
+        x: 1429
+        y: 512
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5daf5670b51e2c2e0800000000000000
+      internalID: -2106873894573573419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_76
+      rect:
+        serializedVersion: 2
+        x: 1657
+        y: 506
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45ec098f672c372e0800000000000000
+      internalID: -2129144382583943596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_77
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 500
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 483139b4d04ce67d0800000000000000
+      internalID: -2923183546735324284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_78
+      rect:
+        serializedVersion: 2
+        x: 1092
+        y: 500
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87861f53ef4a5c7c0800000000000000
+      internalID: -4051650878016231304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_79
+      rect:
+        serializedVersion: 2
+        x: 1416
+        y: 500
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 964926f348b135870800000000000000
+      internalID: 8670303962431394921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_80
+      rect:
+        serializedVersion: 2
+        x: 1270
+        y: 216
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13ecbfc5ec487adc0800000000000000
+      internalID: -3627784952965509583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_81
+      rect:
+        serializedVersion: 2
+        x: 791
+        y: 95
+        width: 13
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe7792551ecb32e70800000000000000
+      internalID: 9089316148946237423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_82
+      rect:
+        serializedVersion: 2
+        x: 1754
+        y: 69
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e25918ec08a8901e0800000000000000
+      internalID: -2231099854560324306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barra_dorada_83
+      rect:
+        serializedVersion: 2
+        x: 1593
+        y: 24
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 925310b6b5dca4180800000000000000
+      internalID: -9130259502019300055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      barra_dorada_0: 8710521836184815412
+      barra_dorada_1: 1848121892239712048
+      barra_dorada_10: 5065328097367772299
+      barra_dorada_11: -8294639526294010933
+      barra_dorada_12: -4878346036653162982
+      barra_dorada_13: -2089765238789073303
+      barra_dorada_14: -1358204411563451216
+      barra_dorada_15: -7330390079569164422
+      barra_dorada_16: -8682442134138922421
+      barra_dorada_17: 5685724217571985253
+      barra_dorada_18: -3973420561978491830
+      barra_dorada_19: 83646225776618894
+      barra_dorada_2: 3152246893889683111
+      barra_dorada_20: 5908532787862301972
+      barra_dorada_21: 8764645886130322306
+      barra_dorada_22: 5597346475684185220
+      barra_dorada_23: -71977151641275915
+      barra_dorada_24: 7150456796620759451
+      barra_dorada_25: -1537470568768178665
+      barra_dorada_26: 4042262489697325670
+      barra_dorada_27: 8965345401250028019
+      barra_dorada_28: 2920085629849705584
+      barra_dorada_29: 7888084073714987574
+      barra_dorada_3: 4829766813851496325
+      barra_dorada_30: -5454545501226142972
+      barra_dorada_31: -4512541210210258379
+      barra_dorada_32: 4363726098054283356
+      barra_dorada_33: 7041899922846822519
+      barra_dorada_34: 1724028518384414769
+      barra_dorada_35: 4320960640359959752
+      barra_dorada_36: -7881014657632767188
+      barra_dorada_37: 785396856490405102
+      barra_dorada_38: 4344380904127885556
+      barra_dorada_39: -9061712930912872132
+      barra_dorada_4: -1279779460384366595
+      barra_dorada_40: 8219716800663791579
+      barra_dorada_41: -3906048120188430517
+      barra_dorada_42: -5426371887181890164
+      barra_dorada_43: -4863401683211663547
+      barra_dorada_44: 4468156356357670569
+      barra_dorada_45: -3008574221449411524
+      barra_dorada_46: -8911846702713379221
+      barra_dorada_47: 1797736932035590534
+      barra_dorada_48: -7848256920954305955
+      barra_dorada_49: -295613356992734166
+      barra_dorada_5: -4474735747871089608
+      barra_dorada_50: 5359553998101696584
+      barra_dorada_51: -4274781628470657504
+      barra_dorada_52: 4213217487628932794
+      barra_dorada_53: -1287466726989466692
+      barra_dorada_54: 2466514722423651378
+      barra_dorada_55: 5225458091745660388
+      barra_dorada_56: -8973483032314582852
+      barra_dorada_57: 3148921177218533106
+      barra_dorada_58: -7915383406787911909
+      barra_dorada_59: -7140683083948244
+      barra_dorada_6: -6067283416530557696
+      barra_dorada_60: -4064392266618183327
+      barra_dorada_61: -2396893027391260096
+      barra_dorada_62: 309406021029293750
+      barra_dorada_63: -4556091043354391581
+      barra_dorada_64: -6743562268000910662
+      barra_dorada_65: 6590740683055414761
+      barra_dorada_66: 1424717705865057053
+      barra_dorada_67: -8303241916414982957
+      barra_dorada_68: 4708203062836977865
+      barra_dorada_69: 7173253652159166934
+      barra_dorada_7: -3234852264026673024
+      barra_dorada_70: -4657715428282687232
+      barra_dorada_71: 1414478048010073797
+      barra_dorada_72: 6282756031107046445
+      barra_dorada_73: -7023792073594987900
+      barra_dorada_74: 3894848813530300394
+      barra_dorada_75: -2106873894573573419
+      barra_dorada_76: -2129144382583943596
+      barra_dorada_77: -2923183546735324284
+      barra_dorada_78: -4051650878016231304
+      barra_dorada_79: 8670303962431394921
+      barra_dorada_8: -3142144707641222956
+      barra_dorada_80: -3627784952965509583
+      barra_dorada_81: 9089316148946237423
+      barra_dorada_82: -2231099854560324306
+      barra_dorada_83: -9130259502019300055
+      barra_dorada_9: -7608282349117305172
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

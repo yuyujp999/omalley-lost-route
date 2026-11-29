@@ -1,0 +1,821 @@
+fileFormatVersion: 2
+guid: 9bb6317aa0359ce41ba08e26d2e35f22
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1178076594761089979
+    second: banner_isla_completada_0
+  - first:
+      213: 1460478656476915135
+    second: banner_isla_completada_1
+  - first:
+      213: -3843762193087169737
+    second: banner_isla_completada_2
+  - first:
+      213: -3688331408896036574
+    second: banner_isla_completada_3
+  - first:
+      213: 2293784397919048428
+    second: banner_isla_completada_4
+  - first:
+      213: 6733531695612432474
+    second: banner_isla_completada_5
+  - first:
+      213: -5079485605738501669
+    second: banner_isla_completada_6
+  - first:
+      213: -4489600794402666734
+    second: banner_isla_completada_7
+  - first:
+      213: 4904943388214128766
+    second: banner_isla_completada_8
+  - first:
+      213: 6871103326992864301
+    second: banner_isla_completada_9
+  - first:
+      213: 5353156523525909053
+    second: banner_isla_completada_10
+  - first:
+      213: -7324135883741638848
+    second: banner_isla_completada_11
+  - first:
+      213: -1094648622333580833
+    second: banner_isla_completada_12
+  - first:
+      213: -266042993310578481
+    second: banner_isla_completada_13
+  - first:
+      213: 9123844373253831560
+    second: banner_isla_completada_14
+  - first:
+      213: -7949922213244591292
+    second: banner_isla_completada_15
+  - first:
+      213: 6853558052394402900
+    second: banner_isla_completada_16
+  - first:
+      213: -8800002543411810880
+    second: banner_isla_completada_17
+  - first:
+      213: 1199081734364027683
+    second: banner_isla_completada_18
+  - first:
+      213: -2930346826409135237
+    second: banner_isla_completada_19
+  - first:
+      213: 2590781780440364622
+    second: banner_isla_completada_20
+  - first:
+      213: -2427968900989153517
+    second: banner_isla_completada_21
+  - first:
+      213: 7565634267607289540
+    second: banner_isla_completada_22
+  - first:
+      213: 5758511991614226909
+    second: banner_isla_completada_23
+  - first:
+      213: -7361952696738618209
+    second: banner_isla_completada_24
+  - first:
+      213: -840363527685754798
+    second: banner_isla_completada_25
+  - first:
+      213: 1890185189608339495
+    second: banner_isla_completada_26
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: banner_isla_completada_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 2171
+        height: 708
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb3cfe4db6e595010800000000000000
+      internalID: 1178076594761089979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_isla_completada_1
+      rect:
+        serializedVersion: 2
+        x: 873
+        y: 691
+        width: 9
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb5a851a999a44410800000000000000
+      internalID: 1460478656476915135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_isla_completada_2
+      rect:
+        serializedVersion: 2
+        x: 919
+        y: 689
+        width: 19
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73b76f786a638aac0800000000000000
+      internalID: -3843762193087169737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_isla_completada_3
+      rect:
+        serializedVersion: 2
+        x: 1825
+        y: 693
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 221f5de002a60dcc0800000000000000
+      internalID: -3688331408896036574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_isla_completada_4
+      rect:
+        serializedVersion: 2
+        x: 1831
+        y: 691
+        width: 30
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce25c45c1c825df10800000000000000
+      internalID: 2293784397919048428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_isla_completada_5
+      rect:
+        serializedVersion: 2
+        x: 1944
+        y: 672
+        width: 19
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5010d0c66f427d50800000000000000
+      internalID: 6733531695612432474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_isla_completada_6
+      rect:
+        serializedVersion: 2
+        x: 1865
+        y: 83
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd92f3cf0ca0289b0800000000000000
+      internalID: -5079485605738501669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_isla_completada_7
+      rect:
+        serializedVersion: 2
+        x: 1766
+        y: 54
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 217415a4ddbb1b1c0800000000000000
+      internalID: -4489600794402666734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_isla_completada_8
+      rect:
+        serializedVersion: 2
+        x: 1779
+        y: 65
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7077e9260cd11440800000000000000
+      internalID: 4904943388214128766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_isla_completada_9
+      rect:
+        serializedVersion: 2
+        x: 1469
+        y: 17
+        width: 30
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d241a6c32101b5f50800000000000000
+      internalID: 6871103326992864301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_isla_completada_10
+      rect:
+        serializedVersion: 2
+        x: 1582
+        y: 17
+        width: 50
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3aa3d3fe7b3a4a40800000000000000
+      internalID: 5353156523525909053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_isla_completada_11
+      rect:
+        serializedVersion: 2
+        x: 1743
+        y: 37
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04f43eaf7317b5a90800000000000000
+      internalID: -7324135883741638848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_isla_completada_12
+      rect:
+        serializedVersion: 2
+        x: 1777
+        y: 48
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd9afefa0e60fc0f0800000000000000
+      internalID: -1094648622333580833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_isla_completada_13
+      rect:
+        serializedVersion: 2
+        x: 1803
+        y: 47
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc8cdb0ae43de4cf0800000000000000
+      internalID: -266042993310578481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_isla_completada_14
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 25
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88bbdb50e186e9e70800000000000000
+      internalID: 9123844373253831560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_isla_completada_15
+      rect:
+        serializedVersion: 2
+        x: 979
+        y: 17
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 443a1971ed33ca190800000000000000
+      internalID: -7949922213244591292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_isla_completada_16
+      rect:
+        serializedVersion: 2
+        x: 1492
+        y: 25
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4548c78acbabc1f50800000000000000
+      internalID: 6853558052394402900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_isla_completada_17
+      rect:
+        serializedVersion: 2
+        x: 1526
+        y: 21
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cda769af4c10e580800000000000000
+      internalID: -8800002543411810880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_isla_completada_18
+      rect:
+        serializedVersion: 2
+        x: 1751
+        y: 31
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32b5d610c7ef3a010800000000000000
+      internalID: 1199081734364027683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_isla_completada_19
+      rect:
+        serializedVersion: 2
+        x: 1974
+        y: 31
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b73b03746115557d0800000000000000
+      internalID: -2930346826409135237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_isla_completada_20
+      rect:
+        serializedVersion: 2
+        x: 603
+        y: 14
+        width: 27
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e46b3b18d4e44f320800000000000000
+      internalID: 2590781780440364622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_isla_completada_21
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 17
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31f88d2062f1e4ed0800000000000000
+      internalID: -2427968900989153517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_isla_completada_22
+      rect:
+        serializedVersion: 2
+        x: 884
+        y: 15
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ce414d28488ef860800000000000000
+      internalID: 7565634267607289540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_isla_completada_23
+      rect:
+        serializedVersion: 2
+        x: 947
+        y: 7
+        width: 21
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd14efe75285aef40800000000000000
+      internalID: 5758511991614226909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_isla_completada_24
+      rect:
+        serializedVersion: 2
+        x: 1262
+        y: 15
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f946aa1170715d990800000000000000
+      internalID: -7361952696738618209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_isla_completada_25
+      rect:
+        serializedVersion: 2
+        x: 1654
+        y: 20
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 250b812f2dd6654f0800000000000000
+      internalID: -840363527685754798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: banner_isla_completada_26
+      rect:
+        serializedVersion: 2
+        x: 1879
+        y: 17
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7283f425a694b3a10800000000000000
+      internalID: 1890185189608339495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      banner_isla_completada_0: 1178076594761089979
+      banner_isla_completada_1: 1460478656476915135
+      banner_isla_completada_10: 5353156523525909053
+      banner_isla_completada_11: -7324135883741638848
+      banner_isla_completada_12: -1094648622333580833
+      banner_isla_completada_13: -266042993310578481
+      banner_isla_completada_14: 9123844373253831560
+      banner_isla_completada_15: -7949922213244591292
+      banner_isla_completada_16: 6853558052394402900
+      banner_isla_completada_17: -8800002543411810880
+      banner_isla_completada_18: 1199081734364027683
+      banner_isla_completada_19: -2930346826409135237
+      banner_isla_completada_2: -3843762193087169737
+      banner_isla_completada_20: 2590781780440364622
+      banner_isla_completada_21: -2427968900989153517
+      banner_isla_completada_22: 7565634267607289540
+      banner_isla_completada_23: 5758511991614226909
+      banner_isla_completada_24: -7361952696738618209
+      banner_isla_completada_25: -840363527685754798
+      banner_isla_completada_26: 1890185189608339495
+      banner_isla_completada_3: -3688331408896036574
+      banner_isla_completada_4: 2293784397919048428
+      banner_isla_completada_5: 6733531695612432474
+      banner_isla_completada_6: -5079485605738501669
+      banner_isla_completada_7: -4489600794402666734
+      banner_isla_completada_8: 4904943388214128766
+      banner_isla_completada_9: 6871103326992864301
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

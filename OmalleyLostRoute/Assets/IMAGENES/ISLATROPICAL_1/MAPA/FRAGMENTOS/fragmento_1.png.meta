@@ -1,0 +1,1276 @@
+fileFormatVersion: 2
+guid: 15592b78accb1e342822ccfd6031dced
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6865819829269951910
+    second: fragmento_1_0
+  - first:
+      213: -7165520592351573999
+    second: fragmento_1_1
+  - first:
+      213: -3222789115393022559
+    second: fragmento_1_2
+  - first:
+      213: 4619455898919257926
+    second: fragmento_1_3
+  - first:
+      213: -7895243883456061037
+    second: fragmento_1_4
+  - first:
+      213: -6918614586513113254
+    second: fragmento_1_5
+  - first:
+      213: 2309963948948543813
+    second: fragmento_1_6
+  - first:
+      213: -8531425053796979021
+    second: fragmento_1_7
+  - first:
+      213: -2794591075601364697
+    second: fragmento_1_8
+  - first:
+      213: -4132239999630547838
+    second: fragmento_1_9
+  - first:
+      213: 6393311635902528215
+    second: fragmento_1_10
+  - first:
+      213: -2276662514922470063
+    second: fragmento_1_11
+  - first:
+      213: -4254425503398325920
+    second: fragmento_1_12
+  - first:
+      213: -8091631628493805941
+    second: fragmento_1_13
+  - first:
+      213: 4538787424872246206
+    second: fragmento_1_14
+  - first:
+      213: -9140084564856679660
+    second: fragmento_1_15
+  - first:
+      213: -7073148027611631399
+    second: fragmento_1_16
+  - first:
+      213: 408520523684086411
+    second: fragmento_1_17
+  - first:
+      213: -2926203858387605828
+    second: fragmento_1_18
+  - first:
+      213: 1062652218803121569
+    second: fragmento_1_19
+  - first:
+      213: 3773809354807484511
+    second: fragmento_1_20
+  - first:
+      213: 6133833868605380120
+    second: fragmento_1_21
+  - first:
+      213: 8022323550960441475
+    second: fragmento_1_22
+  - first:
+      213: -4907042045338929133
+    second: fragmento_1_23
+  - first:
+      213: 7918120752370601669
+    second: fragmento_1_24
+  - first:
+      213: 1717835584478481882
+    second: fragmento_1_25
+  - first:
+      213: 8462139606581149710
+    second: fragmento_1_26
+  - first:
+      213: 8805044767625229854
+    second: fragmento_1_27
+  - first:
+      213: 8475484842500152363
+    second: fragmento_1_28
+  - first:
+      213: 1647004394688694853
+    second: fragmento_1_29
+  - first:
+      213: -1777555015737075076
+    second: fragmento_1_30
+  - first:
+      213: -5392487269599918340
+    second: fragmento_1_31
+  - first:
+      213: -4916490855276775493
+    second: fragmento_1_32
+  - first:
+      213: 7575004315223123373
+    second: fragmento_1_33
+  - first:
+      213: -8545444696376949360
+    second: fragmento_1_34
+  - first:
+      213: -4447041300794337084
+    second: fragmento_1_35
+  - first:
+      213: 6795004245655646569
+    second: fragmento_1_36
+  - first:
+      213: -3701215806731784843
+    second: fragmento_1_37
+  - first:
+      213: -7485764500584425828
+    second: fragmento_1_38
+  - first:
+      213: -3655408243397904911
+    second: fragmento_1_39
+  - first:
+      213: -3046941269974136374
+    second: fragmento_1_40
+  - first:
+      213: -4090262066664627511
+    second: fragmento_1_41
+  - first:
+      213: -3545891205890354475
+    second: fragmento_1_42
+  - first:
+      213: 3589633359041448286
+    second: fragmento_1_43
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 500
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: fragmento_1_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 511
+        width: 763
+        height: 513
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a5f77f02ca484f50800000000000000
+      internalID: 6865819829269951910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fragmento_1_1
+      rect:
+        serializedVersion: 2
+        x: 765
+        y: 512
+        width: 771
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 118432e5cf4fe8c90800000000000000
+      internalID: -7165520592351573999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fragmento_1_2
+      rect:
+        serializedVersion: 2
+        x: 758
+        y: 951
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a5e007ef5a5643d0800000000000000
+      internalID: -3222789115393022559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fragmento_1_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 39
+        width: 761
+        height: 472
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6474aa64aaa9b1040800000000000000
+      internalID: 4619455898919257926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fragmento_1_4
+      rect:
+        serializedVersion: 2
+        x: 779
+        y: 36
+        width: 757
+        height: 472
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 391a68fc4857e6290800000000000000
+      internalID: -7895243883456061037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fragmento_1_5
+      rect:
+        serializedVersion: 2
+        x: 775
+        y: 881
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5fbc01a0b42cff90800000000000000
+      internalID: -6918614586513113254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fragmento_1_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 745
+        width: 91
+        height: 114
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 549590d09f3ae0020800000000000000
+      internalID: 2309963948948543813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fragmento_1_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 584
+        width: 71
+        height: 172
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3be20907d1a4a9980800000000000000
+      internalID: -8531425053796979021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fragmento_1_8
+      rect:
+        serializedVersion: 2
+        x: 694
+        y: 837
+        width: 19
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 729cd4e193e9739d0800000000000000
+      internalID: -2794591075601364697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fragmento_1_9
+      rect:
+        serializedVersion: 2
+        x: 711
+        y: 741
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2846c572d9557a6c0800000000000000
+      internalID: -4132239999630547838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fragmento_1_10
+      rect:
+        serializedVersion: 2
+        x: 718
+        y: 757
+        width: 21
+        height: 45
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7da77544f0b99b850800000000000000
+      internalID: 6393311635902528215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fragmento_1_11
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 841
+        width: 29
+        height: 31
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1554994418ba760e0800000000000000
+      internalID: -2276662514922470063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fragmento_1_12
+      rect:
+        serializedVersion: 2
+        x: 744
+        y: 789
+        width: 7
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 061949aab8e35f4c0800000000000000
+      internalID: -4254425503398325920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fragmento_1_13
+      rect:
+        serializedVersion: 2
+        x: 754
+        y: 753
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b86af4ab7efb4bf80800000000000000
+      internalID: -8091631628493805941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fragmento_1_14
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 824
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebb258a8d130dfe30800000000000000
+      internalID: 4538787424872246206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fragmento_1_15
+      rect:
+        serializedVersion: 2
+        x: 1479
+        y: 709
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 413dfa6b385e72180800000000000000
+      internalID: -9140084564856679660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fragmento_1_16
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 645
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d03472185127dd90800000000000000
+      internalID: -7073148027611631399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fragmento_1_17
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 629
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8285a9704b5ba500800000000000000
+      internalID: 408520523684086411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fragmento_1_18
+      rect:
+        serializedVersion: 2
+        x: 718
+        y: 494
+        width: 89
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb6ed6038190467d0800000000000000
+      internalID: -2926203858387605828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fragmento_1_19
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 599
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ad6a85109c4fbe00800000000000000
+      internalID: 1062652218803121569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fragmento_1_20
+      rect:
+        serializedVersion: 2
+        x: 750
+        y: 487
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f50a85b1d934f5430800000000000000
+      internalID: 3773809354807484511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fragmento_1_21
+      rect:
+        serializedVersion: 2
+        x: 757
+        y: 457
+        width: 12
+        height: 31
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 816db71b761cf1550800000000000000
+      internalID: 6133833868605380120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fragmento_1_22
+      rect:
+        serializedVersion: 2
+        x: 1456
+        y: 463
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3885f38f3c4055f60800000000000000
+      internalID: 8022323550960441475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fragmento_1_23
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 436
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 318baa5224fa6ebb0800000000000000
+      internalID: -4907042045338929133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fragmento_1_24
+      rect:
+        serializedVersion: 2
+        x: 717
+        y: 435
+        width: 18
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cec2bd4fd0d2ed60800000000000000
+      internalID: 7918120752370601669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fragmento_1_25
+      rect:
+        serializedVersion: 2
+        x: 1430
+        y: 420
+        width: 23
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: add8d53dc5af6d710800000000000000
+      internalID: 1717835584478481882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fragmento_1_26
+      rect:
+        serializedVersion: 2
+        x: 728
+        y: 417
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e00880a432f8f6570800000000000000
+      internalID: 8462139606581149710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fragmento_1_27
+      rect:
+        serializedVersion: 2
+        x: 754
+        y: 395
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e16b6b5a09dc13a70800000000000000
+      internalID: 8805044767625229854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fragmento_1_28
+      rect:
+        serializedVersion: 2
+        x: 1494
+        y: 398
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2cdd682f88fe9570800000000000000
+      internalID: 8475484842500152363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fragmento_1_29
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 279
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54a4de055c55bd610800000000000000
+      internalID: 1647004394688694853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fragmento_1_30
+      rect:
+        serializedVersion: 2
+        x: 750
+        y: 255
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7a174e812bd457e0800000000000000
+      internalID: -1777555015737075076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fragmento_1_31
+      rect:
+        serializedVersion: 2
+        x: 1478
+        y: 247
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf64eaf16690a25b0800000000000000
+      internalID: -5392487269599918340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fragmento_1_32
+      rect:
+        serializedVersion: 2
+        x: 1502
+        y: 235
+        width: 9
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb775c5ad9d15cbb0800000000000000
+      internalID: -4916490855276775493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fragmento_1_33
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 208
+        width: 23
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da5ece46a42df1960800000000000000
+      internalID: 7575004315223123373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fragmento_1_34
+      rect:
+        serializedVersion: 2
+        x: 718
+        y: 185
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 095c4b8035b786980800000000000000
+      internalID: -8545444696376949360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fragmento_1_35
+      rect:
+        serializedVersion: 2
+        x: 758
+        y: 149
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c899a49f7fe842c0800000000000000
+      internalID: -4447041300794337084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fragmento_1_36
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 79
+        width: 16
+        height: 25
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96173952c54bc4e50800000000000000
+      internalID: 6795004245655646569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fragmento_1_37
+      rect:
+        serializedVersion: 2
+        x: 747
+        y: 98
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57de0ba65d3a2acc0800000000000000
+      internalID: -3701215806731784843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fragmento_1_38
+      rect:
+        serializedVersion: 2
+        x: 735
+        y: 63
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c969f6619d83d1890800000000000000
+      internalID: -7485764500584425828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fragmento_1_39
+      rect:
+        serializedVersion: 2
+        x: 758
+        y: 47
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f5bb3fd191654dc0800000000000000
+      internalID: -3655408243397904911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fragmento_1_40
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 42
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac9c6bfee0717b5d0800000000000000
+      internalID: -3046941269974136374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fragmento_1_41
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 19
+        width: 29
+        height: 41
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c2233e42587c37c0800000000000000
+      internalID: -4090262066664627511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fragmento_1_42
+      rect:
+        serializedVersion: 2
+        x: 752
+        y: 9
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d259b43cb67acec0800000000000000
+      internalID: -3545891205890354475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fragmento_1_43
+      rect:
+        serializedVersion: 2
+        x: 766
+        y: 8
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e59ce877580f0d130800000000000000
+      internalID: 3589633359041448286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 3d8dc63a60555164eb519027219c7eee
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      fragmento_1_0: 6865819829269951910
+      fragmento_1_1: -7165520592351573999
+      fragmento_1_10: 6393311635902528215
+      fragmento_1_11: -2276662514922470063
+      fragmento_1_12: -4254425503398325920
+      fragmento_1_13: -8091631628493805941
+      fragmento_1_14: 4538787424872246206
+      fragmento_1_15: -9140084564856679660
+      fragmento_1_16: -7073148027611631399
+      fragmento_1_17: 408520523684086411
+      fragmento_1_18: -2926203858387605828
+      fragmento_1_19: 1062652218803121569
+      fragmento_1_2: -3222789115393022559
+      fragmento_1_20: 3773809354807484511
+      fragmento_1_21: 6133833868605380120
+      fragmento_1_22: 8022323550960441475
+      fragmento_1_23: -4907042045338929133
+      fragmento_1_24: 7918120752370601669
+      fragmento_1_25: 1717835584478481882
+      fragmento_1_26: 8462139606581149710
+      fragmento_1_27: 8805044767625229854
+      fragmento_1_28: 8475484842500152363
+      fragmento_1_29: 1647004394688694853
+      fragmento_1_3: 4619455898919257926
+      fragmento_1_30: -1777555015737075076
+      fragmento_1_31: -5392487269599918340
+      fragmento_1_32: -4916490855276775493
+      fragmento_1_33: 7575004315223123373
+      fragmento_1_34: -8545444696376949360
+      fragmento_1_35: -4447041300794337084
+      fragmento_1_36: 6795004245655646569
+      fragmento_1_37: -3701215806731784843
+      fragmento_1_38: -7485764500584425828
+      fragmento_1_39: -3655408243397904911
+      fragmento_1_4: -7895243883456061037
+      fragmento_1_40: -3046941269974136374
+      fragmento_1_41: -4090262066664627511
+      fragmento_1_42: -3545891205890354475
+      fragmento_1_43: 3589633359041448286
+      fragmento_1_5: -6918614586513113254
+      fragmento_1_6: 2309963948948543813
+      fragmento_1_7: -8531425053796979021
+      fragmento_1_8: -2794591075601364697
+      fragmento_1_9: -4132239999630547838
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

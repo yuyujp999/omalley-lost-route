@@ -1,79 +1,112 @@
-name: Build O'Malley Lost Route
-
+﻿name: Build O'Malley Lost Route
 on:
   push:
-    branches:
-      - main
-      - develop
-      - multimedia
-
+    branches: [develop]
+    tags: ['v*']
+  pull_request:
+    branches: [develop]
   workflow_dispatch:
-
+permissions:
+  contents: read
+concurrency:
+  group: unity-build-omalley
+  cancel-in-progress: false
 jobs:
-  build:
-    name: Build Windows
+  validate:
+    name: Validar infraestructura
     runs-on: ubuntu-latest
-
     steps:
-      - name: Liberar espacio en disco
-        uses: jlumbroso/free-disk-space@v2
+      - uses: actions/checkout@v4
         with:
-          tool-cache: true
-          android: false
-          dotnet: true
-          haskell: true
-          large-packages: true
-          docker-images: true
-          swap-storage: true
-
-      - name: Descargar repositorio
-        uses: actions/checkout@v4
+          persist-credentials: false
+      - name: Comprobar sintaxis Python
+        run: |
+          python - <<'PY'
+          import ast, pathlib
+          for file in pathlib.Path('.github/scripts').glob('*.py'):
+              ast.parse(file.read_text(encoding='utf-8-sig'), filename=str(file))
+          print('Python syntax OK')
+          PY
+  build:
+    name: Compilar y validar en Unity
+    needs: validate
+    if: ${{ github.event_name != 'pull_request' && vars.UNITY_BUILDS_ENABLED == 'true' && (github.ref == 'refs/heads/develop' || startsWith(github.ref, 'refs/tags/v')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 135
+    outputs:
+      build_number: ${{ steps.unity.outputs.build_number }}
+      revision: ${{ steps.revision.outputs.sha }}
+    env:
+      UNITY_SERVICE_ACCOUNT_KEY_ID: ${{ secrets.UNITY_SERVICE_ACCOUNT_KEY_ID }}
+      UNITY_SERVICE_ACCOUNT_SECRET_KEY: ${{ secrets.UNITY_SERVICE_ACCOUNT_SECRET_KEY }}
+    steps:
+      - uses: actions/checkout@v4
         with:
           lfs: true
-
-      - name: Construir juego
-        uses: game-ci/unity-builder@v4
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validar revision y etiqueta
+        id: revision
+        shell: bash
+        run: |
+          sha=$(git rev-parse HEAD)
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            tag="${GITHUB_REF#refs/tags/}"
+            [[ "$tag" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-beta\.(0|[1-9][0-9]*))?$ ]] || { echo 'Etiqueta no admitida'; exit 1; }
+            git merge-base --is-ancestor "$sha" refs/remotes/origin/develop || { echo 'El commit no pertenece a develop'; exit 1; }
+          fi
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+      - name: Preparar entorno
         env:
-          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
-          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
-          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          BUILD_COMMIT: ${{ steps.revision.outputs.sha }}
+        run: python .github/scripts/prepare-unity-build.py
+      - name: Ejecutar o recuperar compilacion y validar pruebas
+        id: unity
+        env:
+          BUILD_COMMIT: ${{ steps.revision.outputs.sha }}
+        run: python .github/scripts/run-unity-tests.py
+      - name: Validar ZIP y SHA-256
+        run: python .github/scripts/package-unity-build.py
+  release:
+    name: Publicar version autorizada
+    needs: build
+    # Bloqueo deliberado: retirar solo con autorizacion expresa.
+    if: ${{ false }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      UNITY_SERVICE_ACCOUNT_KEY_ID: ${{ secrets.UNITY_SERVICE_ACCOUNT_KEY_ID }}
+      UNITY_SERVICE_ACCOUNT_SECRET_KEY: ${{ secrets.UNITY_SERVICE_ACCOUNT_SECRET_KEY }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      ENABLE_RELEASE_PUBLICATION: 'true'
+      VERIFIED_BUILD_NUMBER: ${{ needs.build.outputs.build_number }}
+      VERIFIED_BUILD_SHA: ${{ needs.build.outputs.revision }}
+    steps:
+      - uses: actions/checkout@v4
         with:
-          projectPath: OmalleyLostRoute
-          targetPlatform: StandaloneWindows64
-          versioning: None
-
-      - name: Guardar ejecutable
-        uses: actions/upload-artifact@v4
-        with:
-          name: OMalley-Lost-Route-Windows
-          path: build/StandaloneWindows64
-
+          persist-credentials: false
+      - name: Revalidar y publicar
+        run: python .github/scripts/package-unity-build.py --publish
   notify:
     name: Notificar resultado en Discord
-    needs: build
-    if: always()
+    needs: [build, release]
+    if: ${{ always() && needs.build.result != 'skipped' }}
     runs-on: ubuntu-latest
-
+    env:
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+      BUILD_STATUS: ${{ needs.build.result }}
+      RELEASE_STATUS: ${{ needs.release.result }}
+      BRANCH_NAME: ${{ github.ref_name }}
+      COMMIT_SHA: ${{ github.sha }}
+      REPOSITORY: ${{ github.repository }}
+      RUN_ID: ${{ github.run_id }}
     steps:
-      - name: Enviar notificación
-        env:
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-          BUILD_STATUS: ${{ needs.build.result }}
-          BRANCH_NAME: ${{ github.ref_name }}
-          COMMIT_SHA: ${{ github.sha }}
-          ACTOR: ${{ github.actor }}
-          REPOSITORY: ${{ github.repository }}
+      - name: Enviar notificacion
         run: |
-          MESSAGE="Proyecto: O'Malley Lost Route
-          Estado de compilación: ${BUILD_STATUS}
-          Rama: ${BRANCH_NAME}
-          Commit: ${COMMIT_SHA}
-          Autor: ${ACTOR}
-          Repositorio: ${REPOSITORY}"
-
-          PAYLOAD=$(jq -n --arg content "$MESSAGE" '{content: $content}')
-
-          curl --fail-with-body -sS \
-            -H "Content-Type: application/json" \
-            -d "$PAYLOAD" \
-            "$DISCORD_WEBHOOK_URL"
+          PAYLOAD=$(jq -n --arg content "Proyecto: O'Malley Lost Route
+          Compilacion: ${BUILD_STATUS}; liberacion: ${RELEASE_STATUS}
+          Referencia: ${BRANCH_NAME}; commit: ${COMMIT_SHA}
+          https://github.com/${REPOSITORY}/actions/runs/${RUN_ID}" '{content: $content}')
+          curl --fail-with-body -sS -H 'Content-Type: application/json' -d "$PAYLOAD" "$DISCORD_WEBHOOK_URL"

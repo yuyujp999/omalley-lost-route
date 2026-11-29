@@ -1,0 +1,860 @@
+fileFormatVersion: 2
+guid: 89c4af9a6f87c7d4bb423c7429710859
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4495231564664058039
+    second: separador_creditos_0
+  - first:
+      213: -8076016819487530073
+    second: separador_creditos_1
+  - first:
+      213: -8225816942742958711
+    second: separador_creditos_2
+  - first:
+      213: -8206952237025271497
+    second: separador_creditos_3
+  - first:
+      213: -5251825731199521397
+    second: separador_creditos_4
+  - first:
+      213: -7491932671981661862
+    second: separador_creditos_5
+  - first:
+      213: 8630957000609057888
+    second: separador_creditos_6
+  - first:
+      213: -7529832991034478160
+    second: separador_creditos_7
+  - first:
+      213: 6535438287181286974
+    second: separador_creditos_8
+  - first:
+      213: -8768398915702629198
+    second: separador_creditos_9
+  - first:
+      213: 2617806179225899269
+    second: separador_creditos_10
+  - first:
+      213: -1987264660353748756
+    second: separador_creditos_11
+  - first:
+      213: -905378828292555137
+    second: separador_creditos_12
+  - first:
+      213: 4523545684810313376
+    second: separador_creditos_13
+  - first:
+      213: 1439511957520585216
+    second: separador_creditos_14
+  - first:
+      213: -8740056996928415617
+    second: separador_creditos_15
+  - first:
+      213: 6378269392761625127
+    second: separador_creditos_16
+  - first:
+      213: 5553900022750477300
+    second: separador_creditos_17
+  - first:
+      213: -7998052413357398427
+    second: separador_creditos_18
+  - first:
+      213: 2758316539794620118
+    second: separador_creditos_19
+  - first:
+      213: -6843153796430030231
+    second: separador_creditos_20
+  - first:
+      213: 8425903926480085298
+    second: separador_creditos_21
+  - first:
+      213: -5363229626632709047
+    second: separador_creditos_22
+  - first:
+      213: 7876212900155749608
+    second: separador_creditos_23
+  - first:
+      213: -4259990977155748956
+    second: separador_creditos_24
+  - first:
+      213: 6760673537946508200
+    second: separador_creditos_25
+  - first:
+      213: 3982172324875263007
+    second: separador_creditos_26
+  - first:
+      213: -5076104481182224516
+    second: separador_creditos_27
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: separador_creditos_0
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 0
+        width: 2113
+        height: 640
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b0bce29a45426e30800000000000000
+      internalID: 4495231564664058039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: separador_creditos_1
+      rect:
+        serializedVersion: 2
+        x: 1181
+        y: 564
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a3ad52cd793cef80800000000000000
+      internalID: -8076016819487530073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: separador_creditos_2
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 521
+        width: 21
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98d8a64a21708dd80800000000000000
+      internalID: -8225816942742958711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: separador_creditos_3
+      rect:
+        serializedVersion: 2
+        x: 1309
+        y: 530
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 731e2873c6c0b1e80800000000000000
+      internalID: -8206952237025271497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: separador_creditos_4
+      rect:
+        serializedVersion: 2
+        x: 1904
+        y: 522
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8da895a254cd17b0800000000000000
+      internalID: -5251825731199521397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: separador_creditos_5
+      rect:
+        serializedVersion: 2
+        x: 473
+        y: 484
+        width: 15
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a51d365cdee470890800000000000000
+      internalID: -7491932671981661862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: separador_creditos_6
+      rect:
+        serializedVersion: 2
+        x: 481
+        y: 512
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06c49fcc9a157c770800000000000000
+      internalID: 8630957000609057888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: separador_creditos_7
+      rect:
+        serializedVersion: 2
+        x: 565
+        y: 500
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b17f571ac8a08790800000000000000
+      internalID: -7529832991034478160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: separador_creditos_8
+      rect:
+        serializedVersion: 2
+        x: 595
+        y: 511
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3e8de6fe7a82ba50800000000000000
+      internalID: 6535438287181286974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: separador_creditos_9
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 498
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bcdf94a4a3605680800000000000000
+      internalID: -8768398915702629198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: separador_creditos_10
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 490
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 501159ba9d0545420800000000000000
+      internalID: 2617806179225899269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: separador_creditos_11
+      rect:
+        serializedVersion: 2
+        x: 617
+        y: 481
+        width: 25
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce07de40251db64e0800000000000000
+      internalID: -1987264660353748756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: separador_creditos_12
+      rect:
+        serializedVersion: 2
+        x: 732
+        y: 498
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7e7678a0c27f63f0800000000000000
+      internalID: -905378828292555137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: separador_creditos_13
+      rect:
+        serializedVersion: 2
+        x: 786
+        y: 472
+        width: 30
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0aeae5465dcd6ce30800000000000000
+      internalID: 4523545684810313376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: separador_creditos_14
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 500
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00211fd9f7c2af310800000000000000
+      internalID: 1439511957520585216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: separador_creditos_15
+      rect:
+        serializedVersion: 2
+        x: 1423
+        y: 479
+        width: 24
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f781a65d77415b680800000000000000
+      internalID: -8740056996928415617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: separador_creditos_16
+      rect:
+        serializedVersion: 2
+        x: 1448
+        y: 498
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72a9d4d183a248850800000000000000
+      internalID: 6378269392761625127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: separador_creditos_17
+      rect:
+        serializedVersion: 2
+        x: 1488
+        y: 500
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fb731615aa631d40800000000000000
+      internalID: 5553900022750477300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: separador_creditos_18
+      rect:
+        serializedVersion: 2
+        x: 1906
+        y: 498
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56660ee94b5310190800000000000000
+      internalID: -7998052413357398427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: separador_creditos_19
+      rect:
+        serializedVersion: 2
+        x: 1931
+        y: 498
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6defa8c5742874620800000000000000
+      internalID: 2758316539794620118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: separador_creditos_20
+      rect:
+        serializedVersion: 2
+        x: 1939
+        y: 500
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96a1c64f0eb3801a0800000000000000
+      internalID: -6843153796430030231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: separador_creditos_21
+      rect:
+        serializedVersion: 2
+        x: 2019
+        y: 490
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2312a619af2dee470800000000000000
+      internalID: 8425903926480085298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: separador_creditos_22
+      rect:
+        serializedVersion: 2
+        x: 1321
+        y: 208
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94cd4b7f11bf195b0800000000000000
+      internalID: -5363229626632709047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: separador_creditos_23
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 146
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e4f12917eded4d60800000000000000
+      internalID: 7876212900155749608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: separador_creditos_24
+      rect:
+        serializedVersion: 2
+        x: 822
+        y: 140
+        width: 48
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ab2344d6c871e4c0800000000000000
+      internalID: -4259990977155748956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: separador_creditos_25
+      rect:
+        serializedVersion: 2
+        x: 909
+        y: 129
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ab5faf53ccb2dd50800000000000000
+      internalID: 6760673537946508200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: separador_creditos_26
+      rect:
+        serializedVersion: 2
+        x: 993
+        y: 101
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1cd49a81a4834730800000000000000
+      internalID: 3982172324875263007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: separador_creditos_27
+      rect:
+        serializedVersion: 2
+        x: 1046
+        y: 81
+        width: 21
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7f6d546edd0e89b0800000000000000
+      internalID: -5076104481182224516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      separador_creditos_0: 4495231564664058039
+      separador_creditos_1: -8076016819487530073
+      separador_creditos_10: 2617806179225899269
+      separador_creditos_11: -1987264660353748756
+      separador_creditos_12: -905378828292555137
+      separador_creditos_13: 4523545684810313376
+      separador_creditos_14: 1439511957520585216
+      separador_creditos_15: -8740056996928415617
+      separador_creditos_16: 6378269392761625127
+      separador_creditos_17: 5553900022750477300
+      separador_creditos_18: -7998052413357398427
+      separador_creditos_19: 2758316539794620118
+      separador_creditos_2: -8225816942742958711
+      separador_creditos_20: -6843153796430030231
+      separador_creditos_21: 8425903926480085298
+      separador_creditos_22: -5363229626632709047
+      separador_creditos_23: 7876212900155749608
+      separador_creditos_24: -4259990977155748956
+      separador_creditos_25: 6760673537946508200
+      separador_creditos_26: 3982172324875263007
+      separador_creditos_27: -5076104481182224516
+      separador_creditos_3: -8206952237025271497
+      separador_creditos_4: -5251825731199521397
+      separador_creditos_5: -7491932671981661862
+      separador_creditos_6: 8630957000609057888
+      separador_creditos_7: -7529832991034478160
+      separador_creditos_8: 6535438287181286974
+      separador_creditos_9: -8768398915702629198
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
