@@ -3,7 +3,7 @@ on:
   push:
     branches: [develop]
     paths-ignore:
-      - '**.md'
+      - "**.md"
   workflow_dispatch:
 permissions:
   contents: read
@@ -29,7 +29,7 @@ jobs:
         run: python .github/scripts/diagnose-unity-api.py
   build:
     name: Unity Build Automation
-    if: ${{ false }}
+    if: ${{ github.ref == 'refs/heads/develop' && vars.UNITY_BUILDS_ENABLED == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 135
     env:

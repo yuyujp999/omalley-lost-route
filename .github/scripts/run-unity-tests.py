@@ -12,7 +12,7 @@ if os.environ.get('GITHUB_REF') != 'refs/heads/develop' or not re.fullmatch(r'[a
 recent = request(PATH + '/builds?per_page=50&page=1')
 if not isinstance(recent, list):
     sys.exit('Unexpected build list response')
-active = {'queued', 'assignedtobuilder', 'started', 'running', 'inprogress'}
+active = {'queued', 'senttobuilder', 'assignedtobuilder', 'started', 'running', 'inprogress', 'building'}
 for item in recent:
     if str(item.get('buildStatus', '')).lower() in active:
         sys.exit('A build is already active; no new build requested')
