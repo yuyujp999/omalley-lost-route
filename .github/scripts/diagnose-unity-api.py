@@ -1,26 +1,28 @@
 ﻿#!/usr/bin/env python3
-"""Read-only verification of service-account access to the existing target and build."""
+"""Read-only verification of service-account access, without historic build IDs."""
 from unity_api import PATH, request
 
 
 def main():
     target = request(PATH)
+    if not isinstance(target, dict):
+        raise SystemExit('Unexpected target response')
     print('Target: readable')
-    build = request(PATH + '/builds/3')
-    print('Build #3: readable')
-    print('Build status:', build.get('buildStatus', 'not reported'))
-    print('Built revision:', build.get('lastBuiltRevision', 'not reported'))
-    tests = build.get('testResults') or {}
-    for key, label in [('unit_test_editmode', 'EditMode'), ('unit_test_playmode', 'PlayMode')]:
-        item = tests.get(key) or {}
-        print(f"{label}: passed={item.get('passed', 'not reported')}, failed={item.get('failed', 'not reported')}")
-    links = build.get('links') or {}
-    artifacts = links.get('artifacts') or []
-    primary = links.get('download_primary') or {}
-    print('Artifact metadata entries:', len(artifacts) if isinstance(artifacts, list) else 'unexpected format')
-    print('Primary download link present:', bool(primary.get('href')) if isinstance(primary, dict) else False)
-    if not isinstance(target, dict) or not isinstance(build, dict):
-        raise SystemExit('Unexpected API response')
+    builds = request(PATH + '/builds?per_page=1&page=1')
+    if not isinstance(builds, list):
+        raise SystemExit('Unexpected build list response')
+    print('Recent build list: readable; count on page:', len(builds))
+    if builds:
+        number = builds[0].get('build')
+        if type(number) is not int:
+            raise SystemExit('Unexpected build number')
+        build = request(PATH + f'/builds/{number}')
+        print('Most recent build readable:', number)
+        print('Build status:', build.get('buildStatus', 'not reported'))
+        for key, label in [('unit_test_editmode', 'EditMode'), ('unit_test_playmode', 'PlayMode')]:
+            item = (build.get('testResults') or {}).get(key) or {}
+            print(f"{label}: passed={item.get('passed', 'not reported')}, failed={item.get('failed', 'not reported')}")
+        print('Primary artifact metadata present:', bool(((build.get('links') or {}).get('download_primary') or {}).get('href')))
 
 
 if __name__ == '__main__':
