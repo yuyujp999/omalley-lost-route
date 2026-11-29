@@ -1,39 +1,43 @@
-﻿import base64
+﻿#!/usr/bin/env python3
+import hashlib
 import json
 import os
-import urllib.error
-import urllib.parse
-import urllib.request
+import pathlib
+import sys
+import zipfile
+from unity_api import PATH, request, download_artifact
 
-BASE = 'https://build-automation.services.api.unity.com/v2'
-ORG = '4674257145154'
-PROJECT = 'a55627ec-09d8-4b7a-97d4-cb272794dadf'
-TARGET = 'omalley-windows-develop'
-PATH = f'/orgs/{ORG}/projects/{PROJECT}/buildtargets/{TARGET}'
+state = pathlib.Path(os.environ['RUNNER_TEMP']) / 'unity-build-result.json'
+info = json.loads(state.read_text(encoding='utf-8'))
 
-class SafeRedirect(urllib.request.HTTPRedirectHandler):
-    def redirect_request(self, req, fp, code, msg, headers, newurl):
-        new = super().redirect_request(req, fp, code, msg, headers, newurl)
-        if new and urllib.parse.urlparse(newurl).netloc != urllib.parse.urlparse(req.full_url).netloc:
-            new.remove_header('Authorization')
-            new.unredirected_hdrs.pop('Authorization', None)
-        return new
+build = request(PATH + f"/builds/{info['build']}")
 
-def request(path, payload=None, binary=False):
-    key = os.environ['UNITY_SERVICE_ACCOUNT_KEY_ID']
-    secret = os.environ['UNITY_SERVICE_ACCOUNT_SECRET_KEY']
-    url = urllib.parse.urljoin(BASE + '/', path.lstrip('/'))
-    parsed = urllib.parse.urlparse(url)
-    if parsed.scheme != 'https' or parsed.netloc != 'build-automation.services.api.unity.com':
-        raise ValueError('Refusing to send credentials to another host')
-    token = base64.b64encode((key + ':' + secret).encode()).decode()
-    data = None if payload is None else json.dumps(payload).encode()
-    req = urllib.request.Request(url, data=data, headers={'Authorization':'Basic ' + token, 'Content-Type':'application/json'})
-    try:
-        with urllib.request.build_opener(SafeRedirect()).open(req, timeout=90) as response:
-            result = response.read()
-    except urllib.error.HTTPError as exc:
-        raise RuntimeError(f'Unity API returned HTTP {exc.code}') from None
-    except urllib.error.URLError:
-        raise RuntimeError('Unity API network error; request outcome may be unknown') from None
-    return result if binary else json.loads(result)
+if str(build.get('lastBuiltRevision', '')).lower() != info['sha']:
+    sys.exit('Artifact commit mismatch')
+
+links = build.get('links') or {}
+primary = links.get('download_primary') or {}
+href = primary.get('href')
+
+if not isinstance(href, str) or not href:
+    sys.exit('Primary artifact download endpoint missing')
+
+content = download_artifact(href)
+
+output = pathlib.Path(os.environ['RUNNER_TEMP']) / 'omalley-diagnostic.zip'
+output.write_bytes(content)
+
+with zipfile.ZipFile(output) as archive:
+    names = set(archive.namelist())
+
+    if not any(n.lower().endswith('.exe') and '/' not in n for n in names):
+        sys.exit('Windows executable missing')
+
+    if 'UnityPlayer.dll' not in names or not any('_Data/globalgamemanagers' in n for n in names):
+        sys.exit('Required Unity files missing')
+
+    if archive.testzip() is not None:
+        sys.exit('ZIP integrity check failed')
+
+print('Artifact SHA-256: ' + hashlib.sha256(content).hexdigest())
+print('Artifact verified in runner temporary storage; publication disabled.')

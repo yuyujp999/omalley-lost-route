@@ -1,57 +1,110 @@
 name: Build O'Malley Lost Route
+
 on:
   push:
     branches: [develop]
     paths-ignore:
       - "**.md"
   workflow_dispatch:
+
 permissions:
   contents: read
+
 concurrency:
   group: unity-build-develop
   cancel-in-progress: false
+
 jobs:
   diagnose:
     name: Diagnostico Unity API (solo lectura)
     if: ${{ github.ref == 'refs/heads/develop' && github.event_name == 'push' }}
     runs-on: ubuntu-latest
+
     permissions:
       contents: read
+
     env:
       UNITY_SERVICE_ACCOUNT_KEY_ID: ${{ secrets.UNITY_SERVICE_ACCOUNT_KEY_ID }}
       UNITY_SERVICE_ACCOUNT_SECRET_KEY: ${{ secrets.UNITY_SERVICE_ACCOUNT_SECRET_KEY }}
+
     steps:
       - name: Descargar scripts
         uses: actions/checkout@v4
         with:
           persist-credentials: false
+
       - name: Consultar destino y compilacion 3
         run: python .github/scripts/diagnose-unity-api.py
+
+      - name: Recuperar compilacion 4 existente
+        if: ${{ vars.UNITY_BUILDS_ENABLED == 'false' }}
+        run: |
+          python - <<'PY'
+          import sys
+          import os
+          import json
+          import pathlib
+
+          sys.path.insert(0, '.github/scripts')
+          from unity_api import PATH, request
+
+          build = request(PATH + '/builds/4')
+
+          if build.get('buildStatus', '').lower() != 'success':
+              sys.exit('Build 4 is not successful')
+
+          sha = build.get('lastBuiltRevision', '').lower()
+
+          if len(sha) != 40 or not sha.startswith('144d274'):
+              sys.exit('Unexpected build revision')
+
+          state = pathlib.Path(os.environ['RUNNER_TEMP']) / 'unity-build-result.json'
+          state.write_text(
+              json.dumps({'build': 4, 'sha': sha}),
+              encoding='utf-8'
+          )
+
+          print('Existing build #4 recovered successfully')
+          print('Built revision: ' + sha)
+          print('No new build requested')
+          PY
+
+      - name: Validar descarga de compilacion 4
+        if: ${{ vars.UNITY_BUILDS_ENABLED == 'false' }}
+        run: python .github/scripts/package-unity-build.py
+
   build:
     name: Unity Build Automation
     if: ${{ github.ref == 'refs/heads/develop' && vars.UNITY_BUILDS_ENABLED == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 135
+
     env:
       UNITY_SERVICE_ACCOUNT_KEY_ID: ${{ secrets.UNITY_SERVICE_ACCOUNT_KEY_ID }}
       UNITY_SERVICE_ACCOUNT_SECRET_KEY: ${{ secrets.UNITY_SERVICE_ACCOUNT_SECRET_KEY }}
+
     steps:
       - name: Checkout develop and Git LFS
         uses: actions/checkout@v4
         with:
           lfs: true
           persist-credentials: false
+
       - name: Prepare environment
         run: python .github/scripts/prepare-unity-build.py
+
       - name: Run build and validate remote tests
         run: python .github/scripts/run-unity-tests.py
+
       - name: Validate packaged Windows artifact
         run: python .github/scripts/package-unity-build.py
+
   notify:
     name: Notificar resultado en Discord
     needs: build
     if: ${{ always() && needs.build.result != 'skipped' }}
     runs-on: ubuntu-latest
+
     steps:
       - name: Enviar notificacion
         env:
