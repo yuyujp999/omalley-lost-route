@@ -1,15 +1,15 @@
 # Niveles de servicio y presupuesto de errores
 
-Los objetivos siguientes son referencias académicas de la rúbrica. La implementación que produce las métricas está en el [PR #4](https://github.com/yuyujp999/omalley-lost-route/pull/4), pendiente de integración en `develop`. Los resultados proceden de la partida manual de la sesión `03c7476864f042848db95c473c95c274`, versión 1.0; su alcance y limitaciones se detallan en [MONITOREO.md](MONITOREO.md).
+Los SLA son compromisos académicos propuestos. La evaluación utiliza la sesión histórica `03c7476864f042848db95c473c95c274`, descrita en [Monitoreo](MONITOREO.md); su correspondencia con la Release v1.0.0 no está acreditada.
 
-| Dimensión | SLI | SLO | SLA | Presupuesto de errores | Resultado real medido | Estado de cumplimiento |
-|---|---|---|---|---|---|---|
-| Rendimiento | Porcentaje de tiempo observado a 60 FPS o más. | Al menos 95 % de la sesión a 60 FPS en equipo recomendado. | Experiencia estable a 30 FPS o más en equipo mínimo. | Como máximo 5 % de fotogramas por debajo de 60 FPS. | 48,73 % del tiempo observado a 60 FPS o más; 97,82 % a 30 FPS o más; 48,70 % de fotogramas por debajo de 60. | El objetivo de 95 % y el presupuesto no se alcanzaron en la muestra. No está establecida la clasificación de esta laptop como equipo recomendado o mínimo; el SLA de 30 FPS no queda demostrado. |
-| Confiabilidad | Sesiones libres de crash divididas entre sesiones clasificadas de la versión. | Al menos 99,5 % de sesiones libres de crashes por versión. | 99 % de sesiones estables y parche crítico en menos de 48 horas. | Como máximo 0,5 % de sesiones con crashes. | La partida analizada registró cierre normal. No hay aquí una muestra suficiente por versión ni tiempo de parche medido. | Pendiente de medición y evaluación; una sesión normal no demuestra el objetivo. |
-| Disponibilidad | Tiempo de acceso exitoso al instalador dividido entre el tiempo observado en el mes. | Al menos 99,5 % de disponibilidad mensual. | Al menos 99 % de acceso al instalador. | Como referencia de la rúbrica, máximo 3,6 horas de inactividad mensual. | No se dispone de medición de acceso ni de inactividad del instalador. | Pendiente de medición. |
+| Dimensión | SLI | SLO | SLA propuesto | Presupuesto y resultado |
+|---|---|---|---|---|
+| Rendimiento | Tiempo observado a 60 FPS o más / tiempo observado con foco, sin pausa ni cargas | Al menos 95 % en equipo recomendado | 30 FPS estables en equipo mínimo | Hasta 5 % del tiempo bajo 60 FPS. Se observó 51,27 %: exceso de 46,27 puntos porcentuales. Equipo sin clasificación acreditada |
+| Confiabilidad | Sesiones sin cierre inesperado / sesiones clasificadas por versión | Al menos 99,5 % | Al menos 99 %; parche crítico en menos de 48 horas | Hasta 0,5 % de sesiones con cierre inesperado. Una sesión normal es insuficiente; objetivo y tiempo de parche no evaluables |
+| Disponibilidad | Tiempo de acceso al instalador / tiempo mensual observado | Al menos 99,5 % mensual | Al menos 99 % mensual | 3,6 horas en 30 días para el SLO; 7,2 horas para el SLA. Sin observación mensual, no evaluable |
 
-El SLI de rendimiento pondera **tiempo**, mientras que su presupuesto cuenta **fotogramas**. No son porcentajes intercambiables. El monitor excluye de su observación de FPS los periodos sin foco, pausados y las cargas instrumentadas; no representa los 430,40 segundos completos de la sesión.
+Los cocientes se multiplican por 100. Deben documentarse los periodos, denominadores y exclusiones; las sesiones de desenlace desconocido no se clasifican automáticamente como cierres inesperados.
 
-Las 3,6 horas equivalen al 0,5 % de un mes de 30 días. Para otro mes, el presupuesto exacto de un SLO del 99,5 % es `horas del mes × 0,005`; el presupuesto de 3,6 horas se conserva como referencia expresada por la rúbrica. La ausencia de cierre observado no confirma un crash, y la ausencia de un evento de Windows tampoco prueba que no haya ocurrido. Los cierres anómalos deben clasificarse con evidencia antes de calcular el SLI de confiabilidad.
+Como indicador complementario de la rúbrica, 48,70 % de los fotogramas quedaron bajo 60 FPS. No equivale al 51,27 % del tiempo bajo ese umbral. El 97,82 % del tiempo a 30 FPS o más y el mínimo instantáneo de 1,44 FPS no demuestran estabilidad continua en un equipo mínimo. Para otros periodos, el presupuesto de disponibilidad del SLO es `horas observadas × 0,005`.
 
-El mínimo instantáneo observado de 1,44 FPS y el 97,82 % del tiempo observado a 30 FPS o más no acreditan por sí solos una experiencia estable en un equipo mínimo. Los resultados describen una muestra y no prueban el comportamiento de todos los equipos o sesiones.
+Las acciones derivadas se concentran en el [plan de mejora](PLAN_DE_MEJORA_CONTINUA.md).

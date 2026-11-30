@@ -1,29 +1,38 @@
 # Pipeline de validación y liberación
 
-El [workflow](https://github.com/yuyujp999/omalley-lost-route/blob/develop/.github/workflows/build.yml) se ejecuta en `ubuntu-latest` mediante pushes a `develop`, etiquetas `v*`, Pull Requests hacia `develop` y ejecución manual. La versión de Unity es `6000.6.2f1`; Unity Build Automation genera el paquete Windows x64.
+El [workflow](https://github.com/yuyujp999/omalley-lost-route/blob/develop/.github/workflows/build.yml) usa `ubuntu-latest`; Unity Build Automation ejecuta Unity `6000.6.2f1` para Windows x64. Se activa por push a `develop`, etiquetas `v*`, Pull Requests hacia `develop` y ejecución manual.
 
-## Etapas y controles
+```mermaid
+flowchart TD
+ E[Push, etiqueta, PR o ejecución manual] --> V[Validar infraestructura]
+ V --> G{Evento y variable permiten Unity}
+ G -->|No| O[Omitir Unity]
+ G -->|Sí| U[Comprobar revisión y reutilizar o solicitar build]
+ U --> T[Validar resultado y EditMode]
+ T --> Z[Verificar ZIP, CRC y SHA-256]
+ Z --> P[Publicación automática deshabilitada]
+ R[Publicación manual v1.0.0] --> D[Descarga y checksum]
+```
 
-1. Validar la infraestructura y la sintaxis Python.
-2. Evaluar la condición de compilación: evento distinto de Pull Request, referencia admitida y `UNITY_BUILDS_ENABLED=true`.
-3. Obtener el proyecto con Git LFS y comprobar la revisión solicitada. El proceso puede reutilizar una compilación exitosa de la misma revisión o solicitar una nueva si corresponde.
-4. Verificar el resultado y las pruebas EditMode; descargar el ZIP y comprobar contenido, CRC y SHA-256.
-5. Publicar la versión únicamente si se habilita el trabajo de liberación y se cumplen sus controles.
-
-La variable `UNITY_BUILDS_ENABLED` está en `false`. El trabajo de publicación automática está deshabilitado mediante `if: ${{ false }}`. La concurrencia se serializa en `unity-build-omalley`. Los permisos globales son `contents: read`; el trabajo de publicación declara `contents: write`.
+| Función requerida | Archivo | Control principal |
+|---|---|---|
+| Pipeline | `.github/workflows/build.yml` | Orquestación, condiciones y permisos |
+| Entorno | `.github/scripts/prepare-unity-build.py` | Revisión, versión del motor y comprobaciones de entorno |
+| Pruebas | `.github/scripts/run-unity-tests.py` | Resultado y pruebas de la compilación de Unity |
+| Empaquetado y despliegue | `.github/scripts/package-unity-build.py` | Contenido del ZIP, CRC, SHA-256 y controles de publicación |
 
 ## Configuración
 
-Se utiliza `actions/checkout@v4`; el trabajo de compilación obtiene el historial completo y los archivos LFS. Las dependencias de Unity se declaran en `Packages/manifest.json` y `Packages/packages-lock.json` dentro del proyecto.
+`UNITY_BUILDS_ENABLED=false` omite Unity. La publicación automática permanece bloqueada por `if: ${{ false }}`. Los permisos globales son `contents: read`; el trabajo de publicación declara `contents: write`. Concurrencia: `unity-build-omalley`.
 
-Los secretos referenciados son `UNITY_SERVICE_ACCOUNT_KEY_ID`, `UNITY_SERVICE_ACCOUNT_SECRET_KEY` y `DISCORD_WEBHOOK_URL`. Actions proporciona `github.token`. Los parámetros internos incluyen `BUILD_COMMIT`, `GITHUB_REF` y `RUNNER_TEMP`. No se publican valores de credenciales.
+Se usa `actions/checkout@v4`, Git LFS e historial completo en el trabajo de compilación. Dependencias: `OmalleyLostRoute/Packages/manifest.json` y `packages-lock.json`. Parámetros: `BUILD_COMMIT`, `GITHUB_REF`, `RUNNER_TEMP`; salida: número de build y revisión.
 
-## Evidencias de ejecución
+Secretos referenciados: `UNITY_SERVICE_ACCOUNT_KEY_ID`, `UNITY_SERVICE_ACCOUNT_SECRET_KEY` y `DISCORD_WEBHOOK_URL`; Actions proporciona `github.token`. Sus valores no forman parte de la documentación.
 
-La [ejecución #83](https://github.com/yuyujp999/omalley-lost-route/actions/runs/46297719614) realizó compilación y validación. El paquete se recuperó de Unity Cloud; no se dispone de un artefacto asociado conservado en esa ejecución de GitHub Actions. La [ejecución #85](https://github.com/yuyujp999/omalley-lost-route/actions/runs/46302677343), activada por la etiqueta, omitió Unity con la variable deshabilitada.
+## Resultados y límites
 
-La [Release v1.0.0](https://github.com/yuyujp999/omalley-lost-route/releases/tag/v1.0.0) se publicó manualmente con un ZIP validado y su SHA-256. No constituye evidencia de una publicación automática ejecutada. La nomenclatura admitida es `vX.Y.Z` para versiones estables y `vX.Y.Z-beta.N` para versiones preliminares; no se acredita una publicación beta ejecutada.
+La [ejecución #83](https://github.com/yuyujp999/omalley-lost-route/actions/runs/46297719614) completó compilación y validación. El ZIP se recuperó de Unity Cloud; no se conserva un artefacto asociado en esa ejecución de Actions. La [#85](https://github.com/yuyujp999/omalley-lost-route/actions/runs/46302677343) omitió Unity.
 
-## Automatización propuesta
+Unity Cloud #6 registra 21 pruebas EditMode aprobadas, cero fallos y ninguna prueba PlayMode ejecutada; el resumen del Player informa cero errores y 30 advertencias. La [Release v1.0.0](https://github.com/yuyujp999/omalley-lost-route/releases/tag/v1.0.0) se publicó manualmente; no acredita despliegue automático. La estrategia de versiones está en [Flujo de versionamiento](../FLUJO_VERSIONAMIENTO.md).
 
-El [PR #7](https://github.com/yuyujp999/omalley-lost-route/pull/7) propone una publicación de artefactos existentes sin solicitar nuevas compilaciones. Permanece separado del workflow integrado. Sus siete pruebas locales con dobles no acreditan una publicación real. El candidato requiere el ZIP original de Unity; el paquete de distribución v1.0.0 excluye un respaldo, por lo que no debe considerarse idéntico al original para ese control. La ruta de publicación requiere validación independiente antes de integrarse.
+El [PR #7](https://github.com/yuyujp999/omalley-lost-route/pull/7) propone un publicador de artefactos existentes: siete pruebas locales con dobles, sin integración ni publicación real acreditadas. Exige el ZIP original de Unity; el distribuido en v1.0.0 excluye un respaldo y no es idéntico al original.

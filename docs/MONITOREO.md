@@ -1,32 +1,23 @@
-# Monitoreo de O'Malley Lost Route
+# Monitoreo de O’Malley Lost Route
 
-## Alcance y estado de integración
+El monitor local integrado mediante el [PR #4](https://github.com/yuyujp999/omalley-lost-route/pull/4) registra fotogramas, memoria, CPU, cargas, eventos y diagnósticos; un contador de Windows complementa la GPU. La agrupación de trazas se validó posteriormente en Editor. La herramienta ofrece datos locales sin envío de telemetría.
 
-La implementación de monitoreo se encuentra en el [PR #4](https://github.com/yuyujp999/omalley-lost-route/pull/4), **pendiente de integración en `develop`**. Este documento describe las evidencias de la versión instrumentada; no supone que el código del PR ya esté disponible en esta rama. La corrección del agrupador de trazas se validó en el editor después de generar el ejecutable utilizado en la partida.
+La sesión `03c7476864f042848db95c473c95c274` del 29 de noviembre de 2026 corresponde a `Windows64-20261129-085500`, versión 1.0, Unity 6000.6.2f1, Direct3D 11, PID 51952, Intel Core i3-1215U con ocho núcleos lógicos e Intel UHD Graphics. Incluyó menú, tienda, IslaTropical, pausa y misión completada. Su correspondencia con el ZIP de v1.0.0 no está acreditada.
 
-La última partida manual se realizó el 29 de noviembre de 2026 con `Windows64-20261129-085500`, versión 1.0, Unity 6000.6.2f1 y Direct3D 11, en un equipo Intel Core i3-1215U de 8 núcleos lógicos e Intel UHD Graphics. La sesión fue `03c7476864f042848db95c473c95c274`, PID 51952. Se recorrieron menú, tienda, IslaTropical, pausa y misión completada. El estado observado fue `closed_cleanly`; esto acredita el cierre normal de esta sesión, no una tasa de confiabilidad por versión.
-
-El monitor local registra muestras de fotogramas, memoria y CPU; eventos de sesión, cargas y jugador; y diagnósticos agrupados por tipo, escena y mensaje. Un script adicional consulta contadores de GPU de Windows. Los archivos se guardan localmente, sin envío de telemetría. Los datos originales permanecen en `Monitoring/Player`, bajo el directorio persistente de la identidad temporal `OMalleyMonitoringIsolated/OMalleyLostRoute_Monitoring`; el archivo de contadores es `gpu-partida-final.jsonl`. La evidencia contiene identificadores y rutas locales que deben revisarse antes de compartirla.
-
-## Duración y rendimiento
+## Métricas
 
 | Medida | Resultado |
 |---|---:|
-| Duración total | 430,40 s |
-| Tiempo activo | 209,87 s |
-| Tiempo sin foco | 203,14 s |
-| Tiempo pausado | 8,74 s |
-| Tiempo en cargas instrumentadas | 8,65 s |
-| Tiempo de fotogramas observado | 209,34 s |
-| Fotogramas observados | 12.352 |
+| Duración total / tiempo activo | 430,40 / 209,87 s |
+| Sin foco / pausa / cargas instrumentadas | 203,14 / 8,74 / 8,65 s |
+| Tiempo de fotogramas observado / fotogramas | 209,34 s / 12.352 |
 | FPS promedio / mínimo / máximo instantáneo | 59,00 / 1,44 / 621,89 |
-| Tiempo observado a 60 FPS o más | 48,73 % |
-| Tiempo observado a 30 FPS o más | 97,82 % |
-| Fotogramas inferiores a 60 FPS | 48,70 % |
+| Tiempo observado a 60 FPS o más / a 30 FPS o más | 48,73 / 97,82 % |
+| Fotogramas bajo 60 FPS | 48,70 % |
 
-Los porcentajes de FPS cubren el tiempo observado con foco, sin pausa y fuera de cargas instrumentadas, no la sesión completa. Las categorías de tiempo suman 430,3975 s, coherente con la duración de 430,3983 s; el tiempo activo supera en 0,529 s al tiempo de fotogramas observado. Los extremos son instantáneos: el máximo de 621,89 FPS debe interpretarse con cautela, pues los cambios de foco y carga también actualizan el reloj. La clasificación da prioridad a tiempo sin foco, seguido de pausa y carga.
+Los FPS excluyen periodos sin foco, pausa y cargas, en ese orden de prioridad. Las categorías suman 430,3975 s frente a 430,3983 s totales; el tiempo activo supera al observado en 0,529 s. Los extremos instantáneos pueden estar afectados por transiciones de foco o carga.
 
-| Recurso | Promedio | Máximo | Muestras disponibles |
+| Recurso | Promedio | Máximo muestreado | Muestras |
 |---|---:|---:|---:|
 | RAM de trabajo del proceso | 1.161,88 MiB | 1.443,84 MiB | 53 |
 | CPU del proceso, normalizada por núcleos lógicos | 6,60 % | 10,75 % | 53 |
@@ -34,26 +25,28 @@ Los porcentajes de FPS cubren el tiempo observado con foco, sin pausa y fuera de
 | Motor 3D de GPU del proceso | 7,94 % | 19,03 % | 27 |
 | Memoria GPU compartida del proceso | 712,45 MiB | 1.110,44 MiB | 27 |
 
-Son promedios aritméticos de muestras, no ponderados por tiempo; los máximos son máximos muestreados. El registro de GPU cubre aproximadamente de 15:30:22 a 15:35:20 UTC, una parte de la sesión; una de sus 28 entradas no dispone del contador de motor 3D. El valor GPU corresponde al motor 3D del proceso, no al uso global de la GPU. La Intel UHD utiliza memoria compartida: esta es RAM del sistema empleada por la GPU, no VRAM dedicada. El contador dedicado registró cero y los 6.006 MB informados por Unity son capacidad reportada, no consumo medido de VRAM.
+Son medias aritméticas de muestras. La GPU cubre de 15:30:22 a 15:35:20 UTC; una de 28 entradas carece del contador 3D. La memoria es compartida, no VRAM dedicada: el contador dedicado registró cero y los 6.006 MB informados por Unity representan capacidad, no consumo.
 
 ## Cargas y eventos
 
-| Escena | Duraciones registradas |
+| Escena | Cargas registradas |
 |---|---|
-| MainMenu | Carga inicial no disponible por falta de inicio instrumentado; posteriores: 0,51 s y 0,51 s. |
-| PantallaCarga | 0,12 s y 0,06 s. |
-| IslaTropical | 4,11 s; 0,05 s; 3,70 s; 0,04 s; 0,03 s. |
+| MainMenu | Inicial sin inicio instrumentado; posteriores: 0,51 y 0,51 s |
+| PantallaCarga | 0,12 y 0,06 s |
+| IslaTropical | 4,11; 0,05; 3,70; 0,04 y 0,03 s |
 
-Los tiempos van desde el inicio instrumentado hasta la notificación de escena cargada; no necesariamente incluyen toda la espera visible posterior. El resumen de escena conserva la última duración y el archivo de eventos contiene las transiciones individuales.
+Los tiempos llegan hasta la notificación de escena cargada y pueden excluir espera visible posterior. El archivo de eventos conserva cada transición; el resumen guarda la última duración.
 
-Se registraron 220 eventos de recogida de monedas, 7 de daño, 3 muertes —dos por agua y una por serpiente—, un fin de nivel y una misión completada con 4 fragmentos. Los archivos también contienen cambios de foco y escena. La visita a tienda y la pausa fueron parte del recorrido manual, pero no hay un evento específico que demuestre cada interacción.
+Se registraron 220 recogidas de monedas, siete daños, tres muertes —dos por agua y una por serpiente—, un fin de nivel y una misión con cuatro fragmentos. Tienda y pausa forman parte del recorrido, sin evento específico para cada interacción. `closed_cleanly` acredita el cierre normal de esta sesión, no una tasa de confiabilidad por versión.
 
-## Diagnósticos y trazas
+## Registros y trazas
 
-La sesión contiene 285 grupos con 84.692 ocurrencias: 83.996 errores, 24 advertencias y 672 mensajes informativos; no se capturaron excepciones. Entre ellos hay 83.981 ocurrencias agrupadas del error de animación no Legacy sin Animator; 15 errores de `CangrejoMovimiento` no encontrado y 15 advertencias por ausencia de `Collider2D`; 8 advertencias del panel de derrota; 1 advertencia del botón de tienda en pausa; y 22 mensajes informativos de shaders de posprocesado. La escena registrada es la activa cuando llega el mensaje y puede corresponder a una transición.
+Hubo 285 grupos y 84.692 ocurrencias: 83.996 errores, 24 advertencias y 672 mensajes informativos; sin excepciones capturadas. Incluyen 83.981 errores de animación sin Animator, 15 de `CangrejoMovimiento`, 15 advertencias de `Collider2D`, ocho del panel de derrota, una de tienda en pausa y 22 mensajes de shaders. La escena asociada es la activa al recibir el mensaje.
 
-La sesión informa `dropped_events = 0` y `discarded_occurrences = 0`. Son los descartes reportados por el monitor; no prueban que se haya capturado toda información posible. Los 285 campos `stack_trace` de la partida están vacíos. Los mensajes permiten asociar una escena y, en algunos casos, nombran un componente, pero no son trazas que identifiquen un archivo y línea.
+`dropped_events=0` y `discarded_occurrences=0` son los descartes reportados. Los 285 campos `stack_trace` están vacíos; no permiten identificar archivo y línea de los fallos del Player.
 
-Una **prueba diagnóstica controlada en el editor**, no un error espontáneo de la partida, simuló una primera ocurrencia sin pila y emitió después un error administrado del mismo grupo. La corrección conserva la primera pila no vacía recibida; el diagnóstico guardó `MainMenu`, dos ocurrencias y la traza `MonitorTraceControlledDiagnostic.EmitControlledError`, archivo `Assets/Editor/MonitorTraceControlledDiagnostic.cs`, línea 47. La prueba demuestra la captura en el editor, no en el ejecutable de la partida. El defecto del agrupador no explica por sí solo por qué las 285 trazas de la partida estaban vacías: no se sabe si Unity entregó alguna pila posterior. `ScriptOnly` solicita trazas administradas; ciertos mensajes nativos pueden carecer de una pila administrada útil.
+La prueba controlada en Editor conservó la primera pila no vacía del grupo: `MainMenu`, dos ocurrencias, `MonitorTraceControlledDiagnostic.EmitControlledError`, archivo `Assets/Editor/MonitorTraceControlledDiagnostic.cs`, línea 47. Demuestra captura en Editor, no en el Player. No determina si Unity había entregado pilas posteriores en la sesión histórica; ciertos mensajes nativos pueden carecer de pila administrada útil.
 
-La agrupación mejora la conservación de información; no elimina los errores de animación ni constituye una optimización del juego. Las 21 pruebas EditMode se repitieron después de la corrección, con Direct3D 11: 21 aprobadas, 0 fallidas y 0 omitidas.
+Las 21 pruebas EditMode posteriores aprobaron con Direct3D 11: cero fallos y cero omisiones. La mejora de registro no acredita una mejora de FPS ni estabilidad.
+
+Los originales están en `Monitoring/Player`, bajo el directorio persistente `OMalleyMonitoringIsolated/OMalleyLostRoute_Monitoring`; los contadores están en `gpu-partida-final.jsonl`. Contienen identificadores y rutas locales. La evaluación de objetivos y las acciones se concentran en [niveles de servicio](NIVELES_DE_SERVICIO.md) y [mejora continua](PLAN_DE_MEJORA_CONTINUA.md).
