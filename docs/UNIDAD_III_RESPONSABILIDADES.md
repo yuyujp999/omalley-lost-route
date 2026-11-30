@@ -17,3 +17,9 @@
 ## Integración futura sin modificar el juego ahora
 
 La escena vigente ya existe en ambas ramas; no se recomienda aplicar el commit histórico `f0981da1` encima de ella. Si la programadora identifica una diferencia necesaria, debe comparar ambas escenas en Unity preservando GUID y `.meta`, revisar en una rama aislada y proponer únicamente el cambio imprescindible. No se ha establecido que falte una diferencia ni se ha ejecutado una prueba de la escena. Cualquier cambio funcional requiere revisión apropiada y pruebas antes de integrar. Las atribuciones históricas permanecen intactas.
+
+## Aclaración tras auditoría por archivo
+
+Los commits locales `f0981da1`, `da5c1737` y `4690c633`, atribuidos a Roberto en Git, también añaden cuatro scripts: `Assets/Scripts/Managers/MenuManager.cs`, `Assets/Scripts/UI/CreditosScroll.cs`, `PersonajeCorriendo.cs` y `PolvoAnimado.cs`, y sus metadatos. Los cuatro blobs coinciden con `origin/main`, donde el commit `31ee2f8f` registra a Yuleisy como autora y a Roberto como committer. Esa identidad no permite establecer la autoría intelectual ni quién hizo el push. Yuleisy queda responsable futura de escena y código; no se ha modificado ninguno de esos archivos.
+
+Los iconos de `3d2f9be2` coinciden con los de `8d293214` en `origin/main`. El segundo identifica a Juan como autor Git y a Yuleisy como committer; Roberto es el diseñador indicado por la responsable. No se alteró ningún metadato Git para registrar esta distinción.
