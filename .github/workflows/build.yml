@@ -6,6 +6,15 @@ on:
   pull_request:
     branches: [develop]
   workflow_dispatch:
+    inputs:
+      publish_release:
+        description: Publicar una nueva Beta reutilizando Build 6 (requiere autorizacion)
+        type: boolean
+        default: false
+      release_tag:
+        description: Etiqueta nueva v1.0.1-beta.N; vacia para solo validar
+        type: string
+        default: ''
 permissions:
   contents: read
 concurrency:
@@ -27,6 +36,8 @@ jobs:
               ast.parse(file.read_text(encoding='utf-8-sig'), filename=str(file))
           print('Python syntax OK')
           PY
+      - name: Probar controles de integridad sin Unity
+        run: python .github/scripts/package-unity-build.py --self-test
   build:
     name: Compilar y validar en Unity
     needs: validate
@@ -67,28 +78,54 @@ jobs:
         run: python .github/scripts/run-unity-tests.py
       - name: Validar ZIP y SHA-256
         run: python .github/scripts/package-unity-build.py
-  release:
-    name: Publicar version autorizada
-    needs: build
-    # Bloqueo deliberado: retirar solo con autorizacion expresa.
-    if: ${{ false }}
+  preproduction:
+    name: Validar artefacto existente de preproduccion
+    needs: validate
+    if: ${{ github.event_name == 'workflow_dispatch' && vars.UNITY_BUILDS_ENABLED == 'false' }}
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
+    timeout-minutes: 20
     env:
-      UNITY_SERVICE_ACCOUNT_KEY_ID: ${{ secrets.UNITY_SERVICE_ACCOUNT_KEY_ID }}
-      UNITY_SERVICE_ACCOUNT_SECRET_KEY: ${{ secrets.UNITY_SERVICE_ACCOUNT_SECRET_KEY }}
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
-      ENABLE_RELEASE_PUBLICATION: 'true'
-      VERIFIED_BUILD_NUMBER: ${{ needs.build.outputs.build_number }}
-      VERIFIED_BUILD_SHA: ${{ needs.build.outputs.revision }}
+      UNITY_BUILDS_ENABLED: ${{ vars.UNITY_BUILDS_ENABLED }}
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Revalidar y publicar
-        run: python .github/scripts/package-unity-build.py --publish
+      - name: Recuperar y validar distribucion de Unity Cloud Build 6
+        run: python .github/scripts/package-unity-build.py --reuse-release
+      - name: Conservar paquete de preproduccion y procedencia
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-build-6-verified
+          path: ${{ runner.temp }}/preproduction/
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+  release:
+    name: Publicar Beta autorizada
+    needs: preproduction
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_release && vars.UNITY_BUILDS_ENABLED == 'false' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      UNITY_BUILDS_ENABLED: ${{ vars.UNITY_BUILDS_ENABLED }}
+      ENABLE_RELEASE_PUBLICATION: 'true'
+      RELEASE_TAG: ${{ inputs.release_tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-build-6-verified
+          path: ${{ runner.temp }}/preproduction/
+      - name: Revalidar y publicar sin sustituir versiones existentes
+        run: python .github/scripts/package-unity-build.py --publish-reused
   notify:
     name: Notificar resultado en Discord
     needs: [build, release]

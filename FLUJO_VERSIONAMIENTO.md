@@ -118,51 +118,20 @@ Los archivos fuente importantes del proyecto sí deberán mantenerse en el repos
 
 ---
 
-### 7. Estrategia de despliegue
+### 7. Estrategia de despliegue y versionamiento
 
-Durante el desarrollo se manejarán diferentes versiones del videojuego.
+Se utiliza versionamiento semántico `MAJOR.MINOR.PATCH`: MAJOR para cambios incompatibles, MINOR para funciones compatibles y PATCH para correcciones compatibles. Las etiquetas llevan prefijo `v`.
 
-#### Versión de desarrollo
+- **Beta**: `vMAJOR.MINOR.PATCH-beta.N`, publicada como prerelease y sin sustituir la última Stable. Permite validación controlada antes de una entrega general.
+- **Stable**: `vMAJOR.MINOR.PATCH`, distribución validada del commit liberado. `v1.0.0` permanece inalterada.
 
-Se utilizará la rama develop para integrar nuevas funciones y realizar pruebas.
+Para una actualización o parche: integrar los cambios y sus pruebas en develop, disponer de una compilación correspondiente al commit exacto, verificar contenido y SHA-256, evaluar una Beta y autorizar después la publicación Stable con sus notas de cambios. No se reutiliza un binario anterior para afirmar que contiene modificaciones nuevas.
 
-#### Versión de prueba
+Con `UNITY_BUILDS_ENABLED=false`, el workflow no compila. Su ejecución manual puede verificar y promover el paquete existente de Build #6 mediante `publish_release` y `release_tag`. La ruta actual limita esta redistribución a `v1.0.1-beta.N`: acredita CD, no un parche funcional. Publica un borrador con sus adjuntos y después lo hace público; rechaza tags o Releases existentes.
 
-Cuando exista una versión suficientemente estable, se generará una compilación para pruebas internas.
+### 8. Alcance del despliegue
 
-#### Pruebas beta
-
-Posteriormente se podrá realizar un lanzamiento controlado para un grupo reducido de beta testers.
-
-Esta versión permitirá detectar errores y recopilar comentarios antes de realizar un lanzamiento general.
-
-#### Lanzamiento estable
-
-Después de corregir los errores encontrados durante las pruebas, se integrará la versión estable en main y se generará una versión de lanzamiento.
-
----
-
-### 8. Estrategia de lanzamiento canario
-
-Como estrategia futura se podrá utilizar un lanzamiento canario.
-
-El lanzamiento canario consiste en distribuir una versión de prueba a un grupo reducido de usuarios antes de ponerla a disposición de todos.
-
-El flujo sería:
-
-develop
-   ↓
-Versión de prueba
-   ↓
-Grupo reducido de beta testers
-   ↓
-Corrección de errores
-   ↓
-Nueva versión estable
-   ↓
-main
-
-Esto permitirá detectar problemas en un entorno controlado antes de realizar un lanzamiento general.
+GitHub Releases distribuye el ZIP completo para Windows x64 con checksum y procedencia. No se implementan lanzamiento canario ni feature flags: Beta y Stable son suficientes para este proyecto. El [pipeline](docs/CI-WINDOWS.md) documenta el entorno, diagrama, validaciones y límites de la evidencia.
 
 ---
 

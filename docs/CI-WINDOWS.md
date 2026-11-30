@@ -1,72 +1,59 @@
-# Compilacion Windows y almacenamiento de Actions
+# Liberación y despliegue continuo
 
-El workflow trabaja con `develop` y `multimedia`. `main` queda reservada para la entrega final.
+El workflow [build.yml](../.github/workflows/build.yml) separa la compilación de Unity del despliegue de una distribución ya validada. La reutilización reduce el consumo de Unity y permite comprobar CD sin volver a generar el videojuego.
 
-## Videos
+```mermaid
+flowchart TD
+ S[Código fuente y workflow en GitHub] --> V[Validación de sintaxis Python]
+ V --> G{UNITY_BUILDS_ENABLED}
+ G -->|true y evento permitido| C[Unity Cloud: preparar revisión, reutilizar o compilar]
+ C --> T[Comprobar revisión y resultados EditMode]
+ T --> Z[Verificar ZIP, CRC y SHA-256]
+ G -->|false y ejecución manual| R[Recuperar distribución v1.0.0 de Build 6]
+ R --> H[Verificar tag 2b5e81c8, SHA-256, CRC y contenido]
+ H --> A[Artefacto de preproducción Windows y procedencia]
+ A --> P{Publicación autorizada}
+ P -->|No| F[Conservar validación sin publicar]
+ P -->|Sí| D[Revalidar y crear Release Beta en borrador]
+ D --> U[Publicar automáticamente con ZIP, checksum y procedencia]
+ U --> Q[Comprobar Release pública]
+```
 
-El workflow anterior ejecutaba Unity en Ubuntu, aunque el destino fuera Windows64.
-Los cinco MP4 existentes usan H.264; Unity Linux no soporta importar estos MP4.
-`targetPlatform: StandaloneWindows64` no cambia el sistema operativo del editor.
+## Entorno y configuración
 
-La compilacion ahora usa Unity nativo en `windows-2022`, con la version y revision
-exactas de `ProjectVersion.txt`. El script comprueba Media Foundation y el checkout
-de LFS, instala el editor oficial y utiliza las escenas habilitadas y Player Settings
-existentes. No convierte videos ni modifica sus `.meta`, dimensiones, fotogramas,
-audio o referencias. La compilacion rechaza errores conocidos del importador incluso
-si Unity deja un ejecutable en la carpeta de salida.
+| Parámetro | Configuración vigente |
+|---|---|
+| Runner de Actions | `ubuntu-latest`; no se instala Unity en este runner |
+| Compilación del juego | Unity Build Automation, Windows x64, Unity `6000.6.2f1` |
+| SDK y dependencias | C# y módulos del editor Unity; paquetes fijados en `OmalleyLostRoute/Packages/manifest.json` y `packages-lock.json`; Test Framework `1.8.0`. La ruta CD usa Python 3 y GitHub CLI preinstalados; no requiere Android SDK |
+| Triggers | Push a `develop`, etiquetas `v*`, PR hacia `develop`, `workflow_dispatch` |
+| Control de gasto Unity | Variable de repositorio `UNITY_BUILDS_ENABLED=false`; omite el job de compilación |
+| Entradas manuales | `publish_release=false` por defecto; `release_tag` vacío por defecto. Publicar requiere activación explícita y etiqueta `v1.0.1-beta.N` nueva |
+| Variables de ejecución | `GH_REPO`, `GH_TOKEN`, `RUNNER_TEMP`, `GITHUB_SHA`, `GITHUB_RUN_ID`, `RELEASE_TAG`, `ENABLE_RELEASE_PUBLICATION`; compilación: `BUILD_COMMIT`, `GITHUB_REF` |
+| Secrets utilizados | `UNITY_SERVICE_ACCOUNT_KEY_ID`, `UNITY_SERVICE_ACCOUNT_SECRET_KEY` para Unity; `DISCORD_WEBHOOK_URL` para la notificación existente |
+| Secrets heredados configurados | `UNITY_EMAIL`, `UNITY_PASSWORD`, `UNITY_LICENSE`; no los utiliza la ruta CD de reutilización |
+| Permisos | `contents: read` por defecto; solo el job de Release usa `contents: write` con `github.token`. Checkout sin credenciales persistentes |
+| Artefacto intermedio | `windows-build-6-verified`, paquete completo, checksum y `provenance.json`; retención de un día. Un fallo de cuota detiene el despliegue |
+| Concurrencia | `unity-build-omalley`, sin cancelación automática |
 
-Se conserva la configuracion actual de importacion (`targetSettings: {}`). Para este
-destino Windows no hace falta transcodificar los originales ni pasarlos a WebM.
-No basta con instalar FFmpeg en Ubuntu: el importador utilizado sigue siendo el de Unity Linux.
+La compilación permanece bloqueada mientras la variable sea falsa. La ruta CD solo descarga archivos existentes de GitHub y no llama a Unity. La notificación existente depende del job de compilación; no se ejecuta al reutilizar el paquete.
 
-## Licencia
+## Procedencia y comprobaciones
 
-Se reutiliza `secrets.UNITY_LICENSE` mediante la activacion manual oficial de Unity.
-La primera ejecucion en GitHub debe confirmar que ese secreto permite activar Unity
-en Windows. Si era una licencia especifica del entorno Linux o deja de ser valida,
-el propietario debe configurar una licencia autorizada para este entorno en
-Settings > Secrets and variables > Actions > UNITY_LICENSE. No publicar su contenido.
-No se utilizan ni se alteran las credenciales guardadas UNITY_EMAIL/UNITY_PASSWORD.
-El fichero temporal de licencia se retira al terminar; el log de activacion no se publica.
+La distribución autorizada procede de Unity Cloud Build #6, asociada a `2b5e81c86f703702f1373ed40ee8def58b9a8800` por confirmación visual de la responsable. Se verifica que el tag `v1.0.0` conserva ese commit.
 
-## Artefactos
+- SHA-256 de distribución: `57f810b1acce589f9acb0e9da54df4be86e77af27d516da9a11c3e51c6ae5e81`.
+- ZIP original de Unity: `51acb56cec42bac59eecfebe3e6b1cace72225751fbb5621ad4fec03025e2a75`. Son paquetes distintos: la distribución excluye el respaldo que Unity indica que no debe enviarse.
+- Build #6: 21 pruebas EditMode aprobadas, cero fallos; ninguna PlayMode ejecutada. El resumen Player informa cero errores y 30 advertencias.
+- [Actions #83](https://github.com/yuyujp999/omalley-lost-route/actions/runs/46297719614) acredita compilación y validación previas. La ruta de reutilización comprueba integridad y contenido; no vuelve a ejecutar pruebas del juego.
+- El despliegue rechaza hashes incorrectos, rutas inseguras, entradas duplicadas, archivos Unity ausentes y tags o Releases ya existentes. El paquete se revalida después de pasar por el artefacto intermedio.
 
-- Los pushes compilan sin subir ejecutables y sin consumir cuota adicional de artefactos.
-- Para descargar un ejecutable: Actions > Build O'Malley Lost Route > Run workflow;
-  seleccionar `develop` o `multimedia` y activar `upload_build`.
-- Los nuevos ejecutables expiran en **3 dias**. No hay limpieza automatica de los anteriores.
-- La concurrencia cancela compilaciones antiguas de la misma rama si llega un nuevo push.
-- La limpieza del disco temporal de un runner no libera almacenamiento de GitHub.
-- Un error de cuota durante una publicacion manual sigue siendo un error; no se oculta.
+## Versiones y resultados
 
-Antes de borrar cualquier artefacto:
+[Flujo de versionamiento](../FLUJO_VERSIONAMIENTO.md) define Beta, Stable y MAJOR.MINOR.PATCH. La ruta reutilizable solo permite una Beta de verificación de CD, sin cambios funcionales; no acredita un parche nuevo del juego. Las actualizaciones funcionales necesitan un artefacto nuevo correspondiente al commit de esas modificaciones.
 
-1. Revisar el almacenamiento de Actions en la facturacion del propietario del repositorio.
-   La cuota puede incluir otros repositorios de esa cuenta.
-2. En Actions, revisar las ejecuciones antiguas y descargar las entregas que deban conservarse.
-3. Elegir expresamente los artefactos obsoletos que se pueden eliminar. No se ha eliminado ninguno.
-4. Solo despues de esa revision, el propietario puede eliminarlos desde la seccion Artifacts
-   de cada ejecucion. La eliminacion es irreversible.
-5. Esperar a que GitHub actualice la cuota; su documentacion indica entre 6 y 12 horas.
-   Despues, lanzar una ejecucion nueva sobre el commit con este workflow. Reejecutar
-   una ejecucion antigua utiliza el workflow antiguo.
+### Changelog v1.0.0
 
-Reducir la retencion del workflow afecta a las nuevas subidas; no libera de inmediato
-los artefactos ya acumulados. Tambien puede ajustarse la retencion general en
-Settings > Actions > General > Artifact and log retention.
+La [Release Stable v1.0.0](https://github.com/yuyujp999/omalley-lost-route/releases/tag/v1.0.0) contiene la integración de monitoreo y la distribución Windows de Build #6; fue publicada manualmente. Sus notas todavía usan lenguaje de propuesta y describen el ZIP original. El checksum del adjunto publicado es el de distribución indicado arriba; no se modifica esta Release sin autorización.
 
-## Verificacion pendiente en GitHub
-
-La validacion local de sintaxis y los ensayos con procesos simulados no sustituyen una
-ejecucion del runner. Confirmar instalacion, licencia, importacion de los cinco videos,
-generacion del ejecutable y, cuando haya cuota, una subida manual. En el ejecutable,
-revisar los fondos animados de menu, ajustes, seleccion de islas, creditos y cinematica.
-No se ha cambiado el juego ni se ha publicado o ejecutado el workflow desde esta revision.
-
-## Referencias
-
-- Unity: https://docs.unity.com/en-us/engine/6000.6/manual/video/sources/file-compatibility
-- Unity CLI: https://docs.unity.com/en-us/engine/6000.0/manual/unity-editor/command-line-arguments/editor
-- Instalacion: https://docs.unity.com/en-us/engine/6000.0/manual/get-started/install-and-upgrade/getting-started-installing-unity/installing-unity
-- Artefactos: https://docs.github.com/en/actions/how-tos/manage-workflow-runs/remove-workflow-artifacts
-- Cuota: https://docs.github.com/en/billing/concepts/product-billing/github-actions
+La publicación automatizada está implementada, pero queda pendiente de una ejecución real autorizada. Conservar el tag y la Release v1.0.0 evita sustituir la evidencia anterior. Reutilizar Build #6 permite acreditar el despliegue automático; no demuestra que una sola ejecución haya compilado, probado y desplegado un cambio nuevo.
