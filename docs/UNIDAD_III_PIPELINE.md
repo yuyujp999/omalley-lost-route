@@ -35,4 +35,4 @@ La [ejecución #83](https://github.com/yuyujp999/omalley-lost-route/actions/runs
 
 Unity Cloud #6 registra 21 pruebas EditMode aprobadas, cero fallos y ninguna prueba PlayMode ejecutada; el resumen del Player informa cero errores y 30 advertencias. La [Release v1.0.0](https://github.com/yuyujp999/omalley-lost-route/releases/tag/v1.0.0) se publicó manualmente; no acredita despliegue automático. La estrategia de versiones está en [Flujo de versionamiento](../FLUJO_VERSIONAMIENTO.md).
 
-El [PR #7](https://github.com/yuyujp999/omalley-lost-route/pull/7) propone un publicador de artefactos existentes: siete pruebas locales con dobles, sin integración ni publicación real acreditadas. Exige el ZIP original de Unity; el distribuido en v1.0.0 excluye un respaldo y no es idéntico al original.
+El [PR #7](https://github.com/yuyujp999/omalley-lost-route/pull/7) conserva una propuesta archivada de publicador alternativo y siete pruebas locales con dobles; no se integró ni acredita publicación real. Su cierre no modifica el empaquetador existente ni el workflow.
