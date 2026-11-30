@@ -1,27 +1,29 @@
-# Pipeline y despliegue real
+# Pipeline de validación y liberación
 
-```mermaid
-flowchart TD
- P[push develop / tag v* / PR / dispatch] --> V[ubuntu-latest: checkout y AST Python]
- V --> G{No PR y UNITY_BUILDS_ENABLED=true y develop o tag}
- G -->|No| SK[Unity omitido]
- G -->|S?| C[checkout LFS y validar commit/tag]
- C --> E[preparar entorno Unity 6000.6.2f1]
- E --> U[Unity: reutilizar build exacto o solicitar build]
- U --> T[verificar resultado y EditMode]
- T --> Z[descargar ZIP de Unity; CRC, archivos, SHA-256]
- Z --> L[publicaci?n autom?tica: bloqueada if false]
- R[Release v1.0.0 manual] --> DL[ZIP y SHA-256 p?blicos]
-```
+El [workflow](https://github.com/yuyujp999/omalley-lost-route/blob/develop/.github/workflows/build.yml) se ejecuta en `ubuntu-latest` mediante pushes a `develop`, etiquetas `v*`, Pull Requests hacia `develop` y ejecución manual. La versión de Unity es `6000.6.2f1`; Unity Build Automation genera el paquete Windows x64.
 
-El pipeline valida c?digo, controla que la revisi?n de Unity corresponda al commit y comprueba el paquete; el trabajo de publicaci?n est? deshabilitado deliberadamente mediante `if: ${{ false }}`. La Release v1.0.0 fue publicada manualmente con el paquete validado, no por el job autom?tico. #83 ejecut? compilaci?n y validaci?n, pero GitHub Actions no conserva artefacto asociado; el paquete se recuper? de Unity Cloud. #85 fue provocado por el tag y omiti? Unity porque la variable era false.
+## Etapas y controles
 
-Runner `ubuntu-latest`; triggers push a develop, tags `v*`, PR hacia develop y workflow_dispatch. Permisos globales `contents: read`; job de Release pide `contents: write`, pero est? bloqueado. Concurrencia serializada `unity-build-omalley`. `actions/checkout@v4`, LFS y fetch completo en el job de build. Secretos referenciados por nombre: `UNITY_SERVICE_ACCOUNT_KEY_ID`, `UNITY_SERVICE_ACCOUNT_SECRET_KEY`, `DISCORD_WEBHOOK_URL`; `GITHUB_TOKEN` es proporcionado por Actions como `github.token`. No se muestran valores. Variable: `UNITY_BUILDS_ENABLED`. Par?metros internos: `BUILD_COMMIT`, `GITHUB_REF`, `RUNNER_TEMP`; salida `build_number` y revisi?n. Unity 6000.6.2f1 y target Windows definido en Unity Build Automation. Paquetes y dependencias de Unity est?n en `Packages/manifest.json` y `packages-lock.json`; Git LFS es necesario.
+1. Validar la infraestructura y la sintaxis Python.
+2. Evaluar la condición de compilación: evento distinto de Pull Request, referencia admitida y `UNITY_BUILDS_ENABLED=true`.
+3. Obtener el proyecto con Git LFS y comprobar la revisión solicitada. El proceso puede reutilizar una compilación exitosa de la misma revisión o solicitar una nueva si corresponde.
+4. Verificar el resultado y las pruebas EditMode; descargar el ZIP y comprobar contenido, CRC y SHA-256.
+5. Publicar la versión únicamente si se habilita el trabajo de liberación y se cumplen sus controles.
 
-El c?digo de build comprueba si hay otra compilaci?n activa y reutiliza una exitosa de la misma revisi?n; si no la hay, puede solicitar una nueva. No ejecutar con la variable en true durante esta misi?n. El empaquetador comprueba estado, revisi?n, EditMode, ZIP, CRC y SHA-256; requiere autorizaci?n, tag remoto y revisi?n para el modo de publicaci?n. El YAML bloquea esa ruta incluso si se cumple lo dem?s. Etiquetas admitidas `vX.Y.Z` y `vX.Y.Z-beta.N`; el canal beta configura prerelease y no latest si se habilitara. No existe evidencia de una beta o publicaci?n autom?tica realmente ejecutada.
+La variable `UNITY_BUILDS_ENABLED` está en `false`. El trabajo de publicación automática está deshabilitado mediante `if: ${{ false }}`. La concurrencia se serializa en `unity-build-omalley`. Los permisos globales son `contents: read`; el trabajo de publicación declara `contents: write`.
 
-## Candidato aislado
+## Configuración
 
-`release_segura_candidata.py` y `test_release_segura.py` est?n propuestos en el [PR #7](https://github.com/yuyujp999/omalley-lost-route/pull/7) y copiados en esta carpeta local; no est?n conectados al workflow ni integrados. Con `--publish` exige autorizaci?n expl?cita, credenciales de Unity/GitHub, lectura GET de build exitosa y revisi?n exacta, prueba EditMode, descarga del artefacto original de Unity con hash id?ntico, tag remoto y ausencia de Release, crea borrador, comprueba digest que devuelve GitHub y publica. Fallos despu?s de crear borrador lo conservan para inspecci?n. Nunca solicitar? una compilaci?n. El ZIP de distribuci?n v1.0.0 excluy? un archivo de respaldo de Unity; por ello el candidato exige el original de Unity y **no valida ese ZIP modificado como id?ntico al original**. Su modo sin `--publish` fue ejecutado como simulaci?n local; no consulta procedencia ni publica. Se probaron siete casos locales con dobles. La ruta real de publicaci?n no fue probada ni revisada y requiere revisi?n independiente y pruebas adicionales antes de integrarse. No presentarla como CD productivo terminado.
+Se utiliza `actions/checkout@v4`; el trabajo de compilación obtiene el historial completo y los archivos LFS. Las dependencias de Unity se declaran en `Packages/manifest.json` y `Packages/packages-lock.json` dentro del proyecto.
 
-[Workflow](https://github.com/yuyujp999/omalley-lost-route/blob/develop/.github/workflows/build.yml) ? [#83](https://github.com/yuyujp999/omalley-lost-route/actions/runs/46297719614) ? [#85](https://github.com/yuyujp999/omalley-lost-route/actions/runs/46302677343) ? [Release](https://github.com/yuyujp999/omalley-lost-route/releases/tag/v1.0.0).
+Los secretos referenciados son `UNITY_SERVICE_ACCOUNT_KEY_ID`, `UNITY_SERVICE_ACCOUNT_SECRET_KEY` y `DISCORD_WEBHOOK_URL`. Actions proporciona `github.token`. Los parámetros internos incluyen `BUILD_COMMIT`, `GITHUB_REF` y `RUNNER_TEMP`. No se publican valores de credenciales.
+
+## Evidencias de ejecución
+
+La [ejecución #83](https://github.com/yuyujp999/omalley-lost-route/actions/runs/46297719614) realizó compilación y validación. El paquete se recuperó de Unity Cloud; no se dispone de un artefacto asociado conservado en esa ejecución de GitHub Actions. La [ejecución #85](https://github.com/yuyujp999/omalley-lost-route/actions/runs/46302677343), activada por la etiqueta, omitió Unity con la variable deshabilitada.
+
+La [Release v1.0.0](https://github.com/yuyujp999/omalley-lost-route/releases/tag/v1.0.0) se publicó manualmente con un ZIP validado y su SHA-256. No constituye evidencia de una publicación automática ejecutada. La nomenclatura admitida es `vX.Y.Z` para versiones estables y `vX.Y.Z-beta.N` para versiones preliminares; no se acredita una publicación beta ejecutada.
+
+## Automatización propuesta
+
+El [PR #7](https://github.com/yuyujp999/omalley-lost-route/pull/7) propone una publicación de artefactos existentes sin solicitar nuevas compilaciones. Permanece separado del workflow integrado. Sus siete pruebas locales con dobles no acreditan una publicación real. El candidato requiere el ZIP original de Unity; el paquete de distribución v1.0.0 excluye un respaldo, por lo que no debe considerarse idéntico al original para ese control. La ruta de publicación requiere validación independiente antes de integrarse.
