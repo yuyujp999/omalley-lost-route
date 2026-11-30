@@ -1,59 +1,60 @@
 # Monitoreo de O'Malley Lost Route
 
-## Alcance y estado de integración
+## Alcance
 
-La implementación de monitoreo se encuentra en el [PR #4](https://github.com/yuyujp999/omalley-lost-route/pull/4), **pendiente de integración en `develop`**. Este documento describe las evidencias de la versión instrumentada; no supone que el código del PR ya esté disponible en esta rama. La corrección del agrupador de trazas se validó en el editor después de generar el ejecutable utilizado en la partida.
+Ejecutable instrumentado: `Windows64-20261129-085500/OmalleyMonitoring.exe`, Unity 6000.6.2f1, Direct3D 11, Intel Core i3-1215U e Intel UHD Graphics. Estos resultados no se atribuyen al ZIP Stable: la identidad binaria de ambas compilaciones es diferente.
 
-La última partida manual se realizó el 29 de noviembre de 2026 con `Windows64-20261129-085500`, versión 1.0, Unity 6000.6.2f1 y Direct3D 11, en un equipo Intel Core i3-1215U de 8 núcleos lógicos e Intel UHD Graphics. La sesión fue `03c7476864f042848db95c473c95c274`, PID 51952. Se recorrieron menú, tienda, IslaTropical, pausa y misión completada. El estado observado fue `closed_cleanly`; esto acredita el cierre normal de esta sesión, no una tasa de confiabilidad por versión.
+El 30 de noviembre de 2026 se realizaron tres sesiones consecutivas, sin instancias simultáneas: una partida manual (568,73 s), una prueba autónoma de navegación por Ajustes y Tienda (75,43 s), y una prueba autónoma de carga, reinicio, pausa y regreso al menú (109,11 s). No se modificó código ni se recompiló.
 
-El monitor local registra muestras de fotogramas, memoria y CPU; eventos de sesión, cargas y jugador; y diagnósticos agrupados por tipo, escena y mensaje. Un script adicional consulta contadores de GPU de Windows. Los archivos se guardan localmente, sin envío de telemetría. Los datos originales permanecen en `Monitoring/Player`, bajo el directorio persistente de la identidad temporal `OMalleyMonitoringIsolated/OMalleyLostRoute_Monitoring`; el archivo de contadores es `gpu-partida-final.jsonl`. La evidencia contiene identificadores y rutas locales que deben revisarse antes de compartirla.
-
-## Duración y rendimiento
+## Resultados de la partida manual
 
 | Medida | Resultado |
 |---|---:|
-| Duración total | 430,40 s |
-| Tiempo activo | 209,87 s |
-| Tiempo sin foco | 203,14 s |
-| Tiempo pausado | 8,74 s |
-| Tiempo en cargas instrumentadas | 8,65 s |
-| Tiempo de fotogramas observado | 209,34 s |
-| Fotogramas observados | 12.352 |
-| FPS promedio / mínimo / máximo instantáneo | 59,00 / 1,44 / 621,89 |
-| Tiempo observado a 60 FPS o más | 48,73 % |
-| Tiempo observado a 30 FPS o más | 97,82 % |
-| Fotogramas inferiores a 60 FPS | 48,70 % |
+| FPS promedio / mínimo instantáneo de la sesión | 59,62 / 1,33 |
+| Mínimo en IslaPirata / IslaTesoro | 6,63 / 10,80 FPS |
+| RAM de trabajo, promedio / máximo | 1.083,60 / 1.473,18 MiB |
+| CPU del proceso, promedio / máximo | 6,84 / 11,77 % |
+| CPU del sistema, promedio / máximo | 48,42 / 71,07 % |
+| Motor 3D del proceso, promedio / máximo | 10,51 / 21,00 % |
+| Memoria GPU compartida, promedio / máximo | 708,16 / 1.046,06 MiB |
+| Memoria GPU dedicada registrada | 0 bytes |
 
-Los porcentajes de FPS cubren el tiempo observado con foco, sin pausa y fuera de cargas instrumentadas, no la sesión completa. Las categorías de tiempo suman 430,3975 s, coherente con la duración de 430,3983 s; el tiempo activo supera en 0,529 s al tiempo de fotogramas observado. Los extremos son instantáneos: el máximo de 621,89 FPS debe interpretarse con cautela, pues los cambios de foco y carga también actualizan el reloj. La clasificación da prioridad a tiempo sin foco, seguido de pausa y carga.
+El tiempo observado a 60 FPS o más fue 49,8589 % de 538,043286 s registrados. El tiempo elegible total fue 538,616127 s: quedan 0,572840 s sin clasificación; el SLI temporal está entre 49,8059 % y 49,9122 %. El tiempo observado a 30 FPS o más fue 98,8795 %. La evaluación de objetivos se presenta en [PLAN_DE_MEJORA_CONTINUA.md](PLAN_DE_MEJORA_CONTINUA.md).
 
-| Recurso | Promedio | Máximo | Muestras disponibles |
-|---|---:|---:|---:|
-| RAM de trabajo del proceso | 1.161,88 MiB | 1.443,84 MiB | 53 |
-| CPU del proceso, normalizada por núcleos lógicos | 6,60 % | 10,75 % | 53 |
-| CPU del sistema | 40,53 % | 71,79 % | 52 |
-| Motor 3D de GPU del proceso | 7,94 % | 19,03 % | 27 |
-| Memoria GPU compartida del proceso | 712,45 MiB | 1.110,44 MiB | 27 |
-
-Son promedios aritméticos de muestras, no ponderados por tiempo; los máximos son máximos muestreados. El registro de GPU cubre aproximadamente de 15:30:22 a 15:35:20 UTC, una parte de la sesión; una de sus 28 entradas no dispone del contador de motor 3D. El valor GPU corresponde al motor 3D del proceso, no al uso global de la GPU. La Intel UHD utiliza memoria compartida: esta es RAM del sistema empleada por la GPU, no VRAM dedicada. El contador dedicado registró cero y los 6.006 MB informados por Unity son capacidad reportada, no consumo medido de VRAM.
+Los FPS corresponden a fotogramas con foco, sin pausa y fuera de cargas instrumentadas; el mínimo general ocurrió en MainMenu. Los recursos usan promedios aritméticos de muestras, no ponderados por tiempo: 113 muestras de RAM/CPU del proceso, 112 de CPU del sistema y 101 de GPU. La CPU del proceso está normalizada por ocho núcleos lógicos. GPU significa un motor 3D identificado, no la suma de motores ni la carga global del equipo. La Intel UHD utiliza memoria compartida; los 6.006 MB reportados por Unity son capacidad, no consumo de VRAM dedicada.
 
 ## Cargas y eventos
 
-| Escena | Duraciones registradas |
+| Escena | Duraciones registradas en las tres sesiones |
 |---|---|
-| MainMenu | Carga inicial no disponible por falta de inicio instrumentado; posteriores: 0,51 s y 0,51 s. |
-| PantallaCarga | 0,12 s y 0,06 s. |
-| IslaTropical | 4,11 s; 0,05 s; 3,70 s; 0,04 s; 0,03 s. |
+| MainMenu | 0,50–0,56 s; carga inicial sin inicio instrumentado |
+| PantallaCarga | 0,04–0,12 s |
+| IslaPirata | 3,88 y 3,93 s; recargas de 0,03–0,05 s |
+| IslaTesoro | 3,80–3,81 s; recargas de 0,03–0,04 s |
 
-Los tiempos van desde el inicio instrumentado hasta la notificación de escena cargada; no necesariamente incluyen toda la espera visible posterior. El resumen de escena conserva la última duración y el archivo de eventos contiene las transiciones individuales.
+Se registraron 297 eventos de recogida de monedas, siete muertes, un evento de daño, un fin de nivel, una misión completada y una compra. Se acreditó la transición de IslaPirata a IslaTesoro. Ataques, saltos y enemigos derrotados no disponen de contadores específicos; no se afirma una cantidad de combates o bajas.
 
-Se registraron 220 eventos de recogida de monedas, 7 de daño, 3 muertes —dos por agua y una por serpiente—, un fin de nivel y una misión completada con 4 fragmentos. Los archivos también contienen cambios de foco y escena. La visita a tienda y la pausa fueron parte del recorrido manual, pero no hay un evento específico que demuestre cada interacción.
+## Cierres, registros y trazas
 
-## Diagnósticos y trazas
+Las tres sesiones registraron `closed_cleanly` y `session_end`: **100 % de cierres normales observados en esta cohorte de tres pruebas**. Dos procesos devolvieron código de salida 0; en el primero no estuvo disponible. Windows Application Error fue consultable y no registró eventos 1000 coincidentes por proceso y periodo. Esto no prueba una tasa crash-free general ni ausencia absoluta de fallos: dos sesiones fueron breves y el monitor no clasifica automáticamente cualquier interrupción como crash.
 
-La sesión contiene 285 grupos con 84.692 ocurrencias: 83.996 errores, 24 advertencias y 672 mensajes informativos; no se capturaron excepciones. Entre ellos hay 83.981 ocurrencias agrupadas del error de animación no Legacy sin Animator; 15 errores de `CangrejoMovimiento` no encontrado y 15 advertencias por ausencia de `Collider2D`; 8 advertencias del panel de derrota; 1 advertencia del botón de tienda en pausa; y 22 mensajes informativos de shaders de posprocesado. La escena registrada es la activa cuando llega el mensaje y puede corresponder a una transición.
+Los diagnósticos contienen 38.863 ocurrencias de error, 49 advertencias y 859 mensajes informativos; no se capturaron excepciones. Hay 38.833 ocurrencias del error de animación no Legacy sin Animator y 30 del mensaje de componente CangrejoMovimiento ausente. Se conservan 420 grupos, sin descartes declarados. Los errores permanecen sin corregir porque esta actividad no modifica el juego.
 
-La sesión informa `dropped_events = 0` y `discarded_occurrences = 0`. Son los descartes reportados por el monitor; no prueban que se haya capturado toda información posible. Los 285 campos `stack_trace` de la partida están vacíos. Los mensajes permiten asociar una escena y, en algunos casos, nombran un componente, pero no son trazas que identifiquen un archivo y línea.
+Las tres sesiones anteriores conservan sus 420 grupos sin pila; sus datos no se alteraron. En una única prueba posterior, exclusivamente diagnóstica, el mismo ejecutable se inició con `-stackTraceLogType Full` y un log independiente. Se reprodujo el fallo existente al cargar IslaTesoro, sin inyectar errores, modificar código ni recompilar.
 
-Una **prueba diagnóstica controlada en el editor**, no un error espontáneo de la partida, simuló una primera ocurrencia sin pila y emitió después un error administrado del mismo grupo. La corrección conserva la primera pila no vacía recibida; el diagnóstico guardó `MainMenu`, dos ocurrencias y la traza `MonitorTraceControlledDiagnostic.EmitControlledError`, archivo `Assets/Editor/MonitorTraceControlledDiagnostic.cs`, línea 47. La prueba demuestra la captura en el editor, no en el ejecutable de la partida. El defecto del agrupador no explica por sí solo por qué las 285 trazas de la partida estaban vacías: no se sabe si Unity entregó alguna pila posterior. `ScriptOnly` solicita trazas administradas; ciertos mensajes nativos pueden carecer de una pila administrada útil.
+La prueba `682f525b683046cab9167f449c42ab28` terminó con cierre limpio y código 0. Sus 21 grupos contienen pilas. La prueba duró 60,96 s y registró 8.464 ocurrencias del fallo de animación. El fallo de animación registra `scene=IslaTesoro` después de la notificación de carga y la cadena real `PezSalta.Update → IniciarVisualSalto → ActualizarVisualSalto → ReproducirChapuzon → MostrarChapuzon → AnimationClip.SampleAnimation`. El script identificado es `Assets/Scripts/ENEMIES/PECES/PezSalta.cs`. La llamada de MostrarChapuzon está en la línea 310 del fuente actual: esta ubicación se obtiene por correlación con el método; el Player no emitió el número de línea.
 
-La agrupación mejora la conservación de información; no elimina los errores de animación ni constituye una optimización del juego. Las 21 pruebas EditMode se repitieron después de la corrección, con Direct3D 11: 21 aprobadas, 0 fallidas y 0 omitidas.
+El requisito de traza que identifica script y escena queda acreditado mediante un fallo real del Player. También se capturó `Cangrejo.Awake`, pero su escena activa figura como PantallaCarga durante la inicialización; no se usa ese caso para afirmar el origen exacto del objeto. Las direcciones nativas permanecen parcialmente sin simbolizar y no se atribuyen líneas de fuente al binario. Los errores quedan sin corregir para el plan de mejora.
+
+La [traza controlada histórica de Editor](../OmalleyLostRoute/evidencia-rubrica/02_3_monitoreo/traza-controlada-editor.diagnostics.json) se conserva por separado. Esta prueba diagnóstica no se incorpora a los promedios de rendimiento ni a la cohorte anterior de tres cierres.
+
+## Evidencias conservadas
+
+- [Log ampliado de la prueba de trazas](../OmalleyLostRoute/evidencia-rubrica/02_3_monitoreo/diagnostico-traza-20261130.Player.log): fallo real de animacion en IslaTesoro con pila de PezSalta.
+- [Resultados y verificaciones SHA-256](../OmalleyLostRoute/evidencia-rubrica/02_3_monitoreo/resultados-sesiones-20261130.json): valores por sesión, eventos, diagnósticos y alcance.
+- [Archivos originales de las tres sesiones](../OmalleyLostRoute/evidencia-rubrica/02_3_monitoreo/sesiones-20261130/): session, samples, events, diagnostics, Player.log y correlación de Windows.
+- [Contadores externos](../OmalleyLostRoute/evidencia-rubrica/02_3_monitoreo/sistema-sesiones-20261130.jsonl): RAM/CPU y GPU por PID; no se transmitió telemetría.
+- Archivos `salida-proceso-*.json`: observación del cierre de los tres procesos.
+- La sesión histórica `03c7476864f042848db95c473c95c274`, sus datos y la [gráfica anterior](../OmalleyLostRoute/evidencia-rubrica/02_3_monitoreo/rendimiento-sesion-historica.png) permanecen intactos; sus métricas no se mezclan con esta cohorte.
+
+Las evidencias originales permanecen excluidas localmente de Git; los enlaces locales requieren disponer del archivo de evidencias. Las capturas finales y el PDF no forman parte de esta actualización.
