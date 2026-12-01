@@ -1,6 +1,6 @@
 # Liberación y despliegue continuo
 
-El workflow [build.yml](../.github/workflows/build.yml) separa la compilación de Unity del despliegue de una distribución ya validada. La reutilización reduce el consumo de Unity y permite comprobar CD sin volver a generar el videojuego.
+El workflow [build.yml](../.github/workflows/build.yml) conecta compilación, pruebas y publicación Beta para un push de etiqueta. Conserva además una ruta manual separada que reutiliza Build #6 sin consumir otra compilación. La nueva conexión está preparada; su primera ejecución real sigue pendiente.
 
 ```mermaid
 flowchart TD
@@ -9,6 +9,11 @@ flowchart TD
  G -->|true y evento permitido| C[Unity Cloud: preparar revisión, reutilizar o compilar]
  C --> T[Comprobar revisión y resultados EditMode]
  T --> Z[Verificar ZIP, CRC y SHA-256]
+ Z --> B[Artefacto de preproduccion de la revision probada]
+ B --> E{Push de etiqueta Beta y Unity habilitado}
+ E -->|Si| J[Revalidar commit, pruebas, checksum y procedencia]
+ J --> K[Publicar Beta con el mismo paquete, checksum y procedencia]
+ E -->|No| L[Conservar artefacto sin publicar]
  G -->|false y ejecución manual| R[Recuperar distribución v1.0.0 de Build 6]
  R --> H[Verificar tag 2b5e81c8, SHA-256, CRC y contenido]
  H --> A[Artefacto de preproducción Windows y procedencia]
@@ -33,10 +38,25 @@ flowchart TD
 | Secrets utilizados | `UNITY_SERVICE_ACCOUNT_KEY_ID`, `UNITY_SERVICE_ACCOUNT_SECRET_KEY` para Unity; `DISCORD_WEBHOOK_URL` para la notificación existente |
 | Secrets heredados configurados | `UNITY_EMAIL`, `UNITY_PASSWORD`, `UNITY_LICENSE`; no los utiliza la ruta CD de reutilización |
 | Permisos | `contents: read` por defecto; solo el job de Release usa `contents: write` con `github.token`. Checkout sin credenciales persistentes |
-| Artefacto intermedio | `windows-build-6-verified`, paquete completo, checksum y `provenance.json`; retención de un día. Un fallo de cuota detiene el despliegue |
+| Artefactos intermedios | `windows-current-build-verified` para la revisión compilada/probada; `windows-build-6-verified` para reutilizar Build #6. Paquete, checksum y `provenance.json`; retención de un día. Un fallo de cuota detiene el despliegue |
 | Concurrencia | `unity-build-omalley`, sin cancelación automática |
 
-La compilación permanece bloqueada mientras la variable sea falsa. La ruta CD solo descarga archivos existentes de GitHub y no llama a Unity. La notificación existente depende del job de compilación; no se ejecuta al reutilizar el paquete.
+La compilación permanece bloqueada mientras la variable sea falsa. La ruta de reutilización solo descarga archivos existentes de GitHub y no llama a Unity. La notificación existente depende del job de compilación; no se ejecuta al reutilizar el paquete.
+
+## Ciclo integrado por etiqueta Beta
+
+El workflow conecta `validate → build → release_build`. Esta configuración necesita su primera ejecución real; no se atribuye a las ejecuciones históricas #83 o #96.
+
+1. Integrar y subir estos cambios a `develop`; comprobar los Secrets de Unity y habilitar `UNITY_BUILDS_ENABLED=true` cuando se decida consumir compilación.
+2. Crear y subir una etiqueta Beta semántica nueva sobre el commit integrado en `develop`, por ejemplo `v1.0.2-beta.1` si no existe. No reutilizar ni mover tags existentes.
+3. El push de la etiqueta valida el entorno y obtiene un build exitoso del commit exacto: reutiliza uno equivalente si existe o solicita compilación. Comprueba EditMode y fallos de PlayMode; cero PlayMode no se presenta como pruebas ejecutadas.
+4. El script elimina el respaldo de desarrollo del ZIP de Unity, valida contenido/rutas/CRC, calcula SHA-256 y conserva el paquete de preproducción junto con pruebas y procedencia en `windows-current-build-verified`.
+5. `release_build` depende de `build` exitoso. Descarga el artefacto de esa ejecución, verifica commit del checkout y tag remoto (incluidos tags anotados), número de build, identificador de ejecución, pruebas y checksum. No vuelve a compilar ni descarga otro binario de Unity.
+6. Crea una Release Beta en borrador con ZIP, checksum y procedencia, agrega notas automáticas de cambios y la hace pública. Una Release existente provoca error y no se modifica. La Beta no sustituye la última Stable.
+
+Un push a `develop` valida/compila cuando Unity está habilitado, pero no publica. La publicación nueva se limita al push de etiquetas `vMAJOR.MINOR.PATCH-beta.N`. Los tags Stable no se publican automáticamente por esta ruta. Los PR solo validan infraestructura, sin credenciales Unity ni publicación. Se conserva la ruta manual anterior cuando Unity está deshabilitado.
+
+Evidencia pendiente: una ejecución por push/tag con `validate`, `build` y `release_build` exitosos; resultados de pruebas; artefacto intermedio; Release Beta del mismo commit con sus tres adjuntos. Las pruebas locales de `.github/scripts/test_pipeline_release.py` usan dobles y ZIP pequeños; no acreditan una compilación o publicación real. No se ha cambiado la variable remota, creado un tag ni iniciado Unity al preparar esta configuración.
 
 ## Procedencia y comprobaciones
 
