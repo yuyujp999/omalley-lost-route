@@ -20,11 +20,11 @@ SOURCE_ASSET = 'OMalley-Lost-Route-v1.0.0-Windows-x64.zip'
 SOURCE_DIGEST = '57f810b1acce589f9acb0e9da54df4be86e77af27d516da9a11c3e51c6ae5e81'
 
 
-def verify_distribution(path):
+def verify_distribution(path, expected_digest=None):
     with path.open('rb') as stream:
         digest = hashlib.file_digest(stream, 'sha256').hexdigest()
-    if digest != SOURCE_DIGEST:
-        raise ValueError('Package SHA-256 differs from the validated build #6 distribution')
+    if digest != (SOURCE_DIGEST if expected_digest is None else expected_digest):
+        raise ValueError('Package SHA-256 differs from the verified distribution')
     with zipfile.ZipFile(path) as archive:
         names = archive.namelist()
         if any(chr(92) in n or pathlib.PurePosixPath(n).is_absolute() or
@@ -45,6 +45,73 @@ def verify_distribution(path):
 
 def release_command(*args):
     return subprocess.check_output(['gh', *args], text=True).strip()
+
+
+def publish_verified():
+    """Publish only the artifact transferred from the successful build job."""
+    tag = os.environ.get('GITHUB_REF_NAME', '')
+    sha = os.environ.get('VERIFIED_BUILD_SHA', '')
+    if (os.environ.get('ENABLE_RELEASE_PUBLICATION') != 'true' or
+            os.environ.get('GITHUB_EVENT_NAME') != 'push' or
+            os.environ.get('GITHUB_REF_TYPE') != 'tag' or
+            not TAG.fullmatch(tag) or '-beta.' not in tag):
+        sys.exit('Publication requires an explicitly enabled Beta tag push')
+    repository = os.environ['GH_REPO']
+    if repository != 'yuyujp999/omalley-lost-route':
+        sys.exit('Unexpected release repository')
+    head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+    if not re.fullmatch(r'[a-f0-9]{40}', sha) or sha != head:
+        sys.exit('Checked-out revision differs from the verified build')
+    # Use authenticated GitHub API: checkout intentionally keeps no Git credentials.
+    ref = json.loads(release_command('api', f'repos/{repository}/git/ref/tags/{tag}'))['object']
+    for _ in range(5):
+        if ref['type'] != 'tag':
+            break
+        ref = json.loads(release_command('api', f"repos/{repository}/git/tags/{ref['sha']}"))['object']
+    if ref['type'] != 'commit' or ref['sha'] != sha:
+        sys.exit('Remote tag differs from the verified build')
+    output = pathlib.Path(os.environ['RUNNER_TEMP']) / 'current-build'
+    manifest = json.loads((output / 'provenance.json').read_text(encoding='utf-8'))
+    if (manifest['source_commit'] != sha or
+            manifest['unity_build'] != int(os.environ['VERIFIED_BUILD_NUMBER']) or
+            manifest['workflow_run_id'] != os.environ['GITHUB_RUN_ID'] or
+            manifest['unity_version'] != '6000.6.2f1'):
+        sys.exit('Artifact provenance differs from this workflow build')
+    tests = manifest['tests']
+    if (type(tests['editmode_passed']) is not int or tests['editmode_passed'] < 1 or
+            tests['editmode_failed'] != 0 or tests['playmode_failed'] not in (None, 0)):
+        sys.exit('Artifact has no successful test evidence')
+    package = output / 'omalley-windows-x64.zip'
+    digest = verify_distribution(package, manifest['sha256'])
+    checksum = output / 'omalley-windows-x64.zip.sha256'
+    if checksum.read_text(encoding='ascii').split() != [digest, package.name]:
+        sys.exit('Checksum metadata mismatch')
+    # gh create refuses existing Releases; never edit one unless this call created it.
+    notes = output / 'release-notes.md'
+    notes.write_text(
+        f"# {tag}\n\n"
+        f"- Commit: {sha}.\n- Unity 6000.6.2f1; Windows x64.\n"
+        f"- Unity Build Automation #{manifest['unity_build']}; build nuevo o recuperado de la revision exacta.\n"
+        f"- EditMode: {tests['editmode_passed']} aprobadas, 0 fallos.\n"
+        f"- PlayMode aprobadas: {tests['playmode_passed']}; cero indica que no se ejecutaron.\n"
+        f"- SHA-256: {digest}.\n- Ejecucion: {manifest['run_url']}.\n"
+        "- Paquete de preproduccion revalidado antes de publicar.\n"
+        "- Canal Beta; no sustituye la ultima Stable.\n\n## Cambios\n",
+        encoding='utf-8')
+    release_command('release', 'create', tag, '--repo', repository, '--verify-tag',
+                    '--draft', '--prerelease', '--latest=false', '--generate-notes',
+                    '--title', "O'Malley Lost Route " + tag, '--notes-file', str(notes),
+                    str(package), str(checksum), str(output / 'provenance.json'))
+    release_command('release', 'edit', tag, '--repo', repository,
+                    '--draft=false', '--prerelease', '--latest=false')
+    result = json.loads(release_command('release', 'view', tag, '--repo', repository,
+                                       '--json', 'url,isDraft,isPrerelease,assets'))
+    required = {package.name, checksum.name, 'provenance.json'}
+    if result['isDraft'] or not result['isPrerelease'] or not required.issubset({a['name'] for a in result['assets']}):
+        sys.exit('Published release verification failed')
+    with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as summary:
+        summary.write(f"Beta publicada: {result['url']}\n\nCommit: {sha}\n\nSHA-256: {digest}\n")
+    print(json.dumps(result))
 
 
 def reuse_release(publish=False):
@@ -155,6 +222,9 @@ def test_distribution_guards():
 
 
 def main():
+    if sys.argv[1:] == ['--publish-verified']:
+        publish_verified()
+        return
     if sys.argv[1:] == ['--self-test']:
         test_distribution_guards()
         return
@@ -198,19 +268,39 @@ def main():
     if not isinstance(href, str) or not href:
         sys.exit('Primary artifact download endpoint missing')
     content = download_artifact(href)
-    output = pathlib.Path(os.environ['RUNNER_TEMP']) / 'omalley-windows-x64.zip'
-    output.write_bytes(content)
-    with zipfile.ZipFile(output) as archive:
-        names = set(archive.namelist())
-        if not any(n.lower().endswith('.exe') and '/' not in n for n in names):
-            sys.exit('Windows executable missing')
-        if 'UnityPlayer.dll' not in names or not any('_Data/globalgamemanagers' in n for n in names):
-            sys.exit('Required Unity files missing')
-        if archive.testzip() is not None:
-            sys.exit('ZIP integrity check failed')
-    digest = hashlib.sha256(content).hexdigest()
+    folder = pathlib.Path(os.environ['RUNNER_TEMP']) / 'current-build'
+    folder.mkdir(exist_ok=True)
+    output = folder / 'omalley-windows-x64.zip'
+    # Keep Unity's original ZIP separate and omit its development backup from distribution.
+    import io
+    with zipfile.ZipFile(io.BytesIO(content)) as source:
+        names = source.namelist()
+        if len(names) != len(set(names)) or any(
+                chr(92) in n or pathlib.PurePosixPath(n).is_absolute() or
+                '..' in pathlib.PurePosixPath(n).parts or ':' in n for n in names):
+            sys.exit('Unsafe or duplicate source ZIP entries')
+        if source.testzip() is not None:
+            sys.exit('Source ZIP integrity check failed')
+        with zipfile.ZipFile(output, 'w', compression=zipfile.ZIP_DEFLATED) as target:
+            for entry in source.infolist():
+                if 'BackUpThisFolder_ButDontShipItWithYourGame' not in entry.filename:
+                    with source.open(entry) as src, target.open(entry, 'w') as dst:
+                        import shutil
+                        shutil.copyfileobj(src, dst)
+    with output.open('rb') as stream:
+        digest = hashlib.file_digest(stream, 'sha256').hexdigest()
+    verify_distribution(output, digest)
     checksum = output.with_suffix('.zip.sha256')
     checksum.write_text(f'{digest}  {output.name}\n', encoding='ascii')
+    manifest = {
+        'source_commit': sha, 'unity_build': number, 'unity_version': '6000.6.2f1',
+        'workflow_run_id': os.environ.get('GITHUB_RUN_ID'),
+        'run_url': f"https://github.com/{os.environ.get('GITHUB_REPOSITORY')}/actions/runs/{os.environ.get('GITHUB_RUN_ID')}",
+        'sha256': digest, 'source_zip_sha256': hashlib.sha256(content).hexdigest(),
+        'tests': {'editmode_passed': tests['passed'], 'editmode_failed': tests['failed'],
+                  'playmode_passed': play.get('passed', 0), 'playmode_failed': play.get('failed')},
+    }
+    (folder / 'provenance.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
     print('Artifact SHA-256:', digest)
     if publish:
         command = ['gh', 'release', 'create', tag, str(output), str(checksum), '--verify-tag', '--generate-notes', '--title', f"O'Malley Lost Route {tag}"]
