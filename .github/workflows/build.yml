@@ -19,6 +19,7 @@ permissions:
   contents: read
 concurrency:
   group: unity-build-omalley
+  queue: max
   cancel-in-progress: false
 jobs:
   validate:
@@ -40,12 +41,15 @@ jobs:
         run: python .github/scripts/package-unity-build.py --self-test
       - name: Probar procedencia y controles de publicacion sin servicios externos
         run: python -B .github/scripts/test_pipeline_release.py
-  # La validacion se ejecuta en las tres ramas. Unity compila develop o tags
+      - name: Probar seleccion de rama y revision sin servicios externos
+        run: python -B .github/scripts/test_build_routing.py
+  # Las ejecuciones comparten una cola FIFO sin reemplazar pendientes.
+  # Unity compila el SHA exacto de main, develop, multimedia o tags
   # solo cuando el servicio de compilacion esta habilitado; skipped no es exito de build.
   build:
-    name: Compilar y validar en Unity
+    name: Build Windows (Unity Build Automation)
     needs: validate
-    if: ${{ github.event_name != 'pull_request' && vars.UNITY_BUILDS_ENABLED == 'true' && (github.ref == 'refs/heads/develop' || startsWith(github.ref, 'refs/tags/v')) }}
+    if: ${{ github.event_name != 'pull_request' && vars.UNITY_BUILDS_ENABLED == 'true' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/multimedia' || startsWith(github.ref, 'refs/tags/v')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 135
     outputs:

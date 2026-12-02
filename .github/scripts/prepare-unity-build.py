@@ -10,8 +10,8 @@ root = pathlib.Path(__file__).resolve().parents[2]
 project = root / 'OmalleyLostRoute'
 sha = os.environ.get('BUILD_COMMIT', '')
 ref = os.environ.get('GITHUB_REF', '')
-if ref != 'refs/heads/develop' and not ref.startswith('refs/tags/v'):
-    sys.exit('Only develop and version tags are permitted.')
+if ref not in {'refs/heads/main', 'refs/heads/develop', 'refs/heads/multimedia'} and not ref.startswith('refs/tags/v'):
+    sys.exit('Only main, develop, multimedia and version tags are permitted.')
 if not re.fullmatch(r'[0-9a-f]{40}', sha):
     sys.exit('Invalid commit SHA.')
 head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip()

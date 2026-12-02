@@ -29,6 +29,16 @@ def main():
     sha = os.environ.get('BUILD_COMMIT', '').lower()
     if not re.fullmatch(r'[a-f0-9]{40}', sha):
         sys.exit('Invalid revision')
+    ref = os.environ.get('GITHUB_REF', '')
+    if ref in {'refs/heads/main', 'refs/heads/develop', 'refs/heads/multimedia'}:
+        source_branch = ref.removeprefix('refs/heads/')
+    elif ref.startswith('refs/tags/v'):
+        source_branch = 'develop'
+    else:
+        sys.exit('Unsupported build reference')
+    for name in ('UNITY_SERVICE_ACCOUNT_KEY_ID', 'UNITY_SERVICE_ACCOUNT_SECRET_KEY'):
+        if not os.environ.get(name):
+            sys.exit(f'Missing repository secret: {name}')
     found = None
     # Check all pages; refuse to launch if the listing exceeds the safety bound.
     for page in range(1, 21):
@@ -51,7 +61,7 @@ def main():
         print(f'Reusing build #{number} for the exact revision')
     else:
         # Never automatically retry POST: timeout can mean it succeeded remotely.
-        created = request(PATH + '/builds', {'branch':'develop', 'commit':sha, 'clean':False})
+        created = request(PATH + '/builds', {'branch':source_branch, 'commit':sha, 'clean':False})
         if isinstance(created, list) and len(created) == 1:
             created = created[0]
         number = created.get('build') if isinstance(created, dict) else None
