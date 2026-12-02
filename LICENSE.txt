@@ -1,0 +1,50 @@
+O’Malley: Lost Route — Three Captains Studio
+
+BORRADOR PARA APROBACIÓN DE LOS TITULARES. No publicar ni presentar como
+licencia aprobada mientras no conste su autorización.
+
+Copyright © 2026, titulares de los derechos de los contenidos originales
+de Three Captains Studio. Todos los derechos reservados sobre dichos contenidos.
+
+Se permite descargar, instalar y utilizar gratuitamente el videojuego para
+uso personal y educativo. Este permiso se concede únicamente respecto de las
+aportaciones originales cuyos titulares aprueben este texto. No concede por sí
+solo permiso para redistribuir esas aportaciones, publicarlas por separado ni
+crear versiones modificadas de ellas. Los permisos de terceros se rigen por
+la cláusula siguiente y no quedan limitados por esta autorización.
+
+Quedan prohibidas la comercialización, la modificación y la redistribución
+de las aportaciones originales de Three Captains Studio sin autorización
+previa de sus respectivos titulares, salvo lo permitido por la legislación
+aplicable. Esta restricción alcanza al videojuego como conjunto únicamente
+en cuanto incorpore esas aportaciones protegidas; no se extiende a recursos
+de terceros, materiales de dominio público ni elementos ajenos sobre los que
+el equipo no tenga derechos.
+La disponibilidad del código fuente no concede por sí misma una licencia
+de modificación, explotación o redistribución de los contenidos originales.
+
+Los recursos de terceros pertenecen a sus respectivos titulares y se rigen
+por sus propias licencias y autorizaciones. Las restricciones anteriores
+no se aplican a esos recursos en la medida en que contradigan los permisos
+de sus licencias. Este documento no atribuye a Three Captains Studio derechos
+sobre recursos externos ni limita derechos otorgados por sus titulares.
+Cuando una licencia de terceros permita copiar, modificar, comercializar o
+redistribuir un recurso, esos permisos se mantienen bajo sus propias condiciones,
+incluidas las atribuciones y los avisos exigidos. No se imponen condiciones
+contractuales ni medidas tecnológicas adicionales que restrinjan esos permisos.
+Consúltense THIRD_PARTY_CREDITS.txt, THIRD_PARTY_NOTICES.md y los avisos
+correspondientes a cada recurso.
+Este texto tampoco concede derechos sobre aportaciones ajenas ni acredita
+la titularidad o exclusividad de materiales generados mediante inteligencia
+artificial.
+
+El videojuego se proporciona TAL COMO ESTÁ, sin garantías expresas o implícitas,
+incluidas las de comerciabilidad, idoneidad para un propósito determinado
+y ausencia de infracción, en la medida permitida por la legislación aplicable.
+En esa misma medida, los titulares no serán responsables de los daños
+derivados de su uso. No se excluyen garantías, responsabilidades ni derechos
+que no puedan excluirse legalmente.
+
+Los permisos aquí descritos solo pueden concederse respecto de los derechos
+de quienes autoricen esta licencia. Los recursos cuya procedencia o licencia
+esté pendiente de verificación no quedan regularizados por este documento.

@@ -1,0 +1,128 @@
+O’Malley: Lost Route — Three Captains Studio
+AGRADECIMIENTOS Y CRÉDITOS DE RECURSOS EXTERNOS
+
+1. AGRADECIMIENTOS GENERALES
+
+Three Captains Studio agradece a las plataformas, comunidades y creadores que facilitan recursos y herramientas para el desarrollo de videojuegos. Durante el desarrollo y la investigación documental se identificaron las siguientes referencias:
+
+Pixabay: https://pixabay.com/
+Freesound: https://freesound.org/
+Mixkit: https://mixkit.co/
+OpenGameArt: https://opengameart.org/
+Kenney: https://kenney.nl/
+BFXR: https://www.bfxr.net/
+JSFXR: https://sfxr.me/
+Incompetech: https://incompetech.com/
+Mucho Pixels: https://muchopixels.itch.io/
+Omniclause: https://omniclause.itch.io/
+
+Estos agradecimientos generales no acreditan que cada plataforma sea la procedencia de un recurso concreto ni confirman licencias o autorizaciones pendientes. Los recursos externos conservan los derechos de autor y las condiciones de sus respectivas licencias; su mención no atribuye su propiedad a Three Captains Studio ni restringe los permisos de sus titulares.
+
+La selección, integración o adaptación de un recurso no convierte al equipo en
+autor del original. Las restricciones propuestas para las aportaciones originales
+del estudio no limitan los permisos de modificación, uso comercial o redistribución
+que concedan las licencias de terceros, siempre bajo sus propias condiciones.
+
+2. ATRIBUCIONES INDIVIDUALES CONFIRMADAS
+
+Salty Ditty
+Autor: Kevin MacLeod (incompetech.com).
+Licencia: Creative Commons Atribución 4.0 Internacional (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+Fuente: https://incompetech.com/music/royalty-free/index.html?Search=Search&isrc=USUAN1600053
+ISRC: USUAN1600053.
+Archivo: OmalleyLostRoute/Assets/AUDIOS/FONDO/fondo_3.mp3
+El archivo fue renombrado y coincide byte a byte con el MP3 oficial cotejado.
+Esta comprobación no acredita otras transformaciones en mezclas o distribuciones.
+
+Menu_Select_00.wav — Fantasy Sound Effects Library
+Autor: Little Robot Sound Factory.
+Sitio del autor indicado en la ficha: http://www.littlerobotsoundfactory.com/
+Licencia de la fuente cotejada: Creative Commons Atribución 3.0 (CC BY 3.0).
+https://creativecommons.org/licenses/by/3.0/
+Fuente: https://opengameart.org/node/40530
+Archivo: OmalleyLostRoute/Assets/AUDIOS/sonido_interfaz.wav
+El archivo fue renombrado y coincide byte a byte con el WAV del paquete cotejado.
+
+3. RECONOCIMIENTO VOLUNTARIO DE UN RECURSO CONFIRMADO
+
+Underwater World
+Publicación: Indieteur en OpenGameArt; el MP3 contiene la etiqueta de artista
+JamMusix. No se afirma que ambas denominaciones correspondan a una misma persona.
+Fuente: https://opengameart.org/content/underwater-world
+Dedicación: CC0 1.0 Universal.
+https://creativecommons.org/publicdomain/zero/1.0/
+Archivo: OmalleyLostRoute/Assets/AUDIOS/CREDITOS/Underwater World.mp3
+Coincidencia byte a byte con la descarga original cotejada.
+Este reconocimiento es voluntario; no se presenta como obligación de CC0.
+
+4. AVISOS DE LA TIPOGRAFÍA LIBERATION SANS
+
+Archivo: OmalleyLostRoute/Assets/TextMesh Pro/Fonts/LiberationSans.ttf
+Se reproduce íntegramente el aviso y la licencia incluidos en el proyecto en
+OmalleyLostRoute/Assets/TextMesh Pro/Fonts/LiberationSans - OFL.txt:
+
+Digitized data copyright (c) 2010 Google Corporation
+	with Reserved Font Arimo, Tinos and Cousine.
+Copyright (c) 2012 Red Hat, Inc.
+	with Reserved Font Name Liberation.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at: http://scripts.sil.org/OFL
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide development of collaborative font projects, to support the font creation efforts of academic and linguistic communities, and to provide a free and open framework in which fonts may be shared and improved in partnership with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and redistributed freely as long as they are not sold by themselves. The fonts, including any derivative works, can be bundled, embedded, redistributed and/or sold with any software provided that any reserved names are not used by derivative works. The fonts and derivatives, however, cannot be released under any other type of license. The requirement for fonts to remain under this license does not apply to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright Holder(s) under this license and clearly marked as such. This may include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting, or substituting -- in part or in whole -- any of the components of the Original Version, by changing formats or by porting the Font Software to a new environment.
+
+"Author" refers to any designer, engineer, programmer, technical writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining a copy of the Font Software, to use, study, copy, merge, embed, modify, redistribute, and sell modified and unmodified copies of the Font Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components, in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled, redistributed and/or sold with any software, provided that each copy contains the above copyright notice and this license. These can be included either as stand-alone text files, human-readable headers or in the appropriate machine-readable metadata fields within text or binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font Name(s) unless explicit written permission is granted by the corresponding Copyright Holder. This restriction only applies to the primary font name as presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font Software shall not be used to promote, endorse or advertise any Modified Version, except to acknowledge the contribution(s) of the Copyright Holder(s) and the Author(s) or with their explicit written permission.
+
+5) The Font Software, modified or unmodified, in part or in whole, must be distributed entirely under this license, and must not be distributed under any other license. The requirement for fonts to remain under this license does not apply to any document created using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.
+
+5. ALCANCE Y PENDIENTES
+
+THIRD_PARTY_NOTICES.md conserva el inventario, las evidencias, las condiciones
+de uso, las coincidencias probables y los recursos no identificados, incluidos
+los 30 audios todavía pendientes. La mención general de Mucho Pixels y
+Omniclause no acredita adquisición de licencias ni autorización de distribución
+de los recursos investigados. Se mantienen todos los pendientes documentados.
+
+Las dependencias y los demás recursos conservan sus propios avisos y licencias.
+Este archivo no sustituye sus textos de licencia ni los avisos específicos que
+deban acompañarlos. LICENSE.txt permanece como borrador pendiente de aprobación
+de los titulares y no modifica los derechos concedidos por licencias externas.
+
+Este documento no certifica cumplimiento legal completo. Su incorporación al
+repositorio no incorpora avisos a los créditos del juego ni a los paquetes de
+Windows o Android ya existentes. La ausencia documentada de las atribuciones
+requeridas en esas distribuciones permanece pendiente de resolver.
