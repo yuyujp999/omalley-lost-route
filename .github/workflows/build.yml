@@ -75,6 +75,8 @@ jobs:
             git merge-base --is-ancestor "$sha" refs/remotes/origin/develop || { echo 'El commit no pertenece a develop'; exit 1; }
           fi
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
+      - name: Diagnosticar acceso al servicio Unity
+        run: python .github/scripts/diagnose-unity-api.py
       - name: Preparar entorno
         env:
           BUILD_COMMIT: ${{ steps.revision.outputs.sha }}
