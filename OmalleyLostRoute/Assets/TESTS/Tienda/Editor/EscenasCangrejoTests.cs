@@ -33,7 +33,10 @@ public sealed class EscenasCangrejoTests
         }
         finally
         {
-            EditorSceneManager.RestoreSceneManagerSetup(configuracionAnterior);
+            if (configuracionAnterior.Any(s => s.isLoaded && s.isActive))
+                EditorSceneManager.RestoreSceneManagerSetup(configuracionAnterior);
+            else
+                EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
         }
     }
 }
