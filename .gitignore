@@ -148,14 +148,17 @@ TestCoverageResults_*.xml.meta
 
 /OmalleyLostRoute/Data/
 
-/tools/
 
-/docs/
 
-*.md
 
-*.md.meta
 
 /OmalleyLostRoute/Assets/Editor/PanelesOriginalesVistaPrevia.cs
 
 /OmalleyLostRoute/Assets/Editor/PanelesOriginalesVistaPrevia.cs.meta
+
+# Materiales generados de la defensa anterior, ajenos al videojuego
+/OmalleyLostRoute/Defensa_Final_ThreeCaptainsStudio/
+/OmalleyLostRoute/Defensa_Final_ThreeCaptainsStudio.zip
+# Bytecode local de herramientas Python
+__pycache__/
+*.pyc
