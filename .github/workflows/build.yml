@@ -1,10 +1,10 @@
 ﻿name: Build O'Malley Lost Route
 on:
   push:
-    branches: [develop]
+    branches: [develop, multimedia, main]
     tags: ['v*']
   pull_request:
-    branches: [develop]
+    branches: [develop, main]
   workflow_dispatch:
     inputs:
       publish_release:
@@ -40,6 +40,8 @@ jobs:
         run: python .github/scripts/package-unity-build.py --self-test
       - name: Probar procedencia y controles de publicacion sin servicios externos
         run: python -B .github/scripts/test_pipeline_release.py
+  # La validacion se ejecuta en las tres ramas. Unity compila develop o tags
+  # solo cuando el servicio de compilacion esta habilitado; skipped no es exito de build.
   build:
     name: Compilar y validar en Unity
     needs: validate
